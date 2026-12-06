@@ -136,7 +136,8 @@ KEYWORDS = {
     "while", "loop", "break", "continue", "return", "guard", "raise",
     "try", "catch", "throw", "true", "false", "self", "super", "extern",
     "abstract", "derive", "test", "async", "await", "mut", "ref", "using",
-    "where",
+    "where", "use", "local", "member", "resume", "yield", "macro", "move",
+    "virtual", "become", "typeof", "unsized", "gen", "do", "box",
     # Reserved words (MoonBit warns/errors on these as identifiers):
     "var", "with", "method", "override", "class", "object", "interface",
     "extends", "final", "lazy", "static", "get", "set",
@@ -144,6 +145,16 @@ KEYWORDS = {
 
 # Type names that MoonBit reserves and therefore cannot be declared.
 RESERVED_TYPE_NAMES = {"Error"}
+
+# Words MoonBit reserves for possible future use (warning category
+# `reserved_keyword`). Godot method names cannot be renamed, so the
+# api package suppresses this single category at package level
+# (see `warnings` in api/moon.pkg). This set documents which names are
+# affected; argument identifiers are renamed by sanitize_ident instead.
+RESERVED_FUTURE = {
+    "method", "use", "local", "member", "resume", "yield", "macro",
+    "move", "virtual", "become", "typeof", "unsized", "gen", "do", "box",
+}
 
 
 def snake_case(name):
@@ -372,6 +383,16 @@ MBT_HEADER = """///|
 """
 
 
+def unique_result_name(base, taken):
+    """Pick a result variable name that does not collide with any
+    argument-derived variable in `taken` (e.g. an argument called `ret`
+    produces `ret_variant` / `ret_storage`)."""
+    name = base
+    while name in taken:
+        name = "call_" + name
+    return name
+
+
 def gen_method(class_name, m, class_names, builtin_names):
     """Generate one class method.
 
@@ -412,6 +433,10 @@ def gen_method(class_name, m, class_names, builtin_names):
         params.append(f"{p} : {info.mb}")
     if is_vararg:
         params.append("rest : Array[@core.Variant]")
+    taken_vars = {f"{p}_variant" for p in pnames} | \
+        {f"{p}_storage" for p in pnames}
+    rv_name = unique_result_name("ret_variant", taken_vars)
+    rs_name = unique_result_name("ret_storage", taken_vars)
     is_static = bool(m.get("is_static"))
     if is_static:
         sig = (f"pub fn {class_name}::{m['name']}({', '.join(params)})"
@@ -443,12 +468,12 @@ def gen_method(class_name, m, class_names, builtin_names):
             args_expr = "call_args"
         else:
             args_expr = f"[{', '.join(ptrs)}]"
-        lines.append("  let ret_variant = @core.Variant::nil()")
+        lines.append(f"  let {rv_name} = @core.Variant::nil()")
         lines.append(
             f"  let _ = @raw.method_bind_call(bind, {obj_expr}, "
-            f"{args_expr}, ret_variant.raw_ptr())")
+            f"{args_expr}, {rv_name}.raw_ptr())")
         lines += ["  " + x for x in disposes]
-        lines += ["  " + x for x in variant_return(ret_info)]
+        lines += ["  " + x for x in variant_return(ret_info, rv_name)]
     else:
         pre, ptrs, post = [], [], []
         for info, p in zip(infos, pnames):
@@ -458,13 +483,13 @@ def gen_method(class_name, m, class_names, builtin_names):
             post += a_post
         lines += ["  " + x for x in pre]
         lines.append(
-            f"  let ret_storage : FixedArray[Byte] = FixedArray::make("
+            f"  let {rs_name} : FixedArray[Byte] = FixedArray::make("
             f"{storage_size_expr(ret_info)}, 0)")
         lines.append(
             f"  @raw.method_bind_ptrcall(bind, {obj_expr}, "
-            f"[{', '.join(ptrs)}], ret_storage)")
+            f"[{', '.join(ptrs)}], {rs_name})")
         lines += ["  " + x for x in post]
-        lines += ["  " + x for x in ptrcall_return(ret_info)]
+        lines += ["  " + x for x in ptrcall_return(ret_info, rs_name)]
     lines.append("}")
     return lines, ("variant" if variant_route else "ptrcall")
 
@@ -586,6 +611,9 @@ def gen_utility(u, class_names, builtin_names, stats):
         params.append(f"{p} : {info.mb}")
     if is_vararg:
         params.append("rest : Array[@core.Variant]")
+    taken_vars = {f"{p}_variant" for p in pnames} | \
+        {f"{p}_storage" for p in pnames}
+    rs_name = unique_result_name("ret_storage", taken_vars)
     lines = [
         f"pub fn utility_{u['name']}({', '.join(params)}) "
         f"-> {ret_info.mb} {{"]
@@ -617,13 +645,13 @@ def gen_utility(u, class_names, builtin_names, stats):
         else:
             args_expr = f"[{', '.join(ptrs)}]"
         lines.append(
-            f"  let ret_storage : FixedArray[Byte] = FixedArray::make("
+            f"  let {rs_name} : FixedArray[Byte] = FixedArray::make("
             f"{VARIANT_STORAGE_SIZE}, 0)")
-        lines.append(f"  let _ = {call}, {args_expr}, ret_storage)")
+        lines.append(f"  let _ = {call}, {args_expr}, {rs_name})")
         lines += ["  " + x for x in disposes]
         lines.append(
             "  let ret_variant = @core.Variant::from_raw("
-            "@raw.variant_new_copy(@raw.storage_ptr(ret_storage)))")
+            f"@raw.variant_new_copy(@raw.storage_ptr({rs_name})))")
         lines += ["  " + x for x in variant_return(ret_info)]
         route = "variant"
     else:
@@ -635,11 +663,11 @@ def gen_utility(u, class_names, builtin_names, stats):
             post += a_post
         lines += ["  " + x for x in pre]
         lines.append(
-            f"  let ret_storage : FixedArray[Byte] = FixedArray::make("
+            f"  let {rs_name} : FixedArray[Byte] = FixedArray::make("
             f"{storage_size_expr(ret_info)}, 0)")
-        lines.append(f"  let _ = {call}, [{', '.join(ptrs)}], ret_storage)")
+        lines.append(f"  let _ = {call}, [{', '.join(ptrs)}], {rs_name})")
         lines += ["  " + x for x in post]
-        lines += ["  " + x for x in ptrcall_return(ret_info)]
+        lines += ["  " + x for x in ptrcall_return(ret_info, rs_name)]
         route = "ptrcall"
     lines.append("}")
     return lines, route
@@ -1047,6 +1075,7 @@ def main():
         enum_report["as_enum"] += 1
         enum_lines.append("")
         enum_lines.append("///|")
+        enum_lines.append('#warnings("-unused_constructor")')
         enum_lines.append(f"pub enum {type_name} {{")
         for v in values:
             enum_lines.append(f"  {v['name']} = {v['value']}")

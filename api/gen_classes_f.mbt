@@ -478,15 +478,15 @@ pub fn FastNoiseLite::set_cellular_return_type(
     "FastNoiseLite", "set_cellular_return_type", 2654169698L,
   )
   let ret_variant = @core.Variant::from_int(ret)
-  let ret_variant = @core.Variant::nil()
+  let call_ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
     self.obj.raw_ptr(),
     [ret_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    call_ret_variant.raw_ptr(),
   )
   ret_variant.dispose()
-  ret_variant.dispose()
+  call_ret_variant.dispose()
 }
 
 ///|

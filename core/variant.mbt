@@ -36,7 +36,7 @@ pub fn Variant::is_null(self : Variant) -> Bool {
 
 ///|
 pub fn Variant::dispose(self : Variant) -> Unit {
-  if self.owned && not(self.ptr.is_null()) {
+  if self.owned && !self.ptr.is_null() {
     @raw.variant_destroy(self.ptr)
   }
 }

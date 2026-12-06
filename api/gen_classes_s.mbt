@@ -4198,17 +4198,17 @@ pub fn ScriptExtension::_get_script_property_list(
 ///|
 pub fn ScriptExtension::_get_member_line(
   self : ScriptExtension,
-  member : @core.StringName,
+  member_ : @core.StringName,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "ScriptExtension", "_get_member_line", 2458036349L,
   )
-  let member_storage = member.storage()
+  let member__storage = member_.storage()
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [@raw.storage_ptr(member_storage)],
+    [@raw.storage_ptr(member__storage)],
     ret_storage,
   )
   @core.decode_int64_storage(ret_storage)
@@ -9868,14 +9868,14 @@ pub fn SkeletonIK3D::is_override_tip_basis(self : SkeletonIK3D) -> Bool {
 }
 
 ///|
-pub fn SkeletonIK3D::set_use_magnet(self : SkeletonIK3D, use : Bool) -> Unit {
+pub fn SkeletonIK3D::set_use_magnet(self : SkeletonIK3D, use_ : Bool) -> Unit {
   let bind = @raw.get_method_bind("SkeletonIK3D", "set_use_magnet", 2586408642L)
-  let use_storage = @core.encode_bool_storage(use)
+  let use__storage = @core.encode_bool_storage(use_)
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [@raw.storage_ptr(use_storage)],
+    [@raw.storage_ptr(use__storage)],
     ret_storage,
   )
 }

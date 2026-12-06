@@ -13,8 +13,8 @@ local mbtSources: Listing<String> = new {
 
 local check = new Task {
   name = "check"
-  description = "moon check --target native"
-  cmd = "moon check --target native"
+  description = "moon check --target native --deny-warn"
+  cmd = "moon check --target native --deny-warn"
   inputs = mbtSources
   cache = false
 }

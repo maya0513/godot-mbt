@@ -1,6 +1,6 @@
 ///|
 test "builder accumulates declarations" {
-  let b = ClassBuilder::new("TestClass", "RefCounted", fn() { 0 })
+  let b = @api.ClassBuilder::new("TestClass", "RefCounted", fn() { 0 })
   b.method_on(
     "get_value",
     return_type=@core.VARIANT_TYPE_INT,
@@ -20,9 +20,9 @@ test "builder accumulates declarations" {
 /// レジストリの振り分けのうち、Godot 本体を必要としない経路を検証する。
 /// Variant を返す経路 (メソッド/仮想) は Godot 統合テスト側で検証する。
 test "registry dispatch without godot" {
-  let cid = allocate_class_id()
+  let cid = @api.allocate_class_id()
   let notified : Ref[Int32] = Ref(0)
-  let entry = ClassEntry::new(
+  let entry = @api.ClassEntry::new(
     cid,
     "DispatchTest",
     "RefCounted",
@@ -36,15 +36,15 @@ test "registry dispatch without godot" {
     fn(_token) { "dispatch-test" },
     fn(_token, _obj) { () },
   )
-  store_entry(entry)
+  @api.store_entry(entry)
   let token = (entry.create_fn)()
   assert_eq(token, 777)
-  dispatch_bind(cid, token, @core.Gd::null())
-  assert_eq(object_of_token(token).is_null(), true)
-  assert_eq(dispatch_to_string(token), "dispatch-test")
-  dispatch_notification(token, 42)
+  @api.dispatch_bind(cid, token, @core.Gd::null())
+  assert_eq(@api.object_of_token(token).is_null(), true)
+  assert_eq(@api.dispatch_to_string(token), "dispatch-test")
+  @api.dispatch_notification(token, 42)
   assert_eq(notified.val, 42)
-  dispatch_free(token)
-  assert_eq(dispatch_to_string(token), "")
-  assert_eq(registered_class_count() >= 1, true)
+  @api.dispatch_free(token)
+  assert_eq(@api.dispatch_to_string(token), "")
+  assert_eq(@api.registered_class_count() >= 1, true)
 }

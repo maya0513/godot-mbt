@@ -2948,14 +2948,14 @@ pub fn Viewport::is_3d_disabled(self : Viewport) -> Bool {
 }
 
 ///|
-pub fn Viewport::set_use_xr(self : Viewport, use : Bool) -> Unit {
+pub fn Viewport::set_use_xr(self : Viewport, use_ : Bool) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_use_xr", 2586408642L)
-  let use_storage = @core.encode_bool_storage(use)
+  let use__storage = @core.encode_bool_storage(use_)
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [@raw.storage_ptr(use_storage)],
+    [@raw.storage_ptr(use__storage)],
     ret_storage,
   )
 }

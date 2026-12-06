@@ -16,7 +16,7 @@ pub fn MoonPlayer::new() -> MoonPlayer {
 }
 
 ///|
-pub impl @api.NodeBehaviour for MoonPlayer with fn ready(self, _obj) {
+pub impl @api.NodeBehaviour for MoonPlayer with fn ready(_self, _obj) {
   @core.godot_print("[MoonPlayer] ready")
 }
 

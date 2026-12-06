@@ -2,3 +2,5 @@ import {
   "maya0513/godot-mbt/core",
   "maya0513/godot-mbt/raw",
 }
+
+warnings = "-reserved_keyword"

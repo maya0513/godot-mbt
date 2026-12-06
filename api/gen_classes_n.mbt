@@ -19958,14 +19958,14 @@ pub fn Node3D::as_node(self : Node3D) -> Node {
 }
 
 ///|
-pub fn Node3D::set_transform(self : Node3D, local : @core.Transform3D) -> Unit {
+pub fn Node3D::set_transform(self : Node3D, local_ : @core.Transform3D) -> Unit {
   let bind = @raw.get_method_bind("Node3D", "set_transform", 2952846383L)
-  let local_storage = local.storage()
+  let local__storage = local_.storage()
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [@raw.storage_ptr(local_storage)],
+    [@raw.storage_ptr(local__storage)],
     ret_storage,
   )
 }

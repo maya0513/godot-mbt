@@ -3,6 +3,7 @@
 /// Godot 4.7.2.stable.official. Do not edit by hand.
 
 ///|
+#warnings("-unused_constructor")
 pub enum Side {
   SIDE_LEFT = 0
   SIDE_TOP = 1
@@ -11,6 +12,7 @@ pub enum Side {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Corner {
   CORNER_TOP_LEFT = 0
   CORNER_TOP_RIGHT = 1
@@ -19,18 +21,21 @@ pub enum Corner {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Orientation {
   VERTICAL = 1
   HORIZONTAL = 0
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ClockDirection {
   CLOCKWISE = 0
   COUNTERCLOCKWISE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HorizontalAlignment {
   HORIZONTAL_ALIGNMENT_LEFT = 0
   HORIZONTAL_ALIGNMENT_CENTER = 1
@@ -39,6 +44,7 @@ pub enum HorizontalAlignment {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VerticalAlignment {
   VERTICAL_ALIGNMENT_TOP = 0
   VERTICAL_ALIGNMENT_CENTER = 1
@@ -47,6 +53,7 @@ pub enum VerticalAlignment {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EulerOrder {
   EULER_ORDER_XYZ = 0
   EULER_ORDER_XZY = 1
@@ -57,6 +64,7 @@ pub enum EulerOrder {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Key {
   KEY_NONE = 0
   KEY_SPECIAL = 4194304
@@ -254,6 +262,7 @@ pub enum Key {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum KeyLocation {
   KEY_LOCATION_UNSPECIFIED = 0
   KEY_LOCATION_LEFT = 1
@@ -261,6 +270,7 @@ pub enum KeyLocation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MouseButton {
   MOUSE_BUTTON_NONE = 0
   MOUSE_BUTTON_LEFT = 1
@@ -275,6 +285,7 @@ pub enum MouseButton {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MIDIMessage {
   MIDI_MESSAGE_NONE = 0
   MIDI_MESSAGE_NOTE_OFF = 8
@@ -298,6 +309,7 @@ pub enum MIDIMessage {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PropertyHint {
   PROPERTY_HINT_NONE = 0
   PROPERTY_HINT_RANGE = 1
@@ -347,6 +359,7 @@ pub enum PropertyHint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VariantType {
   TYPE_NIL = 0
   TYPE_BOOL = 1
@@ -391,6 +404,7 @@ pub enum VariantType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VariantOperator {
   OP_EQUAL = 0
   OP_NOT_EQUAL = 1
@@ -421,6 +435,7 @@ pub enum VariantOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AESContextMode {
   MODE_ECB_ENCRYPT = 0
   MODE_ECB_DECRYPT = 1
@@ -430,6 +445,7 @@ pub enum AESContextMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AStarGrid2DHeuristic {
   HEURISTIC_EUCLIDEAN = 0
   HEURISTIC_MANHATTAN = 1
@@ -439,6 +455,7 @@ pub enum AStarGrid2DHeuristic {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AStarGrid2DDiagonalMode {
   DIAGONAL_MODE_ALWAYS = 0
   DIAGONAL_MODE_NEVER = 1
@@ -448,6 +465,7 @@ pub enum AStarGrid2DDiagonalMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AStarGrid2DCellShape {
   CELL_SHAPE_SQUARE = 0
   CELL_SHAPE_ISOMETRIC_RIGHT = 1
@@ -456,6 +474,7 @@ pub enum AStarGrid2DCellShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityRole {
   ROLE_UNKNOWN = 0
   ROLE_DEFAULT_BUTTON = 1
@@ -508,6 +527,7 @@ pub enum AccessibilityServerAccessibilityRole {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityPopupType {
   POPUP_MENU = 0
   POPUP_LIST = 1
@@ -516,6 +536,7 @@ pub enum AccessibilityServerAccessibilityPopupType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityFlags {
   FLAG_HIDDEN = 0
   FLAG_MULTISELECTABLE = 1
@@ -530,6 +551,7 @@ pub enum AccessibilityServerAccessibilityFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityAction {
   ACTION_CLICK = 0
   ACTION_FOCUS = 1
@@ -557,6 +579,7 @@ pub enum AccessibilityServerAccessibilityAction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityLiveMode {
   LIVE_OFF = 0
   LIVE_POLITE = 1
@@ -564,12 +587,14 @@ pub enum AccessibilityServerAccessibilityLiveMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityScrollUnit {
   SCROLL_UNIT_ITEM = 0
   SCROLL_UNIT_PAGE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityScrollHint {
   SCROLL_HINT_TOP_LEFT = 0
   SCROLL_HINT_BOTTOM_RIGHT = 1
@@ -580,6 +605,7 @@ pub enum AccessibilityServerAccessibilityScrollHint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationTrackType {
   TYPE_VALUE = 0
   TYPE_POSITION_3D = 1
@@ -593,6 +619,7 @@ pub enum AnimationTrackType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationInterpolationType {
   INTERPOLATION_NEAREST = 0
   INTERPOLATION_LINEAR = 1
@@ -602,6 +629,7 @@ pub enum AnimationInterpolationType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationUpdateMode {
   UPDATE_CONTINUOUS = 0
   UPDATE_DISCRETE = 1
@@ -609,6 +637,7 @@ pub enum AnimationUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationLoopMode {
   LOOP_NONE = 0
   LOOP_LINEAR = 1
@@ -616,6 +645,7 @@ pub enum AnimationLoopMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationLoopedFlag {
   LOOPED_FLAG_NONE = 0
   LOOPED_FLAG_END = 1
@@ -623,6 +653,7 @@ pub enum AnimationLoopedFlag {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationFindMode {
   FIND_MODE_NEAREST = 0
   FIND_MODE_APPROX = 1
@@ -630,6 +661,7 @@ pub enum AnimationFindMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationMixerAnimationCallbackModeProcess {
   ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS = 0
   ANIMATION_CALLBACK_MODE_PROCESS_IDLE = 1
@@ -637,12 +669,14 @@ pub enum AnimationMixerAnimationCallbackModeProcess {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationMixerAnimationCallbackModeMethod {
   ANIMATION_CALLBACK_MODE_METHOD_DEFERRED = 0
   ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationMixerAnimationCallbackModeDiscrete {
   ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT = 0
   ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE = 1
@@ -650,6 +684,7 @@ pub enum AnimationMixerAnimationCallbackModeDiscrete {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeFilterAction {
   FILTER_IGNORE = 0
   FILTER_PASS = 1
@@ -658,12 +693,14 @@ pub enum AnimationNodeFilterAction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeAnimationPlayMode {
   PLAY_MODE_FORWARD = 0
   PLAY_MODE_BACKWARD = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeBlendSpace1DBlendMode {
   BLEND_MODE_INTERPOLATED = 0
   BLEND_MODE_DISCRETE = 1
@@ -671,6 +708,7 @@ pub enum AnimationNodeBlendSpace1DBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeBlendSpace1DSyncMode {
   SYNC_MODE_NONE = 0
   SYNC_MODE_INDEPENDENT = 1
@@ -679,6 +717,7 @@ pub enum AnimationNodeBlendSpace1DSyncMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeBlendSpace2DBlendMode {
   BLEND_MODE_INTERPOLATED = 0
   BLEND_MODE_DISCRETE = 1
@@ -686,6 +725,7 @@ pub enum AnimationNodeBlendSpace2DBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeBlendSpace2DSyncMode {
   SYNC_MODE_NONE = 0
   SYNC_MODE_INDEPENDENT = 1
@@ -694,6 +734,7 @@ pub enum AnimationNodeBlendSpace2DSyncMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeOneShotOneShotRequest {
   ONE_SHOT_REQUEST_NONE = 0
   ONE_SHOT_REQUEST_FIRE = 1
@@ -702,12 +743,14 @@ pub enum AnimationNodeOneShotOneShotRequest {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeOneShotMixMode {
   MIX_MODE_BLEND = 0
   MIX_MODE_ADD = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeStateMachineStateMachineType {
   STATE_MACHINE_TYPE_ROOT = 0
   STATE_MACHINE_TYPE_NESTED = 1
@@ -715,6 +758,7 @@ pub enum AnimationNodeStateMachineStateMachineType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeStateMachineTransitionSwitchMode {
   SWITCH_MODE_IMMEDIATE = 0
   SWITCH_MODE_SYNC = 1
@@ -722,6 +766,7 @@ pub enum AnimationNodeStateMachineTransitionSwitchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationNodeStateMachineTransitionAdvanceMode {
   ADVANCE_MODE_DISABLED = 0
   ADVANCE_MODE_ENABLED = 1
@@ -729,6 +774,7 @@ pub enum AnimationNodeStateMachineTransitionAdvanceMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationPlayerAnimationProcessCallback {
   ANIMATION_PROCESS_PHYSICS = 0
   ANIMATION_PROCESS_IDLE = 1
@@ -736,12 +782,14 @@ pub enum AnimationPlayerAnimationProcessCallback {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationPlayerAnimationMethodCallMode {
   ANIMATION_METHOD_CALL_DEFERRED = 0
   ANIMATION_METHOD_CALL_IMMEDIATE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AnimationTreeAnimationProcessCallback {
   ANIMATION_PROCESS_PHYSICS = 0
   ANIMATION_PROCESS_IDLE = 1
@@ -749,6 +797,7 @@ pub enum AnimationTreeAnimationProcessCallback {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Area2DSpaceOverride {
   SPACE_OVERRIDE_DISABLED = 0
   SPACE_OVERRIDE_COMBINE = 1
@@ -758,6 +807,7 @@ pub enum Area2DSpaceOverride {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Area3DSpaceOverride {
   SPACE_OVERRIDE_DISABLED = 0
   SPACE_OVERRIDE_COMBINE = 1
@@ -767,6 +817,7 @@ pub enum Area3DSpaceOverride {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AspectRatioContainerStretchMode {
   STRETCH_WIDTH_CONTROLS_HEIGHT = 0
   STRETCH_HEIGHT_CONTROLS_WIDTH = 1
@@ -775,6 +826,7 @@ pub enum AspectRatioContainerStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AspectRatioContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
   ALIGNMENT_CENTER = 1
@@ -782,6 +834,7 @@ pub enum AspectRatioContainerAlignmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioEffectDistortionMode {
   MODE_CLIP = 0
   MODE_ATAN = 1
@@ -791,6 +844,7 @@ pub enum AudioEffectDistortionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioEffectFilterFilterDB {
   FILTER_6DB = 0
   FILTER_12DB = 1
@@ -799,6 +853,7 @@ pub enum AudioEffectFilterFilterDB {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioEffectPitchShiftFFTSize {
   FFT_SIZE_256 = 0
   FFT_SIZE_512 = 1
@@ -809,6 +864,7 @@ pub enum AudioEffectPitchShiftFFTSize {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioEffectSpectrumAnalyzerFFTSize {
   FFT_SIZE_256 = 0
   FFT_SIZE_512 = 1
@@ -819,12 +875,14 @@ pub enum AudioEffectSpectrumAnalyzerFFTSize {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioEffectSpectrumAnalyzerInstanceMagnitudeMode {
   MAGNITUDE_AVERAGE = 0
   MAGNITUDE_MAX = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioListener3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
   DOPPLER_TRACKING_IDLE_STEP = 1
@@ -832,6 +890,7 @@ pub enum AudioListener3DDopplerTracking {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioServerSpeakerMode {
   SPEAKER_MODE_STEREO = 0
   SPEAKER_SURROUND_31 = 1
@@ -840,6 +899,7 @@ pub enum AudioServerSpeakerMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioServerPlaybackType {
   PLAYBACK_TYPE_DEFAULT = 0
   PLAYBACK_TYPE_STREAM = 1
@@ -848,6 +908,7 @@ pub enum AudioServerPlaybackType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamGeneratorAudioStreamGeneratorMixRate {
   MIX_RATE_OUTPUT = 0
   MIX_RATE_INPUT = 1
@@ -856,6 +917,7 @@ pub enum AudioStreamGeneratorAudioStreamGeneratorMixRate {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamInteractiveTransitionFromTime {
   TRANSITION_FROM_TIME_IMMEDIATE = 0
   TRANSITION_FROM_TIME_NEXT_BEAT = 1
@@ -864,6 +926,7 @@ pub enum AudioStreamInteractiveTransitionFromTime {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamInteractiveTransitionToTime {
   TRANSITION_TO_TIME_SAME_POSITION = 0
   TRANSITION_TO_TIME_START = 1
@@ -871,6 +934,7 @@ pub enum AudioStreamInteractiveTransitionToTime {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamInteractiveFadeMode {
   FADE_DISABLED = 0
   FADE_IN = 1
@@ -880,6 +944,7 @@ pub enum AudioStreamInteractiveFadeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamInteractiveAutoAdvanceMode {
   AUTO_ADVANCE_DISABLED = 0
   AUTO_ADVANCE_ENABLED = 1
@@ -887,6 +952,7 @@ pub enum AudioStreamInteractiveAutoAdvanceMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamPlayerMixTarget {
   MIX_TARGET_STEREO = 0
   MIX_TARGET_SURROUND = 1
@@ -894,6 +960,7 @@ pub enum AudioStreamPlayerMixTarget {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamPlayer3DAttenuationModel {
   ATTENUATION_INVERSE_DISTANCE = 0
   ATTENUATION_INVERSE_SQUARE_DISTANCE = 1
@@ -902,6 +969,7 @@ pub enum AudioStreamPlayer3DAttenuationModel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamPlayer3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
   DOPPLER_TRACKING_IDLE_STEP = 1
@@ -909,6 +977,7 @@ pub enum AudioStreamPlayer3DDopplerTracking {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamRandomizerPlaybackMode {
   PLAYBACK_RANDOM_NO_REPEATS = 0
   PLAYBACK_RANDOM = 1
@@ -916,6 +985,7 @@ pub enum AudioStreamRandomizerPlaybackMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamWAVFormat {
   FORMAT_8_BITS = 0
   FORMAT_16_BITS = 1
@@ -924,6 +994,7 @@ pub enum AudioStreamWAVFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum AudioStreamWAVLoopMode {
   LOOP_DISABLED = 0
   LOOP_FORWARD = 1
@@ -932,6 +1003,7 @@ pub enum AudioStreamWAVLoopMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BackBufferCopyCopyMode {
   COPY_MODE_DISABLED = 0
   COPY_MODE_RECT = 1
@@ -939,6 +1011,7 @@ pub enum BackBufferCopyCopyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseButtonDrawMode {
   DRAW_NORMAL = 0
   DRAW_PRESSED = 1
@@ -948,12 +1021,14 @@ pub enum BaseButtonDrawMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseButtonActionMode {
   ACTION_MODE_BUTTON_PRESS = 0
   ACTION_MODE_BUTTON_RELEASE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DTextureParam {
   TEXTURE_ALBEDO = 0
   TEXTURE_METALLIC = 1
@@ -978,6 +1053,7 @@ pub enum BaseMaterial3DTextureParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DTextureFilter {
   TEXTURE_FILTER_NEAREST = 0
   TEXTURE_FILTER_LINEAR = 1
@@ -989,12 +1065,14 @@ pub enum BaseMaterial3DTextureFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DDetailUV {
   DETAIL_UV_1 = 0
   DETAIL_UV_2 = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DTransparency {
   TRANSPARENCY_DISABLED = 0
   TRANSPARENCY_ALPHA = 1
@@ -1005,6 +1083,7 @@ pub enum BaseMaterial3DTransparency {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DShadingMode {
   SHADING_MODE_UNSHADED = 0
   SHADING_MODE_PER_PIXEL = 1
@@ -1013,6 +1092,7 @@ pub enum BaseMaterial3DShadingMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DFeature {
   FEATURE_EMISSION = 0
   FEATURE_NORMAL_MAPPING = 1
@@ -1031,6 +1111,7 @@ pub enum BaseMaterial3DFeature {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DBlendMode {
   BLEND_MODE_MIX = 0
   BLEND_MODE_ADD = 1
@@ -1040,6 +1121,7 @@ pub enum BaseMaterial3DBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DAlphaAntiAliasing {
   ALPHA_ANTIALIASING_OFF = 0
   ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE = 1
@@ -1047,6 +1129,7 @@ pub enum BaseMaterial3DAlphaAntiAliasing {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DDepthDrawMode {
   DEPTH_DRAW_OPAQUE_ONLY = 0
   DEPTH_DRAW_ALWAYS = 1
@@ -1054,12 +1137,14 @@ pub enum BaseMaterial3DDepthDrawMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DDepthTest {
   DEPTH_TEST_DEFAULT = 0
   DEPTH_TEST_INVERTED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DCullMode {
   CULL_BACK = 0
   CULL_FRONT = 1
@@ -1067,6 +1152,7 @@ pub enum BaseMaterial3DCullMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DFlags {
   FLAG_DISABLE_DEPTH_TEST = 0
   FLAG_ALBEDO_FROM_VERTEX_COLOR = 1
@@ -1097,6 +1183,7 @@ pub enum BaseMaterial3DFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DDiffuseMode {
   DIFFUSE_BURLEY = 0
   DIFFUSE_LAMBERT = 1
@@ -1105,6 +1192,7 @@ pub enum BaseMaterial3DDiffuseMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DSpecularMode {
   SPECULAR_SCHLICK_GGX = 0
   SPECULAR_TOON = 1
@@ -1112,6 +1200,7 @@ pub enum BaseMaterial3DSpecularMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DBillboardMode {
   BILLBOARD_DISABLED = 0
   BILLBOARD_ENABLED = 1
@@ -1120,6 +1209,7 @@ pub enum BaseMaterial3DBillboardMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DTextureChannel {
   TEXTURE_CHANNEL_RED = 0
   TEXTURE_CHANNEL_GREEN = 1
@@ -1129,12 +1219,14 @@ pub enum BaseMaterial3DTextureChannel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DEmissionOperator {
   EMISSION_OP_ADD = 0
   EMISSION_OP_MULTIPLY = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DDistanceFadeMode {
   DISTANCE_FADE_DISABLED = 0
   DISTANCE_FADE_PIXEL_ALPHA = 1
@@ -1143,6 +1235,7 @@ pub enum BaseMaterial3DDistanceFadeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DStencilMode {
   STENCIL_MODE_DISABLED = 0
   STENCIL_MODE_OUTLINE = 1
@@ -1151,6 +1244,7 @@ pub enum BaseMaterial3DStencilMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DStencilFlags {
   STENCIL_FLAG_READ = 1
   STENCIL_FLAG_WRITE = 2
@@ -1158,6 +1252,7 @@ pub enum BaseMaterial3DStencilFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BaseMaterial3DStencilCompare {
   STENCIL_COMPARE_ALWAYS = 0
   STENCIL_COMPARE_LESS = 1
@@ -1169,6 +1264,7 @@ pub enum BaseMaterial3DStencilCompare {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BlitMaterialBlendMode {
   BLEND_MODE_MIX = 0
   BLEND_MODE_ADD = 1
@@ -1178,12 +1274,14 @@ pub enum BlitMaterialBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BoneConstraint3DReferenceType {
   REFERENCE_TYPE_BONE = 0
   REFERENCE_TYPE_NODE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BoneTwistDisperser3DDisperseMode {
   DISPERSE_MODE_EVEN = 0
   DISPERSE_MODE_WEIGHTED = 1
@@ -1191,6 +1289,7 @@ pub enum BoneTwistDisperser3DDisperseMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum BoxContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
   ALIGNMENT_CENTER = 1
@@ -1198,12 +1297,14 @@ pub enum BoxContainerAlignmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles2DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles2DParameter {
   PARAM_INITIAL_LINEAR_VELOCITY = 0
   PARAM_ANGULAR_VELOCITY = 1
@@ -1221,6 +1322,7 @@ pub enum CPUParticles2DParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles2DParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
   PARTICLE_FLAG_ROTATE_Y = 1
@@ -1229,6 +1331,7 @@ pub enum CPUParticles2DParticleFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles2DEmissionShape {
   EMISSION_SHAPE_POINT = 0
   EMISSION_SHAPE_SPHERE = 1
@@ -1241,6 +1344,7 @@ pub enum CPUParticles2DEmissionShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles3DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
@@ -1248,6 +1352,7 @@ pub enum CPUParticles3DDrawOrder {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles3DParameter {
   PARAM_INITIAL_LINEAR_VELOCITY = 0
   PARAM_ANGULAR_VELOCITY = 1
@@ -1265,6 +1370,7 @@ pub enum CPUParticles3DParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles3DParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
   PARTICLE_FLAG_ROTATE_Y = 1
@@ -1273,6 +1379,7 @@ pub enum CPUParticles3DParticleFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CPUParticles3DEmissionShape {
   EMISSION_SHAPE_POINT = 0
   EMISSION_SHAPE_SPHERE = 1
@@ -1285,6 +1392,7 @@ pub enum CPUParticles3DEmissionShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CSGPolygon3DMode {
   MODE_DEPTH = 0
   MODE_SPIN = 1
@@ -1292,6 +1400,7 @@ pub enum CSGPolygon3DMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CSGPolygon3DPathRotation {
   PATH_ROTATION_POLYGON = 0
   PATH_ROTATION_PATH = 1
@@ -1299,12 +1408,14 @@ pub enum CSGPolygon3DPathRotation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CSGPolygon3DPathIntervalType {
   PATH_INTERVAL_DISTANCE = 0
   PATH_INTERVAL_SUBDIVIDE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CSGShape3DOperation {
   OPERATION_UNION = 0
   OPERATION_INTERSECTION = 1
@@ -1312,18 +1423,21 @@ pub enum CSGShape3DOperation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Camera2DAnchorMode {
   ANCHOR_MODE_FIXED_TOP_LEFT = 0
   ANCHOR_MODE_DRAG_CENTER = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Camera2DCamera2DProcessCallback {
   CAMERA2D_PROCESS_PHYSICS = 0
   CAMERA2D_PROCESS_IDLE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Camera3DProjectionType {
   PROJECTION_PERSPECTIVE = 0
   PROJECTION_ORTHOGONAL = 1
@@ -1331,12 +1445,14 @@ pub enum Camera3DProjectionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Camera3DKeepAspect {
   KEEP_WIDTH = 0
   KEEP_HEIGHT = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Camera3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
   DOPPLER_TRACKING_IDLE_STEP = 1
@@ -1344,6 +1460,7 @@ pub enum Camera3DDopplerTracking {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CameraFeedFeedDataType {
   FEED_NOIMAGE = 0
   FEED_RGB = 1
@@ -1353,6 +1470,7 @@ pub enum CameraFeedFeedDataType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CameraFeedFeedPosition {
   FEED_UNSPECIFIED = 0
   FEED_FRONT = 1
@@ -1360,6 +1478,7 @@ pub enum CameraFeedFeedPosition {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemTextureFilter {
   TEXTURE_FILTER_PARENT_NODE = 0
   TEXTURE_FILTER_NEAREST = 1
@@ -1372,6 +1491,7 @@ pub enum CanvasItemTextureFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemTextureRepeat {
   TEXTURE_REPEAT_PARENT_NODE = 0
   TEXTURE_REPEAT_DISABLED = 1
@@ -1381,6 +1501,7 @@ pub enum CanvasItemTextureRepeat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemClipChildrenMode {
   CLIP_CHILDREN_DISABLED = 0
   CLIP_CHILDREN_ONLY = 1
@@ -1389,6 +1510,7 @@ pub enum CanvasItemClipChildrenMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemOversamplingWithScale {
   OVERSAMPLING_WITH_SCALE_PARENT_NODE = 0
   OVERSAMPLING_WITH_SCALE_DISABLED = 1
@@ -1397,6 +1519,7 @@ pub enum CanvasItemOversamplingWithScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemMaterialBlendMode {
   BLEND_MODE_MIX = 0
   BLEND_MODE_ADD = 1
@@ -1406,6 +1529,7 @@ pub enum CanvasItemMaterialBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CanvasItemMaterialLightMode {
   LIGHT_MODE_NORMAL = 0
   LIGHT_MODE_UNSHADED = 1
@@ -1413,12 +1537,14 @@ pub enum CanvasItemMaterialLightMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CharacterBody2DMotionMode {
   MOTION_MODE_GROUNDED = 0
   MOTION_MODE_FLOATING = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CharacterBody2DPlatformOnLeave {
   PLATFORM_ON_LEAVE_ADD_VELOCITY = 0
   PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY = 1
@@ -1426,12 +1552,14 @@ pub enum CharacterBody2DPlatformOnLeave {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CharacterBody3DMotionMode {
   MOTION_MODE_GROUNDED = 0
   MOTION_MODE_FLOATING = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CharacterBody3DPlatformOnLeave {
   PLATFORM_ON_LEAVE_ADD_VELOCITY = 0
   PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY = 1
@@ -1439,6 +1567,7 @@ pub enum CharacterBody3DPlatformOnLeave {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ClassDBAPIType {
   API_CORE = 0
   API_EDITOR = 1
@@ -1448,6 +1577,7 @@ pub enum ClassDBAPIType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CodeEditCodeCompletionKind {
   KIND_CLASS = 0
   KIND_FUNCTION = 1
@@ -1463,6 +1593,7 @@ pub enum CodeEditCodeCompletionKind {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CodeEditCodeCompletionLocation {
   LOCATION_LOCAL = 0
   LOCATION_PARENT_MASK = 256
@@ -1471,6 +1602,7 @@ pub enum CodeEditCodeCompletionLocation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CollisionObject2DDisableMode {
   DISABLE_MODE_REMOVE = 0
   DISABLE_MODE_MAKE_STATIC = 1
@@ -1478,6 +1610,7 @@ pub enum CollisionObject2DDisableMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CollisionObject3DDisableMode {
   DISABLE_MODE_REMOVE = 0
   DISABLE_MODE_MAKE_STATIC = 1
@@ -1485,12 +1618,14 @@ pub enum CollisionObject3DDisableMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CollisionPolygon2DBuildMode {
   BUILD_SOLIDS = 0
   BUILD_SEGMENTS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ColorPickerPickerShapeType {
   SHAPE_HSV_RECTANGLE = 0
   SHAPE_HSV_WHEEL = 1
@@ -1502,6 +1637,7 @@ pub enum ColorPickerPickerShapeType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CompositorEffectEffectCallbackType {
   EFFECT_CALLBACK_TYPE_PRE_OPAQUE = 0
   EFFECT_CALLBACK_TYPE_POST_OPAQUE = 1
@@ -1512,6 +1648,7 @@ pub enum CompositorEffectEffectCallbackType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ConeTwistJoint3DParam {
   PARAM_SWING_SPAN = 0
   PARAM_TWIST_SPAN = 1
@@ -1522,6 +1659,7 @@ pub enum ConeTwistJoint3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlFocusMode {
   FOCUS_NONE = 0
   FOCUS_CLICK = 1
@@ -1530,6 +1668,7 @@ pub enum ControlFocusMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlFocusBehaviorRecursive {
   FOCUS_BEHAVIOR_INHERITED = 0
   FOCUS_BEHAVIOR_DISABLED = 1
@@ -1537,6 +1676,7 @@ pub enum ControlFocusBehaviorRecursive {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlMouseBehaviorRecursive {
   MOUSE_BEHAVIOR_INHERITED = 0
   MOUSE_BEHAVIOR_DISABLED = 1
@@ -1544,6 +1684,7 @@ pub enum ControlMouseBehaviorRecursive {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlCursorShape {
   CURSOR_ARROW = 0
   CURSOR_IBEAM = 1
@@ -1565,6 +1706,7 @@ pub enum ControlCursorShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlLayoutPreset {
   PRESET_TOP_LEFT = 0
   PRESET_TOP_RIGHT = 1
@@ -1585,6 +1727,7 @@ pub enum ControlLayoutPreset {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlLayoutPresetMode {
   PRESET_MODE_MINSIZE = 0
   PRESET_MODE_KEEP_WIDTH = 1
@@ -1593,6 +1736,7 @@ pub enum ControlLayoutPresetMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlMouseFilter {
   MOUSE_FILTER_STOP = 0
   MOUSE_FILTER_PASS = 1
@@ -1600,6 +1744,7 @@ pub enum ControlMouseFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlGrowDirection {
   GROW_DIRECTION_BEGIN = 0
   GROW_DIRECTION_END = 1
@@ -1607,12 +1752,14 @@ pub enum ControlGrowDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlAnchor {
   ANCHOR_BEGIN = 0
   ANCHOR_END = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ControlTextDirection {
   TEXT_DIRECTION_INHERITED = 3
   TEXT_DIRECTION_AUTO = 0
@@ -1621,6 +1768,7 @@ pub enum ControlTextDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ConvertTransformModifier3DTransformMode {
   TRANSFORM_MODE_POSITION = 0
   TRANSFORM_MODE_ROTATION = 1
@@ -1628,6 +1776,7 @@ pub enum ConvertTransformModifier3DTransformMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CurveTangentMode {
   TANGENT_FREE = 0
   TANGENT_LINEAR = 1
@@ -1635,12 +1784,14 @@ pub enum CurveTangentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum CurveTextureTextureMode {
   TEXTURE_MODE_RGB = 0
   TEXTURE_MODE_RED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DecalDecalTexture {
   TEXTURE_ALBEDO = 0
   TEXTURE_NORMAL = 1
@@ -1650,6 +1801,7 @@ pub enum DecalDecalTexture {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DirectionalLight3DShadowMode {
   SHADOW_ORTHOGONAL = 0
   SHADOW_PARALLEL_2_SPLITS = 1
@@ -1657,6 +1809,7 @@ pub enum DirectionalLight3DShadowMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DirectionalLight3DSkyMode {
   SKY_MODE_LIGHT_AND_SKY = 0
   SKY_MODE_LIGHT_ONLY = 1
@@ -1664,6 +1817,7 @@ pub enum DirectionalLight3DSkyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerFeature {
   FEATURE_GLOBAL_MENU = 0
   FEATURE_SUBWINDOWS = 1
@@ -1704,6 +1858,7 @@ pub enum DisplayServerFeature {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityRole {
   ROLE_UNKNOWN = 0
   ROLE_DEFAULT_BUTTON = 1
@@ -1756,6 +1911,7 @@ pub enum DisplayServerAccessibilityRole {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityPopupType {
   POPUP_MENU = 0
   POPUP_LIST = 1
@@ -1764,6 +1920,7 @@ pub enum DisplayServerAccessibilityPopupType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityFlags {
   FLAG_HIDDEN = 0
   FLAG_MULTISELECTABLE = 1
@@ -1778,6 +1935,7 @@ pub enum DisplayServerAccessibilityFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityAction {
   ACTION_CLICK = 0
   ACTION_FOCUS = 1
@@ -1805,6 +1963,7 @@ pub enum DisplayServerAccessibilityAction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityLiveMode {
   LIVE_OFF = 0
   LIVE_POLITE = 1
@@ -1812,12 +1971,14 @@ pub enum DisplayServerAccessibilityLiveMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityScrollUnit {
   SCROLL_UNIT_ITEM = 0
   SCROLL_UNIT_PAGE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityScrollHint {
   SCROLL_HINT_TOP_LEFT = 0
   SCROLL_HINT_BOTTOM_RIGHT = 1
@@ -1828,6 +1989,7 @@ pub enum DisplayServerAccessibilityScrollHint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerMouseMode {
   MOUSE_MODE_VISIBLE = 0
   MOUSE_MODE_HIDDEN = 1
@@ -1838,6 +2000,7 @@ pub enum DisplayServerMouseMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerScreenOrientation {
   SCREEN_LANDSCAPE = 0
   SCREEN_PORTRAIT = 1
@@ -1849,6 +2012,7 @@ pub enum DisplayServerScreenOrientation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerVirtualKeyboardType {
   KEYBOARD_TYPE_DEFAULT = 0
   KEYBOARD_TYPE_MULTILINE = 1
@@ -1861,6 +2025,7 @@ pub enum DisplayServerVirtualKeyboardType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerCursorShape {
   CURSOR_ARROW = 0
   CURSOR_IBEAM = 1
@@ -1883,6 +2048,7 @@ pub enum DisplayServerCursorShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerFileDialogMode {
   FILE_DIALOG_MODE_OPEN_FILE = 0
   FILE_DIALOG_MODE_OPEN_FILES = 1
@@ -1892,6 +2058,7 @@ pub enum DisplayServerFileDialogMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerWindowMode {
   WINDOW_MODE_WINDOWED = 0
   WINDOW_MODE_MINIMIZED = 1
@@ -1901,6 +2068,7 @@ pub enum DisplayServerWindowMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerProgressState {
   PROGRESS_STATE_NOPROGRESS = 0
   PROGRESS_STATE_INDETERMINATE = 1
@@ -1910,6 +2078,7 @@ pub enum DisplayServerProgressState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerWindowFlags {
   WINDOW_FLAG_RESIZE_DISABLED = 0
   WINDOW_FLAG_BORDERLESS = 1
@@ -1928,6 +2097,7 @@ pub enum DisplayServerWindowFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerWindowEvent {
   WINDOW_EVENT_MOUSE_ENTER = 0
   WINDOW_EVENT_MOUSE_EXIT = 1
@@ -1942,6 +2112,7 @@ pub enum DisplayServerWindowEvent {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerWindowResizeEdge {
   WINDOW_EDGE_TOP_LEFT = 0
   WINDOW_EDGE_TOP = 1
@@ -1955,6 +2126,7 @@ pub enum DisplayServerWindowResizeEdge {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerVSyncMode {
   VSYNC_DISABLED = 0
   VSYNC_ENABLED = 1
@@ -1963,6 +2135,7 @@ pub enum DisplayServerVSyncMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerHandleType {
   DISPLAY_HANDLE = 0
   WINDOW_HANDLE = 1
@@ -1975,6 +2148,7 @@ pub enum DisplayServerHandleType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DisplayServerTTSUtteranceEvent {
   TTS_UTTERANCE_STARTED = 0
   TTS_UTTERANCE_ENDED = 1
@@ -1983,6 +2157,7 @@ pub enum DisplayServerTTSUtteranceEvent {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum DrawableTexture2DDrawableFormat {
   DRAWABLE_FORMAT_RGBA8 = 0
   DRAWABLE_FORMAT_RGBA8_SRGB = 1
@@ -1991,6 +2166,7 @@ pub enum DrawableTexture2DDrawableFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ENetConnectionCompressionMode {
   COMPRESS_NONE = 0
   COMPRESS_RANGE_CODER = 1
@@ -2000,6 +2176,7 @@ pub enum ENetConnectionCompressionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ENetConnectionHostStatistic {
   HOST_TOTAL_SENT_DATA = 0
   HOST_TOTAL_SENT_PACKETS = 1
@@ -2008,6 +2185,7 @@ pub enum ENetConnectionHostStatistic {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ENetPacketPeerPeerState {
   STATE_DISCONNECTED = 0
   STATE_CONNECTING = 1
@@ -2022,6 +2200,7 @@ pub enum ENetPacketPeerPeerState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ENetPacketPeerPeerStatistic {
   PEER_PACKET_LOSS = 0
   PEER_PACKET_LOSS_VARIANCE = 1
@@ -2040,6 +2219,7 @@ pub enum ENetPacketPeerPeerStatistic {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorContextMenuPluginContextMenuSlot {
   CONTEXT_SLOT_SCENE_TREE = 0
   CONTEXT_SLOT_FILESYSTEM = 1
@@ -2052,6 +2232,7 @@ pub enum EditorContextMenuPluginContextMenuSlot {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorExportPlatformExportMessageType {
   EXPORT_MESSAGE_NONE = 0
   EXPORT_MESSAGE_INFO = 1
@@ -2060,6 +2241,7 @@ pub enum EditorExportPlatformExportMessageType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorExportPresetExportFilter {
   EXPORT_ALL_RESOURCES = 0
   EXPORT_SELECTED_SCENES = 1
@@ -2069,6 +2251,7 @@ pub enum EditorExportPresetExportFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorExportPresetFileExportMode {
   MODE_FILE_NOT_CUSTOMIZED = 0
   MODE_FILE_STRIP = 1
@@ -2077,6 +2260,7 @@ pub enum EditorExportPresetFileExportMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorExportPresetScriptExportMode {
   MODE_SCRIPT_TEXT = 0
   MODE_SCRIPT_BINARY_TOKENS = 1
@@ -2084,6 +2268,7 @@ pub enum EditorExportPresetScriptExportMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorFeatureProfileFeature {
   FEATURE_3D = 0
   FEATURE_SCRIPT = 1
@@ -2100,6 +2285,7 @@ pub enum EditorFeatureProfileFeature {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorPluginCustomControlContainer {
   CONTAINER_TOOLBAR = 0
   CONTAINER_SPATIAL_EDITOR_MENU = 1
@@ -2116,6 +2302,7 @@ pub enum EditorPluginCustomControlContainer {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorPluginAfterGUIInput {
   AFTER_GUI_INPUT_PASS = 0
   AFTER_GUI_INPUT_STOP = 1
@@ -2123,6 +2310,7 @@ pub enum EditorPluginAfterGUIInput {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorScenePostImportPluginInternalImportCategory {
   INTERNAL_IMPORT_CATEGORY_NODE = 0
   INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE = 1
@@ -2135,6 +2323,7 @@ pub enum EditorScenePostImportPluginInternalImportCategory {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorSpinSliderControlState {
   CONTROL_STATE_DEFAULT = 0
   CONTROL_STATE_PREFER_SLIDER = 1
@@ -2142,6 +2331,7 @@ pub enum EditorSpinSliderControlState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorToasterSeverity {
   SEVERITY_INFO = 0
   SEVERITY_WARNING = 1
@@ -2149,6 +2339,7 @@ pub enum EditorToasterSeverity {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorVCSInterfaceChangeType {
   CHANGE_TYPE_NEW = 0
   CHANGE_TYPE_MODIFIED = 1
@@ -2159,6 +2350,7 @@ pub enum EditorVCSInterfaceChangeType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EditorVCSInterfaceTreeArea {
   TREE_AREA_COMMIT = 0
   TREE_AREA_STAGED = 1
@@ -2166,6 +2358,7 @@ pub enum EditorVCSInterfaceTreeArea {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentBGMode {
   BG_CLEAR_COLOR = 0
   BG_COLOR = 1
@@ -2177,6 +2370,7 @@ pub enum EnvironmentBGMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentAmbientSource {
   AMBIENT_SOURCE_BG = 0
   AMBIENT_SOURCE_DISABLED = 1
@@ -2185,6 +2379,7 @@ pub enum EnvironmentAmbientSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentReflectionSource {
   REFLECTION_SOURCE_BG = 0
   REFLECTION_SOURCE_DISABLED = 1
@@ -2192,6 +2387,7 @@ pub enum EnvironmentReflectionSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentToneMapper {
   TONE_MAPPER_LINEAR = 0
   TONE_MAPPER_REINHARDT = 1
@@ -2201,6 +2397,7 @@ pub enum EnvironmentToneMapper {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentGlowBlendMode {
   GLOW_BLEND_MODE_ADDITIVE = 0
   GLOW_BLEND_MODE_SCREEN = 1
@@ -2210,12 +2407,14 @@ pub enum EnvironmentGlowBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentFogMode {
   FOG_MODE_EXPONENTIAL = 0
   FOG_MODE_DEPTH = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum EnvironmentSDFGIYScale {
   SDFGI_Y_SCALE_50_PERCENT = 0
   SDFGI_Y_SCALE_75_PERCENT = 1
@@ -2223,6 +2422,7 @@ pub enum EnvironmentSDFGIYScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteNoiseType {
   TYPE_VALUE = 5
   TYPE_VALUE_CUBIC = 4
@@ -2233,6 +2433,7 @@ pub enum FastNoiseLiteNoiseType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteFractalType {
   FRACTAL_NONE = 0
   FRACTAL_FBM = 1
@@ -2241,6 +2442,7 @@ pub enum FastNoiseLiteFractalType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteCellularDistanceFunction {
   DISTANCE_EUCLIDEAN = 0
   DISTANCE_EUCLIDEAN_SQUARED = 1
@@ -2249,6 +2451,7 @@ pub enum FastNoiseLiteCellularDistanceFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteCellularReturnType {
   RETURN_CELL_VALUE = 0
   RETURN_DISTANCE = 1
@@ -2260,6 +2463,7 @@ pub enum FastNoiseLiteCellularReturnType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteDomainWarpType {
   DOMAIN_WARP_SIMPLEX = 0
   DOMAIN_WARP_SIMPLEX_REDUCED = 1
@@ -2267,6 +2471,7 @@ pub enum FastNoiseLiteDomainWarpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FastNoiseLiteDomainWarpFractalType {
   DOMAIN_WARP_FRACTAL_NONE = 0
   DOMAIN_WARP_FRACTAL_PROGRESSIVE = 1
@@ -2274,6 +2479,7 @@ pub enum FastNoiseLiteDomainWarpFractalType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileAccessModeFlags {
   READ = 1
   WRITE = 2
@@ -2282,6 +2488,7 @@ pub enum FileAccessModeFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileAccessCompressionMode {
   COMPRESSION_FASTLZ = 0
   COMPRESSION_DEFLATE = 1
@@ -2291,6 +2498,7 @@ pub enum FileAccessCompressionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileDialogFileMode {
   FILE_MODE_OPEN_FILE = 0
   FILE_MODE_OPEN_FILES = 1
@@ -2300,6 +2508,7 @@ pub enum FileDialogFileMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileDialogAccess {
   ACCESS_RESOURCES = 0
   ACCESS_USERDATA = 1
@@ -2307,12 +2516,14 @@ pub enum FileDialogAccess {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileDialogDisplayMode {
   DISPLAY_THUMBNAILS = 0
   DISPLAY_LIST = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FileDialogCustomization {
   CUSTOMIZATION_HIDDEN_FILES = 0
   CUSTOMIZATION_CREATE_FOLDER = 1
@@ -2326,6 +2537,7 @@ pub enum FileDialogCustomization {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FlowContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
   ALIGNMENT_CENTER = 1
@@ -2333,6 +2545,7 @@ pub enum FlowContainerAlignmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FlowContainerLastWrapAlignmentMode {
   LAST_WRAP_ALIGNMENT_INHERIT = 0
   LAST_WRAP_ALIGNMENT_BEGIN = 1
@@ -2341,12 +2554,14 @@ pub enum FlowContainerLastWrapAlignmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum FoldableContainerTitlePosition {
   POSITION_TOP = 0
   POSITION_BOTTOM = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GDExtensionInitializationLevel {
   INITIALIZATION_LEVEL_CORE = 0
   INITIALIZATION_LEVEL_SERVERS = 1
@@ -2355,6 +2570,7 @@ pub enum GDExtensionInitializationLevel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GDExtensionManagerLoadStatus {
   LOAD_STATUS_OK = 0
   LOAD_STATUS_FAILED = 1
@@ -2364,6 +2580,7 @@ pub enum GDExtensionManagerLoadStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFAccessorGLTFAccessorType {
   TYPE_SCALAR = 0
   TYPE_VEC2 = 1
@@ -2375,6 +2592,7 @@ pub enum GLTFAccessorGLTFAccessorType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFAccessorGLTFComponentType {
   COMPONENT_TYPE_NONE = 0
   COMPONENT_TYPE_SIGNED_BYTE = 5120
@@ -2391,6 +2609,7 @@ pub enum GLTFAccessorGLTFComponentType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFDocumentRootNodeMode {
   ROOT_NODE_MODE_SINGLE_ROOT = 0
   ROOT_NODE_MODE_KEEP_ROOT = 1
@@ -2398,12 +2617,14 @@ pub enum GLTFDocumentRootNodeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFDocumentTextureMapMode {
   TEXTURE_MAP_MODE_DO_NOT_REMAP = 0
   TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFDocumentVisibilityMode {
   VISIBILITY_MODE_INCLUDE_REQUIRED = 0
   VISIBILITY_MODE_INCLUDE_OPTIONAL = 1
@@ -2411,6 +2632,7 @@ pub enum GLTFDocumentVisibilityMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFObjectModelPropertyGLTFObjectModelType {
   GLTF_OBJECT_MODEL_TYPE_UNKNOWN = 0
   GLTF_OBJECT_MODEL_TYPE_BOOL = 1
@@ -2426,6 +2648,7 @@ pub enum GLTFObjectModelPropertyGLTFObjectModelType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GLTFStateHandleBinaryImageMode {
   HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES = 0
   HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES = 1
@@ -2434,6 +2657,7 @@ pub enum GLTFStateHandleBinaryImageMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticles2DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
@@ -2441,6 +2665,7 @@ pub enum GPUParticles2DDrawOrder {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticles2DEmitFlags {
   EMIT_FLAG_POSITION = 1
   EMIT_FLAG_ROTATION_SCALE = 2
@@ -2450,6 +2675,7 @@ pub enum GPUParticles2DEmitFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticles3DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
@@ -2458,6 +2684,7 @@ pub enum GPUParticles3DDrawOrder {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticles3DEmitFlags {
   EMIT_FLAG_POSITION = 1
   EMIT_FLAG_ROTATION_SCALE = 2
@@ -2467,6 +2694,7 @@ pub enum GPUParticles3DEmitFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticles3DTransformAlign {
   TRANSFORM_ALIGN_DISABLED = 0
   TRANSFORM_ALIGN_Z_BILLBOARD = 1
@@ -2476,6 +2704,7 @@ pub enum GPUParticles3DTransformAlign {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticlesCollisionHeightField3DResolution {
   RESOLUTION_256 = 0
   RESOLUTION_512 = 1
@@ -2487,12 +2716,14 @@ pub enum GPUParticlesCollisionHeightField3DResolution {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticlesCollisionHeightField3DUpdateMode {
   UPDATE_MODE_WHEN_MOVED = 0
   UPDATE_MODE_ALWAYS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GPUParticlesCollisionSDF3DResolution {
   RESOLUTION_16 = 0
   RESOLUTION_32 = 1
@@ -2504,6 +2735,7 @@ pub enum GPUParticlesCollisionSDF3DResolution {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Generic6DOFJoint3DParam {
   PARAM_LINEAR_LOWER_LIMIT = 0
   PARAM_LINEAR_UPPER_LIMIT = 1
@@ -2531,6 +2763,7 @@ pub enum Generic6DOFJoint3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Generic6DOFJoint3DFlag {
   FLAG_ENABLE_LINEAR_LIMIT = 0
   FLAG_ENABLE_ANGULAR_LIMIT = 1
@@ -2542,6 +2775,7 @@ pub enum Generic6DOFJoint3DFlag {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Geometry2DPolyBooleanOperation {
   OPERATION_UNION = 0
   OPERATION_DIFFERENCE = 1
@@ -2550,6 +2784,7 @@ pub enum Geometry2DPolyBooleanOperation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Geometry2DPolyJoinType {
   JOIN_SQUARE = 0
   JOIN_ROUND = 1
@@ -2557,6 +2792,7 @@ pub enum Geometry2DPolyJoinType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Geometry2DPolyEndType {
   END_POLYGON = 0
   END_JOINED = 1
@@ -2566,6 +2802,7 @@ pub enum Geometry2DPolyEndType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GeometryInstance3DShadowCastingSetting {
   SHADOW_CASTING_SETTING_OFF = 0
   SHADOW_CASTING_SETTING_ON = 1
@@ -2574,6 +2811,7 @@ pub enum GeometryInstance3DShadowCastingSetting {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GeometryInstance3DGIMode {
   GI_MODE_DISABLED = 0
   GI_MODE_STATIC = 1
@@ -2581,6 +2819,7 @@ pub enum GeometryInstance3DGIMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GeometryInstance3DLightmapScale {
   LIGHTMAP_SCALE_1X = 0
   LIGHTMAP_SCALE_2X = 1
@@ -2590,6 +2829,7 @@ pub enum GeometryInstance3DLightmapScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GeometryInstance3DVisibilityRangeFadeMode {
   VISIBILITY_RANGE_FADE_DISABLED = 0
   VISIBILITY_RANGE_FADE_SELF = 1
@@ -2597,6 +2837,7 @@ pub enum GeometryInstance3DVisibilityRangeFadeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GradientInterpolationMode {
   GRADIENT_INTERPOLATE_LINEAR = 0
   GRADIENT_INTERPOLATE_CONSTANT = 1
@@ -2604,6 +2845,7 @@ pub enum GradientInterpolationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GradientColorSpace {
   GRADIENT_COLOR_SPACE_SRGB = 0
   GRADIENT_COLOR_SPACE_LINEAR_SRGB = 1
@@ -2611,6 +2853,7 @@ pub enum GradientColorSpace {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GradientTexture2DFill {
   FILL_LINEAR = 0
   FILL_RADIAL = 1
@@ -2619,6 +2862,7 @@ pub enum GradientTexture2DFill {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GradientTexture2DRepeat {
   REPEAT_NONE = 0
   REPEAT = 1
@@ -2626,18 +2870,21 @@ pub enum GradientTexture2DRepeat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GraphEditPanningScheme {
   SCROLL_ZOOMS = 0
   SCROLL_PANS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GraphEditGridPattern {
   GRID_PATTERN_LINES = 0
   GRID_PATTERN_DOTS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum GridMapDebugVisibilityMode {
   DEBUG_VISIBILITY_MODE_DEFAULT = 0
   DEBUG_VISIBILITY_MODE_FORCE_SHOW = 1
@@ -2645,6 +2892,7 @@ pub enum GridMapDebugVisibilityMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HTTPClientMethod {
   METHOD_GET = 0
   METHOD_HEAD = 1
@@ -2659,6 +2907,7 @@ pub enum HTTPClientMethod {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HTTPClientStatus {
   STATUS_DISCONNECTED = 0
   STATUS_RESOLVING = 1
@@ -2673,6 +2922,7 @@ pub enum HTTPClientStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HTTPClientResponseCode {
   RESPONSE_CONTINUE = 100
   RESPONSE_SWITCHING_PROTOCOLS = 101
@@ -2738,6 +2988,7 @@ pub enum HTTPClientResponseCode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HTTPRequestResult {
   RESULT_SUCCESS = 0
   RESULT_CHUNKED_BODY_SIZE_MISMATCH = 1
@@ -2756,6 +3007,7 @@ pub enum HTTPRequestResult {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HashingContextHashType {
   HASH_MD5 = 0
   HASH_SHA1 = 1
@@ -2763,6 +3015,7 @@ pub enum HashingContextHashType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HingeJoint3DParam {
   PARAM_BIAS = 0
   PARAM_LIMIT_UPPER = 1
@@ -2776,6 +3029,7 @@ pub enum HingeJoint3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum HingeJoint3DFlag {
   FLAG_USE_LIMIT = 0
   FLAG_ENABLE_MOTOR = 1
@@ -2783,6 +3037,7 @@ pub enum HingeJoint3DFlag {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum IPResolverStatus {
   RESOLVER_STATUS_NONE = 0
   RESOLVER_STATUS_WAITING = 1
@@ -2791,6 +3046,7 @@ pub enum IPResolverStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum IPType {
   TYPE_NONE = 0
   TYPE_IPV4 = 1
@@ -2799,6 +3055,7 @@ pub enum IPType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageFormat {
   FORMAT_L8 = 0
   FORMAT_LA8 = 1
@@ -2851,6 +3108,7 @@ pub enum ImageFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageInterpolation {
   INTERPOLATE_NEAREST = 0
   INTERPOLATE_BILINEAR = 1
@@ -2860,6 +3118,7 @@ pub enum ImageInterpolation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageAlphaMode {
   ALPHA_NONE = 0
   ALPHA_BIT = 1
@@ -2867,6 +3126,7 @@ pub enum ImageAlphaMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageCompressMode {
   COMPRESS_S3TC = 0
   COMPRESS_ETC = 1
@@ -2877,6 +3137,7 @@ pub enum ImageCompressMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageUsedChannels {
   USED_CHANNELS_L = 0
   USED_CHANNELS_LA = 1
@@ -2887,6 +3148,7 @@ pub enum ImageUsedChannels {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageCompressSource {
   COMPRESS_SOURCE_GENERIC = 0
   COMPRESS_SOURCE_SRGB = 1
@@ -2894,12 +3156,14 @@ pub enum ImageCompressSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ImageASTCFormat {
   ASTC_FORMAT_4x4 = 0
   ASTC_FORMAT_8x8 = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum InputMouseMode {
   MOUSE_MODE_VISIBLE = 0
   MOUSE_MODE_HIDDEN = 1
@@ -2910,6 +3174,7 @@ pub enum InputMouseMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum InputCursorShape {
   CURSOR_ARROW = 0
   CURSOR_IBEAM = 1
@@ -2931,12 +3196,14 @@ pub enum InputCursorShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ItemListIconMode {
   ICON_MODE_TOP = 0
   ICON_MODE_LEFT = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ItemListSelectMode {
   SELECT_SINGLE = 0
   SELECT_MULTI = 1
@@ -2944,6 +3211,7 @@ pub enum ItemListSelectMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ItemListScrollHintMode {
   SCROLL_HINT_MODE_DISABLED = 0
   SCROLL_HINT_MODE_BOTH = 1
@@ -2952,6 +3220,7 @@ pub enum ItemListScrollHintMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Label3DDrawFlags {
   FLAG_SHADED = 0
   FLAG_DOUBLE_SIDED = 1
@@ -2961,6 +3230,7 @@ pub enum Label3DDrawFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Label3DAlphaCutMode {
   ALPHA_CUT_DISABLED = 0
   ALPHA_CUT_DISCARD = 1
@@ -2969,6 +3239,7 @@ pub enum Label3DAlphaCutMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Light2DShadowFilter {
   SHADOW_FILTER_NONE = 0
   SHADOW_FILTER_PCF5 = 1
@@ -2976,6 +3247,7 @@ pub enum Light2DShadowFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Light2DBlendMode {
   BLEND_MODE_ADD = 0
   BLEND_MODE_SUB = 1
@@ -2983,6 +3255,7 @@ pub enum Light2DBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Light3DParam {
   PARAM_ENERGY = 0
   PARAM_INDIRECT_ENERGY = 1
@@ -3009,6 +3282,7 @@ pub enum Light3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Light3DBakeMode {
   BAKE_DISABLED = 0
   BAKE_STATIC = 1
@@ -3016,6 +3290,7 @@ pub enum Light3DBakeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LightmapGIBakeQuality {
   BAKE_QUALITY_LOW = 0
   BAKE_QUALITY_MEDIUM = 1
@@ -3024,6 +3299,7 @@ pub enum LightmapGIBakeQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LightmapGIGenerateProbes {
   GENERATE_PROBES_DISABLED = 0
   GENERATE_PROBES_SUBDIV_4 = 1
@@ -3033,6 +3309,7 @@ pub enum LightmapGIGenerateProbes {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LightmapGIBakeError {
   BAKE_ERROR_OK = 0
   BAKE_ERROR_NO_SCENE_ROOT = 1
@@ -3049,6 +3326,7 @@ pub enum LightmapGIBakeError {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LightmapGIEnvironmentMode {
   ENVIRONMENT_MODE_DISABLED = 0
   ENVIRONMENT_MODE_SCENE = 1
@@ -3057,6 +3335,7 @@ pub enum LightmapGIEnvironmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LightmapGIDataShadowmaskMode {
   SHADOWMASK_MODE_NONE = 0
   SHADOWMASK_MODE_REPLACE = 1
@@ -3064,6 +3343,7 @@ pub enum LightmapGIDataShadowmaskMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Line2DLineJointMode {
   LINE_JOINT_SHARP = 0
   LINE_JOINT_BEVEL = 1
@@ -3071,6 +3351,7 @@ pub enum Line2DLineJointMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Line2DLineCapMode {
   LINE_CAP_NONE = 0
   LINE_CAP_BOX = 1
@@ -3078,6 +3359,7 @@ pub enum Line2DLineCapMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Line2DLineTextureMode {
   LINE_TEXTURE_NONE = 0
   LINE_TEXTURE_TILE = 1
@@ -3085,6 +3367,7 @@ pub enum Line2DLineTextureMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LineEditMenuItems {
   MENU_CUT = 0
   MENU_COPY = 1
@@ -3121,6 +3404,7 @@ pub enum LineEditMenuItems {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LineEditVirtualKeyboardType {
   KEYBOARD_TYPE_DEFAULT = 0
   KEYBOARD_TYPE_MULTILINE = 1
@@ -3133,6 +3417,7 @@ pub enum LineEditVirtualKeyboardType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LineEditExpandMode {
   EXPAND_MODE_ORIGINAL_SIZE = 0
   EXPAND_MODE_FIT_TO_TEXT = 1
@@ -3140,6 +3425,7 @@ pub enum LineEditExpandMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LinkButtonUnderlineMode {
   UNDERLINE_MODE_ALWAYS = 0
   UNDERLINE_MODE_ON_HOVER = 1
@@ -3147,6 +3433,7 @@ pub enum LinkButtonUnderlineMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LoggerErrorType {
   ERROR_TYPE_ERROR = 0
   ERROR_TYPE_WARNING = 1
@@ -3155,6 +3442,7 @@ pub enum LoggerErrorType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum LookAtModifier3DOriginFrom {
   ORIGIN_FROM_SELF = 0
   ORIGIN_FROM_SPECIFIC_BONE = 1
@@ -3162,6 +3450,7 @@ pub enum LookAtModifier3DOriginFrom {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MeshPrimitiveType {
   PRIMITIVE_POINTS = 0
   PRIMITIVE_LINES = 1
@@ -3171,6 +3460,7 @@ pub enum MeshPrimitiveType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MeshArrayType {
   ARRAY_VERTEX = 0
   ARRAY_NORMAL = 1
@@ -3189,6 +3479,7 @@ pub enum MeshArrayType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MeshArrayCustomFormat {
   ARRAY_CUSTOM_RGBA8_UNORM = 0
   ARRAY_CUSTOM_RGBA8_SNORM = 1
@@ -3202,30 +3493,35 @@ pub enum MeshArrayCustomFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MeshBlendShapeMode {
   BLEND_SHAPE_MODE_NORMALIZED = 0
   BLEND_SHAPE_MODE_RELATIVE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MeshConvexDecompositionSettingsMode {
   CONVEX_DECOMPOSITION_MODE_VOXEL = 0
   CONVEX_DECOMPOSITION_MODE_TETRAHEDRON = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiMeshTransformFormat {
   TRANSFORM_2D = 0
   TRANSFORM_3D = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiMeshPhysicsInterpolationQuality {
   INTERP_QUALITY_FAST = 0
   INTERP_QUALITY_HIGH = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiplayerAPIRPCMode {
   RPC_MODE_DISABLED = 0
   RPC_MODE_ANY_PEER = 1
@@ -3233,6 +3529,7 @@ pub enum MultiplayerAPIRPCMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiplayerPeerConnectionStatus {
   CONNECTION_DISCONNECTED = 0
   CONNECTION_CONNECTING = 1
@@ -3240,6 +3537,7 @@ pub enum MultiplayerPeerConnectionStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiplayerPeerTransferMode {
   TRANSFER_MODE_UNRELIABLE = 0
   TRANSFER_MODE_UNRELIABLE_ORDERED = 1
@@ -3247,6 +3545,7 @@ pub enum MultiplayerPeerTransferMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum MultiplayerSynchronizerVisibilityUpdateMode {
   VISIBILITY_PROCESS_IDLE = 0
   VISIBILITY_PROCESS_PHYSICS = 1
@@ -3254,6 +3553,7 @@ pub enum MultiplayerSynchronizerVisibilityUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NativeMenuFeature {
   FEATURE_GLOBAL_MENU = 0
   FEATURE_POPUP_MENU = 1
@@ -3263,6 +3563,7 @@ pub enum NativeMenuFeature {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NativeMenuSystemMenus {
   INVALID_MENU_ID = 0
   MAIN_MENU_ID = 1
@@ -3273,6 +3574,7 @@ pub enum NativeMenuSystemMenus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationMeshSamplePartitionType {
   SAMPLE_PARTITION_WATERSHED = 0
   SAMPLE_PARTITION_MONOTONE = 1
@@ -3281,6 +3583,7 @@ pub enum NavigationMeshSamplePartitionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationMeshParsedGeometryType {
   PARSED_GEOMETRY_MESH_INSTANCES = 0
   PARSED_GEOMETRY_STATIC_COLLIDERS = 1
@@ -3289,6 +3592,7 @@ pub enum NavigationMeshParsedGeometryType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationMeshSourceGeometryMode {
   SOURCE_GEOMETRY_ROOT_NODE_CHILDREN = 0
   SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN = 1
@@ -3297,11 +3601,13 @@ pub enum NavigationMeshSourceGeometryMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters2DPathfindingAlgorithm {
   PATHFINDING_ALGORITHM_ASTAR = 0
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters2DPathPostProcessing {
   PATH_POSTPROCESSING_CORRIDORFUNNEL = 0
   PATH_POSTPROCESSING_EDGECENTERED = 1
@@ -3309,11 +3615,13 @@ pub enum NavigationPathQueryParameters2DPathPostProcessing {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters3DPathfindingAlgorithm {
   PATHFINDING_ALGORITHM_ASTAR = 0
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters3DPathPostProcessing {
   PATH_POSTPROCESSING_CORRIDORFUNNEL = 0
   PATH_POSTPROCESSING_EDGECENTERED = 1
@@ -3321,18 +3629,21 @@ pub enum NavigationPathQueryParameters3DPathPostProcessing {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryResult2DPathSegmentType {
   PATH_SEGMENT_TYPE_REGION = 0
   PATH_SEGMENT_TYPE_LINK = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPathQueryResult3DPathSegmentType {
   PATH_SEGMENT_TYPE_REGION = 0
   PATH_SEGMENT_TYPE_LINK = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPolygonSamplePartitionType {
   SAMPLE_PARTITION_CONVEX_PARTITION = 0
   SAMPLE_PARTITION_TRIANGULATE = 1
@@ -3340,6 +3651,7 @@ pub enum NavigationPolygonSamplePartitionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPolygonParsedGeometryType {
   PARSED_GEOMETRY_MESH_INSTANCES = 0
   PARSED_GEOMETRY_STATIC_COLLIDERS = 1
@@ -3348,6 +3660,7 @@ pub enum NavigationPolygonParsedGeometryType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationPolygonSourceGeometryMode {
   SOURCE_GEOMETRY_ROOT_NODE_CHILDREN = 0
   SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN = 1
@@ -3356,6 +3669,7 @@ pub enum NavigationPolygonSourceGeometryMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationServer2DProcessInfo {
   INFO_ACTIVE_MAPS = 0
   INFO_REGION_COUNT = 1
@@ -3370,6 +3684,7 @@ pub enum NavigationServer2DProcessInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NavigationServer3DProcessInfo {
   INFO_ACTIVE_MAPS = 0
   INFO_REGION_COUNT = 1
@@ -3384,6 +3699,7 @@ pub enum NavigationServer3DProcessInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NinePatchRectAxisStretchMode {
   AXIS_STRETCH_MODE_STRETCH = 0
   AXIS_STRETCH_MODE_TILE = 1
@@ -3391,6 +3707,7 @@ pub enum NinePatchRectAxisStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodeProcessMode {
   PROCESS_MODE_INHERIT = 0
   PROCESS_MODE_PAUSABLE = 1
@@ -3400,6 +3717,7 @@ pub enum NodeProcessMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodeProcessThreadGroup {
   PROCESS_THREAD_GROUP_INHERIT = 0
   PROCESS_THREAD_GROUP_MAIN_THREAD = 1
@@ -3407,6 +3725,7 @@ pub enum NodeProcessThreadGroup {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodePhysicsInterpolationMode {
   PHYSICS_INTERPOLATION_MODE_INHERIT = 0
   PHYSICS_INTERPOLATION_MODE_ON = 1
@@ -3414,6 +3733,7 @@ pub enum NodePhysicsInterpolationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodeDuplicateFlags {
   DUPLICATE_SIGNALS = 1
   DUPLICATE_GROUPS = 2
@@ -3424,6 +3744,7 @@ pub enum NodeDuplicateFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodeInternalMode {
   INTERNAL_MODE_DISABLED = 0
   INTERNAL_MODE_FRONT = 1
@@ -3431,6 +3752,7 @@ pub enum NodeInternalMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum NodeAutoTranslateMode {
   AUTO_TRANSLATE_MODE_INHERIT = 0
   AUTO_TRANSLATE_MODE_ALWAYS = 1
@@ -3438,6 +3760,7 @@ pub enum NodeAutoTranslateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Node3DRotationEditMode {
   ROTATION_EDIT_MODE_EULER = 0
   ROTATION_EDIT_MODE_QUATERNION = 1
@@ -3445,6 +3768,7 @@ pub enum Node3DRotationEditMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OSRenderingDriver {
   RENDERING_DRIVER_VULKAN = 0
   RENDERING_DRIVER_OPENGL3 = 1
@@ -3453,6 +3777,7 @@ pub enum OSRenderingDriver {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OSSystemDir {
   SYSTEM_DIR_DESKTOP = 0
   SYSTEM_DIR_DCIM = 1
@@ -3465,6 +3790,7 @@ pub enum OSSystemDir {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OSStdHandleType {
   STD_HANDLE_INVALID = 0
   STD_HANDLE_CONSOLE = 1
@@ -3474,6 +3800,7 @@ pub enum OSStdHandleType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OccluderPolygon2DCullMode {
   CULL_DISABLED = 0
   CULL_CLOCKWISE = 1
@@ -3481,12 +3808,14 @@ pub enum OccluderPolygon2DCullMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OmniLight3DShadowMode {
   SHADOW_DUAL_PARABOLOID = 0
   SHADOW_CUBE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRAPIExtensionOpenXRAlphaBlendModeSupport {
   OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE = 0
   OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL = 1
@@ -3494,6 +3823,7 @@ pub enum OpenXRAPIExtensionOpenXRAlphaBlendModeSupport {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRActionActionType {
   OPENXR_ACTION_BOOL = 0
   OPENXR_ACTION_FLOAT = 1
@@ -3502,6 +3832,7 @@ pub enum OpenXRActionActionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRAndroidThreadSettingsExtensionThreadType {
   THREAD_TYPE_APPLICATION_MAIN = 0
   THREAD_TYPE_APPLICATION_WORKER = 1
@@ -3510,6 +3841,7 @@ pub enum OpenXRAndroidThreadSettingsExtensionThreadType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerFilter {
   FILTER_NEAREST = 0
   FILTER_LINEAR = 1
@@ -3517,6 +3849,7 @@ pub enum OpenXRCompositionLayerFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerMipmapMode {
   MIPMAP_MODE_DISABLED = 0
   MIPMAP_MODE_NEAREST = 1
@@ -3524,6 +3857,7 @@ pub enum OpenXRCompositionLayerMipmapMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerWrap {
   WRAP_CLAMP_TO_BORDER = 0
   WRAP_CLAMP_TO_EDGE = 1
@@ -3533,6 +3867,7 @@ pub enum OpenXRCompositionLayerWrap {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerSwizzle {
   SWIZZLE_RED = 0
   SWIZZLE_GREEN = 1
@@ -3543,6 +3878,7 @@ pub enum OpenXRCompositionLayerSwizzle {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerEyeVisibility {
   EYE_VISIBILITY_BOTH = 0
   EYE_VISIBILITY_LEFT = 1
@@ -3550,6 +3886,7 @@ pub enum OpenXRCompositionLayerEyeVisibility {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRFutureResultResultStatus {
   RESULT_RUNNING = 0
   RESULT_FINISHED = 1
@@ -3557,6 +3894,7 @@ pub enum OpenXRFutureResultResultStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRHandHands {
   HAND_LEFT = 0
   HAND_RIGHT = 1
@@ -3564,6 +3902,7 @@ pub enum OpenXRHandHands {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRHandMotionRange {
   MOTION_RANGE_UNOBSTRUCTED = 0
   MOTION_RANGE_CONFORM_TO_CONTROLLER = 1
@@ -3571,6 +3910,7 @@ pub enum OpenXRHandMotionRange {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRHandSkeletonRig {
   SKELETON_RIG_OPENXR = 0
   SKELETON_RIG_HUMANOID = 1
@@ -3578,6 +3918,7 @@ pub enum OpenXRHandSkeletonRig {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRHandBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
@@ -3585,6 +3926,7 @@ pub enum OpenXRHandBoneUpdate {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfaceSessionState {
   SESSION_STATE_UNKNOWN = 0
   SESSION_STATE_IDLE = 1
@@ -3598,6 +3940,7 @@ pub enum OpenXRInterfaceSessionState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfaceHand {
   HAND_LEFT = 0
   HAND_RIGHT = 1
@@ -3605,6 +3948,7 @@ pub enum OpenXRInterfaceHand {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfaceHandMotionRange {
   HAND_MOTION_RANGE_UNOBSTRUCTED = 0
   HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER = 1
@@ -3612,6 +3956,7 @@ pub enum OpenXRInterfaceHandMotionRange {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfaceHandTrackedSource {
   HAND_TRACKED_SOURCE_UNKNOWN = 0
   HAND_TRACKED_SOURCE_UNOBSTRUCTED = 1
@@ -3620,6 +3965,7 @@ pub enum OpenXRInterfaceHandTrackedSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfaceHandJoints {
   HAND_JOINT_PALM = 0
   HAND_JOINT_WRIST = 1
@@ -3651,6 +3997,7 @@ pub enum OpenXRInterfaceHandJoints {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfacePerfSettingsLevel {
   PERF_SETTINGS_LEVEL_POWER_SAVINGS = 0
   PERF_SETTINGS_LEVEL_SUSTAINED_LOW = 1
@@ -3659,6 +4006,7 @@ pub enum OpenXRInterfacePerfSettingsLevel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfacePerfSettingsSubDomain {
   PERF_SETTINGS_SUB_DOMAIN_COMPOSITING = 0
   PERF_SETTINGS_SUB_DOMAIN_RENDERING = 1
@@ -3666,6 +4014,7 @@ pub enum OpenXRInterfacePerfSettingsSubDomain {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRInterfacePerfSettingsNotificationLevel {
   PERF_SETTINGS_NOTIF_LEVEL_NORMAL = 0
   PERF_SETTINGS_NOTIF_LEVEL_WARNING = 1
@@ -3673,6 +4022,7 @@ pub enum OpenXRInterfacePerfSettingsNotificationLevel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRRenderModelManagerRenderModelTracker {
   RENDER_MODEL_TRACKER_ANY = 0
   RENDER_MODEL_TRACKER_NONE_SET = 1
@@ -3681,12 +4031,14 @@ pub enum OpenXRRenderModelManagerRenderModelTracker {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialAnchorCapabilityPersistenceScope {
   PERSISTENCE_SCOPE_SYSTEM_MANAGED = 1
   PERSISTENCE_SCOPE_LOCAL_ANCHORS = 1000781000
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
   APRIL_TAG_DICT_16H5 = 1
   APRIL_TAG_DICT_25H9 = 2
@@ -3695,6 +4047,7 @@ pub enum OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialCapabilityConfigurationArucoArucoDict {
   ARUCO_DICT_4X4_50 = 1
   ARUCO_DICT_4X4_100 = 2
@@ -3715,6 +4068,7 @@ pub enum OpenXRSpatialCapabilityConfigurationArucoArucoDict {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialComponentMarkerListMarkerType {
   MARKER_TYPE_UNKNOWN = 0
   MARKER_TYPE_QRCODE = 1
@@ -3725,6 +4079,7 @@ pub enum OpenXRSpatialComponentMarkerListMarkerType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
   PLANE_ALIGNMENT_HORIZONTAL_UPWARD = 0
   PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD = 1
@@ -3733,6 +4088,7 @@ pub enum OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel {
   PLANE_SEMANTIC_LABEL_UNCATEGORIZED = 1
   PLANE_SEMANTIC_LABEL_FLOOR = 2
@@ -3742,6 +4098,7 @@ pub enum OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialEntityExtensionCapability {
   CAPABILITY_PLANE_TRACKING = 1000741000
   CAPABILITY_MARKER_TRACKING_QR_CODE = 1000743000
@@ -3752,6 +4109,7 @@ pub enum OpenXRSpatialEntityExtensionCapability {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialEntityExtensionComponentType {
   COMPONENT_TYPE_BOUNDED_2D = 1
   COMPONENT_TYPE_BOUNDED_3D = 2
@@ -3767,6 +4125,7 @@ pub enum OpenXRSpatialEntityExtensionComponentType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum OpenXRSpatialEntityTrackerEntityTrackingState {
   ENTITY_TRACKING_STATE_STOPPED = 1
   ENTITY_TRACKING_STATE_PAUSED = 2
@@ -3774,6 +4133,7 @@ pub enum OpenXRSpatialEntityTrackerEntityTrackingState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PackedSceneGenEditState {
   GEN_EDIT_STATE_DISABLED = 0
   GEN_EDIT_STATE_INSTANCE = 1
@@ -3782,6 +4142,7 @@ pub enum PackedSceneGenEditState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PacketPeerDTLSStatus {
   STATUS_DISCONNECTED = 0
   STATUS_HANDSHAKING = 1
@@ -3791,6 +4152,7 @@ pub enum PacketPeerDTLSStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ParticleProcessMaterialParameter {
   PARAM_INITIAL_LINEAR_VELOCITY = 0
   PARAM_ANGULAR_VELOCITY = 1
@@ -3814,6 +4176,7 @@ pub enum ParticleProcessMaterialParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ParticleProcessMaterialParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
   PARTICLE_FLAG_ROTATE_Y = 1
@@ -3824,6 +4187,7 @@ pub enum ParticleProcessMaterialParticleFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ParticleProcessMaterialEmissionShape {
   EMISSION_SHAPE_POINT = 0
   EMISSION_SHAPE_SPHERE = 1
@@ -3836,6 +4200,7 @@ pub enum ParticleProcessMaterialEmissionShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ParticleProcessMaterialSubEmitterMode {
   SUB_EMITTER_DISABLED = 0
   SUB_EMITTER_CONSTANT = 1
@@ -3846,6 +4211,7 @@ pub enum ParticleProcessMaterialSubEmitterMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ParticleProcessMaterialCollisionMode {
   COLLISION_DISABLED = 0
   COLLISION_RIGID = 1
@@ -3854,6 +4220,7 @@ pub enum ParticleProcessMaterialCollisionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PathFollow3DRotationMode {
   ROTATION_NONE = 0
   ROTATION_Y = 1
@@ -3863,6 +4230,7 @@ pub enum PathFollow3DRotationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PerformanceMonitor {
   TIME_FPS = 0
   TIME_PROCESS = 1
@@ -3927,6 +4295,7 @@ pub enum PerformanceMonitor {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PerformanceMonitorType {
   MONITOR_TYPE_QUANTITY = 0
   MONITOR_TYPE_MEMORY = 1
@@ -3935,12 +4304,14 @@ pub enum PerformanceMonitorType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicalBone3DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicalBone3DJointType {
   JOINT_TYPE_NONE = 0
   JOINT_TYPE_PIN = 1
@@ -3951,6 +4322,7 @@ pub enum PhysicalBone3DJointType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DSpaceParameter {
   SPACE_PARAM_CONTACT_RECYCLE_RADIUS = 0
   SPACE_PARAM_CONTACT_MAX_SEPARATION = 1
@@ -3964,6 +4336,7 @@ pub enum PhysicsServer2DSpaceParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DShapeType {
   SHAPE_WORLD_BOUNDARY = 0
   SHAPE_SEPARATION_RAY = 1
@@ -3977,6 +4350,7 @@ pub enum PhysicsServer2DShapeType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DAreaParameter {
   AREA_PARAM_GRAVITY_OVERRIDE_MODE = 0
   AREA_PARAM_GRAVITY = 1
@@ -3991,6 +4365,7 @@ pub enum PhysicsServer2DAreaParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DAreaSpaceOverrideMode {
   AREA_SPACE_OVERRIDE_DISABLED = 0
   AREA_SPACE_OVERRIDE_COMBINE = 1
@@ -4000,6 +4375,7 @@ pub enum PhysicsServer2DAreaSpaceOverrideMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyMode {
   BODY_MODE_STATIC = 0
   BODY_MODE_KINEMATIC = 1
@@ -4008,6 +4384,7 @@ pub enum PhysicsServer2DBodyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyParameter {
   BODY_PARAM_BOUNCE = 0
   BODY_PARAM_FRICTION = 1
@@ -4023,12 +4400,14 @@ pub enum PhysicsServer2DBodyParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyDampMode {
   BODY_DAMP_MODE_COMBINE = 0
   BODY_DAMP_MODE_REPLACE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyState {
   BODY_STATE_TRANSFORM = 0
   BODY_STATE_LINEAR_VELOCITY = 1
@@ -4038,6 +4417,7 @@ pub enum PhysicsServer2DBodyState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DJointType {
   JOINT_TYPE_PIN = 0
   JOINT_TYPE_GROOVE = 1
@@ -4046,6 +4426,7 @@ pub enum PhysicsServer2DJointType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DJointParam {
   JOINT_PARAM_BIAS = 0
   JOINT_PARAM_MAX_BIAS = 1
@@ -4053,6 +4434,7 @@ pub enum PhysicsServer2DJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DPinJointParam {
   PIN_JOINT_SOFTNESS = 0
   PIN_JOINT_LIMIT_UPPER = 1
@@ -4061,12 +4443,14 @@ pub enum PhysicsServer2DPinJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DPinJointFlag {
   PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED = 0
   PIN_JOINT_FLAG_MOTOR_ENABLED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DDampedSpringParam {
   DAMPED_SPRING_REST_LENGTH = 0
   DAMPED_SPRING_STIFFNESS = 1
@@ -4074,6 +4458,7 @@ pub enum PhysicsServer2DDampedSpringParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DCCDMode {
   CCD_MODE_DISABLED = 0
   CCD_MODE_CAST_RAY = 1
@@ -4081,12 +4466,14 @@ pub enum PhysicsServer2DCCDMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DAreaBodyStatus {
   AREA_BODY_ADDED = 0
   AREA_BODY_REMOVED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer2DProcessInfo {
   INFO_ACTIVE_OBJECTS = 0
   INFO_COLLISION_PAIRS = 1
@@ -4094,6 +4481,7 @@ pub enum PhysicsServer2DProcessInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DJointType {
   JOINT_TYPE_PIN = 0
   JOINT_TYPE_HINGE = 1
@@ -4104,6 +4492,7 @@ pub enum PhysicsServer3DJointType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DPinJointParam {
   PIN_JOINT_BIAS = 0
   PIN_JOINT_DAMPING = 1
@@ -4111,6 +4500,7 @@ pub enum PhysicsServer3DPinJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DHingeJointParam {
   HINGE_JOINT_BIAS = 0
   HINGE_JOINT_LIMIT_UPPER = 1
@@ -4123,12 +4513,14 @@ pub enum PhysicsServer3DHingeJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DHingeJointFlag {
   HINGE_JOINT_FLAG_USE_LIMIT = 0
   HINGE_JOINT_FLAG_ENABLE_MOTOR = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DSliderJointParam {
   SLIDER_JOINT_LINEAR_LIMIT_UPPER = 0
   SLIDER_JOINT_LINEAR_LIMIT_LOWER = 1
@@ -4156,6 +4548,7 @@ pub enum PhysicsServer3DSliderJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DConeTwistJointParam {
   CONE_TWIST_JOINT_SWING_SPAN = 0
   CONE_TWIST_JOINT_TWIST_SPAN = 1
@@ -4165,6 +4558,7 @@ pub enum PhysicsServer3DConeTwistJointParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DG6DOFJointAxisParam {
   G6DOF_JOINT_LINEAR_LOWER_LIMIT = 0
   G6DOF_JOINT_LINEAR_UPPER_LIMIT = 1
@@ -4192,6 +4586,7 @@ pub enum PhysicsServer3DG6DOFJointAxisParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DG6DOFJointAxisFlag {
   G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT = 0
   G6DOF_JOINT_FLAG_ENABLE_ANGULAR_LIMIT = 1
@@ -4203,6 +4598,7 @@ pub enum PhysicsServer3DG6DOFJointAxisFlag {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DShapeType {
   SHAPE_WORLD_BOUNDARY = 0
   SHAPE_SEPARATION_RAY = 1
@@ -4218,6 +4614,7 @@ pub enum PhysicsServer3DShapeType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DAreaParameter {
   AREA_PARAM_GRAVITY_OVERRIDE_MODE = 0
   AREA_PARAM_GRAVITY = 1
@@ -4236,6 +4633,7 @@ pub enum PhysicsServer3DAreaParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DAreaSpaceOverrideMode {
   AREA_SPACE_OVERRIDE_DISABLED = 0
   AREA_SPACE_OVERRIDE_COMBINE = 1
@@ -4245,6 +4643,7 @@ pub enum PhysicsServer3DAreaSpaceOverrideMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyMode {
   BODY_MODE_STATIC = 0
   BODY_MODE_KINEMATIC = 1
@@ -4253,6 +4652,7 @@ pub enum PhysicsServer3DBodyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyParameter {
   BODY_PARAM_BOUNCE = 0
   BODY_PARAM_FRICTION = 1
@@ -4268,12 +4668,14 @@ pub enum PhysicsServer3DBodyParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyDampMode {
   BODY_DAMP_MODE_COMBINE = 0
   BODY_DAMP_MODE_REPLACE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyState {
   BODY_STATE_TRANSFORM = 0
   BODY_STATE_LINEAR_VELOCITY = 1
@@ -4283,12 +4685,14 @@ pub enum PhysicsServer3DBodyState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DAreaBodyStatus {
   AREA_BODY_ADDED = 0
   AREA_BODY_REMOVED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DProcessInfo {
   INFO_ACTIVE_OBJECTS = 0
   INFO_COLLISION_PAIRS = 1
@@ -4296,6 +4700,7 @@ pub enum PhysicsServer3DProcessInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DSpaceParameter {
   SPACE_PARAM_CONTACT_RECYCLE_RADIUS = 0
   SPACE_PARAM_CONTACT_MAX_SEPARATION = 1
@@ -4308,6 +4713,7 @@ pub enum PhysicsServer3DSpaceParameter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyAxis {
   BODY_AXIS_LINEAR_X = 1
   BODY_AXIS_LINEAR_Y = 2
@@ -4318,6 +4724,7 @@ pub enum PhysicsServer3DBodyAxis {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PinJoint3DParam {
   PARAM_BIAS = 0
   PARAM_DAMPING = 1
@@ -4325,6 +4732,7 @@ pub enum PinJoint3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PlaneMeshOrientation {
   FACE_X = 0
   FACE_Y = 1
@@ -4332,6 +4740,7 @@ pub enum PlaneMeshOrientation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum PortableCompressedTexture2DCompressionMode {
   COMPRESSION_MODE_LOSSLESS = 0
   COMPRESSION_MODE_LOSSY = 1
@@ -4343,6 +4752,7 @@ pub enum PortableCompressedTexture2DCompressionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ProgressBarFillMode {
   FILL_BEGIN_TO_END = 0
   FILL_END_TO_BEGIN = 1
@@ -4351,12 +4761,14 @@ pub enum ProgressBarFillMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ReflectionProbeUpdateMode {
   UPDATE_ONCE = 0
   UPDATE_ALWAYS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ReflectionProbeAmbientMode {
   AMBIENT_DISABLED = 0
   AMBIENT_ENVIRONMENT = 1
@@ -4364,6 +4776,7 @@ pub enum ReflectionProbeAmbientMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceDeviceType {
   DEVICE_TYPE_OTHER = 0
   DEVICE_TYPE_INTEGRATED_GPU = 1
@@ -4374,6 +4787,7 @@ pub enum RenderingDeviceDeviceType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceDataFormat {
   DATA_FORMAT_R4G4_UNORM_PACK8 = 0
   DATA_FORMAT_R4G4B4A4_UNORM_PACK16 = 1
@@ -4611,6 +5025,7 @@ pub enum RenderingDeviceDataFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceTextureType {
   TEXTURE_TYPE_1D = 0
   TEXTURE_TYPE_2D = 1
@@ -4623,6 +5038,7 @@ pub enum RenderingDeviceTextureType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceTextureSamples {
   TEXTURE_SAMPLES_1 = 0
   TEXTURE_SAMPLES_2 = 1
@@ -4635,6 +5051,7 @@ pub enum RenderingDeviceTextureSamples {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceTextureSwizzle {
   TEXTURE_SWIZZLE_IDENTITY = 0
   TEXTURE_SWIZZLE_ZERO = 1
@@ -4647,6 +5064,7 @@ pub enum RenderingDeviceTextureSwizzle {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceTextureSliceType {
   TEXTURE_SLICE_2D = 0
   TEXTURE_SLICE_CUBEMAP = 1
@@ -4654,12 +5072,14 @@ pub enum RenderingDeviceTextureSliceType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceSamplerFilter {
   SAMPLER_FILTER_NEAREST = 0
   SAMPLER_FILTER_LINEAR = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceSamplerRepeatMode {
   SAMPLER_REPEAT_MODE_REPEAT = 0
   SAMPLER_REPEAT_MODE_MIRRORED_REPEAT = 1
@@ -4670,6 +5090,7 @@ pub enum RenderingDeviceSamplerRepeatMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceSamplerBorderColor {
   SAMPLER_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK = 0
   SAMPLER_BORDER_COLOR_INT_TRANSPARENT_BLACK = 1
@@ -4681,18 +5102,21 @@ pub enum RenderingDeviceSamplerBorderColor {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceVertexFrequency {
   VERTEX_FREQUENCY_VERTEX = 0
   VERTEX_FREQUENCY_INSTANCE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceIndexBufferFormat {
   INDEX_BUFFER_FORMAT_UINT16 = 0
   INDEX_BUFFER_FORMAT_UINT32 = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceUniformType {
   UNIFORM_TYPE_SAMPLER = 0
   UNIFORM_TYPE_SAMPLER_WITH_TEXTURE = 1
@@ -4711,6 +5135,7 @@ pub enum RenderingDeviceUniformType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceRenderPrimitive {
   RENDER_PRIMITIVE_POINTS = 0
   RENDER_PRIMITIVE_LINES = 1
@@ -4727,6 +5152,7 @@ pub enum RenderingDeviceRenderPrimitive {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDevicePolygonCullMode {
   POLYGON_CULL_DISABLED = 0
   POLYGON_CULL_FRONT = 1
@@ -4734,12 +5160,14 @@ pub enum RenderingDevicePolygonCullMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDevicePolygonFrontFace {
   POLYGON_FRONT_FACE_CLOCKWISE = 0
   POLYGON_FRONT_FACE_COUNTER_CLOCKWISE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceStencilOperation {
   STENCIL_OP_KEEP = 0
   STENCIL_OP_ZERO = 1
@@ -4753,6 +5181,7 @@ pub enum RenderingDeviceStencilOperation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceCompareOperator {
   COMPARE_OP_NEVER = 0
   COMPARE_OP_LESS = 1
@@ -4766,6 +5195,7 @@ pub enum RenderingDeviceCompareOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceLogicOperation {
   LOGIC_OP_CLEAR = 0
   LOGIC_OP_AND = 1
@@ -4787,6 +5217,7 @@ pub enum RenderingDeviceLogicOperation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceBlendFactor {
   BLEND_FACTOR_ZERO = 0
   BLEND_FACTOR_ONE = 1
@@ -4811,6 +5242,7 @@ pub enum RenderingDeviceBlendFactor {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceBlendOperation {
   BLEND_OP_ADD = 0
   BLEND_OP_SUBTRACT = 1
@@ -4821,12 +5253,14 @@ pub enum RenderingDeviceBlendOperation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceShaderLanguage {
   SHADER_LANGUAGE_GLSL = 0
   SHADER_LANGUAGE_HLSL = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDevicePipelineSpecializationConstantType {
   PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL = 0
   PIPELINE_SPECIALIZATION_CONSTANT_TYPE_INT = 1
@@ -4834,6 +5268,7 @@ pub enum RenderingDevicePipelineSpecializationConstantType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceFeatures {
   SUPPORTS_METALFX_SPATIAL = 3
   SUPPORTS_METALFX_TEMPORAL = 4
@@ -4845,6 +5280,7 @@ pub enum RenderingDeviceFeatures {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceLimit {
   LIMIT_MAX_BOUND_UNIFORM_SETS = 0
   LIMIT_MAX_FRAMEBUFFER_COLOR_ATTACHMENTS = 1
@@ -4888,6 +5324,7 @@ pub enum RenderingDeviceLimit {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceMemoryType {
   MEMORY_TEXTURES = 0
   MEMORY_BUFFERS = 1
@@ -4895,6 +5332,7 @@ pub enum RenderingDeviceMemoryType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingDeviceBreadcrumbMarker {
   NONE = 0
   REFLECTION_PROBES = 65536
@@ -4912,6 +5350,7 @@ pub enum RenderingDeviceBreadcrumbMarker {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerTextureType {
   TEXTURE_TYPE_2D = 0
   TEXTURE_TYPE_LAYERED = 1
@@ -4919,6 +5358,7 @@ pub enum RenderingServerTextureType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerTextureLayeredType {
   TEXTURE_LAYERED_2D_ARRAY = 0
   TEXTURE_LAYERED_CUBEMAP = 1
@@ -4926,6 +5366,7 @@ pub enum RenderingServerTextureLayeredType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCubeMapLayer {
   CUBEMAP_LAYER_LEFT = 0
   CUBEMAP_LAYER_RIGHT = 1
@@ -4936,6 +5377,7 @@ pub enum RenderingServerCubeMapLayer {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerTextureDrawableFormat {
   TEXTURE_DRAWABLE_FORMAT_RGBA8 = 0
   TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB = 1
@@ -4944,6 +5386,7 @@ pub enum RenderingServerTextureDrawableFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerShaderMode {
   SHADER_SPATIAL = 0
   SHADER_CANVAS_ITEM = 1
@@ -4955,6 +5398,7 @@ pub enum RenderingServerShaderMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerArrayType {
   ARRAY_VERTEX = 0
   ARRAY_NORMAL = 1
@@ -4973,6 +5417,7 @@ pub enum RenderingServerArrayType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerArrayCustomFormat {
   ARRAY_CUSTOM_RGBA8_UNORM = 0
   ARRAY_CUSTOM_RGBA8_SNORM = 1
@@ -4986,6 +5431,7 @@ pub enum RenderingServerArrayCustomFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerPrimitiveType {
   PRIMITIVE_POINTS = 0
   PRIMITIVE_LINES = 1
@@ -4996,24 +5442,28 @@ pub enum RenderingServerPrimitiveType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerBlendShapeMode {
   BLEND_SHAPE_MODE_NORMALIZED = 0
   BLEND_SHAPE_MODE_RELATIVE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerMultimeshTransformFormat {
   MULTIMESH_TRANSFORM_2D = 0
   MULTIMESH_TRANSFORM_3D = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerMultimeshPhysicsInterpolationQuality {
   MULTIMESH_INTERP_QUALITY_FAST = 0
   MULTIMESH_INTERP_QUALITY_HIGH = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightProjectorFilter {
   LIGHT_PROJECTOR_FILTER_NEAREST = 0
   LIGHT_PROJECTOR_FILTER_LINEAR = 1
@@ -5024,6 +5474,7 @@ pub enum RenderingServerLightProjectorFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightType {
   LIGHT_DIRECTIONAL = 0
   LIGHT_OMNI = 1
@@ -5032,6 +5483,7 @@ pub enum RenderingServerLightType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightParam {
   LIGHT_PARAM_ENERGY = 0
   LIGHT_PARAM_INDIRECT_ENERGY = 1
@@ -5058,6 +5510,7 @@ pub enum RenderingServerLightParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightBakeMode {
   LIGHT_BAKE_DISABLED = 0
   LIGHT_BAKE_STATIC = 1
@@ -5065,12 +5518,14 @@ pub enum RenderingServerLightBakeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightOmniShadowMode {
   LIGHT_OMNI_SHADOW_DUAL_PARABOLOID = 0
   LIGHT_OMNI_SHADOW_CUBE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightDirectionalShadowMode {
   LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL = 0
   LIGHT_DIRECTIONAL_SHADOW_PARALLEL_2_SPLITS = 1
@@ -5078,6 +5533,7 @@ pub enum RenderingServerLightDirectionalShadowMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerLightDirectionalSkyMode {
   LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY = 0
   LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY = 1
@@ -5085,6 +5541,7 @@ pub enum RenderingServerLightDirectionalSkyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerShadowQuality {
   SHADOW_QUALITY_HARD = 0
   SHADOW_QUALITY_SOFT_VERY_LOW = 1
@@ -5096,12 +5553,14 @@ pub enum RenderingServerShadowQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerReflectionProbeUpdateMode {
   REFLECTION_PROBE_UPDATE_ONCE = 0
   REFLECTION_PROBE_UPDATE_ALWAYS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerReflectionProbeAmbientMode {
   REFLECTION_PROBE_AMBIENT_DISABLED = 0
   REFLECTION_PROBE_AMBIENT_ENVIRONMENT = 1
@@ -5109,6 +5568,7 @@ pub enum RenderingServerReflectionProbeAmbientMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerDecalTexture {
   DECAL_TEXTURE_ALBEDO = 0
   DECAL_TEXTURE_NORMAL = 1
@@ -5118,6 +5578,7 @@ pub enum RenderingServerDecalTexture {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerDecalFilter {
   DECAL_FILTER_NEAREST = 0
   DECAL_FILTER_LINEAR = 1
@@ -5128,18 +5589,21 @@ pub enum RenderingServerDecalFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerVoxelGIQuality {
   VOXEL_GI_QUALITY_LOW = 0
   VOXEL_GI_QUALITY_HIGH = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesMode {
   PARTICLES_MODE_2D = 0
   PARTICLES_MODE_3D = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesTransformAlign {
   PARTICLES_TRANSFORM_ALIGN_DISABLED = 0
   PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD = 1
@@ -5149,6 +5613,7 @@ pub enum RenderingServerParticlesTransformAlign {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesTransformAlignCustomSrc {
   PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED = 0
   PARTICLES_ALIGN_CHANNEL_FILTER_X = 1
@@ -5158,12 +5623,14 @@ pub enum RenderingServerParticlesTransformAlignCustomSrc {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesTransformAlignAxis {
   PARTICLES_ALIGN_AXIS_X = 0
   PARTICLES_ALIGN_AXIS_Y = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesDrawOrder {
   PARTICLES_DRAW_ORDER_INDEX = 0
   PARTICLES_DRAW_ORDER_LIFETIME = 1
@@ -5172,6 +5639,7 @@ pub enum RenderingServerParticlesDrawOrder {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesCollisionType {
   PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT = 0
   PARTICLES_COLLISION_TYPE_BOX_ATTRACT = 1
@@ -5183,6 +5651,7 @@ pub enum RenderingServerParticlesCollisionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerParticlesCollisionHeightfieldResolution {
   PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256 = 0
   PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_512 = 1
@@ -5194,6 +5663,7 @@ pub enum RenderingServerParticlesCollisionHeightfieldResolution {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerFogVolumeShape {
   FOG_VOLUME_SHAPE_ELLIPSOID = 0
   FOG_VOLUME_SHAPE_CONE = 1
@@ -5204,6 +5674,7 @@ pub enum RenderingServerFogVolumeShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportScaling3DMode {
   VIEWPORT_SCALING_3D_MODE_BILINEAR = 0
   VIEWPORT_SCALING_3D_MODE_FSR = 1
@@ -5215,6 +5686,7 @@ pub enum RenderingServerViewportScaling3DMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportUpdateMode {
   VIEWPORT_UPDATE_DISABLED = 0
   VIEWPORT_UPDATE_ONCE = 1
@@ -5224,6 +5696,7 @@ pub enum RenderingServerViewportUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportClearMode {
   VIEWPORT_CLEAR_ALWAYS = 0
   VIEWPORT_CLEAR_NEVER = 1
@@ -5231,6 +5704,7 @@ pub enum RenderingServerViewportClearMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportEnvironmentMode {
   VIEWPORT_ENVIRONMENT_DISABLED = 0
   VIEWPORT_ENVIRONMENT_ENABLED = 1
@@ -5239,6 +5713,7 @@ pub enum RenderingServerViewportEnvironmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportSDFOversize {
   VIEWPORT_SDF_OVERSIZE_100_PERCENT = 0
   VIEWPORT_SDF_OVERSIZE_120_PERCENT = 1
@@ -5248,6 +5723,7 @@ pub enum RenderingServerViewportSDFOversize {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportSDFScale {
   VIEWPORT_SDF_SCALE_100_PERCENT = 0
   VIEWPORT_SDF_SCALE_50_PERCENT = 1
@@ -5256,6 +5732,7 @@ pub enum RenderingServerViewportSDFScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportMSAA {
   VIEWPORT_MSAA_DISABLED = 0
   VIEWPORT_MSAA_2X = 1
@@ -5265,6 +5742,7 @@ pub enum RenderingServerViewportMSAA {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportAnisotropicFiltering {
   VIEWPORT_ANISOTROPY_DISABLED = 0
   VIEWPORT_ANISOTROPY_2X = 1
@@ -5275,6 +5753,7 @@ pub enum RenderingServerViewportAnisotropicFiltering {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportScreenSpaceAA {
   VIEWPORT_SCREEN_SPACE_AA_DISABLED = 0
   VIEWPORT_SCREEN_SPACE_AA_FXAA = 1
@@ -5283,6 +5762,7 @@ pub enum RenderingServerViewportScreenSpaceAA {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportOcclusionCullingBuildQuality {
   VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW = 0
   VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM = 1
@@ -5290,6 +5770,7 @@ pub enum RenderingServerViewportOcclusionCullingBuildQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportRenderInfo {
   VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME = 0
   VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME = 1
@@ -5298,6 +5779,7 @@ pub enum RenderingServerViewportRenderInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportRenderInfoType {
   VIEWPORT_RENDER_INFO_TYPE_VISIBLE = 0
   VIEWPORT_RENDER_INFO_TYPE_SHADOW = 1
@@ -5306,6 +5788,7 @@ pub enum RenderingServerViewportRenderInfoType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportDebugDraw {
   VIEWPORT_DEBUG_DRAW_DISABLED = 0
   VIEWPORT_DEBUG_DRAW_UNSHADED = 1
@@ -5337,6 +5820,7 @@ pub enum RenderingServerViewportDebugDraw {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportVRSMode {
   VIEWPORT_VRS_DISABLED = 0
   VIEWPORT_VRS_TEXTURE = 1
@@ -5345,6 +5829,7 @@ pub enum RenderingServerViewportVRSMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerViewportVRSUpdateMode {
   VIEWPORT_VRS_UPDATE_DISABLED = 0
   VIEWPORT_VRS_UPDATE_ONCE = 1
@@ -5353,6 +5838,7 @@ pub enum RenderingServerViewportVRSUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerSkyMode {
   SKY_MODE_AUTOMATIC = 0
   SKY_MODE_QUALITY = 1
@@ -5361,6 +5847,7 @@ pub enum RenderingServerSkyMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCompositorEffectFlags {
   COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR = 1
   COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_DEPTH = 2
@@ -5370,6 +5857,7 @@ pub enum RenderingServerCompositorEffectFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentBG {
   ENV_BG_CLEAR_COLOR = 0
   ENV_BG_COLOR = 1
@@ -5381,6 +5869,7 @@ pub enum RenderingServerEnvironmentBG {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentAmbientSource {
   ENV_AMBIENT_SOURCE_BG = 0
   ENV_AMBIENT_SOURCE_DISABLED = 1
@@ -5389,6 +5878,7 @@ pub enum RenderingServerEnvironmentAmbientSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentReflectionSource {
   ENV_REFLECTION_SOURCE_BG = 0
   ENV_REFLECTION_SOURCE_DISABLED = 1
@@ -5396,6 +5886,7 @@ pub enum RenderingServerEnvironmentReflectionSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentGlowBlendMode {
   ENV_GLOW_BLEND_MODE_ADDITIVE = 0
   ENV_GLOW_BLEND_MODE_SCREEN = 1
@@ -5405,12 +5896,14 @@ pub enum RenderingServerEnvironmentGlowBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentFogMode {
   ENV_FOG_MODE_EXPONENTIAL = 0
   ENV_FOG_MODE_DEPTH = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentToneMapper {
   ENV_TONE_MAPPER_LINEAR = 0
   ENV_TONE_MAPPER_REINHARD = 1
@@ -5420,6 +5913,7 @@ pub enum RenderingServerEnvironmentToneMapper {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSSRRoughnessQuality {
   ENV_SSR_ROUGHNESS_QUALITY_DISABLED = 0
   ENV_SSR_ROUGHNESS_QUALITY_LOW = 1
@@ -5428,6 +5922,7 @@ pub enum RenderingServerEnvironmentSSRRoughnessQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSSAOQuality {
   ENV_SSAO_QUALITY_VERY_LOW = 0
   ENV_SSAO_QUALITY_LOW = 1
@@ -5437,6 +5932,7 @@ pub enum RenderingServerEnvironmentSSAOQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSSILQuality {
   ENV_SSIL_QUALITY_VERY_LOW = 0
   ENV_SSIL_QUALITY_LOW = 1
@@ -5446,6 +5942,7 @@ pub enum RenderingServerEnvironmentSSILQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIYScale {
   ENV_SDFGI_Y_SCALE_50_PERCENT = 0
   ENV_SDFGI_Y_SCALE_75_PERCENT = 1
@@ -5453,6 +5950,7 @@ pub enum RenderingServerEnvironmentSDFGIYScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIRayCount {
   ENV_SDFGI_RAY_COUNT_4 = 0
   ENV_SDFGI_RAY_COUNT_8 = 1
@@ -5465,6 +5963,7 @@ pub enum RenderingServerEnvironmentSDFGIRayCount {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIFramesToConverge {
   ENV_SDFGI_CONVERGE_IN_5_FRAMES = 0
   ENV_SDFGI_CONVERGE_IN_10_FRAMES = 1
@@ -5476,6 +5975,7 @@ pub enum RenderingServerEnvironmentSDFGIFramesToConverge {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIFramesToUpdateLight {
   ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME = 0
   ENV_SDFGI_UPDATE_LIGHT_IN_2_FRAMES = 1
@@ -5486,6 +5986,7 @@ pub enum RenderingServerEnvironmentSDFGIFramesToUpdateLight {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerSubSurfaceScatteringQuality {
   SUB_SURFACE_SCATTERING_QUALITY_DISABLED = 0
   SUB_SURFACE_SCATTERING_QUALITY_LOW = 1
@@ -5494,6 +5995,7 @@ pub enum RenderingServerSubSurfaceScatteringQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerDOFBokehShape {
   DOF_BOKEH_BOX = 0
   DOF_BOKEH_HEXAGON = 1
@@ -5501,6 +6003,7 @@ pub enum RenderingServerDOFBokehShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerDOFBlurQuality {
   DOF_BLUR_QUALITY_VERY_LOW = 0
   DOF_BLUR_QUALITY_LOW = 1
@@ -5509,6 +6012,7 @@ pub enum RenderingServerDOFBlurQuality {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerInstanceType {
   INSTANCE_NONE = 0
   INSTANCE_MESH = 1
@@ -5528,6 +6032,7 @@ pub enum RenderingServerInstanceType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerInstanceFlags {
   INSTANCE_FLAG_USE_BAKED_LIGHT = 0
   INSTANCE_FLAG_USE_DYNAMIC_GI = 1
@@ -5537,6 +6042,7 @@ pub enum RenderingServerInstanceFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerShadowCastingSetting {
   SHADOW_CASTING_SETTING_OFF = 0
   SHADOW_CASTING_SETTING_ON = 1
@@ -5545,6 +6051,7 @@ pub enum RenderingServerShadowCastingSetting {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerVisibilityRangeFadeMode {
   VISIBILITY_RANGE_FADE_DISABLED = 0
   VISIBILITY_RANGE_FADE_SELF = 1
@@ -5552,6 +6059,7 @@ pub enum RenderingServerVisibilityRangeFadeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerBakeChannels {
   BAKE_CHANNEL_ALBEDO_ALPHA = 0
   BAKE_CHANNEL_NORMAL = 1
@@ -5560,6 +6068,7 @@ pub enum RenderingServerBakeChannels {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasTextureChannel {
   CANVAS_TEXTURE_CHANNEL_DIFFUSE = 0
   CANVAS_TEXTURE_CHANNEL_NORMAL = 1
@@ -5567,6 +6076,7 @@ pub enum RenderingServerCanvasTextureChannel {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerNinePatchAxisMode {
   NINE_PATCH_STRETCH = 0
   NINE_PATCH_TILE = 1
@@ -5574,6 +6084,7 @@ pub enum RenderingServerNinePatchAxisMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasItemTextureFilter {
   CANVAS_ITEM_TEXTURE_FILTER_DEFAULT = 0
   CANVAS_ITEM_TEXTURE_FILTER_NEAREST = 1
@@ -5586,6 +6097,7 @@ pub enum RenderingServerCanvasItemTextureFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasItemTextureRepeat {
   CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT = 0
   CANVAS_ITEM_TEXTURE_REPEAT_DISABLED = 1
@@ -5595,6 +6107,7 @@ pub enum RenderingServerCanvasItemTextureRepeat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasGroupMode {
   CANVAS_GROUP_MODE_DISABLED = 0
   CANVAS_GROUP_MODE_CLIP_ONLY = 1
@@ -5603,12 +6116,14 @@ pub enum RenderingServerCanvasGroupMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasLightMode {
   CANVAS_LIGHT_MODE_POINT = 0
   CANVAS_LIGHT_MODE_DIRECTIONAL = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasLightBlendMode {
   CANVAS_LIGHT_BLEND_MODE_ADD = 0
   CANVAS_LIGHT_BLEND_MODE_SUB = 1
@@ -5616,6 +6131,7 @@ pub enum RenderingServerCanvasLightBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasLightShadowFilter {
   CANVAS_LIGHT_FILTER_NONE = 0
   CANVAS_LIGHT_FILTER_PCF5 = 1
@@ -5624,6 +6140,7 @@ pub enum RenderingServerCanvasLightShadowFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerCanvasOccluderPolygonCullMode {
   CANVAS_OCCLUDER_POLYGON_CULL_DISABLED = 0
   CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE = 1
@@ -5631,6 +6148,7 @@ pub enum RenderingServerCanvasOccluderPolygonCullMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerGlobalShaderParameterType {
   GLOBAL_VAR_TYPE_BOOL = 0
   GLOBAL_VAR_TYPE_BVEC2 = 1
@@ -5665,6 +6183,7 @@ pub enum RenderingServerGlobalShaderParameterType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerRenderingInfo {
   RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME = 0
   RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME = 1
@@ -5680,6 +6199,7 @@ pub enum RenderingServerRenderingInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerPipelineSource {
   PIPELINE_SOURCE_CANVAS = 0
   PIPELINE_SOURCE_MESH = 1
@@ -5690,6 +6210,7 @@ pub enum RenderingServerPipelineSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerSplashStretchMode {
   SPLASH_STRETCH_MODE_DISABLED = 0
   SPLASH_STRETCH_MODE_KEEP = 1
@@ -5700,12 +6221,14 @@ pub enum RenderingServerSplashStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RenderingServerFeatures {
   FEATURE_SHADERS = 0
   FEATURE_MULTITHREADED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ResourceDeepDuplicateMode {
   DEEP_DUPLICATE_NONE = 0
   DEEP_DUPLICATE_INTERNAL = 1
@@ -5713,6 +6236,7 @@ pub enum ResourceDeepDuplicateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ResourceFormatLoaderCacheMode {
   CACHE_MODE_IGNORE = 0
   CACHE_MODE_REUSE = 1
@@ -5722,12 +6246,14 @@ pub enum ResourceFormatLoaderCacheMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ResourceImporterImportOrder {
   IMPORT_ORDER_DEFAULT = 0
   IMPORT_ORDER_SCENE = 100
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ResourceLoaderThreadLoadStatus {
   THREAD_LOAD_INVALID_RESOURCE = 0
   THREAD_LOAD_IN_PROGRESS = 1
@@ -5736,6 +6262,7 @@ pub enum ResourceLoaderThreadLoadStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ResourceLoaderCacheMode {
   CACHE_MODE_IGNORE = 0
   CACHE_MODE_REUSE = 1
@@ -5745,12 +6272,14 @@ pub enum ResourceLoaderCacheMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RibbonTrailMeshShape {
   SHAPE_FLAT = 0
   SHAPE_CROSS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RichTextLabelListType {
   LIST_NUMBERS = 0
   LIST_LETTERS = 1
@@ -5759,6 +6288,7 @@ pub enum RichTextLabelListType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RichTextLabelMenuItems {
   MENU_COPY = 0
   MENU_SELECT_ALL = 1
@@ -5766,6 +6296,7 @@ pub enum RichTextLabelMenuItems {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RichTextLabelMetaUnderline {
   META_UNDERLINE_NEVER = 0
   META_UNDERLINE_ALWAYS = 1
@@ -5773,6 +6304,7 @@ pub enum RichTextLabelMetaUnderline {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RichTextLabelImageUnit {
   IMAGE_UNIT_PIXEL = 0
   IMAGE_UNIT_PERCENT = 1
@@ -5780,24 +6312,28 @@ pub enum RichTextLabelImageUnit {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody2DFreezeMode {
   FREEZE_MODE_STATIC = 0
   FREEZE_MODE_KINEMATIC = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody2DCenterOfMassMode {
   CENTER_OF_MASS_MODE_AUTO = 0
   CENTER_OF_MASS_MODE_CUSTOM = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody2DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody2DCCDMode {
   CCD_MODE_DISABLED = 0
   CCD_MODE_CAST_RAY = 1
@@ -5805,24 +6341,28 @@ pub enum RigidBody2DCCDMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody3DFreezeMode {
   FREEZE_MODE_STATIC = 0
   FREEZE_MODE_KINEMATIC = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody3DCenterOfMassMode {
   CENTER_OF_MASS_MODE_AUTO = 0
   CENTER_OF_MASS_MODE_CUSTOM = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum RigidBody3DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SceneReplicationConfigReplicationMode {
   REPLICATION_MODE_NEVER = 0
   REPLICATION_MODE_ALWAYS = 1
@@ -5830,6 +6370,7 @@ pub enum SceneReplicationConfigReplicationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SceneStateGenEditState {
   GEN_EDIT_STATE_DISABLED = 0
   GEN_EDIT_STATE_INSTANCE = 1
@@ -5838,6 +6379,7 @@ pub enum SceneStateGenEditState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SceneTreeGroupCallFlags {
   GROUP_CALL_DEFAULT = 0
   GROUP_CALL_REVERSE = 1
@@ -5846,6 +6388,7 @@ pub enum SceneTreeGroupCallFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScriptLanguageScriptNameCasing {
   SCRIPT_NAME_CASING_AUTO = 0
   SCRIPT_NAME_CASING_PASCAL_CASE = 1
@@ -5855,6 +6398,7 @@ pub enum ScriptLanguageScriptNameCasing {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScriptLanguageExtensionLookupResultType {
   LOOKUP_RESULT_SCRIPT_LOCATION = 0
   LOOKUP_RESULT_CLASS = 1
@@ -5871,6 +6415,7 @@ pub enum ScriptLanguageExtensionLookupResultType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScriptLanguageExtensionCodeCompletionLocation {
   LOCATION_LOCAL = 0
   LOCATION_PARENT_MASK = 256
@@ -5879,6 +6424,7 @@ pub enum ScriptLanguageExtensionCodeCompletionLocation {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScriptLanguageExtensionCodeCompletionKind {
   CODE_COMPLETION_KIND_CLASS = 0
   CODE_COMPLETION_KIND_FUNCTION = 1
@@ -5895,6 +6441,7 @@ pub enum ScriptLanguageExtensionCodeCompletionKind {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScrollContainerScrollMode {
   SCROLL_MODE_DISABLED = 0
   SCROLL_MODE_AUTO = 1
@@ -5905,6 +6452,7 @@ pub enum ScrollContainerScrollMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ScrollContainerScrollHintMode {
   SCROLL_HINT_MODE_DISABLED = 0
   SCROLL_HINT_MODE_ALL = 1
@@ -5913,6 +6461,7 @@ pub enum ScrollContainerScrollHintMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ShaderMode {
   MODE_SPATIAL = 0
   MODE_CANVAS_ITEM = 1
@@ -5923,6 +6472,7 @@ pub enum ShaderMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum Skeleton3DModifierCallbackModeProcess {
   MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS = 0
   MODIFIER_CALLBACK_MODE_PROCESS_IDLE = 1
@@ -5930,6 +6480,7 @@ pub enum Skeleton3DModifierCallbackModeProcess {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkeletonModifier3DBoneAxis {
   BONE_AXIS_PLUS_X = 0
   BONE_AXIS_MINUS_X = 1
@@ -5940,6 +6491,7 @@ pub enum SkeletonModifier3DBoneAxis {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkeletonModifier3DBoneDirection {
   BONE_DIRECTION_PLUS_X = 0
   BONE_DIRECTION_MINUS_X = 1
@@ -5951,6 +6503,7 @@ pub enum SkeletonModifier3DBoneDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkeletonModifier3DSecondaryDirection {
   SECONDARY_DIRECTION_NONE = 0
   SECONDARY_DIRECTION_PLUS_X = 1
@@ -5963,6 +6516,7 @@ pub enum SkeletonModifier3DSecondaryDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkeletonModifier3DRotationAxis {
   ROTATION_AXIS_X = 0
   ROTATION_AXIS_Y = 1
@@ -5972,6 +6526,7 @@ pub enum SkeletonModifier3DRotationAxis {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkeletonProfileTailDirection {
   TAIL_DIRECTION_AVERAGE_CHILDREN = 0
   TAIL_DIRECTION_SPECIFIC_CHILD = 1
@@ -5979,6 +6534,7 @@ pub enum SkeletonProfileTailDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkyRadianceSize {
   RADIANCE_SIZE_32 = 0
   RADIANCE_SIZE_64 = 1
@@ -5991,6 +6547,7 @@ pub enum SkyRadianceSize {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SkyProcessMode {
   PROCESS_MODE_AUTOMATIC = 0
   PROCESS_MODE_QUALITY = 1
@@ -5999,6 +6556,7 @@ pub enum SkyProcessMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SliderTickPosition {
   TICK_POSITION_BOTTOM_RIGHT = 0
   TICK_POSITION_TOP_LEFT = 1
@@ -6007,6 +6565,7 @@ pub enum SliderTickPosition {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SliderJoint3DParam {
   PARAM_LINEAR_LIMIT_UPPER = 0
   PARAM_LINEAR_LIMIT_LOWER = 1
@@ -6034,12 +6593,14 @@ pub enum SliderJoint3DParam {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SoftBody3DDisableMode {
   DISABLE_MODE_REMOVE = 0
   DISABLE_MODE_KEEP_ACTIVE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SplitContainerDraggerVisibility {
   DRAGGER_VISIBLE = 0
   DRAGGER_HIDDEN = 1
@@ -6047,6 +6608,7 @@ pub enum SplitContainerDraggerVisibility {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SpringBoneSimulator3DCenterFrom {
   CENTER_FROM_WORLD_ORIGIN = 0
   CENTER_FROM_NODE = 1
@@ -6054,6 +6616,7 @@ pub enum SpringBoneSimulator3DCenterFrom {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SpriteBase3DDrawFlags {
   FLAG_TRANSPARENT = 0
   FLAG_SHADED = 1
@@ -6064,6 +6627,7 @@ pub enum SpriteBase3DDrawFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SpriteBase3DAlphaCutMode {
   ALPHA_CUT_DISABLED = 0
   ALPHA_CUT_DISCARD = 1
@@ -6072,6 +6636,7 @@ pub enum SpriteBase3DAlphaCutMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SpriteFramesLoopMode {
   LOOP_NONE = 0
   LOOP_LINEAR = 1
@@ -6079,6 +6644,7 @@ pub enum SpriteFramesLoopMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum StreamPeerSocketStatus {
   STATUS_NONE = 0
   STATUS_CONNECTING = 1
@@ -6087,6 +6653,7 @@ pub enum StreamPeerSocketStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum StreamPeerTLSStatus {
   STATUS_DISCONNECTED = 0
   STATUS_HANDSHAKING = 1
@@ -6096,6 +6663,7 @@ pub enum StreamPeerTLSStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum StyleBoxTextureAxisStretchMode {
   AXIS_STRETCH_MODE_STRETCH = 0
   AXIS_STRETCH_MODE_TILE = 1
@@ -6103,6 +6671,7 @@ pub enum StyleBoxTextureAxisStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SubViewportClearMode {
   CLEAR_MODE_ALWAYS = 0
   CLEAR_MODE_NEVER = 1
@@ -6110,6 +6679,7 @@ pub enum SubViewportClearMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SubViewportUpdateMode {
   UPDATE_DISABLED = 0
   UPDATE_ONCE = 1
@@ -6119,6 +6689,7 @@ pub enum SubViewportUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SurfaceToolCustomFormat {
   CUSTOM_RGBA8_UNORM = 0
   CUSTOM_RGBA8_SNORM = 1
@@ -6132,12 +6703,14 @@ pub enum SurfaceToolCustomFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum SurfaceToolSkinWeightCount {
   SKIN_4_WEIGHTS = 0
   SKIN_8_WEIGHTS = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TabBarAlignmentMode {
   ALIGNMENT_LEFT = 0
   ALIGNMENT_CENTER = 1
@@ -6146,6 +6719,7 @@ pub enum TabBarAlignmentMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TabBarCloseButtonDisplayPolicy {
   CLOSE_BUTTON_SHOW_NEVER = 0
   CLOSE_BUTTON_SHOW_ACTIVE_ONLY = 1
@@ -6154,6 +6728,7 @@ pub enum TabBarCloseButtonDisplayPolicy {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TabContainerTabPosition {
   POSITION_TOP = 0
   POSITION_BOTTOM = 1
@@ -6161,6 +6736,7 @@ pub enum TabContainerTabPosition {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditMenuItems {
   MENU_CUT = 0
   MENU_COPY = 1
@@ -6197,6 +6773,7 @@ pub enum TextEditMenuItems {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditEditAction {
   ACTION_NONE = 0
   ACTION_TYPING = 1
@@ -6205,6 +6782,7 @@ pub enum TextEditEditAction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditSearchFlags {
   SEARCH_MATCH_CASE = 1
   SEARCH_WHOLE_WORDS = 2
@@ -6212,12 +6790,14 @@ pub enum TextEditSearchFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditCaretType {
   CARET_TYPE_LINE = 0
   CARET_TYPE_BLOCK = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditSelectionMode {
   SELECTION_MODE_NONE = 0
   SELECTION_MODE_SHIFT = 1
@@ -6227,12 +6807,14 @@ pub enum TextEditSelectionMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditLineWrappingMode {
   LINE_WRAPPING_NONE = 0
   LINE_WRAPPING_BOUNDARY = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextEditGutterType {
   GUTTER_TYPE_STRING = 0
   GUTTER_TYPE_ICON = 1
@@ -6240,6 +6822,7 @@ pub enum TextEditGutterType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerFontAntialiasing {
   FONT_ANTIALIASING_NONE = 0
   FONT_ANTIALIASING_GRAY = 1
@@ -6247,6 +6830,7 @@ pub enum TextServerFontAntialiasing {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerFontLCDSubpixelLayout {
   FONT_LCD_SUBPIXEL_LAYOUT_NONE = 0
   FONT_LCD_SUBPIXEL_LAYOUT_HRGB = 1
@@ -6257,6 +6841,7 @@ pub enum TextServerFontLCDSubpixelLayout {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerDirection {
   DIRECTION_AUTO = 0
   DIRECTION_LTR = 1
@@ -6265,12 +6850,14 @@ pub enum TextServerDirection {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerOrientation {
   ORIENTATION_HORIZONTAL = 0
   ORIENTATION_VERTICAL = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerAutowrapMode {
   AUTOWRAP_OFF = 0
   AUTOWRAP_ARBITRARY = 1
@@ -6279,6 +6866,7 @@ pub enum TextServerAutowrapMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerVisibleCharactersBehavior {
   VC_CHARS_BEFORE_SHAPING = 0
   VC_CHARS_AFTER_SHAPING = 1
@@ -6288,6 +6876,7 @@ pub enum TextServerVisibleCharactersBehavior {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerOverrunBehavior {
   OVERRUN_NO_TRIMMING = 0
   OVERRUN_TRIM_CHAR = 1
@@ -6299,6 +6888,7 @@ pub enum TextServerOverrunBehavior {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerHinting {
   HINTING_NONE = 0
   HINTING_LIGHT = 1
@@ -6306,6 +6896,7 @@ pub enum TextServerHinting {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerSubpixelPositioning {
   SUBPIXEL_POSITIONING_DISABLED = 0
   SUBPIXEL_POSITIONING_AUTO = 1
@@ -6316,6 +6907,7 @@ pub enum TextServerSubpixelPositioning {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerFeature {
   FEATURE_SIMPLE_LAYOUT = 1
   FEATURE_BIDI_LAYOUT = 2
@@ -6335,6 +6927,7 @@ pub enum TextServerFeature {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerContourPointTag {
   CONTOUR_CURVE_TAG_ON = 1
   CONTOUR_CURVE_TAG_OFF_CONIC = 0
@@ -6342,6 +6935,7 @@ pub enum TextServerContourPointTag {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerSpacingType {
   SPACING_GLYPH = 0
   SPACING_SPACE = 1
@@ -6351,6 +6945,7 @@ pub enum TextServerSpacingType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerStructuredTextParser {
   STRUCTURED_TEXT_DEFAULT = 0
   STRUCTURED_TEXT_URI = 1
@@ -6362,6 +6957,7 @@ pub enum TextServerStructuredTextParser {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextServerFixedSizeScaleMode {
   FIXED_SIZE_SCALE_DISABLE = 0
   FIXED_SIZE_SCALE_INTEGER_ONLY = 1
@@ -6369,6 +6965,7 @@ pub enum TextServerFixedSizeScaleMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextureButtonStretchMode {
   STRETCH_SCALE = 0
   STRETCH_TILE = 1
@@ -6380,6 +6977,7 @@ pub enum TextureButtonStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextureLayeredLayeredType {
   LAYERED_TYPE_2D_ARRAY = 0
   LAYERED_TYPE_CUBEMAP = 1
@@ -6387,6 +6985,7 @@ pub enum TextureLayeredLayeredType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextureProgressBarFillMode {
   FILL_LEFT_TO_RIGHT = 0
   FILL_RIGHT_TO_LEFT = 1
@@ -6400,6 +6999,7 @@ pub enum TextureProgressBarFillMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextureRectExpandMode {
   EXPAND_KEEP_SIZE = 0
   EXPAND_IGNORE_SIZE = 1
@@ -6410,6 +7010,7 @@ pub enum TextureRectExpandMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TextureRectStretchMode {
   STRETCH_SCALE = 0
   STRETCH_TILE = 1
@@ -6421,6 +7022,7 @@ pub enum TextureRectStretchMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ThemeDataType {
   DATA_TYPE_COLOR = 0
   DATA_TYPE_CONSTANT = 1
@@ -6432,6 +7034,7 @@ pub enum ThemeDataType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ThreadPriority {
   PRIORITY_LOW = 0
   PRIORITY_NORMAL = 1
@@ -6439,6 +7042,7 @@ pub enum ThreadPriority {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileMapVisibilityMode {
   VISIBILITY_MODE_DEFAULT = 0
   VISIBILITY_MODE_FORCE_HIDE = 2
@@ -6446,6 +7050,7 @@ pub enum TileMapVisibilityMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileMapLayerDebugVisibilityMode {
   DEBUG_VISIBILITY_MODE_DEFAULT = 0
   DEBUG_VISIBILITY_MODE_FORCE_HIDE = 2
@@ -6453,6 +7058,7 @@ pub enum TileMapLayerDebugVisibilityMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetTileShape {
   TILE_SHAPE_SQUARE = 0
   TILE_SHAPE_ISOMETRIC = 1
@@ -6461,6 +7067,7 @@ pub enum TileSetTileShape {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetTileLayout {
   TILE_LAYOUT_STACKED = 0
   TILE_LAYOUT_STACKED_OFFSET = 1
@@ -6471,12 +7078,14 @@ pub enum TileSetTileLayout {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetTileOffsetAxis {
   TILE_OFFSET_AXIS_HORIZONTAL = 0
   TILE_OFFSET_AXIS_VERTICAL = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetCellNeighbor {
   CELL_NEIGHBOR_RIGHT_SIDE = 0
   CELL_NEIGHBOR_RIGHT_CORNER = 1
@@ -6497,6 +7106,7 @@ pub enum TileSetCellNeighbor {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetTerrainMode {
   TERRAIN_MODE_MATCH_CORNERS_AND_SIDES = 0
   TERRAIN_MODE_MATCH_CORNERS = 1
@@ -6504,6 +7114,7 @@ pub enum TileSetTerrainMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TileSetAtlasSourceTileAnimationMode {
   TILE_ANIMATION_MODE_DEFAULT = 0
   TILE_ANIMATION_MODE_RANDOM_START_TIMES = 1
@@ -6511,6 +7122,7 @@ pub enum TileSetAtlasSourceTileAnimationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TimeMonth {
   MONTH_JANUARY = 1
   MONTH_FEBRUARY = 2
@@ -6527,6 +7139,7 @@ pub enum TimeMonth {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TimeWeekday {
   WEEKDAY_SUNDAY = 0
   WEEKDAY_MONDAY = 1
@@ -6538,18 +7151,21 @@ pub enum TimeWeekday {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TimerTimerProcessCallback {
   TIMER_PROCESS_PHYSICS = 0
   TIMER_PROCESS_IDLE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TouchScreenButtonVisibilityMode {
   VISIBILITY_ALWAYS = 0
   VISIBILITY_TOUCHSCREEN_ONLY = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TreeSelectMode {
   SELECT_SINGLE = 0
   SELECT_ROW = 1
@@ -6557,6 +7173,7 @@ pub enum TreeSelectMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TreeDropModeFlags {
   DROP_MODE_DISABLED = 0
   DROP_MODE_ON_ITEM = 1
@@ -6564,6 +7181,7 @@ pub enum TreeDropModeFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TreeScrollHintMode {
   SCROLL_HINT_MODE_DISABLED = 0
   SCROLL_HINT_MODE_BOTH = 1
@@ -6572,6 +7190,7 @@ pub enum TreeScrollHintMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TreeItemTreeCellMode {
   CELL_MODE_STRING = 0
   CELL_MODE_CHECK = 1
@@ -6581,12 +7200,14 @@ pub enum TreeItemTreeCellMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TweenTweenProcessMode {
   TWEEN_PROCESS_PHYSICS = 0
   TWEEN_PROCESS_IDLE = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TweenTweenPauseMode {
   TWEEN_PAUSE_BOUND = 0
   TWEEN_PAUSE_STOP = 1
@@ -6594,6 +7215,7 @@ pub enum TweenTweenPauseMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TweenTransitionType {
   TRANS_LINEAR = 0
   TRANS_SINE = 1
@@ -6610,6 +7232,7 @@ pub enum TweenTransitionType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum TweenEaseType {
   EASE_IN = 0
   EASE_OUT = 1
@@ -6618,6 +7241,7 @@ pub enum TweenEaseType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum UPNPUPNPResult {
   UPNP_RESULT_SUCCESS = 0
   UPNP_RESULT_NOT_AUTHORIZED = 1
@@ -6651,6 +7275,7 @@ pub enum UPNPUPNPResult {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum UPNPDeviceIGDStatus {
   IGD_STATUS_OK = 0
   IGD_STATUS_HTTP_ERROR = 1
@@ -6665,6 +7290,7 @@ pub enum UPNPDeviceIGDStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum UndoRedoMergeMode {
   MERGE_DISABLE = 0
   MERGE_ENDS = 1
@@ -6672,6 +7298,7 @@ pub enum UndoRedoMergeMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportPositionalShadowAtlasQuadrantSubdiv {
   SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED = 0
   SHADOW_ATLAS_QUADRANT_SUBDIV_1 = 1
@@ -6684,6 +7311,7 @@ pub enum ViewportPositionalShadowAtlasQuadrantSubdiv {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportScaling3DMode {
   SCALING_3D_MODE_BILINEAR = 0
   SCALING_3D_MODE_FSR = 1
@@ -6695,6 +7323,7 @@ pub enum ViewportScaling3DMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportMSAA {
   MSAA_DISABLED = 0
   MSAA_2X = 1
@@ -6704,6 +7333,7 @@ pub enum ViewportMSAA {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportAnisotropicFiltering {
   ANISOTROPY_DISABLED = 0
   ANISOTROPY_2X = 1
@@ -6714,6 +7344,7 @@ pub enum ViewportAnisotropicFiltering {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportScreenSpaceAA {
   SCREEN_SPACE_AA_DISABLED = 0
   SCREEN_SPACE_AA_FXAA = 1
@@ -6722,6 +7353,7 @@ pub enum ViewportScreenSpaceAA {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportRenderInfo {
   RENDER_INFO_OBJECTS_IN_FRAME = 0
   RENDER_INFO_PRIMITIVES_IN_FRAME = 1
@@ -6730,6 +7362,7 @@ pub enum ViewportRenderInfo {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportRenderInfoType {
   RENDER_INFO_TYPE_VISIBLE = 0
   RENDER_INFO_TYPE_SHADOW = 1
@@ -6738,6 +7371,7 @@ pub enum ViewportRenderInfoType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportDebugDraw {
   DEBUG_DRAW_DISABLED = 0
   DEBUG_DRAW_UNSHADED = 1
@@ -6771,6 +7405,7 @@ pub enum ViewportDebugDraw {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportDefaultCanvasItemTextureFilter {
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST = 0
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR = 1
@@ -6781,6 +7416,7 @@ pub enum ViewportDefaultCanvasItemTextureFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportDefaultCanvasItemTextureRepeat {
   DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED = 0
   DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED = 1
@@ -6790,6 +7426,7 @@ pub enum ViewportDefaultCanvasItemTextureRepeat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportSDFOversize {
   SDF_OVERSIZE_100_PERCENT = 0
   SDF_OVERSIZE_120_PERCENT = 1
@@ -6799,6 +7436,7 @@ pub enum ViewportSDFOversize {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportSDFScale {
   SDF_SCALE_100_PERCENT = 0
   SDF_SCALE_50_PERCENT = 1
@@ -6807,6 +7445,7 @@ pub enum ViewportSDFScale {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportVRSMode {
   VRS_DISABLED = 0
   VRS_TEXTURE = 1
@@ -6815,6 +7454,7 @@ pub enum ViewportVRSMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ViewportVRSUpdateMode {
   VRS_UPDATE_DISABLED = 0
   VRS_UPDATE_ONCE = 1
@@ -6823,6 +7463,7 @@ pub enum ViewportVRSUpdateMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VirtualJoystickJoystickMode {
   JOYSTICK_FIXED = 0
   JOYSTICK_DYNAMIC = 1
@@ -6830,12 +7471,14 @@ pub enum VirtualJoystickJoystickMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VirtualJoystickVisibilityMode {
   VISIBILITY_ALWAYS = 0
   VISIBILITY_WHEN_TOUCHED = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisibleOnScreenEnabler2DEnableMode {
   ENABLE_MODE_INHERIT = 0
   ENABLE_MODE_ALWAYS = 1
@@ -6843,6 +7486,7 @@ pub enum VisibleOnScreenEnabler2DEnableMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisibleOnScreenEnabler3DEnableMode {
   ENABLE_MODE_INHERIT = 0
   ENABLE_MODE_ALWAYS = 1
@@ -6850,6 +7494,7 @@ pub enum VisibleOnScreenEnabler3DEnableMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderType {
   TYPE_VERTEX = 0
   TYPE_FRAGMENT = 1
@@ -6866,6 +7511,7 @@ pub enum VisualShaderType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderVaryingMode {
   VARYING_MODE_VERTEX_TO_FRAG_LIGHT = 0
   VARYING_MODE_FRAG_TO_LIGHT = 1
@@ -6873,6 +7519,7 @@ pub enum VisualShaderVaryingMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderVaryingType {
   VARYING_TYPE_FLOAT = 0
   VARYING_TYPE_INT = 1
@@ -6886,6 +7533,7 @@ pub enum VisualShaderVaryingType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodePortType {
   PORT_TYPE_SCALAR = 0
   PORT_TYPE_SCALAR_INT = 1
@@ -6900,6 +7548,7 @@ pub enum VisualShaderNodePortType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeBillboardBillboardType {
   BILLBOARD_TYPE_DISABLED = 0
   BILLBOARD_TYPE_ENABLED = 1
@@ -6909,6 +7558,7 @@ pub enum VisualShaderNodeBillboardBillboardType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeClampOpType {
   OP_TYPE_FLOAT = 0
   OP_TYPE_INT = 1
@@ -6920,6 +7570,7 @@ pub enum VisualShaderNodeClampOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeColorFuncFunction {
   FUNC_GRAYSCALE = 0
   FUNC_HSV2RGB = 1
@@ -6931,6 +7582,7 @@ pub enum VisualShaderNodeColorFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeColorOpOperator {
   OP_SCREEN = 0
   OP_DIFFERENCE = 1
@@ -6945,6 +7597,7 @@ pub enum VisualShaderNodeColorOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeCompareComparisonType {
   CTYPE_SCALAR = 0
   CTYPE_SCALAR_INT = 1
@@ -6958,6 +7611,7 @@ pub enum VisualShaderNodeCompareComparisonType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeCompareFunction {
   FUNC_EQUAL = 0
   FUNC_NOT_EQUAL = 1
@@ -6969,6 +7623,7 @@ pub enum VisualShaderNodeCompareFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeCompareCondition {
   COND_ALL = 0
   COND_ANY = 1
@@ -6976,6 +7631,7 @@ pub enum VisualShaderNodeCompareCondition {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeCubemapSource {
   SOURCE_TEXTURE = 0
   SOURCE_PORT = 1
@@ -6983,6 +7639,7 @@ pub enum VisualShaderNodeCubemapSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeCubemapTextureType {
   TYPE_DATA = 0
   TYPE_COLOR = 1
@@ -6991,6 +7648,7 @@ pub enum VisualShaderNodeCubemapTextureType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeDerivativeFuncOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7000,6 +7658,7 @@ pub enum VisualShaderNodeDerivativeFuncOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeDerivativeFuncFunction {
   FUNC_SUM = 0
   FUNC_X = 1
@@ -7008,6 +7667,7 @@ pub enum VisualShaderNodeDerivativeFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeDerivativeFuncPrecision {
   PRECISION_NONE = 0
   PRECISION_COARSE = 1
@@ -7016,6 +7676,7 @@ pub enum VisualShaderNodeDerivativeFuncPrecision {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeFloatFuncFunction {
   FUNC_SIN = 0
   FUNC_COS = 1
@@ -7053,6 +7714,7 @@ pub enum VisualShaderNodeFloatFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeFloatOpOperator {
   OP_ADD = 0
   OP_SUB = 1
@@ -7068,6 +7730,7 @@ pub enum VisualShaderNodeFloatOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeFloatParameterHint {
   HINT_NONE = 0
   HINT_RANGE = 1
@@ -7076,6 +7739,7 @@ pub enum VisualShaderNodeFloatParameterHint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeIntFuncFunction {
   FUNC_ABS = 0
   FUNC_NEGATE = 1
@@ -7085,6 +7749,7 @@ pub enum VisualShaderNodeIntFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeIntOpOperator {
   OP_ADD = 0
   OP_SUB = 1
@@ -7102,6 +7767,7 @@ pub enum VisualShaderNodeIntOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeIntParameterHint {
   HINT_NONE = 0
   HINT_RANGE = 1
@@ -7111,6 +7777,7 @@ pub enum VisualShaderNodeIntParameterHint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeIsFunction {
   FUNC_IS_INF = 0
   FUNC_IS_NAN = 1
@@ -7118,6 +7785,7 @@ pub enum VisualShaderNodeIsFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeMixOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7130,6 +7798,7 @@ pub enum VisualShaderNodeMixOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeMultiplyAddOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7139,6 +7808,7 @@ pub enum VisualShaderNodeMultiplyAddOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeParameterQualifier {
   QUAL_NONE = 0
   QUAL_GLOBAL = 1
@@ -7148,6 +7818,7 @@ pub enum VisualShaderNodeParameterQualifier {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeParticleAcceleratorMode {
   MODE_LINEAR = 0
   MODE_RADIAL = 1
@@ -7156,6 +7827,7 @@ pub enum VisualShaderNodeParticleAcceleratorMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeParticleEmitEmitFlags {
   EMIT_FLAG_POSITION = 1
   EMIT_FLAG_ROT_SCALE = 2
@@ -7165,6 +7837,7 @@ pub enum VisualShaderNodeParticleEmitEmitFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeParticleRandomnessOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7174,6 +7847,7 @@ pub enum VisualShaderNodeParticleRandomnessOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeRemapOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7186,6 +7860,7 @@ pub enum VisualShaderNodeRemapOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeSample3DSource {
   SOURCE_TEXTURE = 0
   SOURCE_PORT = 1
@@ -7193,6 +7868,7 @@ pub enum VisualShaderNodeSample3DSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeSmoothStepOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7205,6 +7881,7 @@ pub enum VisualShaderNodeSmoothStepOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeStepOpType {
   OP_TYPE_SCALAR = 0
   OP_TYPE_VECTOR_2D = 1
@@ -7217,6 +7894,7 @@ pub enum VisualShaderNodeStepOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeSwitchOpType {
   OP_TYPE_FLOAT = 0
   OP_TYPE_INT = 1
@@ -7230,6 +7908,7 @@ pub enum VisualShaderNodeSwitchOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureSource {
   SOURCE_TEXTURE = 0
   SOURCE_SCREEN = 1
@@ -7243,6 +7922,7 @@ pub enum VisualShaderNodeTextureSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureTextureType {
   TYPE_DATA = 0
   TYPE_COLOR = 1
@@ -7251,6 +7931,7 @@ pub enum VisualShaderNodeTextureTextureType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterTextureType {
   TYPE_DATA = 0
   TYPE_COLOR = 1
@@ -7260,6 +7941,7 @@ pub enum VisualShaderNodeTextureParameterTextureType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterColorDefault {
   COLOR_DEFAULT_WHITE = 0
   COLOR_DEFAULT_BLACK = 1
@@ -7268,6 +7950,7 @@ pub enum VisualShaderNodeTextureParameterColorDefault {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterTextureFilter {
   FILTER_DEFAULT = 0
   FILTER_NEAREST = 1
@@ -7280,6 +7963,7 @@ pub enum VisualShaderNodeTextureParameterTextureFilter {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterTextureRepeat {
   REPEAT_DEFAULT = 0
   REPEAT_ENABLED = 1
@@ -7288,6 +7972,7 @@ pub enum VisualShaderNodeTextureParameterTextureRepeat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterTextureSource {
   SOURCE_NONE = 0
   SOURCE_SCREEN = 1
@@ -7297,6 +7982,7 @@ pub enum VisualShaderNodeTextureParameterTextureSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTransformFuncFunction {
   FUNC_INVERSE = 0
   FUNC_TRANSPOSE = 1
@@ -7304,6 +7990,7 @@ pub enum VisualShaderNodeTransformFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTransformOpOperator {
   OP_AxB = 0
   OP_BxA = 1
@@ -7318,6 +8005,7 @@ pub enum VisualShaderNodeTransformOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeTransformVecMultOperator {
   OP_AxB = 0
   OP_BxA = 1
@@ -7327,6 +8015,7 @@ pub enum VisualShaderNodeTransformVecMultOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeUIntFuncFunction {
   FUNC_NEGATE = 0
   FUNC_BITWISE_NOT = 1
@@ -7334,6 +8023,7 @@ pub enum VisualShaderNodeUIntFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeUIntOpOperator {
   OP_ADD = 0
   OP_SUB = 1
@@ -7351,6 +8041,7 @@ pub enum VisualShaderNodeUIntOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeUVFuncFunction {
   FUNC_PANNING = 0
   FUNC_SCALING = 1
@@ -7358,6 +8049,7 @@ pub enum VisualShaderNodeUVFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeVectorBaseOpType {
   OP_TYPE_VECTOR_2D = 0
   OP_TYPE_VECTOR_3D = 1
@@ -7366,6 +8058,7 @@ pub enum VisualShaderNodeVectorBaseOpType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeVectorFuncFunction {
   FUNC_NORMALIZE = 0
   FUNC_SATURATE = 1
@@ -7404,6 +8097,7 @@ pub enum VisualShaderNodeVectorFuncFunction {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VisualShaderNodeVectorOpOperator {
   OP_ADD = 0
   OP_SUB = 1
@@ -7421,6 +8115,7 @@ pub enum VisualShaderNodeVectorOpOperator {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum VoxelGISubdiv {
   SUBDIV_64 = 0
   SUBDIV_128 = 1
@@ -7430,12 +8125,14 @@ pub enum VoxelGISubdiv {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebRTCDataChannelWriteMode {
   WRITE_MODE_TEXT = 0
   WRITE_MODE_BINARY = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebRTCDataChannelChannelState {
   STATE_CONNECTING = 0
   STATE_OPEN = 1
@@ -7444,6 +8141,7 @@ pub enum WebRTCDataChannelChannelState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebRTCPeerConnectionConnectionState {
   STATE_NEW = 0
   STATE_CONNECTING = 1
@@ -7454,6 +8152,7 @@ pub enum WebRTCPeerConnectionConnectionState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebRTCPeerConnectionGatheringState {
   GATHERING_STATE_NEW = 0
   GATHERING_STATE_GATHERING = 1
@@ -7461,6 +8160,7 @@ pub enum WebRTCPeerConnectionGatheringState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebRTCPeerConnectionSignalingState {
   SIGNALING_STATE_STABLE = 0
   SIGNALING_STATE_HAVE_LOCAL_OFFER = 1
@@ -7471,12 +8171,14 @@ pub enum WebRTCPeerConnectionSignalingState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebSocketPeerWriteMode {
   WRITE_MODE_TEXT = 0
   WRITE_MODE_BINARY = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebSocketPeerState {
   STATE_CONNECTING = 0
   STATE_OPEN = 1
@@ -7485,6 +8187,7 @@ pub enum WebSocketPeerState {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WebXRInterfaceTargetRayMode {
   TARGET_RAY_MODE_UNKNOWN = 0
   TARGET_RAY_MODE_GAZE = 1
@@ -7493,6 +8196,7 @@ pub enum WebXRInterfaceTargetRayMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowMode {
   MODE_WINDOWED = 0
   MODE_MINIMIZED = 1
@@ -7502,6 +8206,7 @@ pub enum WindowMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowFlags {
   FLAG_RESIZE_DISABLED = 0
   FLAG_BORDERLESS = 1
@@ -7520,6 +8225,7 @@ pub enum WindowFlags {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowContentScaleMode {
   CONTENT_SCALE_MODE_DISABLED = 0
   CONTENT_SCALE_MODE_CANVAS_ITEMS = 1
@@ -7527,6 +8233,7 @@ pub enum WindowContentScaleMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowContentScaleAspect {
   CONTENT_SCALE_ASPECT_IGNORE = 0
   CONTENT_SCALE_ASPECT_KEEP = 1
@@ -7536,12 +8243,14 @@ pub enum WindowContentScaleAspect {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowContentScaleStretch {
   CONTENT_SCALE_STRETCH_FRACTIONAL = 0
   CONTENT_SCALE_STRETCH_INTEGER = 1
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum WindowWindowInitialPosition {
   WINDOW_INITIAL_POSITION_ABSOLUTE = 0
   WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN = 1
@@ -7552,6 +8261,7 @@ pub enum WindowWindowInitialPosition {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XMLParserNodeType {
   NODE_NONE = 0
   NODE_ELEMENT = 1
@@ -7563,6 +8273,7 @@ pub enum XMLParserNodeType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRBodyModifier3DBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
@@ -7570,6 +8281,7 @@ pub enum XRBodyModifier3DBoneUpdate {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRBodyTrackerJoint {
   JOINT_ROOT = 0
   JOINT_HIPS = 1
@@ -7662,6 +8374,7 @@ pub enum XRBodyTrackerJoint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRFaceTrackerBlendShapeEntry {
   FT_EYE_LOOK_OUT_RIGHT = 0
   FT_EYE_LOOK_IN_RIGHT = 1
@@ -7810,6 +8523,7 @@ pub enum XRFaceTrackerBlendShapeEntry {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRHandModifier3DBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
@@ -7817,6 +8531,7 @@ pub enum XRHandModifier3DBoneUpdate {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRHandTrackerHandTrackingSource {
   HAND_TRACKING_SOURCE_UNKNOWN = 0
   HAND_TRACKING_SOURCE_UNOBSTRUCTED = 1
@@ -7826,6 +8541,7 @@ pub enum XRHandTrackerHandTrackingSource {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRHandTrackerHandJoint {
   HAND_JOINT_PALM = 0
   HAND_JOINT_WRIST = 1
@@ -7857,6 +8573,7 @@ pub enum XRHandTrackerHandJoint {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRInterfaceCapabilities {
   XR_NONE = 0
   XR_MONO = 1
@@ -7868,6 +8585,7 @@ pub enum XRInterfaceCapabilities {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRInterfaceTrackingStatus {
   XR_NORMAL_TRACKING = 0
   XR_EXCESSIVE_MOTION = 1
@@ -7877,6 +8595,7 @@ pub enum XRInterfaceTrackingStatus {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRInterfacePlayAreaMode {
   XR_PLAY_AREA_UNKNOWN = 0
   XR_PLAY_AREA_3DOF = 1
@@ -7887,6 +8606,7 @@ pub enum XRInterfacePlayAreaMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRInterfaceEnvironmentBlendMode {
   XR_ENV_BLEND_MODE_OPAQUE = 0
   XR_ENV_BLEND_MODE_ADDITIVE = 1
@@ -7894,6 +8614,7 @@ pub enum XRInterfaceEnvironmentBlendMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRInterfaceVRSTextureFormat {
   XR_VRS_TEXTURE_FORMAT_UNIFIED = 0
   XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE = 1
@@ -7901,6 +8622,7 @@ pub enum XRInterfaceVRSTextureFormat {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRPoseTrackingConfidence {
   XR_TRACKING_CONFIDENCE_NONE = 0
   XR_TRACKING_CONFIDENCE_LOW = 1
@@ -7908,6 +8630,7 @@ pub enum XRPoseTrackingConfidence {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRPositionalTrackerTrackerHand {
   TRACKER_HAND_UNKNOWN = 0
   TRACKER_HAND_LEFT = 1
@@ -7916,6 +8639,7 @@ pub enum XRPositionalTrackerTrackerHand {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRServerTrackerType {
   TRACKER_HEAD = 1
   TRACKER_CONTROLLER = 2
@@ -7930,6 +8654,7 @@ pub enum XRServerTrackerType {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum XRServerRotationMode {
   RESET_FULL_ROTATION = 0
   RESET_BUT_KEEP_TILT = 1
@@ -7937,6 +8662,7 @@ pub enum XRServerRotationMode {
 }
 
 ///|
+#warnings("-unused_constructor")
 pub enum ZIPPackerZipAppend {
   APPEND_CREATE = 0
   APPEND_CREATEAFTER = 1

@@ -6257,10 +6257,10 @@ pub struct ClassBuilder[T] {
   to_string_fn : @ref.Ref[(T) -> String]
   bind_fn : @ref.Ref[(T, @core.Gd) -> Unit]
 }
+pub fn[T] ClassBuilder::add_method(Self[T], MethodDecl) -> Unit
 pub fn[T] ClassBuilder::class_id(Self[T]) -> Int64
 pub fn[T] ClassBuilder::finish(Self[T]) -> Unit
 pub fn[T] ClassBuilder::instance(Self[T], Int64) -> T?
-pub fn[T] ClassBuilder::method(Self[T], MethodDecl) -> Unit
 pub fn[T] ClassBuilder::method_on(Self[T], String, return_type~ : Int32, arg_types? : Array[Int32], arg_names? : Array[String], f~ : (T, @core.Gd, Array[@core.Variant]) -> @core.Variant) -> Unit
 pub fn[T] ClassBuilder::new(String, String, () -> T) -> Self[T]
 pub fn[T] ClassBuilder::object(Self[T], Int64) -> @core.Gd

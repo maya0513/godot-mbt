@@ -108,7 +108,7 @@ pub fn[T] ClassBuilder::virtual_method(
 
 ///|
 /// メソッド宣言をそのまま登録する (call_fn はトークンを受け取る)。
-pub fn[T] ClassBuilder::method(
+pub fn[T] ClassBuilder::add_method(
   self : ClassBuilder[T],
   decl : MethodDecl,
 ) -> Unit {

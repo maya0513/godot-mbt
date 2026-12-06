@@ -18,7 +18,7 @@ pub fn MoonMover::new() -> MoonMover {
 }
 
 ///|
-pub impl @api.NodeBehaviour for MoonMover with fn ready(self, _obj) {
+pub impl @api.NodeBehaviour for MoonMover with fn ready(_self, _obj) {
   @core.godot_print("[MoonMover] ready")
 }
 

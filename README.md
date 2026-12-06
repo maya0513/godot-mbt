@@ -101,5 +101,3 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
   (Godot へ呼び出す方向は ptrcall が既定)
 - Variant の indexed/keyed アクセスは Array / Dictionary のみ対応
   (Packed 系は要素ポインタ経由の専用実装を使う)
-- `api/gen_enums.mbt` は生成 enum の未使用コンストラクタ警告が
-  多数出る (生成コードの性質によるもの)
