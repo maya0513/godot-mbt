@@ -97,8 +97,10 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
 - Linux x86_64 のみ。他プラットフォーム・他 Godot バージョンは未対応
 - 型として表現できない enum (負値・別名を持つもの) と bitfield は
   シグネチャでも Int64 + 定数のまま (対象件数は bindgen/report.json)
-- 利用者クラスのメソッドは、Godot からの呼び出し時に C 側
-  トランポリンで Variant へ変換してから MoonBit ハンドラへ渡る
-  (Godot へ呼び出す方向は ptrcall が既定)
+- 利用者クラスの仮想メソッドのうち、戻り値のない
+  _ready / _process / _physics_process 以外は、Godot からの
+  呼び出し時に Variant へ変換してから MoonBit ハンドラへ渡る
+  (上記 3 つは引数ストレージを直接読む typed 経路を使う。
+  計測は bench/README.md)
 - Variant の indexed/keyed アクセスは Array / Dictionary のみ対応
   (Packed 系は要素ポインタ経由の専用実装を使う)

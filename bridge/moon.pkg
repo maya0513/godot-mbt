@@ -4,6 +4,7 @@ import {
   "maya0513/godot-mbt/raw",
   "maya0513/godot-mbt/demo_game",
   "maya0513/godot-mbt/sample_game",
+  "maya0513/godot-mbt/bench_game",
 }
 
 pkgtype(kind: "foreign_library")

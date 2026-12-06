@@ -92,6 +92,23 @@ pub fn[T : NodeBehaviour] register_node_behaviour(
       },
     ),
   )
+  // ホットな仮想メソッドには typed な受け側経路も登録する
+  // (Variant へ変換せず、引数ストレージから直接読み取る)。
+  ignore(
+    b.virtual_ptr_method("_ready", fn(inst, obj, _args) {
+      NodeBehaviour::ready(inst, obj)
+    }),
+  )
+  ignore(
+    b.virtual_ptr_method("_process", fn(inst, obj, args) {
+      NodeBehaviour::process(inst, obj, arg_ptr_double(args, 0))
+    }),
+  )
+  ignore(
+    b.virtual_ptr_method("_physics_process", fn(inst, obj, args) {
+      NodeBehaviour::physics_process(inst, obj, arg_ptr_double(args, 0))
+    }),
+  )
   ignore(
     b.virtual_method(
       "_input",

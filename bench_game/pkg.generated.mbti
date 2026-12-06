@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "maya0513/godot-mbt/bench_game"
+
+import {
+  "maya0513/godot-mbt/api",
+  "maya0513/godot-mbt/core",
+}
+
+// Values
+pub fn register_all() -> Unit
+
+pub fn register_moon_bench_node() -> Unit
+
+// Errors
+
+// Types and methods
+pub struct MoonBenchNode {
+  mut total : Double
+  mut frames : Int64
+}
+pub fn MoonBenchNode::new() -> Self
+pub impl @api.NodeBehaviour for MoonBenchNode
+
+// Type aliases
+
+// Traits

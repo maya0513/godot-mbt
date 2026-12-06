@@ -137,8 +137,12 @@ pub fn register_spinner() -> Unit {
   インスタンスを生成すると MoonBit 側の生成関数がトークンを返し、
   以後の仮想呼び出し・メソッド呼び出し・破棄はトークンで
   レジストリを引いて振り分ける
-- 仮想メソッドの引数はストレージ形式で届くため、bridge が
-  登録時に宣言されたシグネチャに沿って Variant へ変換する
+- 仮想メソッドの引数はストレージ形式で届く。戻り値のない
+  _ready / _process / _physics_process は typed 経路でストレージ
+  から直接読み取り、それ以外は bridge が登録時に宣言された
+  シグネチャに沿って Variant へ変換する (フォールバック)。
+  独自の仮想メソッドにも `ClassBuilder::virtual_ptr_method` と
+  `arg_ptr_double` / `arg_ptr_int` で typed 経路を登録できる
 - メソッドは Variant 規約で振り分ける (ptrcall で呼ばれた場合も
   C 側トランポリンが Variant へ変換する)
 - マクロ的な生成ツールは使わない。登録内容はすべて通常の

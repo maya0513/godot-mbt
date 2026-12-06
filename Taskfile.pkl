@@ -46,7 +46,7 @@ local test = new Task {
 local build = new Task {
   name = "build"
   description = "MoonBit bridge を foreign_library としてビルドし、C ホストとリンクして demo/bin/godot_mbt.so を作る"
-  cmd = "MOON_CC_WRAPPER=$PWD/scripts/ccwrap-pic.sh moon build --target native --release bridge && cc -fPIC -shared -Ihost host/godot_mbt.c _build/native/release/build/bridge/bridge.a -o demo/bin/godot_mbt.so -lm && cp demo/bin/godot_mbt.so sample/bin/godot_mbt.so"
+  cmd = "MOON_CC_WRAPPER=$PWD/scripts/ccwrap-pic.sh moon build --target native --release bridge && cc -fPIC -shared -Ihost host/godot_mbt.c _build/native/release/build/bridge/bridge.a -o demo/bin/godot_mbt.so -lm && cp demo/bin/godot_mbt.so sample/bin/godot_mbt.so && cp demo/bin/godot_mbt.so bench/bin/godot_mbt.so"
   inputs {
     "host/godot_mbt.c"
     "host/gdextension_interface.h"
@@ -87,6 +87,14 @@ local sample = new Task {
   deps { build }
 }
 
+local bench = new Task {
+  name = "bench"
+  description = "受け側ディスパッチの計測 (MoonBenchNode x1000, 120 フレーム)"
+  cache = false
+  deps { build }
+  cmd = "godot --headless --path bench --import > /tmp/gmb_bench_import.log 2>&1; godot --headless --fixed-fps 60 --path bench > /tmp/gmb_bench.log 2>&1; grep -q 'BENCH_MS' /tmp/gmb_bench.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_bench.log"
+}
+
 local integration = new Task {
   name = "integration"
   description = "統合テスト: demo と sample のヘッドレス実行と期待出力照合"
@@ -96,9 +104,9 @@ local integration = new Task {
 
 local ci = new Task {
   name = "ci"
-  description = "check + fmt-check + test + build + demo + sample (統合テスト込み)"
+  description = "check + fmt-check + test + build + demo + sample + bench"
   cache = false
-  deps { check; fmtCheck; test; build; demo; sample }
+  deps { check; fmtCheck; test; build; demo; sample; bench }
 }
 
-tasks { check; fmt; fmtCheck; test; build; gen; demo; sample; integration; ci }
+tasks { check; fmt; fmtCheck; test; build; gen; demo; sample; bench; integration; ci }

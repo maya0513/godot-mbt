@@ -10,6 +10,7 @@ pub fn on_initialize(level : Int32) -> Unit {
     @core.godot_print("[godot-mbt] MoonBit initialize (scene level)")
     @demo_game.register_all()
     @sample_game.register_all()
+    @bench_game.register_all()
   }
 }
 
@@ -83,6 +84,13 @@ pub fn dispatch_virtual(
     Some(entry) =>
       if vindex >= 0 && vindex < entry.virtual_sigs.length() {
         let (arg_types, return_type) = entry.virtual_sigs[vindex]
+        // 戻り値のない仮想メソッドは typed 経路を先に試す
+        // (登録がなければ従来の Variant 経路へフォールバック)。
+        let handled = return_type == 0 &&
+          @api.dispatch_virtual_ptr(token, vindex, args)
+        if handled {
+          return
+        }
         let variants : Array[@core.Variant] = []
         for i, t in arg_types {
           let sp = @raw.dispatch_args_storage(args, i)

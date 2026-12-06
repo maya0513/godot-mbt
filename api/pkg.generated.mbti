@@ -3,6 +3,7 @@ package "maya0513/godot-mbt/api"
 
 import {
   "maya0513/godot-mbt/core",
+  "maya0513/godot-mbt/raw",
   "moonbitlang/core/ref",
 }
 
@@ -1491,6 +1492,10 @@ pub fn arg_double(Array[@core.Variant], Int32) -> Double
 
 pub fn arg_int(Array[@core.Variant], Int32) -> Int64
 
+pub fn arg_ptr_double(@raw.RawPtr, Int32) -> Double
+
+pub fn arg_ptr_int(@raw.RawPtr, Int32) -> Int64
+
 pub fn arg_string(Array[@core.Variant], Int32) -> String
 
 pub fn dispatch_bind(Int64, Int64, @core.Gd) -> Unit
@@ -1506,6 +1511,8 @@ pub fn dispatch_notification(Int64, Int32) -> Unit
 pub fn dispatch_to_string(Int64) -> String
 
 pub fn dispatch_virtual(Int64, Int32, Array[@core.Variant]) -> @core.Variant
+
+pub fn dispatch_virtual_ptr(Int64, Int32, @raw.RawPtr) -> Bool
 
 pub fn entry_of(Int64) -> ClassEntry?
 
@@ -7411,6 +7418,7 @@ pub struct ClassBuilder[T] {
   virtual_names : Array[String]
   virtual_sigs : Map[String, (Array[Int32], Int32)]
   virtual_fns : Map[String, (Int64, Array[@core.Variant]) -> @core.Variant]
+  virtual_ptr_fns : Map[String, (Int64, @raw.RawPtr) -> Unit]
   methods : Array[MethodDecl]
   properties : Array[PropertyDecl]
   signals : Array[SignalDecl]
@@ -7431,6 +7439,7 @@ pub fn[T] ClassBuilder::on_to_string(Self[T], (T) -> String) -> Unit
 pub fn[T] ClassBuilder::property(Self[T], String, Int32, getter~ : String, setter~ : String) -> Unit
 pub fn[T] ClassBuilder::signal(Self[T], String, arg_types? : Array[Int32], arg_names? : Array[String]) -> Unit
 pub fn[T] ClassBuilder::virtual_method(Self[T], String, arg_types? : Array[Int32], return_type? : Int32, (T, @core.Gd, Array[@core.Variant]) -> @core.Variant) -> Unit
+pub fn[T] ClassBuilder::virtual_ptr_method(Self[T], String, (T, @core.Gd, @raw.RawPtr) -> Unit) -> Unit
 
 pub struct ClassDB {
   obj : @core.Gd
@@ -7487,6 +7496,7 @@ pub struct ClassEntry {
   virtual_names : Array[String]
   virtual_sigs : Array[(Array[Int32], Int32)]
   virtual_fns : Map[String, (Int64, Array[@core.Variant]) -> @core.Variant]
+  virtual_ptr_fns : Map[String, (Int64, @raw.RawPtr) -> Unit]
   methods : Array[MethodDecl]
   create_fn : () -> Int64
   free_fn : (Int64) -> Unit

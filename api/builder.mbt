@@ -15,6 +15,7 @@ pub struct ClassBuilder[T] {
   virtual_names : Array[String]
   virtual_sigs : Map[String, (Array[Int32], Int32)]
   virtual_fns : Map[String, (Int64, Array[@core.Variant]) -> @core.Variant]
+  virtual_ptr_fns : Map[String, (Int64, @raw.RawPtr) -> Unit]
   methods : Array[MethodDecl]
   properties : Array[PropertyDecl]
   signals : Array[SignalDecl]
@@ -43,6 +44,7 @@ pub fn[T] ClassBuilder::new(
     virtual_names: [],
     virtual_sigs: Map([]),
     virtual_fns: Map([]),
+    virtual_ptr_fns: Map([]),
     methods: [],
     properties: [],
     signals: [],
@@ -102,6 +104,32 @@ pub fn[T] ClassBuilder::virtual_method(
         f(inst, obj, args)
       }
       None => @core.Variant::nil()
+    }
+  }
+}
+
+///|
+/// typed な仮想メソッドを登録する。ハンドラにはインスタンス状態・
+/// オブジェクト・引数ストレージへのポインタが渡り、引数は
+/// `arg_ptr_*` ヘルパーで型のまま読み取る。戻り値のない仮想メソッド
+/// 専用で、登録がある場合は Variant 経路より優先される。
+pub fn[T] ClassBuilder::virtual_ptr_method(
+  self : ClassBuilder[T],
+  name : String,
+  f : (T, @core.Gd, @raw.RawPtr) -> Unit,
+) -> Unit {
+  let table = self.table
+  let objects = self.objects
+  self.virtual_ptr_fns[name] = fn(token, args) {
+    match table.get(token) {
+      Some(inst) => {
+        let obj = match objects.get(token) {
+          Some(o) => o
+          None => @core.Gd::null()
+        }
+        f(inst, obj, args)
+      }
+      None => ()
     }
   }
 }
@@ -211,6 +239,7 @@ pub fn[T] ClassBuilder::finish(self : ClassBuilder[T]) -> Unit {
       }
     }),
     virtual_fns: self.virtual_fns,
+    virtual_ptr_fns: self.virtual_ptr_fns,
     methods: self.methods,
     create_fn: fn() {
       let token = next_token.val
@@ -283,6 +312,18 @@ pub fn[T] ClassBuilder::finish(self : ClassBuilder[T]) -> Unit {
       s.arg_names,
     )
   }
+}
+
+///|
+/// typed 経路の引数ストレージから Double を直接読み取る。
+pub fn arg_ptr_double(args : @raw.RawPtr, index : Int32) -> Double {
+  @raw.mem_read_f64(@raw.dispatch_args_storage(args, index), 0)
+}
+
+///|
+/// typed 経路の引数ストレージから Int64 を直接読み取る。
+pub fn arg_ptr_int(args : @raw.RawPtr, index : Int32) -> Int64 {
+  @raw.mem_read_i64(@raw.dispatch_args_storage(args, index), 0)
 }
 
 ///|

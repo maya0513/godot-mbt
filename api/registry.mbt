@@ -83,6 +83,7 @@ pub struct ClassEntry {
   virtual_names : Array[String]
   virtual_sigs : Array[(Array[Int32], Int32)]
   virtual_fns : Map[String, (Int64, Array[@core.Variant]) -> @core.Variant]
+  virtual_ptr_fns : Map[String, (Int64, @raw.RawPtr) -> Unit]
   methods : Array[MethodDecl]
   create_fn : () -> Int64
   free_fn : (Int64) -> Unit
@@ -198,6 +199,38 @@ pub fn dispatch_virtual(
 }
 
 ///|
+/// typed な受け側経路の振り分け。戻り値なしの仮想メソッドについて、
+/// 引数ストレージへのポインタをそのままハンドラへ渡す。typed
+/// ハンドラが登録されていれば true を返す (呼び出し側は Variant
+/// 経路を省略できる)。
+pub fn dispatch_virtual_ptr(
+  token : Int64,
+  vindex : Int32,
+  args : @raw.RawPtr,
+) -> Bool {
+  match class_by_token.get(token) {
+    Some(cid) =>
+      match class_entries.get(cid) {
+        Some(entry) =>
+          if vindex >= 0 && vindex < entry.virtual_names.length() {
+            let name = entry.virtual_names[vindex]
+            match entry.virtual_ptr_fns.get(name) {
+              Some(f) => {
+                f(token, args)
+                true
+              }
+              None => false
+            }
+          } else {
+            false
+          }
+        None => false
+      }
+    None => false
+  }
+}
+
+///|
 /// メソッド call の振り分け。
 pub fn dispatch_method(
   class_id : Int64,
@@ -293,6 +326,7 @@ pub fn ClassEntry::new(
     virtual_names,
     virtual_sigs,
     virtual_fns,
+    virtual_ptr_fns: Map([]),
     methods,
     create_fn,
     free_fn,
