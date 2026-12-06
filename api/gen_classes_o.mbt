@@ -469,48 +469,27 @@ pub fn OS::read_buffer_from_stdin(
 }
 
 ///|
-pub fn OS::get_stdin_type(self : OS) -> Int64 {
+pub fn OS::get_stdin_type(self : OS) -> OSStdHandleType {
   let bind = @raw.get_method_bind("OS", "get_stdin_type", 1704816237L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OSStdHandleType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn OS::get_stdout_type(self : OS) -> Int64 {
+pub fn OS::get_stdout_type(self : OS) -> OSStdHandleType {
   let bind = @raw.get_method_bind("OS", "get_stdout_type", 1704816237L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OSStdHandleType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn OS::get_stderr_type(self : OS) -> Int64 {
+pub fn OS::get_stderr_type(self : OS) -> OSStdHandleType {
   let bind = @raw.get_method_bind("OS", "get_stderr_type", 1704816237L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OSStdHandleType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1180,21 +1159,25 @@ pub fn OS::get_user_data_dir(self : OS) -> String {
 ///|
 pub fn OS::get_system_dir(
   self : OS,
-  dir : Int64,
+  dir : OSSystemDir,
   shared_storage : Bool,
 ) -> String {
   let bind = @raw.get_method_bind("OS", "get_system_dir", 3073895123L)
-  let dir_variant = @core.Variant::from_int(dir)
-  let shared_storage_variant = @core.Variant::from_bool(shared_storage)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let dir_storage = @core.encode_int64_storage(dir.to_int64())
+  let shared_storage_storage = @core.encode_bool_storage(shared_storage)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [dir_variant.raw_ptr(), shared_storage_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(dir_storage), @raw.storage_ptr(shared_storage_storage)],
+    ret_storage,
   )
-  dir_variant.dispose()
-  shared_storage_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -1281,17 +1264,22 @@ pub fn OS::get_unique_id(self : OS) -> String {
 }
 
 ///|
-pub fn OS::get_keycode_string(self : OS, code : Int64) -> String {
+pub fn OS::get_keycode_string(self : OS, code : Key) -> String {
   let bind = @raw.get_method_bind("OS", "get_keycode_string", 2261993717L)
-  let code_variant = @core.Variant::from_int(code)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let code_storage = @core.encode_int64_storage(code.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [code_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(code_storage)],
+    ret_storage,
   )
-  code_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -1312,20 +1300,27 @@ pub fn OS::is_keycode_unicode(self : OS, code : Int64) -> Bool {
 }
 
 ///|
-pub fn OS::find_keycode_from_string(self : OS, string : String) -> Int64 {
+pub fn OS::find_keycode_from_string(self : OS, string : String) -> Key {
   let bind = @raw.get_method_bind("OS", "find_keycode_from_string", 1084858572L)
   let string_variant = @core.Variant::from_string(string)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let string_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    string_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    string_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [string_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(string_storage)],
+    ret_storage,
   )
   string_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1484,6 +1479,21 @@ pub fn OS::remove_logger(self : OS, logger : Logger) -> Unit {
     [@raw.storage_ptr(logger_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn OS::low_processor_usage_mode(self : OS) -> Bool {
+  self.is_in_low_processor_usage_mode()
+}
+
+///|
+pub fn OS::low_processor_usage_mode_sleep_usec(self : OS) -> Int64 {
+  self.get_low_processor_usage_mode_sleep_usec()
+}
+
+///|
+pub fn OS::delta_smoothing(self : OS) -> Bool {
+  self.is_delta_smoothing_enabled()
 }
 
 ///|
@@ -2582,6 +2592,23 @@ pub fn OccluderInstance3D::get_occluder(
 }
 
 ///|
+pub fn OccluderInstance3D::occluder(self : OccluderInstance3D) -> Occluder3D {
+  self.get_occluder()
+}
+
+///|
+pub fn OccluderInstance3D::bake_mask(self : OccluderInstance3D) -> Int64 {
+  self.get_bake_mask()
+}
+
+///|
+pub fn OccluderInstance3D::bake_simplification_distance(
+  self : OccluderInstance3D,
+) -> Double {
+  self.get_bake_simplification_distance()
+}
+
+///|
 pub struct OccluderPolygon2D {
   obj : @core.Gd
 }
@@ -2630,38 +2657,31 @@ pub fn OccluderPolygon2D::is_closed(self : OccluderPolygon2D) -> Bool {
 ///|
 pub fn OccluderPolygon2D::set_cull_mode(
   self : OccluderPolygon2D,
-  cull_mode : Int64,
+  cull_mode : OccluderPolygon2DCullMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OccluderPolygon2D", "set_cull_mode", 3500863002L,
   )
-  let cull_mode_variant = @core.Variant::from_int(cull_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cull_mode_storage = @core.encode_int64_storage(cull_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [cull_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(cull_mode_storage)],
+    ret_storage,
   )
-  cull_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OccluderPolygon2D::get_cull_mode(self : OccluderPolygon2D) -> Int64 {
+pub fn OccluderPolygon2D::get_cull_mode(
+  self : OccluderPolygon2D,
+) -> OccluderPolygon2DCullMode {
   let bind = @raw.get_method_bind(
     "OccluderPolygon2D", "get_cull_mode", 33931036L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OccluderPolygon2DCullMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2695,6 +2715,25 @@ pub fn OccluderPolygon2D::get_polygon(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.PackedVector2Array::from_storage(ret_storage)
+}
+
+///|
+pub fn OccluderPolygon2D::closed(self : OccluderPolygon2D) -> Bool {
+  self.is_closed()
+}
+
+///|
+pub fn OccluderPolygon2D::cull_mode(
+  self : OccluderPolygon2D,
+) -> OccluderPolygon2DCullMode {
+  self.get_cull_mode()
+}
+
+///|
+pub fn OccluderPolygon2D::polygon(
+  self : OccluderPolygon2D,
+) -> @core.PackedVector2Array {
+  self.get_polygon()
 }
 
 ///|
@@ -2850,6 +2889,23 @@ pub fn OggPacketSequence::get_length(self : OggPacketSequence) -> Double {
 }
 
 ///|
+pub fn OggPacketSequence::packet_data(self : OggPacketSequence) -> @core.GArray {
+  self.get_packet_data()
+}
+
+///|
+pub fn OggPacketSequence::granule_positions(
+  self : OggPacketSequence,
+) -> @core.PackedInt64Array {
+  self.get_packet_granule_positions()
+}
+
+///|
+pub fn OggPacketSequence::sampling_rate(self : OggPacketSequence) -> Double {
+  self.get_sampling_rate()
+}
+
+///|
 pub struct OggPacketSequencePlayback {
   obj : @core.Gd
 }
@@ -2896,33 +2952,52 @@ pub fn OmniLight3D::as_light3d(self : OmniLight3D) -> Light3D {
 }
 
 ///|
-pub fn OmniLight3D::set_shadow_mode(self : OmniLight3D, mode : Int64) -> Unit {
+pub fn OmniLight3D::set_shadow_mode(
+  self : OmniLight3D,
+  mode : OmniLight3DShadowMode,
+) -> Unit {
   let bind = @raw.get_method_bind("OmniLight3D", "set_shadow_mode", 121862228L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OmniLight3D::get_shadow_mode(self : OmniLight3D) -> Int64 {
+pub fn OmniLight3D::get_shadow_mode(
+  self : OmniLight3D,
+) -> OmniLight3DShadowMode {
   let bind = @raw.get_method_bind("OmniLight3D", "get_shadow_mode", 4181586331L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OmniLight3DShadowMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn OmniLight3D::omni_range(
+  self : OmniLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn OmniLight3D::omni_attenuation(
+  self : OmniLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn OmniLight3D::omni_shadow_mode(
+  self : OmniLight3D,
+) -> OmniLight3DShadowMode {
+  self.get_shadow_mode()
 }
 
 ///|
@@ -3812,20 +3887,15 @@ pub fn OpenXRAPIExtension::set_emulate_environment_blend_mode_alpha_blend(
 ///|
 pub fn OpenXRAPIExtension::is_environment_blend_mode_alpha_supported(
   self : OpenXRAPIExtension,
-) -> Int64 {
+) -> OpenXRAPIExtensionOpenXRAlphaBlendModeSupport {
   let bind = @raw.get_method_bind(
     "OpenXRAPIExtension", "is_environment_blend_mode_alpha_supported", 1579290861L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRAPIExtensionOpenXRAlphaBlendModeSupport::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3908,38 +3978,31 @@ pub fn OpenXRAction::get_localized_name(self : OpenXRAction) -> String {
 ///|
 pub fn OpenXRAction::set_action_type(
   self : OpenXRAction,
-  action_type : Int64,
+  action_type : OpenXRActionActionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRAction", "set_action_type", 1675238366L,
   )
-  let action_type_variant = @core.Variant::from_int(action_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let action_type_storage = @core.encode_int64_storage(action_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [action_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(action_type_storage)],
+    ret_storage,
   )
-  action_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OpenXRAction::get_action_type(self : OpenXRAction) -> Int64 {
+pub fn OpenXRAction::get_action_type(
+  self : OpenXRAction,
+) -> OpenXRActionActionType {
   let bind = @raw.get_method_bind(
     "OpenXRAction", "get_action_type", 3536542431L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRActionActionType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3973,6 +4036,23 @@ pub fn OpenXRAction::get_toplevel_paths(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.PackedStringArray::from_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRAction::localized_name(self : OpenXRAction) -> String {
+  self.get_localized_name()
+}
+
+///|
+pub fn OpenXRAction::action_type(self : OpenXRAction) -> OpenXRActionActionType {
+  self.get_action_type()
+}
+
+///|
+pub fn OpenXRAction::toplevel_paths(
+  self : OpenXRAction,
+) -> @core.PackedStringArray {
+  self.get_toplevel_paths()
 }
 
 ///|
@@ -4291,6 +4371,18 @@ pub fn OpenXRActionMap::create_default_action_sets(
 }
 
 ///|
+pub fn OpenXRActionMap::action_sets(self : OpenXRActionMap) -> @core.GArray {
+  self.get_action_sets()
+}
+
+///|
+pub fn OpenXRActionMap::interaction_profiles(
+  self : OpenXRActionMap,
+) -> @core.GArray {
+  self.get_interaction_profiles()
+}
+
+///|
 pub struct OpenXRActionSet {
   obj : @core.Gd
 }
@@ -4456,6 +4548,21 @@ pub fn OpenXRActionSet::remove_action(
 }
 
 ///|
+pub fn OpenXRActionSet::localized_name(self : OpenXRActionSet) -> String {
+  self.get_localized_name()
+}
+
+///|
+pub fn OpenXRActionSet::priority(self : OpenXRActionSet) -> Int64 {
+  self.get_priority()
+}
+
+///|
+pub fn OpenXRActionSet::actions(self : OpenXRActionSet) -> @core.GArray {
+  self.get_actions()
+}
+
+///|
 pub struct OpenXRAnalogThresholdModifier {
   obj : @core.Gd
 }
@@ -4602,6 +4709,34 @@ pub fn OpenXRAnalogThresholdModifier::get_off_haptic(
 }
 
 ///|
+pub fn OpenXRAnalogThresholdModifier::on_threshold(
+  self : OpenXRAnalogThresholdModifier,
+) -> Double {
+  self.get_on_threshold()
+}
+
+///|
+pub fn OpenXRAnalogThresholdModifier::off_threshold(
+  self : OpenXRAnalogThresholdModifier,
+) -> Double {
+  self.get_off_threshold()
+}
+
+///|
+pub fn OpenXRAnalogThresholdModifier::on_haptic(
+  self : OpenXRAnalogThresholdModifier,
+) -> OpenXRHapticBase {
+  self.get_on_haptic()
+}
+
+///|
+pub fn OpenXRAnalogThresholdModifier::off_haptic(
+  self : OpenXRAnalogThresholdModifier,
+) -> OpenXRHapticBase {
+  self.get_off_haptic()
+}
+
+///|
 pub struct OpenXRAnchorTracker {
   obj : @core.Gd
 }
@@ -4703,6 +4838,11 @@ pub fn OpenXRAnchorTracker::signal_uuid_changed(
 }
 
 ///|
+pub fn OpenXRAnchorTracker::uuid(self : OpenXRAnchorTracker) -> String {
+  self.get_uuid()
+}
+
+///|
 pub struct OpenXRAndroidThreadSettingsExtension {
   obj : @core.Gd
 }
@@ -4731,26 +4871,22 @@ pub fn OpenXRAndroidThreadSettingsExtension::as_open_xr_extension_wrapper(
 ///|
 pub fn OpenXRAndroidThreadSettingsExtension::set_application_thread_type(
   self : OpenXRAndroidThreadSettingsExtension,
-  thread_type : Int64,
+  thread_type : OpenXRAndroidThreadSettingsExtensionThreadType,
   thread_id : Int64,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "OpenXRAndroidThreadSettingsExtension", "set_application_thread_type", 1558751158L,
   )
-  let thread_type_variant = @core.Variant::from_int(thread_type)
-  let thread_id_variant = @core.Variant::from_int(thread_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let thread_type_storage = @core.encode_int64_storage(thread_type.to_int64())
+  let thread_id_storage = @core.encode_int64_storage(thread_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [thread_type_variant.raw_ptr(), thread_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(thread_type_storage), @raw.storage_ptr(thread_id_storage)],
+    ret_storage,
   )
-  thread_type_variant.dispose()
-  thread_id_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -5164,352 +5300,289 @@ pub fn OpenXRCompositionLayer::set_protected_content(
 ///|
 pub fn OpenXRCompositionLayer::set_min_filter(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_min_filter", 3653437593L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_min_filter(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerFilter {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_min_filter", 845677307L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_mag_filter(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_mag_filter", 3653437593L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_mag_filter(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerFilter {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_mag_filter", 845677307L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_mipmap_mode(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerMipmapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_mipmap_mode", 3271133183L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_mipmap_mode(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerMipmapMode {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_mipmap_mode", 3962697095L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerMipmapMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_horizontal_wrap(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerWrap,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_horizontal_wrap", 15634990L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_horizontal_wrap(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerWrap {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_horizontal_wrap", 2798816834L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerWrap::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_vertical_wrap(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerWrap,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_vertical_wrap", 15634990L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_vertical_wrap(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerWrap {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_vertical_wrap", 2798816834L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerWrap::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_red_swizzle(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_red_swizzle", 741598951L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_red_swizzle(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerSwizzle {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_red_swizzle", 2334776767L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_green_swizzle(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_green_swizzle", 741598951L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_green_swizzle(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerSwizzle {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_green_swizzle", 2334776767L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_blue_swizzle(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_blue_swizzle", 741598951L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_blue_swizzle(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerSwizzle {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_blue_swizzle", 2334776767L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRCompositionLayer::set_alpha_swizzle(
   self : OpenXRCompositionLayer,
-  mode : Int64,
+  mode : OpenXRCompositionLayerSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_alpha_swizzle", 741598951L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_alpha_swizzle(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerSwizzle {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_alpha_swizzle", 2334776767L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5578,40 +5651,35 @@ pub fn OpenXRCompositionLayer::get_border_color(
 ///|
 pub fn OpenXRCompositionLayer::set_eye_visibility(
   self : OpenXRCompositionLayer,
-  eye_visibility : Int64,
+  eye_visibility : OpenXRCompositionLayerEyeVisibility,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "set_eye_visibility", 156391336L,
   )
-  let eye_visibility_variant = @core.Variant::from_int(eye_visibility)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let eye_visibility_storage = @core.encode_int64_storage(
+    eye_visibility.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [eye_visibility_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(eye_visibility_storage)],
+    ret_storage,
   )
-  eye_visibility_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRCompositionLayer::get_eye_visibility(
   self : OpenXRCompositionLayer,
-) -> Int64 {
+) -> OpenXRCompositionLayerEyeVisibility {
   let bind = @raw.get_method_bind(
     "OpenXRCompositionLayer", "get_eye_visibility", 467669000L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRCompositionLayerEyeVisibility::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5636,6 +5704,139 @@ pub fn OpenXRCompositionLayer::intersects_ray(
     ret_storage,
   )
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRCompositionLayer::layer_viewport(
+  self : OpenXRCompositionLayer,
+) -> SubViewport {
+  self.get_layer_viewport()
+}
+
+///|
+pub fn OpenXRCompositionLayer::use_android_surface(
+  self : OpenXRCompositionLayer,
+) -> Bool {
+  self.get_use_android_surface()
+}
+
+///|
+pub fn OpenXRCompositionLayer::protected_content(
+  self : OpenXRCompositionLayer,
+) -> Bool {
+  self.is_protected_content()
+}
+
+///|
+pub fn OpenXRCompositionLayer::android_surface_size(
+  self : OpenXRCompositionLayer,
+) -> @core.Vector2i {
+  self.get_android_surface_size()
+}
+
+///|
+pub fn OpenXRCompositionLayer::sort_order(
+  self : OpenXRCompositionLayer,
+) -> Int64 {
+  self.get_sort_order()
+}
+
+///|
+pub fn OpenXRCompositionLayer::alpha_blend(
+  self : OpenXRCompositionLayer,
+) -> Bool {
+  self.get_alpha_blend()
+}
+
+///|
+pub fn OpenXRCompositionLayer::enable_hole_punch(
+  self : OpenXRCompositionLayer,
+) -> Bool {
+  self.get_enable_hole_punch()
+}
+
+///|
+pub fn OpenXRCompositionLayer::eye_visibility(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerEyeVisibility {
+  self.get_eye_visibility()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_min_filter(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerFilter {
+  self.get_min_filter()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_mag_filter(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerFilter {
+  self.get_mag_filter()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_mipmap_mode(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerMipmapMode {
+  self.get_mipmap_mode()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_horizontal_wrap(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerWrap {
+  self.get_horizontal_wrap()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_vertical_wrap(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerWrap {
+  self.get_vertical_wrap()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_red_swizzle(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerSwizzle {
+  self.get_red_swizzle()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_green_swizzle(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerSwizzle {
+  self.get_green_swizzle()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_blue_swizzle(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerSwizzle {
+  self.get_blue_swizzle()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_alpha_swizzle(
+  self : OpenXRCompositionLayer,
+) -> OpenXRCompositionLayerSwizzle {
+  self.get_alpha_swizzle()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_max_anisotropy(
+  self : OpenXRCompositionLayer,
+) -> Double {
+  self.get_max_anisotropy()
+}
+
+///|
+pub fn OpenXRCompositionLayer::swapchain_state_border_color(
+  self : OpenXRCompositionLayer,
+) -> @core.Color {
+  self.get_border_color()
 }
 
 ///|
@@ -5782,6 +5983,34 @@ pub fn OpenXRCompositionLayerCylinder::get_fallback_segments(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRCompositionLayerCylinder::radius(
+  self : OpenXRCompositionLayerCylinder,
+) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn OpenXRCompositionLayerCylinder::aspect_ratio(
+  self : OpenXRCompositionLayerCylinder,
+) -> Double {
+  self.get_aspect_ratio()
+}
+
+///|
+pub fn OpenXRCompositionLayerCylinder::central_angle(
+  self : OpenXRCompositionLayerCylinder,
+) -> Double {
+  self.get_central_angle()
+}
+
+///|
+pub fn OpenXRCompositionLayerCylinder::fallback_segments(
+  self : OpenXRCompositionLayerCylinder,
+) -> Int64 {
+  self.get_fallback_segments()
 }
 
 ///|
@@ -5961,6 +6190,41 @@ pub fn OpenXRCompositionLayerEquirect::get_fallback_segments(
 }
 
 ///|
+pub fn OpenXRCompositionLayerEquirect::radius(
+  self : OpenXRCompositionLayerEquirect,
+) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn OpenXRCompositionLayerEquirect::central_horizontal_angle(
+  self : OpenXRCompositionLayerEquirect,
+) -> Double {
+  self.get_central_horizontal_angle()
+}
+
+///|
+pub fn OpenXRCompositionLayerEquirect::upper_vertical_angle(
+  self : OpenXRCompositionLayerEquirect,
+) -> Double {
+  self.get_upper_vertical_angle()
+}
+
+///|
+pub fn OpenXRCompositionLayerEquirect::lower_vertical_angle(
+  self : OpenXRCompositionLayerEquirect,
+) -> Double {
+  self.get_lower_vertical_angle()
+}
+
+///|
+pub fn OpenXRCompositionLayerEquirect::fallback_segments(
+  self : OpenXRCompositionLayerEquirect,
+) -> Int64 {
+  self.get_fallback_segments()
+}
+
+///|
 pub struct OpenXRCompositionLayerQuad {
   obj : @core.Gd
 }
@@ -6017,6 +6281,13 @@ pub fn OpenXRCompositionLayerQuad::get_quad_size(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRCompositionLayerQuad::quad_size(
+  self : OpenXRCompositionLayerQuad,
+) -> @core.Vector2 {
+  self.get_quad_size()
 }
 
 ///|
@@ -6333,6 +6604,69 @@ pub fn OpenXRDpadBindingModifier::get_off_haptic(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   OpenXRHapticBase::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::action_set(
+  self : OpenXRDpadBindingModifier,
+) -> OpenXRActionSet {
+  self.get_action_set()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::input_path(
+  self : OpenXRDpadBindingModifier,
+) -> String {
+  self.get_input_path()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::threshold(
+  self : OpenXRDpadBindingModifier,
+) -> Double {
+  self.get_threshold()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::threshold_released(
+  self : OpenXRDpadBindingModifier,
+) -> Double {
+  self.get_threshold_released()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::center_region(
+  self : OpenXRDpadBindingModifier,
+) -> Double {
+  self.get_center_region()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::wedge_angle(
+  self : OpenXRDpadBindingModifier,
+) -> Double {
+  self.get_wedge_angle()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::is_sticky(
+  self : OpenXRDpadBindingModifier,
+) -> Bool {
+  self.get_is_sticky()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::on_haptic(
+  self : OpenXRDpadBindingModifier,
+) -> OpenXRHapticBase {
+  self.get_on_haptic()
+}
+
+///|
+pub fn OpenXRDpadBindingModifier::off_haptic(
+  self : OpenXRDpadBindingModifier,
+) -> OpenXRHapticBase {
+  self.get_off_haptic()
 }
 
 ///|
@@ -6934,6 +7268,20 @@ pub fn OpenXRFrameSynthesisExtension::skip_next_frame(
 }
 
 ///|
+pub fn OpenXRFrameSynthesisExtension::enabled(
+  self : OpenXRFrameSynthesisExtension,
+) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn OpenXRFrameSynthesisExtension::relax_frame_interval(
+  self : OpenXRFrameSynthesisExtension,
+) -> Bool {
+  self.get_relax_frame_interval()
+}
+
+///|
 pub struct OpenXRFutureExtension {
   obj : @core.Gd
 }
@@ -7027,20 +7375,17 @@ pub fn OpenXRFutureResult::as_ref_counted(
 }
 
 ///|
-pub fn OpenXRFutureResult::get_status(self : OpenXRFutureResult) -> Int64 {
+pub fn OpenXRFutureResult::get_status(
+  self : OpenXRFutureResult,
+) -> OpenXRFutureResultResultStatus {
   let bind = @raw.get_method_bind(
     "OpenXRFutureResult", "get_status", 2023607463L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRFutureResultResultStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -7147,33 +7492,24 @@ pub fn OpenXRHand::as_node3d(self : OpenXRHand) -> Node3D {
 }
 
 ///|
-pub fn OpenXRHand::set_hand(self : OpenXRHand, hand : Int64) -> Unit {
+pub fn OpenXRHand::set_hand(self : OpenXRHand, hand : OpenXRHandHands) -> Unit {
   let bind = @raw.get_method_bind("OpenXRHand", "set_hand", 1849328560L)
-  let hand_variant = @core.Variant::from_int(hand)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OpenXRHand::get_hand(self : OpenXRHand) -> Int64 {
+pub fn OpenXRHand::get_hand(self : OpenXRHand) -> OpenXRHandHands {
   let bind = @raw.get_method_bind("OpenXRHand", "get_hand", 2850644561L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRHandHands::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7210,100 +7546,98 @@ pub fn OpenXRHand::get_hand_skeleton(self : OpenXRHand) -> @core.NodePath {
 ///|
 pub fn OpenXRHand::set_motion_range(
   self : OpenXRHand,
-  motion_range : Int64,
+  motion_range : OpenXRHandMotionRange,
 ) -> Unit {
   let bind = @raw.get_method_bind("OpenXRHand", "set_motion_range", 3326516003L)
-  let motion_range_variant = @core.Variant::from_int(motion_range)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let motion_range_storage = @core.encode_int64_storage(motion_range.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [motion_range_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(motion_range_storage)],
+    ret_storage,
   )
-  motion_range_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OpenXRHand::get_motion_range(self : OpenXRHand) -> Int64 {
+pub fn OpenXRHand::get_motion_range(self : OpenXRHand) -> OpenXRHandMotionRange {
   let bind = @raw.get_method_bind("OpenXRHand", "get_motion_range", 2191822314L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRHandMotionRange::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn OpenXRHand::set_skeleton_rig(
   self : OpenXRHand,
-  skeleton_rig : Int64,
+  skeleton_rig : OpenXRHandSkeletonRig,
 ) -> Unit {
   let bind = @raw.get_method_bind("OpenXRHand", "set_skeleton_rig", 1528072213L)
-  let skeleton_rig_variant = @core.Variant::from_int(skeleton_rig)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let skeleton_rig_storage = @core.encode_int64_storage(skeleton_rig.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [skeleton_rig_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(skeleton_rig_storage)],
+    ret_storage,
   )
-  skeleton_rig_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OpenXRHand::get_skeleton_rig(self : OpenXRHand) -> Int64 {
+pub fn OpenXRHand::get_skeleton_rig(self : OpenXRHand) -> OpenXRHandSkeletonRig {
   let bind = @raw.get_method_bind("OpenXRHand", "get_skeleton_rig", 968409338L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRHandSkeletonRig::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn OpenXRHand::set_bone_update(
   self : OpenXRHand,
-  bone_update : Int64,
+  bone_update : OpenXRHandBoneUpdate,
 ) -> Unit {
   let bind = @raw.get_method_bind("OpenXRHand", "set_bone_update", 3144625444L)
-  let bone_update_variant = @core.Variant::from_int(bone_update)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bone_update_storage = @core.encode_int64_storage(bone_update.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [bone_update_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(bone_update_storage)],
+    ret_storage,
   )
-  bone_update_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn OpenXRHand::get_bone_update(self : OpenXRHand) -> Int64 {
+pub fn OpenXRHand::get_bone_update(self : OpenXRHand) -> OpenXRHandBoneUpdate {
   let bind = @raw.get_method_bind("OpenXRHand", "get_bone_update", 1310695248L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRHandBoneUpdate::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn OpenXRHand::hand(self : OpenXRHand) -> OpenXRHandHands {
+  self.get_hand()
+}
+
+///|
+pub fn OpenXRHand::motion_range(self : OpenXRHand) -> OpenXRHandMotionRange {
+  self.get_motion_range()
+}
+
+///|
+pub fn OpenXRHand::hand_skeleton(self : OpenXRHand) -> @core.NodePath {
+  self.get_hand_skeleton()
+}
+
+///|
+pub fn OpenXRHand::skeleton_rig(self : OpenXRHand) -> OpenXRHandSkeletonRig {
+  self.get_skeleton_rig()
+}
+
+///|
+pub fn OpenXRHand::bone_update(self : OpenXRHand) -> OpenXRHandBoneUpdate {
+  self.get_bone_update()
 }
 
 ///|
@@ -7436,6 +7770,21 @@ pub fn OpenXRHapticVibration::get_amplitude(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRHapticVibration::duration(self : OpenXRHapticVibration) -> Int64 {
+  self.get_duration()
+}
+
+///|
+pub fn OpenXRHapticVibration::frequency(self : OpenXRHapticVibration) -> Double {
+  self.get_frequency()
+}
+
+///|
+pub fn OpenXRHapticVibration::amplitude(self : OpenXRHapticVibration) -> Double {
+  self.get_amplitude()
 }
 
 ///|
@@ -7705,6 +8054,30 @@ pub fn OpenXRIPBinding::remove_path(
 }
 
 ///|
+pub fn OpenXRIPBinding::action(self : OpenXRIPBinding) -> OpenXRAction {
+  self.get_action()
+}
+
+///|
+pub fn OpenXRIPBinding::binding_path(self : OpenXRIPBinding) -> String {
+  self.get_binding_path()
+}
+
+///|
+pub fn OpenXRIPBinding::binding_modifiers(
+  self : OpenXRIPBinding,
+) -> @core.GArray {
+  self.get_binding_modifiers()
+}
+
+///|
+pub fn OpenXRIPBinding::paths(
+  self : OpenXRIPBinding,
+) -> @core.PackedStringArray {
+  self.get_paths()
+}
+
+///|
 pub struct OpenXRIPBindingModifier {
   obj : @core.Gd
 }
@@ -7930,6 +8303,27 @@ pub fn OpenXRInteractionProfile::get_binding_modifiers(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.GArray::from_storage(ret_storage)
+}
+
+///|
+pub fn OpenXRInteractionProfile::interaction_profile_path(
+  self : OpenXRInteractionProfile,
+) -> String {
+  self.get_interaction_profile_path()
+}
+
+///|
+pub fn OpenXRInteractionProfile::bindings(
+  self : OpenXRInteractionProfile,
+) -> @core.GArray {
+  self.get_bindings()
+}
+
+///|
+pub fn OpenXRInteractionProfile::binding_modifiers(
+  self : OpenXRInteractionProfile,
+) -> @core.GArray {
+  self.get_binding_modifiers()
 }
 
 ///|
@@ -8239,7 +8633,7 @@ pub fn OpenXRInteractionProfileMetadata::register_io_path(
   toplevel_path : String,
   openxr_path : String,
   openxr_extension_names : String,
-  action_type : Int64,
+  action_type : OpenXRActionActionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRInteractionProfileMetadata", "register_io_path", 3443511926L,
@@ -8247,34 +8641,77 @@ pub fn OpenXRInteractionProfileMetadata::register_io_path(
   let interaction_profile_variant = @core.Variant::from_string(
     interaction_profile,
   )
+  let interaction_profile_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    interaction_profile_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    interaction_profile_storage,
+  )
   let display_name_variant = @core.Variant::from_string(display_name)
+  let display_name_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    display_name_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    display_name_storage,
+  )
   let toplevel_path_variant = @core.Variant::from_string(toplevel_path)
+  let toplevel_path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    toplevel_path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    toplevel_path_storage,
+  )
   let openxr_path_variant = @core.Variant::from_string(openxr_path)
+  let openxr_path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    openxr_path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    openxr_path_storage,
+  )
   let openxr_extension_names_variant = @core.Variant::from_string(
     openxr_extension_names,
   )
-  let action_type_variant = @core.Variant::from_int(action_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let openxr_extension_names_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    openxr_extension_names_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    openxr_extension_names_storage,
+  )
+  let action_type_storage = @core.encode_int64_storage(action_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      interaction_profile_variant.raw_ptr(),
-      display_name_variant.raw_ptr(),
-      toplevel_path_variant.raw_ptr(),
-      openxr_path_variant.raw_ptr(),
-      openxr_extension_names_variant.raw_ptr(),
-      action_type_variant.raw_ptr(),
+      @raw.storage_ptr(interaction_profile_storage),
+      @raw.storage_ptr(display_name_storage),
+      @raw.storage_ptr(toplevel_path_storage),
+      @raw.storage_ptr(openxr_path_storage),
+      @raw.storage_ptr(openxr_extension_names_storage),
+      @raw.storage_ptr(action_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   interaction_profile_variant.dispose()
   display_name_variant.dispose()
   toplevel_path_variant.dispose()
   openxr_path_variant.dispose()
   openxr_extension_names_variant.dispose()
-  action_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8298,20 +8735,17 @@ pub fn OpenXRInterface::as_xr_interface(self : OpenXRInterface) -> XRInterface {
 }
 
 ///|
-pub fn OpenXRInterface::get_session_state(self : OpenXRInterface) -> Int64 {
+pub fn OpenXRInterface::get_session_state(
+  self : OpenXRInterface,
+) -> OpenXRInterfaceSessionState {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_session_state", 896364779L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRInterfaceSessionState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -8582,81 +9016,76 @@ pub fn OpenXRInterface::get_available_display_refresh_rates(
 ///|
 pub fn OpenXRInterface::set_motion_range(
   self : OpenXRInterface,
-  hand : Int64,
-  motion_range : Int64,
+  hand : OpenXRInterfaceHand,
+  motion_range : OpenXRInterfaceHandMotionRange,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "set_motion_range", 855158159L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let motion_range_variant = @core.Variant::from_int(motion_range)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let motion_range_storage = @core.encode_int64_storage(motion_range.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), motion_range_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(motion_range_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  motion_range_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRInterface::get_motion_range(
   self : OpenXRInterface,
-  hand : Int64,
-) -> Int64 {
+  hand : OpenXRInterfaceHand,
+) -> OpenXRInterfaceHandMotionRange {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_motion_range", 3955838114L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRInterfaceHandMotionRange::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_tracking_source(
   self : OpenXRInterface,
-  hand : Int64,
-) -> Int64 {
+  hand : OpenXRInterfaceHand,
+) -> OpenXRInterfaceHandTrackedSource {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_tracking_source", 4092421202L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRInterfaceHandTrackedSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_joint_flags(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_flags", 720567706L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
+  let hand_variant = @core.Variant::from_int(hand.to_int64())
+  let joint_variant = @core.Variant::from_int(joint.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -8674,126 +9103,118 @@ pub fn OpenXRInterface::get_hand_joint_flags(
 ///|
 pub fn OpenXRInterface::get_hand_joint_rotation(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> @core.Quaternion {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_rotation", 1974618321L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_QUATERNION),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_quaternion()
-  ret_variant.dispose()
-  result
+  @core.Quaternion::from_storage(ret_storage)
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_joint_position(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> @core.Vector3 {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_position", 3529194242L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR3),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_vector3()
-  ret_variant.dispose()
-  result
+  @core.Vector3::from_storage(ret_storage)
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_joint_radius(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_radius", 901522724L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_joint_linear_velocity(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> @core.Vector3 {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_linear_velocity", 3529194242L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR3),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_vector3()
-  ret_variant.dispose()
-  result
+  @core.Vector3::from_storage(ret_storage)
 }
 
 ///|
 pub fn OpenXRInterface::get_hand_joint_angular_velocity(
   self : OpenXRInterface,
-  hand : Int64,
-  joint : Int64,
+  hand : OpenXRInterfaceHand,
+  joint : OpenXRInterfaceHandJoints,
 ) -> @core.Vector3 {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "get_hand_joint_angular_velocity", 3529194242L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR3),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_vector3()
-  ret_variant.dispose()
-  result
+  @core.Vector3::from_storage(ret_storage)
 }
 
 ///|
@@ -8891,41 +9312,37 @@ pub fn OpenXRInterface::set_vrs_strength(
 ///|
 pub fn OpenXRInterface::set_cpu_level(
   self : OpenXRInterface,
-  level : Int64,
+  level : OpenXRInterfacePerfSettingsLevel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "set_cpu_level", 2940842095L,
   )
-  let level_variant = @core.Variant::from_int(level)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let level_storage = @core.encode_int64_storage(level.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [level_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(level_storage)],
+    ret_storage,
   )
-  level_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRInterface::set_gpu_level(
   self : OpenXRInterface,
-  level : Int64,
+  level : OpenXRInterfacePerfSettingsLevel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRInterface", "set_gpu_level", 2940842095L,
   )
-  let level_variant = @core.Variant::from_int(level)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let level_storage = @core.encode_int64_storage(level.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [level_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(level_storage)],
+    ret_storage,
   )
-  level_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9277,6 +9694,45 @@ pub fn OpenXRInterface::signal_user_presence_changed(
 }
 
 ///|
+pub fn OpenXRInterface::display_refresh_rate(self : OpenXRInterface) -> Double {
+  self.get_display_refresh_rate()
+}
+
+///|
+pub fn OpenXRInterface::render_target_size_multiplier(
+  self : OpenXRInterface,
+) -> Double {
+  self.get_render_target_size_multiplier()
+}
+
+///|
+pub fn OpenXRInterface::foveation_level(self : OpenXRInterface) -> Int64 {
+  self.get_foveation_level()
+}
+
+///|
+pub fn OpenXRInterface::foveation_dynamic(self : OpenXRInterface) -> Bool {
+  self.get_foveation_dynamic()
+}
+
+///|
+pub fn OpenXRInterface::foveation_with_subsampled_images(
+  self : OpenXRInterface,
+) -> Bool {
+  self.get_foveation_with_subsampled_images()
+}
+
+///|
+pub fn OpenXRInterface::vrs_min_radius(self : OpenXRInterface) -> Double {
+  self.get_vrs_min_radius()
+}
+
+///|
+pub fn OpenXRInterface::vrs_strength(self : OpenXRInterface) -> Double {
+  self.get_vrs_strength()
+}
+
+///|
 pub struct OpenXRMarkerTracker {
   obj : @core.Gd
 }
@@ -9334,40 +9790,33 @@ pub fn OpenXRMarkerTracker::get_bounds_size(
 ///|
 pub fn OpenXRMarkerTracker::set_marker_type(
   self : OpenXRMarkerTracker,
-  marker_type : Int64,
+  marker_type : OpenXRSpatialComponentMarkerListMarkerType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRMarkerTracker", "set_marker_type", 2156241362L,
   )
-  let marker_type_variant = @core.Variant::from_int(marker_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let marker_type_storage = @core.encode_int64_storage(marker_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [marker_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(marker_type_storage)],
+    ret_storage,
   )
-  marker_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRMarkerTracker::get_marker_type(
   self : OpenXRMarkerTracker,
-) -> Int64 {
+) -> OpenXRSpatialComponentMarkerListMarkerType {
   let bind = @raw.get_method_bind(
     "OpenXRMarkerTracker", "get_marker_type", 612702862L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRSpatialComponentMarkerListMarkerType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9434,6 +9883,25 @@ pub fn OpenXRMarkerTracker::get_marker_data(
 }
 
 ///|
+pub fn OpenXRMarkerTracker::bounds_size(
+  self : OpenXRMarkerTracker,
+) -> @core.Vector2 {
+  self.get_bounds_size()
+}
+
+///|
+pub fn OpenXRMarkerTracker::marker_type(
+  self : OpenXRMarkerTracker,
+) -> OpenXRSpatialComponentMarkerListMarkerType {
+  self.get_marker_type()
+}
+
+///|
+pub fn OpenXRMarkerTracker::marker_id(self : OpenXRMarkerTracker) -> Int64 {
+  self.get_marker_id()
+}
+
+///|
 pub struct OpenXRPlaneTracker {
   obj : @core.Gd
 }
@@ -9491,40 +9959,35 @@ pub fn OpenXRPlaneTracker::get_bounds_size(
 ///|
 pub fn OpenXRPlaneTracker::set_plane_alignment(
   self : OpenXRPlaneTracker,
-  plane_alignment : Int64,
+  plane_alignment : OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRPlaneTracker", "set_plane_alignment", 1214382230L,
   )
-  let plane_alignment_variant = @core.Variant::from_int(plane_alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let plane_alignment_storage = @core.encode_int64_storage(
+    plane_alignment.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [plane_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(plane_alignment_storage)],
+    ret_storage,
   )
-  plane_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRPlaneTracker::get_plane_alignment(
   self : OpenXRPlaneTracker,
-) -> Int64 {
+) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
   let bind = @raw.get_method_bind(
     "OpenXRPlaneTracker", "get_plane_alignment", 845541441L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9680,6 +10143,25 @@ pub fn OpenXRPlaneTracker::signal_mesh_changed(
 }
 
 ///|
+pub fn OpenXRPlaneTracker::bounds_size(
+  self : OpenXRPlaneTracker,
+) -> @core.Vector2 {
+  self.get_bounds_size()
+}
+
+///|
+pub fn OpenXRPlaneTracker::plane_alignment(
+  self : OpenXRPlaneTracker,
+) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
+  self.get_plane_alignment()
+}
+
+///|
+pub fn OpenXRPlaneTracker::plane_label(self : OpenXRPlaneTracker) -> String {
+  self.get_plane_label()
+}
+
+///|
 pub struct OpenXRRenderModel {
   obj : @core.Gd
 }
@@ -9781,6 +10263,11 @@ pub fn OpenXRRenderModel::signal_render_model_top_level_path_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn OpenXRRenderModel::render_model(self : OpenXRRenderModel) -> @core.RID {
+  self.get_render_model()
 }
 
 ///|
@@ -9952,22 +10439,19 @@ pub fn OpenXRRenderModelExtension::render_model_get_top_level_path(
 pub fn OpenXRRenderModelExtension::render_model_get_confidence(
   self : OpenXRRenderModelExtension,
   render_model : @core.RID,
-) -> Int64 {
+) -> XRPoseTrackingConfidence {
   let bind = @raw.get_method_bind(
     "OpenXRRenderModelExtension", "render_model_get_confidence", 2350330949L,
   )
-  let render_model_variant = @core.Variant::from_rid(render_model)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let render_model_storage = render_model.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [render_model_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(render_model_storage)],
+    ret_storage,
   )
-  render_model_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  XRPoseTrackingConfidence::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -10203,40 +10687,33 @@ pub fn OpenXRRenderModelManager::as_node3d(
 ///|
 pub fn OpenXRRenderModelManager::get_tracker(
   self : OpenXRRenderModelManager,
-) -> Int64 {
+) -> OpenXRRenderModelManagerRenderModelTracker {
   let bind = @raw.get_method_bind(
     "OpenXRRenderModelManager", "get_tracker", 2456466356L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRRenderModelManagerRenderModelTracker::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn OpenXRRenderModelManager::set_tracker(
   self : OpenXRRenderModelManager,
-  tracker : Int64,
+  tracker : OpenXRRenderModelManagerRenderModelTracker,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRRenderModelManager", "set_tracker", 2814627380L,
   )
-  let tracker_variant = @core.Variant::from_int(tracker)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tracker_storage = @core.encode_int64_storage(tracker.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [tracker_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(tracker_storage)],
+    ret_storage,
   )
-  tracker_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -10348,6 +10825,20 @@ pub fn OpenXRRenderModelManager::signal_render_model_removed(
 }
 
 ///|
+pub fn OpenXRRenderModelManager::tracker(
+  self : OpenXRRenderModelManager,
+) -> OpenXRRenderModelManagerRenderModelTracker {
+  self.get_tracker()
+}
+
+///|
+pub fn OpenXRRenderModelManager::make_local_to_pose(
+  self : OpenXRRenderModelManager,
+) -> String {
+  self.get_make_local_to_pose()
+}
+
+///|
 pub struct OpenXRSpatialAnchorCapability {
   obj : @core.Gd
 }
@@ -10400,23 +10891,20 @@ pub fn OpenXRSpatialAnchorCapability::is_spatial_persistence_supported(
 ///|
 pub fn OpenXRSpatialAnchorCapability::is_persistence_scope_supported(
   self : OpenXRSpatialAnchorCapability,
-  scope : Int64,
+  scope : OpenXRSpatialAnchorCapabilityPersistenceScope,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialAnchorCapability", "is_persistence_scope_supported", 3651771626L,
   )
-  let scope_variant = @core.Variant::from_int(scope)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scope_storage = @core.encode_int64_storage(scope.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scope_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scope_storage)],
+    ret_storage,
   )
-  scope_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -10441,26 +10929,22 @@ pub fn OpenXRSpatialAnchorCapability::create_default_persistence_context(
 ///|
 pub fn OpenXRSpatialAnchorCapability::create_persistence_context(
   self : OpenXRSpatialAnchorCapability,
-  scope : Int64,
+  scope : OpenXRSpatialAnchorCapabilityPersistenceScope,
   user_callback : @core.Callable,
 ) -> OpenXRFutureResult {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialAnchorCapability", "create_persistence_context", 856276630L,
   )
-  let scope_variant = @core.Variant::from_int(scope)
-  let user_callback_variant = @core.Variant::from_callable(user_callback)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scope_storage = @core.encode_int64_storage(scope.to_int64())
+  let user_callback_storage = user_callback.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scope_variant.raw_ptr(), user_callback_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scope_storage), @raw.storage_ptr(user_callback_storage)],
+    ret_storage,
   )
-  scope_variant.dispose()
-  user_callback_variant.dispose()
-  let result = OpenXRFutureResult::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  OpenXRFutureResult::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -10766,40 +11250,40 @@ pub fn OpenXRSpatialCapabilityConfigurationAprilTag::get_enabled_components(
 ///|
 pub fn OpenXRSpatialCapabilityConfigurationAprilTag::set_april_dict(
   self : OpenXRSpatialCapabilityConfigurationAprilTag,
-  april_dict : Int64,
+  april_dict : OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialCapabilityConfigurationAprilTag", "set_april_dict", 3902905799L,
   )
-  let april_dict_variant = @core.Variant::from_int(april_dict)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let april_dict_storage = @core.encode_int64_storage(april_dict.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [april_dict_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(april_dict_storage)],
+    ret_storage,
   )
-  april_dict_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRSpatialCapabilityConfigurationAprilTag::get_april_dict(
   self : OpenXRSpatialCapabilityConfigurationAprilTag,
-) -> Int64 {
+) -> OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialCapabilityConfigurationAprilTag", "get_april_dict", 440273016L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn OpenXRSpatialCapabilityConfigurationAprilTag::april_dict(
+  self : OpenXRSpatialCapabilityConfigurationAprilTag,
+) -> OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
+  self.get_april_dict()
 }
 
 ///|
@@ -10846,40 +11330,40 @@ pub fn OpenXRSpatialCapabilityConfigurationAruco::get_enabled_components(
 ///|
 pub fn OpenXRSpatialCapabilityConfigurationAruco::set_aruco_dict(
   self : OpenXRSpatialCapabilityConfigurationAruco,
-  aruco_dict : Int64,
+  aruco_dict : OpenXRSpatialCapabilityConfigurationArucoArucoDict,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialCapabilityConfigurationAruco", "set_aruco_dict", 2268055963L,
   )
-  let aruco_dict_variant = @core.Variant::from_int(aruco_dict)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let aruco_dict_storage = @core.encode_int64_storage(aruco_dict.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [aruco_dict_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(aruco_dict_storage)],
+    ret_storage,
   )
-  aruco_dict_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRSpatialCapabilityConfigurationAruco::get_aruco_dict(
   self : OpenXRSpatialCapabilityConfigurationAruco,
-) -> Int64 {
+) -> OpenXRSpatialCapabilityConfigurationArucoArucoDict {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialCapabilityConfigurationAruco", "get_aruco_dict", 1080386209L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRSpatialCapabilityConfigurationArucoArucoDict::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn OpenXRSpatialCapabilityConfigurationAruco::aruco_dict(
+  self : OpenXRSpatialCapabilityConfigurationAruco,
+) -> OpenXRSpatialCapabilityConfigurationArucoArucoDict {
+  self.get_aruco_dict()
 }
 
 ///|
@@ -11442,22 +11926,21 @@ pub fn OpenXRSpatialComponentMarkerList::as_open_xr_spatial_component_data(
 pub fn OpenXRSpatialComponentMarkerList::get_marker_type(
   self : OpenXRSpatialComponentMarkerList,
   index : Int64,
-) -> Int64 {
+) -> OpenXRSpatialComponentMarkerListMarkerType {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialComponentMarkerList", "get_marker_type", 2627847866L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRSpatialComponentMarkerListMarkerType::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -11815,22 +12298,21 @@ pub fn OpenXRSpatialComponentPlaneAlignmentList::as_open_xr_spatial_component_da
 pub fn OpenXRSpatialComponentPlaneAlignmentList::get_plane_alignment(
   self : OpenXRSpatialComponentPlaneAlignmentList,
   index : Int64,
-) -> Int64 {
+) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialComponentPlaneAlignmentList", "get_plane_alignment", 3340200270L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -11863,22 +12345,21 @@ pub fn OpenXRSpatialComponentPlaneSemanticLabelList::as_open_xr_spatial_componen
 pub fn OpenXRSpatialComponentPlaneSemanticLabelList::get_plane_semantic_label(
   self : OpenXRSpatialComponentPlaneSemanticLabelList,
   index : Int64,
-) -> Int64 {
+) -> OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialComponentPlaneSemanticLabelList", "get_plane_semantic_label", 1889332427L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -12059,48 +12540,46 @@ pub fn OpenXRSpatialEntityExtension::as_open_xr_extension_wrapper(
 ///|
 pub fn OpenXRSpatialEntityExtension::supports_capability(
   self : OpenXRSpatialEntityExtension,
-  capability : Int64,
+  capability : OpenXRSpatialEntityExtensionCapability,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialEntityExtension", "supports_capability", 1940837202L,
   )
-  let capability_variant = @core.Variant::from_int(capability)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let capability_storage = @core.encode_int64_storage(capability.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [capability_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(capability_storage)],
+    ret_storage,
   )
-  capability_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn OpenXRSpatialEntityExtension::supports_component_type(
   self : OpenXRSpatialEntityExtension,
-  capability : Int64,
-  component_type : Int64,
+  capability : OpenXRSpatialEntityExtensionCapability,
+  component_type : OpenXRSpatialEntityExtensionComponentType,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialEntityExtension", "supports_component_type", 26842779L,
   )
-  let capability_variant = @core.Variant::from_int(capability)
-  let component_type_variant = @core.Variant::from_int(component_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let capability_storage = @core.encode_int64_storage(capability.to_int64())
+  let component_type_storage = @core.encode_int64_storage(
+    component_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [capability_variant.raw_ptr(), component_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(capability_storage),
+      @raw.storage_ptr(component_type_storage),
+    ],
+    ret_storage,
   )
-  capability_variant.dispose()
-  component_type_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -12845,42 +13324,35 @@ pub fn OpenXRSpatialEntityTracker::get_entity(
 ///|
 pub fn OpenXRSpatialEntityTracker::set_spatial_tracking_state(
   self : OpenXRSpatialEntityTracker,
-  spatial_tracking_state : Int64,
+  spatial_tracking_state : OpenXRSpatialEntityTrackerEntityTrackingState,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialEntityTracker", "set_spatial_tracking_state", 2170234447L,
   )
-  let spatial_tracking_state_variant = @core.Variant::from_int(
-    spatial_tracking_state,
+  let spatial_tracking_state_storage = @core.encode_int64_storage(
+    spatial_tracking_state.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [spatial_tracking_state_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(spatial_tracking_state_storage)],
+    ret_storage,
   )
-  spatial_tracking_state_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn OpenXRSpatialEntityTracker::get_spatial_tracking_state(
   self : OpenXRSpatialEntityTracker,
-) -> Int64 {
+) -> OpenXRSpatialEntityTrackerEntityTrackingState {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialEntityTracker", "get_spatial_tracking_state", 3351876560L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  OpenXRSpatialEntityTrackerEntityTrackingState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -12989,6 +13461,20 @@ pub fn OpenXRSpatialEntityTracker::signal_spatial_tracking_state_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn OpenXRSpatialEntityTracker::entity(
+  self : OpenXRSpatialEntityTracker,
+) -> @core.RID {
+  self.get_entity()
+}
+
+///|
+pub fn OpenXRSpatialEntityTracker::spatial_tracking_state(
+  self : OpenXRSpatialEntityTracker,
+) -> OpenXRSpatialEntityTrackerEntityTrackingState {
+  self.get_spatial_tracking_state()
 }
 
 ///|
@@ -13290,22 +13776,21 @@ pub fn OpenXRSpatialQueryResultData::get_entity_id(
 pub fn OpenXRSpatialQueryResultData::get_entity_state(
   self : OpenXRSpatialQueryResultData,
   index : Int64,
-) -> Int64 {
+) -> OpenXRSpatialEntityTrackerEntityTrackingState {
   let bind = @raw.get_method_bind(
     "OpenXRSpatialQueryResultData", "get_entity_state", 1411962015L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  OpenXRSpatialEntityTrackerEntityTrackingState::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -13387,6 +13872,13 @@ pub fn OpenXRStructureBase::get_next(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   OpenXRStructureBase::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn OpenXRStructureBase::next(
+  self : OpenXRStructureBase,
+) -> OpenXRStructureBase {
+  self.get_next()
 }
 
 ///|
@@ -13673,23 +14165,20 @@ pub fn OptionButton::set_item_tooltip(
 pub fn OptionButton::set_item_auto_translate_mode(
   self : OptionButton,
   idx : Int64,
-  mode : Int64,
+  mode : NodeAutoTranslateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "OptionButton", "set_item_auto_translate_mode", 287402019L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13918,22 +14407,19 @@ pub fn OptionButton::get_item_tooltip(
 pub fn OptionButton::get_item_auto_translate_mode(
   self : OptionButton,
   idx : Int64,
-) -> Int64 {
+) -> NodeAutoTranslateMode {
   let bind = @raw.get_method_bind(
     "OptionButton", "get_item_auto_translate_mode", 906302372L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  NodeAutoTranslateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -14263,4 +14749,48 @@ pub fn OptionButton::signal_item_focused(self : OptionButton) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn OptionButton::selected(self : OptionButton) -> Int64 {
+  self.get_selected()
+}
+
+///|
+pub fn OptionButton::fit_to_longest_item(self : OptionButton) -> Bool {
+  self.is_fit_to_longest_item()
+}
+
+///|
+pub fn OptionButton::allow_reselect(self : OptionButton) -> Bool {
+  self.get_allow_reselect()
+}
+
+///|
+pub fn OptionButton::search_bar_enabled(self : OptionButton) -> Bool {
+  self.is_search_bar_enabled()
+}
+
+///|
+pub fn OptionButton::search_bar_min_item_count(self : OptionButton) -> Int64 {
+  self.get_search_bar_min_item_count()
+}
+
+///|
+pub fn OptionButton::search_bar_fuzzy_search_enabled(
+  self : OptionButton,
+) -> Bool {
+  self.is_search_bar_fuzzy_search_enabled()
+}
+
+///|
+pub fn OptionButton::search_bar_fuzzy_search_max_misses(
+  self : OptionButton,
+) -> Int64 {
+  self.get_search_bar_fuzzy_search_max_misses()
+}
+
+///|
+pub fn OptionButton::item_count(self : OptionButton) -> Int64 {
+  self.get_item_count()
 }

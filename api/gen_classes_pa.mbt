@@ -116,20 +116,20 @@ pub fn PackedScene::pack(self : PackedScene, path : Node) -> Int64 {
 }
 
 ///|
-pub fn PackedScene::instantiate(self : PackedScene, edit_state : Int64) -> Node {
+pub fn PackedScene::instantiate(
+  self : PackedScene,
+  edit_state : PackedSceneGenEditState,
+) -> Node {
   let bind = @raw.get_method_bind("PackedScene", "instantiate", 2628778455L)
-  let edit_state_variant = @core.Variant::from_int(edit_state)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let edit_state_storage = @core.encode_int64_storage(edit_state.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [edit_state_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(edit_state_storage)],
+    ret_storage,
   )
-  edit_state_variant.dispose()
-  let result = Node::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Node::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -292,6 +292,11 @@ pub fn PacketPeer::set_encode_buffer_max_size(
 }
 
 ///|
+pub fn PacketPeer::encode_buffer_max_size(self : PacketPeer) -> Int64 {
+  self.get_encode_buffer_max_size()
+}
+
+///|
 pub struct PacketPeerDTLS {
   obj : @core.Gd
 }
@@ -351,18 +356,13 @@ pub fn PacketPeerDTLS::connect_to_peer(
 }
 
 ///|
-pub fn PacketPeerDTLS::get_status(self : PacketPeerDTLS) -> Int64 {
+pub fn PacketPeerDTLS::get_status(
+  self : PacketPeerDTLS,
+) -> PacketPeerDTLSStatus {
   let bind = @raw.get_method_bind("PacketPeerDTLS", "get_status", 3248654679L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PacketPeerDTLSStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -526,6 +526,25 @@ pub fn PacketPeerStream::get_output_buffer_max_size(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn PacketPeerStream::input_buffer_max_size(
+  self : PacketPeerStream,
+) -> Int64 {
+  self.get_input_buffer_max_size()
+}
+
+///|
+pub fn PacketPeerStream::output_buffer_max_size(
+  self : PacketPeerStream,
+) -> Int64 {
+  self.get_output_buffer_max_size()
+}
+
+///|
+pub fn PacketPeerStream::stream_peer(self : PacketPeerStream) -> StreamPeer {
+  self.get_stream_peer()
 }
 
 ///|
@@ -923,6 +942,23 @@ pub fn PanoramaSkyMaterial::get_energy_multiplier(
 }
 
 ///|
+pub fn PanoramaSkyMaterial::panorama(self : PanoramaSkyMaterial) -> Texture2D {
+  self.get_panorama()
+}
+
+///|
+pub fn PanoramaSkyMaterial::filter(self : PanoramaSkyMaterial) -> Bool {
+  self.is_filtering_enabled()
+}
+
+///|
+pub fn PanoramaSkyMaterial::energy_multiplier(
+  self : PanoramaSkyMaterial,
+) -> Double {
+  self.get_energy_multiplier()
+}
+
+///|
 pub struct Parallax2D {
   obj : @core.Gd
 }
@@ -1216,6 +1252,56 @@ pub fn Parallax2D::is_ignore_camera_scroll(self : Parallax2D) -> Bool {
 }
 
 ///|
+pub fn Parallax2D::scroll_scale(self : Parallax2D) -> @core.Vector2 {
+  self.get_scroll_scale()
+}
+
+///|
+pub fn Parallax2D::scroll_offset(self : Parallax2D) -> @core.Vector2 {
+  self.get_scroll_offset()
+}
+
+///|
+pub fn Parallax2D::repeat_size(self : Parallax2D) -> @core.Vector2 {
+  self.get_repeat_size()
+}
+
+///|
+pub fn Parallax2D::autoscroll(self : Parallax2D) -> @core.Vector2 {
+  self.get_autoscroll()
+}
+
+///|
+pub fn Parallax2D::repeat_times(self : Parallax2D) -> Int64 {
+  self.get_repeat_times()
+}
+
+///|
+pub fn Parallax2D::limit_begin(self : Parallax2D) -> @core.Vector2 {
+  self.get_limit_begin()
+}
+
+///|
+pub fn Parallax2D::limit_end(self : Parallax2D) -> @core.Vector2 {
+  self.get_limit_end()
+}
+
+///|
+pub fn Parallax2D::follow_viewport(self : Parallax2D) -> Bool {
+  self.get_follow_viewport()
+}
+
+///|
+pub fn Parallax2D::ignore_camera_scroll(self : Parallax2D) -> Bool {
+  self.is_ignore_camera_scroll()
+}
+
+///|
+pub fn Parallax2D::screen_offset(self : Parallax2D) -> @core.Vector2 {
+  self.get_screen_offset()
+}
+
+///|
 pub struct ParallaxBackground {
   obj : @core.Gd
 }
@@ -1433,6 +1519,48 @@ pub fn ParallaxBackground::is_ignore_camera_zoom(
 }
 
 ///|
+pub fn ParallaxBackground::scroll_offset(
+  self : ParallaxBackground,
+) -> @core.Vector2 {
+  self.get_scroll_offset()
+}
+
+///|
+pub fn ParallaxBackground::scroll_base_offset(
+  self : ParallaxBackground,
+) -> @core.Vector2 {
+  self.get_scroll_base_offset()
+}
+
+///|
+pub fn ParallaxBackground::scroll_base_scale(
+  self : ParallaxBackground,
+) -> @core.Vector2 {
+  self.get_scroll_base_scale()
+}
+
+///|
+pub fn ParallaxBackground::scroll_limit_begin(
+  self : ParallaxBackground,
+) -> @core.Vector2 {
+  self.get_limit_begin()
+}
+
+///|
+pub fn ParallaxBackground::scroll_limit_end(
+  self : ParallaxBackground,
+) -> @core.Vector2 {
+  self.get_limit_end()
+}
+
+///|
+pub fn ParallaxBackground::scroll_ignore_camera_zoom(
+  self : ParallaxBackground,
+) -> Bool {
+  self.is_ignore_camera_zoom()
+}
+
+///|
 pub struct ParallaxLayer {
   obj : @core.Gd
 }
@@ -1539,6 +1667,21 @@ pub fn ParallaxLayer::get_mirroring(self : ParallaxLayer) -> @core.Vector2 {
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn ParallaxLayer::motion_scale(self : ParallaxLayer) -> @core.Vector2 {
+  self.get_motion_scale()
+}
+
+///|
+pub fn ParallaxLayer::motion_offset(self : ParallaxLayer) -> @core.Vector2 {
+  self.get_motion_offset()
+}
+
+///|
+pub fn ParallaxLayer::motion_mirroring(self : ParallaxLayer) -> @core.Vector2 {
+  self.get_mirroring()
 }
 
 ///|
@@ -1691,181 +1834,160 @@ pub fn ParticleProcessMaterial::get_flatness(
 ///|
 pub fn ParticleProcessMaterial::set_param(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
   value : @core.Vector2,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_param", 676779352L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_vector2(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = value.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_param(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
 ) -> @core.Vector2 {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_param", 2623708480L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR2),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_vector2()
-  ret_variant.dispose()
-  result
+  @core.Vector2::from_storage(ret_storage)
 }
 
 ///|
 pub fn ParticleProcessMaterial::set_param_min(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_param_min", 2295964248L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_param_min(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_param_min", 3903786503L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn ParticleProcessMaterial::set_param_max(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_param_max", 2295964248L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_param_max(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_param_max", 3903786503L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn ParticleProcessMaterial::set_param_texture(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
   texture : Texture2D,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_param_texture", 526976089L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let texture_variant = @core.Variant::from_object(texture.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let texture_storage = @core.encode_object_storage(texture.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), texture_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(texture_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  texture_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_param_texture(
   self : ParticleProcessMaterial,
-  param : Int64,
+  param : ParticleProcessMaterialParameter,
 ) -> Texture2D {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_param_texture", 3489372978L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = Texture2D::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Texture2D::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -2246,46 +2368,44 @@ pub fn ParticleProcessMaterial::get_velocity_limit_curve(
 ///|
 pub fn ParticleProcessMaterial::set_particle_flag(
   self : ParticleProcessMaterial,
-  particle_flag : Int64,
+  particle_flag : ParticleProcessMaterialParticleFlags,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_particle_flag", 1711815571L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let enable_storage = @core.encode_bool_storage(enable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr(), enable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage), @raw.storage_ptr(enable_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  enable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_particle_flag(
   self : ParticleProcessMaterial,
-  particle_flag : Int64,
+  particle_flag : ParticleProcessMaterialParticleFlags,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_particle_flag", 3895316907L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -2324,40 +2444,33 @@ pub fn ParticleProcessMaterial::get_velocity_pivot(
 ///|
 pub fn ParticleProcessMaterial::set_emission_shape(
   self : ParticleProcessMaterial,
-  shape : Int64,
+  shape : ParticleProcessMaterialEmissionShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_emission_shape", 461501442L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_emission_shape(
   self : ParticleProcessMaterial,
-) -> Int64 {
+) -> ParticleProcessMaterialEmissionShape {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_emission_shape", 3719733018L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ParticleProcessMaterialEmissionShape::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2987,40 +3100,33 @@ pub fn ParticleProcessMaterial::get_lifetime_randomness(
 ///|
 pub fn ParticleProcessMaterial::get_sub_emitter_mode(
   self : ParticleProcessMaterial,
-) -> Int64 {
+) -> ParticleProcessMaterialSubEmitterMode {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_sub_emitter_mode", 2399052877L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ParticleProcessMaterialSubEmitterMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn ParticleProcessMaterial::set_sub_emitter_mode(
   self : ParticleProcessMaterial,
-  mode : Int64,
+  mode : ParticleProcessMaterialSubEmitterMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_sub_emitter_mode", 2161806672L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3206,40 +3312,33 @@ pub fn ParticleProcessMaterial::is_attractor_interaction_enabled(
 ///|
 pub fn ParticleProcessMaterial::set_collision_mode(
   self : ParticleProcessMaterial,
-  mode : Int64,
+  mode : ParticleProcessMaterialCollisionMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "set_collision_mode", 653804659L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ParticleProcessMaterial::get_collision_mode(
   self : ParticleProcessMaterial,
-) -> Int64 {
+) -> ParticleProcessMaterialCollisionMode {
   let bind = @raw.get_method_bind(
     "ParticleProcessMaterial", "get_collision_mode", 139371864L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ParticleProcessMaterialCollisionMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3492,6 +3591,945 @@ pub fn ParticleProcessMaterial::signal_emission_shape_changed(
 }
 
 ///|
+pub fn ParticleProcessMaterial::lifetime_randomness(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_lifetime_randomness()
+}
+
+///|
+pub fn ParticleProcessMaterial::particle_flag_align_y(
+  self : ParticleProcessMaterial,
+  particle_flag : ParticleProcessMaterialParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn ParticleProcessMaterial::particle_flag_rotate_y(
+  self : ParticleProcessMaterial,
+  particle_flag : ParticleProcessMaterialParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn ParticleProcessMaterial::particle_flag_disable_z(
+  self : ParticleProcessMaterial,
+  particle_flag : ParticleProcessMaterialParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn ParticleProcessMaterial::particle_flag_damping_as_friction(
+  self : ParticleProcessMaterial,
+  particle_flag : ParticleProcessMaterialParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn ParticleProcessMaterial::particle_flag_inherit_emitter_scale(
+  self : ParticleProcessMaterial,
+  particle_flag : ParticleProcessMaterialParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_shape_offset(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_emission_shape_offset()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_shape_scale(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_emission_shape_scale()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_shape(
+  self : ParticleProcessMaterial,
+) -> ParticleProcessMaterialEmissionShape {
+  self.get_emission_shape()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_sphere_radius(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_emission_sphere_radius()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_box_extents(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_emission_box_extents()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_point_texture(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_emission_point_texture()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_normal_texture(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_emission_normal_texture()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_color_texture(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_emission_color_texture()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_point_count(
+  self : ParticleProcessMaterial,
+) -> Int64 {
+  self.get_emission_point_count()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_ring_axis(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_emission_ring_axis()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_ring_height(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_emission_ring_height()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_ring_radius(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_emission_ring_radius()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_ring_inner_radius(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_emission_ring_inner_radius()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_ring_cone_angle(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_emission_ring_cone_angle()
+}
+
+///|
+pub fn ParticleProcessMaterial::angle(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angle_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angle_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angle_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::use_rotation_3d(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.is_using_rotation_3d()
+}
+
+///|
+pub fn ParticleProcessMaterial::rotation_3d_min(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_rotation_3d_min()
+}
+
+///|
+pub fn ParticleProcessMaterial::rotation_3d_max(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_rotation_3d_max()
+}
+
+///|
+pub fn ParticleProcessMaterial::inherit_velocity_ratio(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_inherit_velocity_ratio()
+}
+
+///|
+pub fn ParticleProcessMaterial::velocity_pivot(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_velocity_pivot()
+}
+
+///|
+pub fn ParticleProcessMaterial::direction(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_direction()
+}
+
+///|
+pub fn ParticleProcessMaterial::spread(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_spread()
+}
+
+///|
+pub fn ParticleProcessMaterial::flatness(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_flatness()
+}
+
+///|
+pub fn ParticleProcessMaterial::initial_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::initial_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::initial_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angular_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angular_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angular_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::angular_velocity_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::directional_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::directional_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::directional_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::directional_velocity_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::orbit_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::orbit_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::orbit_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::orbit_velocity_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_velocity_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::velocity_limit_curve(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_velocity_limit_curve()
+}
+
+///|
+pub fn ParticleProcessMaterial::use_rotation_velocity_3d(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.is_using_rotation_velocity_3d()
+}
+
+///|
+pub fn ParticleProcessMaterial::rotation_velocity_3d_min(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_rotation_velocity_3d_min()
+}
+
+///|
+pub fn ParticleProcessMaterial::rotation_velocity_3d_max(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_rotation_velocity_3d_max()
+}
+
+///|
+pub fn ParticleProcessMaterial::rotation_velocity_3d_curve(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_rotation_velocity_3d_curve()
+}
+
+///|
+pub fn ParticleProcessMaterial::gravity(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_gravity()
+}
+
+///|
+pub fn ParticleProcessMaterial::linear_accel(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::linear_accel_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::linear_accel_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::linear_accel_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_accel(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_accel_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_accel_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::radial_accel_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::tangential_accel(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::tangential_accel_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::tangential_accel_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::tangential_accel_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::damping(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::damping_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::damping_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::damping_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::attractor_interaction_enabled(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.is_attractor_interaction_enabled()
+}
+
+///|
+pub fn ParticleProcessMaterial::use_scale_3d(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.is_using_scale_3d()
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_3d_min(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_scale_3d_min()
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_3d_max(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_scale_3d_max()
+}
+
+///|
+pub fn ParticleProcessMaterial::scale(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_over_velocity(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_over_velocity_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_over_velocity_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::scale_over_velocity_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::color(
+  self : ParticleProcessMaterial,
+) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn ParticleProcessMaterial::color_ramp(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_color_ramp()
+}
+
+///|
+pub fn ParticleProcessMaterial::color_initial_ramp(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_color_initial_ramp()
+}
+
+///|
+pub fn ParticleProcessMaterial::alpha_curve(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_alpha_curve()
+}
+
+///|
+pub fn ParticleProcessMaterial::emission_curve(
+  self : ParticleProcessMaterial,
+) -> Texture2D {
+  self.get_emission_curve()
+}
+
+///|
+pub fn ParticleProcessMaterial::hue_variation(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::hue_variation_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::hue_variation_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::hue_variation_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_speed(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_speed_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_speed_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_speed_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_offset(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_offset_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_offset_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::anim_offset_curve(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_enabled(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.get_turbulence_enabled()
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_noise_strength(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_turbulence_noise_strength()
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_noise_scale(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_turbulence_noise_scale()
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_noise_speed(
+  self : ParticleProcessMaterial,
+) -> @core.Vector3 {
+  self.get_turbulence_noise_speed()
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_noise_speed_random(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_turbulence_noise_speed_random()
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_influence(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_influence_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_influence_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_initial_displacement(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> @core.Vector2 {
+  self.get_param(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_initial_displacement_min(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_initial_displacement_max(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::turbulence_influence_over_life(
+  self : ParticleProcessMaterial,
+  param : ParticleProcessMaterialParameter,
+) -> Texture2D {
+  self.get_param_texture(param)
+}
+
+///|
+pub fn ParticleProcessMaterial::collision_mode(
+  self : ParticleProcessMaterial,
+) -> ParticleProcessMaterialCollisionMode {
+  self.get_collision_mode()
+}
+
+///|
+pub fn ParticleProcessMaterial::collision_friction(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_collision_friction()
+}
+
+///|
+pub fn ParticleProcessMaterial::collision_bounce(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_collision_bounce()
+}
+
+///|
+pub fn ParticleProcessMaterial::collision_use_scale(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.is_collision_using_scale()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_mode(
+  self : ParticleProcessMaterial,
+) -> ParticleProcessMaterialSubEmitterMode {
+  self.get_sub_emitter_mode()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_frequency(
+  self : ParticleProcessMaterial,
+) -> Double {
+  self.get_sub_emitter_frequency()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_amount_at_end(
+  self : ParticleProcessMaterial,
+) -> Int64 {
+  self.get_sub_emitter_amount_at_end()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_amount_at_collision(
+  self : ParticleProcessMaterial,
+) -> Int64 {
+  self.get_sub_emitter_amount_at_collision()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_amount_at_start(
+  self : ParticleProcessMaterial,
+) -> Int64 {
+  self.get_sub_emitter_amount_at_start()
+}
+
+///|
+pub fn ParticleProcessMaterial::sub_emitter_keep_velocity(
+  self : ParticleProcessMaterial,
+) -> Bool {
+  self.get_sub_emitter_keep_velocity()
+}
+
+///|
 pub struct Path2D {
   obj : @core.Gd
 }
@@ -3530,6 +4568,11 @@ pub fn Path2D::get_curve(self : Path2D) -> Curve2D {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Curve2D::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn Path2D::curve(self : Path2D) -> Curve2D {
+  self.get_curve()
 }
 
 ///|
@@ -3656,6 +4699,16 @@ pub fn Path3D::signal_debug_color_changed(self : Path3D) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Path3D::curve(self : Path3D) -> Curve3D {
+  self.get_curve()
+}
+
+///|
+pub fn Path3D::debug_custom_color(self : Path3D) -> @core.Color {
+  self.get_debug_custom_color()
 }
 
 ///|
@@ -3849,6 +4902,36 @@ pub fn PathFollow2D::has_loop(self : PathFollow2D) -> Bool {
 }
 
 ///|
+pub fn PathFollow2D::progress(self : PathFollow2D) -> Double {
+  self.get_progress()
+}
+
+///|
+pub fn PathFollow2D::progress_ratio(self : PathFollow2D) -> Double {
+  self.get_progress_ratio()
+}
+
+///|
+pub fn PathFollow2D::h_offset(self : PathFollow2D) -> Double {
+  self.get_h_offset()
+}
+
+///|
+pub fn PathFollow2D::v_offset(self : PathFollow2D) -> Double {
+  self.get_v_offset()
+}
+
+///|
+pub fn PathFollow2D::rotates(self : PathFollow2D) -> Bool {
+  self.is_rotating()
+}
+
+///|
+pub fn PathFollow2D::cubic_interp(self : PathFollow2D) -> Bool {
+  self.get_cubic_interpolation()
+}
+
+///|
 pub struct PathFollow3D {
   obj : @core.Gd
 }
@@ -3971,38 +5054,33 @@ pub fn PathFollow3D::get_progress_ratio(self : PathFollow3D) -> Double {
 ///|
 pub fn PathFollow3D::set_rotation_mode(
   self : PathFollow3D,
-  rotation_mode : Int64,
+  rotation_mode : PathFollow3DRotationMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PathFollow3D", "set_rotation_mode", 1640311967L,
   )
-  let rotation_mode_variant = @core.Variant::from_int(rotation_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let rotation_mode_storage = @core.encode_int64_storage(
+    rotation_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [rotation_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(rotation_mode_storage)],
+    ret_storage,
   )
-  rotation_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PathFollow3D::get_rotation_mode(self : PathFollow3D) -> Int64 {
+pub fn PathFollow3D::get_rotation_mode(
+  self : PathFollow3D,
+) -> PathFollow3DRotationMode {
   let bind = @raw.get_method_bind(
     "PathFollow3D", "get_rotation_mode", 3814010545L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PathFollow3DRotationMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4111,23 +5189,69 @@ pub fn PathFollow3D::is_tilt_enabled(self : PathFollow3D) -> Bool {
 ///|
 pub fn PathFollow3D::correct_posture(
   transform : @core.Transform3D,
-  rotation_mode : Int64,
+  rotation_mode : PathFollow3DRotationMode,
 ) -> @core.Transform3D {
   let bind = @raw.get_method_bind(
     "PathFollow3D", "correct_posture", 2686588690L,
   )
-  let transform_variant = @core.Variant::from_transform3d(transform)
-  let rotation_mode_variant = @core.Variant::from_int(rotation_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let transform_storage = transform.storage()
+  let rotation_mode_storage = @core.encode_int64_storage(
+    rotation_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_TRANSFORM3D),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
-    [transform_variant.raw_ptr(), rotation_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(transform_storage),
+      @raw.storage_ptr(rotation_mode_storage),
+    ],
+    ret_storage,
   )
-  transform_variant.dispose()
-  rotation_mode_variant.dispose()
-  let result = ret_variant.to_transform3d()
-  ret_variant.dispose()
-  result
+  @core.Transform3D::from_storage(ret_storage)
+}
+
+///|
+pub fn PathFollow3D::progress(self : PathFollow3D) -> Double {
+  self.get_progress()
+}
+
+///|
+pub fn PathFollow3D::progress_ratio(self : PathFollow3D) -> Double {
+  self.get_progress_ratio()
+}
+
+///|
+pub fn PathFollow3D::h_offset(self : PathFollow3D) -> Double {
+  self.get_h_offset()
+}
+
+///|
+pub fn PathFollow3D::v_offset(self : PathFollow3D) -> Double {
+  self.get_v_offset()
+}
+
+///|
+pub fn PathFollow3D::rotation_mode(
+  self : PathFollow3D,
+) -> PathFollow3DRotationMode {
+  self.get_rotation_mode()
+}
+
+///|
+pub fn PathFollow3D::use_model_front(self : PathFollow3D) -> Bool {
+  self.is_using_model_front()
+}
+
+///|
+pub fn PathFollow3D::cubic_interp(self : PathFollow3D) -> Bool {
+  self.get_cubic_interpolation()
+}
+
+///|
+pub fn PathFollow3D::tilt_enabled(self : PathFollow3D) -> Bool {
+  self.is_tilt_enabled()
 }

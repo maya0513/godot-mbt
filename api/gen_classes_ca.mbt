@@ -84,33 +84,27 @@ pub fn Camera2D::get_offset(self : Camera2D) -> @core.Vector2 {
 }
 
 ///|
-pub fn Camera2D::set_anchor_mode(self : Camera2D, anchor_mode : Int64) -> Unit {
+pub fn Camera2D::set_anchor_mode(
+  self : Camera2D,
+  anchor_mode : Camera2DAnchorMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Camera2D", "set_anchor_mode", 2050398218L)
-  let anchor_mode_variant = @core.Variant::from_int(anchor_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let anchor_mode_storage = @core.encode_int64_storage(anchor_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [anchor_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(anchor_mode_storage)],
+    ret_storage,
   )
-  anchor_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera2D::get_anchor_mode(self : Camera2D) -> Int64 {
+pub fn Camera2D::get_anchor_mode(self : Camera2D) -> Camera2DAnchorMode {
   let bind = @raw.get_method_bind("Camera2D", "get_anchor_mode", 155978067L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Camera2DAnchorMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -137,37 +131,35 @@ pub fn Camera2D::is_ignoring_rotation(self : Camera2D) -> Bool {
 }
 
 ///|
-pub fn Camera2D::set_process_callback(self : Camera2D, mode : Int64) -> Unit {
+pub fn Camera2D::set_process_callback(
+  self : Camera2D,
+  mode : Camera2DCamera2DProcessCallback,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Camera2D", "set_process_callback", 4201947462L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera2D::get_process_callback(self : Camera2D) -> Int64 {
+pub fn Camera2D::get_process_callback(
+  self : Camera2D,
+) -> Camera2DCamera2DProcessCallback {
   let bind = @raw.get_method_bind(
     "Camera2D", "get_process_callback", 2325344499L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Camera2DCamera2DProcessCallback::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -233,39 +225,33 @@ pub fn Camera2D::is_limit_enabled(self : Camera2D) -> Bool {
 ///|
 pub fn Camera2D::set_limit(
   self : Camera2D,
-  margin : Int64,
+  margin : Side,
   limit : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("Camera2D", "set_limit", 437707142L)
-  let margin_variant = @core.Variant::from_int(margin)
-  let limit_variant = @core.Variant::from_int(limit)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let limit_storage = @core.encode_int64_storage(limit)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr(), limit_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage), @raw.storage_ptr(limit_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  limit_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera2D::get_limit(self : Camera2D, margin : Int64) -> Int64 {
+pub fn Camera2D::get_limit(self : Camera2D, margin : Side) -> Int64 {
   let bind = @raw.get_method_bind("Camera2D", "get_limit", 1983885014L)
-  let margin_variant = @core.Variant::from_int(margin)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -413,39 +399,33 @@ pub fn Camera2D::get_drag_horizontal_offset(self : Camera2D) -> Double {
 ///|
 pub fn Camera2D::set_drag_margin(
   self : Camera2D,
-  margin : Int64,
+  margin : Side,
   drag_margin : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("Camera2D", "set_drag_margin", 4290182280L)
-  let margin_variant = @core.Variant::from_int(margin)
-  let drag_margin_variant = @core.Variant::from_double(drag_margin)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let drag_margin_storage = @core.encode_double_storage(drag_margin)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr(), drag_margin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage), @raw.storage_ptr(drag_margin_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  drag_margin_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera2D::get_drag_margin(self : Camera2D, margin : Int64) -> Double {
+pub fn Camera2D::get_drag_margin(self : Camera2D, margin : Side) -> Double {
   let bind = @raw.get_method_bind("Camera2D", "get_drag_margin", 2869120046L)
-  let margin_variant = @core.Variant::from_int(margin)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -758,6 +738,148 @@ pub fn Camera2D::is_margin_drawing_enabled(self : Camera2D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn Camera2D::offset(self : Camera2D) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn Camera2D::anchor_mode(self : Camera2D) -> Camera2DAnchorMode {
+  self.get_anchor_mode()
+}
+
+///|
+pub fn Camera2D::ignore_rotation(self : Camera2D) -> Bool {
+  self.is_ignoring_rotation()
+}
+
+///|
+pub fn Camera2D::enabled(self : Camera2D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn Camera2D::zoom(self : Camera2D) -> @core.Vector2 {
+  self.get_zoom()
+}
+
+///|
+pub fn Camera2D::custom_viewport(self : Camera2D) -> Node {
+  self.get_custom_viewport()
+}
+
+///|
+pub fn Camera2D::process_callback(
+  self : Camera2D,
+) -> Camera2DCamera2DProcessCallback {
+  self.get_process_callback()
+}
+
+///|
+pub fn Camera2D::limit_enabled(self : Camera2D) -> Bool {
+  self.is_limit_enabled()
+}
+
+///|
+pub fn Camera2D::limit_left(self : Camera2D, margin : Side) -> Int64 {
+  self.get_limit(margin)
+}
+
+///|
+pub fn Camera2D::limit_top(self : Camera2D, margin : Side) -> Int64 {
+  self.get_limit(margin)
+}
+
+///|
+pub fn Camera2D::limit_right(self : Camera2D, margin : Side) -> Int64 {
+  self.get_limit(margin)
+}
+
+///|
+pub fn Camera2D::limit_bottom(self : Camera2D, margin : Side) -> Int64 {
+  self.get_limit(margin)
+}
+
+///|
+pub fn Camera2D::limit_smoothed(self : Camera2D) -> Bool {
+  self.is_limit_smoothing_enabled()
+}
+
+///|
+pub fn Camera2D::position_smoothing_enabled(self : Camera2D) -> Bool {
+  self.is_position_smoothing_enabled()
+}
+
+///|
+pub fn Camera2D::position_smoothing_speed(self : Camera2D) -> Double {
+  self.get_position_smoothing_speed()
+}
+
+///|
+pub fn Camera2D::rotation_smoothing_enabled(self : Camera2D) -> Bool {
+  self.is_rotation_smoothing_enabled()
+}
+
+///|
+pub fn Camera2D::rotation_smoothing_speed(self : Camera2D) -> Double {
+  self.get_rotation_smoothing_speed()
+}
+
+///|
+pub fn Camera2D::drag_horizontal_enabled(self : Camera2D) -> Bool {
+  self.is_drag_horizontal_enabled()
+}
+
+///|
+pub fn Camera2D::drag_vertical_enabled(self : Camera2D) -> Bool {
+  self.is_drag_vertical_enabled()
+}
+
+///|
+pub fn Camera2D::drag_horizontal_offset(self : Camera2D) -> Double {
+  self.get_drag_horizontal_offset()
+}
+
+///|
+pub fn Camera2D::drag_vertical_offset(self : Camera2D) -> Double {
+  self.get_drag_vertical_offset()
+}
+
+///|
+pub fn Camera2D::drag_left_margin(self : Camera2D, margin : Side) -> Double {
+  self.get_drag_margin(margin)
+}
+
+///|
+pub fn Camera2D::drag_top_margin(self : Camera2D, margin : Side) -> Double {
+  self.get_drag_margin(margin)
+}
+
+///|
+pub fn Camera2D::drag_right_margin(self : Camera2D, margin : Side) -> Double {
+  self.get_drag_margin(margin)
+}
+
+///|
+pub fn Camera2D::drag_bottom_margin(self : Camera2D, margin : Side) -> Double {
+  self.get_drag_margin(margin)
+}
+
+///|
+pub fn Camera2D::editor_draw_screen(self : Camera2D) -> Bool {
+  self.is_screen_drawing_enabled()
+}
+
+///|
+pub fn Camera2D::editor_draw_limits(self : Camera2D) -> Bool {
+  self.is_limit_drawing_enabled()
+}
+
+///|
+pub fn Camera2D::editor_draw_drag_margin(self : Camera2D) -> Bool {
+  self.is_margin_drawing_enabled()
 }
 
 ///|
@@ -1155,33 +1277,27 @@ pub fn Camera3D::set_near(self : Camera3D, near : Double) -> Unit {
 }
 
 ///|
-pub fn Camera3D::get_projection(self : Camera3D) -> Int64 {
+pub fn Camera3D::get_projection(self : Camera3D) -> Camera3DProjectionType {
   let bind = @raw.get_method_bind("Camera3D", "get_projection", 2624185235L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Camera3DProjectionType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Camera3D::set_projection(self : Camera3D, mode : Int64) -> Unit {
+pub fn Camera3D::set_projection(
+  self : Camera3D,
+  mode : Camera3DProjectionType,
+) -> Unit {
   let bind = @raw.get_method_bind("Camera3D", "set_projection", 4218540108L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1317,71 +1433,61 @@ pub fn Camera3D::get_compositor(self : Camera3D) -> Compositor {
 }
 
 ///|
-pub fn Camera3D::set_keep_aspect_mode(self : Camera3D, mode : Int64) -> Unit {
+pub fn Camera3D::set_keep_aspect_mode(
+  self : Camera3D,
+  mode : Camera3DKeepAspect,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Camera3D", "set_keep_aspect_mode", 1740651252L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera3D::get_keep_aspect_mode(self : Camera3D) -> Int64 {
+pub fn Camera3D::get_keep_aspect_mode(self : Camera3D) -> Camera3DKeepAspect {
   let bind = @raw.get_method_bind(
     "Camera3D", "get_keep_aspect_mode", 2790278316L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Camera3DKeepAspect::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Camera3D::set_doppler_tracking(self : Camera3D, mode : Int64) -> Unit {
+pub fn Camera3D::set_doppler_tracking(
+  self : Camera3D,
+  mode : Camera3DDopplerTracking,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Camera3D", "set_doppler_tracking", 3109431270L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Camera3D::get_doppler_tracking(self : Camera3D) -> Int64 {
+pub fn Camera3D::get_doppler_tracking(
+  self : Camera3D,
+) -> Camera3DDopplerTracking {
   let bind = @raw.get_method_bind(
     "Camera3D", "get_doppler_tracking", 1584483649L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Camera3DDopplerTracking::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1477,6 +1583,81 @@ pub fn Camera3D::get_cull_mask_value(
     ret_storage,
   )
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn Camera3D::keep_aspect(self : Camera3D) -> Camera3DKeepAspect {
+  self.get_keep_aspect_mode()
+}
+
+///|
+pub fn Camera3D::cull_mask(self : Camera3D) -> Int64 {
+  self.get_cull_mask()
+}
+
+///|
+pub fn Camera3D::environment(self : Camera3D) -> Environment {
+  self.get_environment()
+}
+
+///|
+pub fn Camera3D::attributes(self : Camera3D) -> CameraAttributes {
+  self.get_attributes()
+}
+
+///|
+pub fn Camera3D::compositor(self : Camera3D) -> Compositor {
+  self.get_compositor()
+}
+
+///|
+pub fn Camera3D::h_offset(self : Camera3D) -> Double {
+  self.get_h_offset()
+}
+
+///|
+pub fn Camera3D::v_offset(self : Camera3D) -> Double {
+  self.get_v_offset()
+}
+
+///|
+pub fn Camera3D::doppler_tracking(self : Camera3D) -> Camera3DDopplerTracking {
+  self.get_doppler_tracking()
+}
+
+///|
+pub fn Camera3D::projection(self : Camera3D) -> Camera3DProjectionType {
+  self.get_projection()
+}
+
+///|
+pub fn Camera3D::current(self : Camera3D) -> Bool {
+  self.is_current()
+}
+
+///|
+pub fn Camera3D::fov(self : Camera3D) -> Double {
+  self.get_fov()
+}
+
+///|
+pub fn Camera3D::size(self : Camera3D) -> Double {
+  self.get_size()
+}
+
+///|
+pub fn Camera3D::frustum_offset(self : Camera3D) -> @core.Vector2 {
+  self.get_frustum_offset()
+}
+
+///|
+pub fn Camera3D::near(self : Camera3D) -> Double {
+  self.get_near()
+}
+
+///|
+pub fn Camera3D::far(self : Camera3D) -> Double {
+  self.get_far()
 }
 
 ///|
@@ -1647,6 +1828,33 @@ pub fn CameraAttributes::get_auto_exposure_scale(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn CameraAttributes::exposure_sensitivity(
+  self : CameraAttributes,
+) -> Double {
+  self.get_exposure_sensitivity()
+}
+
+///|
+pub fn CameraAttributes::exposure_multiplier(self : CameraAttributes) -> Double {
+  self.get_exposure_multiplier()
+}
+
+///|
+pub fn CameraAttributes::auto_exposure_enabled(self : CameraAttributes) -> Bool {
+  self.is_auto_exposure_enabled()
+}
+
+///|
+pub fn CameraAttributes::auto_exposure_scale(self : CameraAttributes) -> Double {
+  self.get_auto_exposure_scale()
+}
+
+///|
+pub fn CameraAttributes::auto_exposure_speed(self : CameraAttributes) -> Double {
+  self.get_auto_exposure_speed()
 }
 
 ///|
@@ -1929,6 +2137,62 @@ pub fn CameraAttributesPhysical::get_auto_exposure_min_exposure_value(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn CameraAttributesPhysical::frustum_focus_distance(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_focus_distance()
+}
+
+///|
+pub fn CameraAttributesPhysical::frustum_focal_length(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_focal_length()
+}
+
+///|
+pub fn CameraAttributesPhysical::frustum_near(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_near()
+}
+
+///|
+pub fn CameraAttributesPhysical::frustum_far(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_far()
+}
+
+///|
+pub fn CameraAttributesPhysical::exposure_aperture(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_aperture()
+}
+
+///|
+pub fn CameraAttributesPhysical::exposure_shutter_speed(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_shutter_speed()
+}
+
+///|
+pub fn CameraAttributesPhysical::auto_exposure_min_exposure_value(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_auto_exposure_min_exposure_value()
+}
+
+///|
+pub fn CameraAttributesPhysical::auto_exposure_max_exposure_value(
+  self : CameraAttributesPhysical,
+) -> Double {
+  self.get_auto_exposure_max_exposure_value()
 }
 
 ///|
@@ -2228,6 +2492,69 @@ pub fn CameraAttributesPractical::get_auto_exposure_min_sensitivity(
 }
 
 ///|
+pub fn CameraAttributesPractical::dof_blur_far_enabled(
+  self : CameraAttributesPractical,
+) -> Bool {
+  self.is_dof_blur_far_enabled()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_far_distance(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_dof_blur_far_distance()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_far_transition(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_dof_blur_far_transition()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_near_enabled(
+  self : CameraAttributesPractical,
+) -> Bool {
+  self.is_dof_blur_near_enabled()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_near_distance(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_dof_blur_near_distance()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_near_transition(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_dof_blur_near_transition()
+}
+
+///|
+pub fn CameraAttributesPractical::dof_blur_amount(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_dof_blur_amount()
+}
+
+///|
+pub fn CameraAttributesPractical::auto_exposure_min_sensitivity(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_auto_exposure_min_sensitivity()
+}
+
+///|
+pub fn CameraAttributesPractical::auto_exposure_max_sensitivity(
+  self : CameraAttributesPractical,
+) -> Double {
+  self.get_auto_exposure_max_sensitivity()
+}
+
+///|
 pub struct CameraFeed {
   obj : @core.Gd
 }
@@ -2361,33 +2688,27 @@ pub fn CameraFeed::set_name(self : CameraFeed, name : String) -> Unit {
 }
 
 ///|
-pub fn CameraFeed::get_position(self : CameraFeed) -> Int64 {
+pub fn CameraFeed::get_position(self : CameraFeed) -> CameraFeedFeedPosition {
   let bind = @raw.get_method_bind("CameraFeed", "get_position", 2711679033L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CameraFeedFeedPosition::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn CameraFeed::set_position(self : CameraFeed, position : Int64) -> Unit {
+pub fn CameraFeed::set_position(
+  self : CameraFeed,
+  position : CameraFeedFeedPosition,
+) -> Unit {
   let bind = @raw.get_method_bind("CameraFeed", "set_position", 611162623L)
-  let position_variant = @core.Variant::from_int(position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let position_storage = @core.encode_int64_storage(position.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(position_storage)],
+    ret_storage,
   )
-  position_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2505,18 +2826,11 @@ pub fn CameraFeed::get_texture_tex_id(
 }
 
 ///|
-pub fn CameraFeed::get_datatype(self : CameraFeed) -> Int64 {
+pub fn CameraFeed::get_datatype(self : CameraFeed) -> CameraFeedFeedDataType {
   let bind = @raw.get_method_bind("CameraFeed", "get_datatype", 1477782850L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CameraFeedFeedDataType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2601,6 +2915,21 @@ pub fn CameraFeed::signal_format_changed(self : CameraFeed) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn CameraFeed::feed_is_active(self : CameraFeed) -> Bool {
+  self.is_active()
+}
+
+///|
+pub fn CameraFeed::feed_transform(self : CameraFeed) -> @core.Transform2D {
+  self.get_transform()
+}
+
+///|
+pub fn CameraFeed::formats(self : CameraFeed) -> @core.GArray {
+  self.get_formats()
 }
 
 ///|
@@ -2814,6 +3143,11 @@ pub fn CameraServer::signal_camera_feeds_updated(
 }
 
 ///|
+pub fn CameraServer::monitoring_feeds(self : CameraServer) -> Bool {
+  self.is_monitoring_feeds()
+}
+
+///|
 pub struct CameraTexture {
   obj : @core.Gd
 }
@@ -2925,6 +3259,21 @@ pub fn CameraTexture::get_camera_active(self : CameraTexture) -> Bool {
 }
 
 ///|
+pub fn CameraTexture::camera_feed_id(self : CameraTexture) -> Int64 {
+  self.get_camera_feed_id()
+}
+
+///|
+pub fn CameraTexture::which_feed(self : CameraTexture) -> Int64 {
+  self.get_which_feed()
+}
+
+///|
+pub fn CameraTexture::camera_is_active(self : CameraTexture) -> Bool {
+  self.get_camera_active()
+}
+
+///|
 pub struct CanvasGroup {
   obj : @core.Gd
 }
@@ -3016,6 +3365,21 @@ pub fn CanvasGroup::is_using_mipmaps(self : CanvasGroup) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn CanvasGroup::fit_margin(self : CanvasGroup) -> Double {
+  self.get_fit_margin()
+}
+
+///|
+pub fn CanvasGroup::clear_margin(self : CanvasGroup) -> Double {
+  self.get_clear_margin()
+}
+
+///|
+pub fn CanvasGroup::use_mipmaps(self : CanvasGroup) -> Bool {
+  self.is_using_mipmaps()
 }
 
 ///|
@@ -3939,26 +4303,26 @@ pub fn CanvasItem::draw_string(
   font : Font,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   modulate : @core.Color,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("CanvasItem", "draw_string", 719605945L)
   let font_variant = @core.Variant::from_object(font.gd())
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let modulate_variant = @core.Variant::from_color(modulate)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -3999,15 +4363,15 @@ pub fn CanvasItem::draw_multiline_string(
   font : Font,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   max_lines : Int64,
   modulate : @core.Color,
   brk_flags : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -4016,15 +4380,15 @@ pub fn CanvasItem::draw_multiline_string(
   let font_variant = @core.Variant::from_object(font.gd())
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let max_lines_variant = @core.Variant::from_int(max_lines)
   let modulate_variant = @core.Variant::from_color(modulate)
   let brk_flags_variant = @core.Variant::from_int(brk_flags)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -4069,14 +4433,14 @@ pub fn CanvasItem::draw_string_outline(
   font : Font,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   size : Int64,
   modulate : @core.Color,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -4085,14 +4449,14 @@ pub fn CanvasItem::draw_string_outline(
   let font_variant = @core.Variant::from_object(font.gd())
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let size_variant = @core.Variant::from_int(size)
   let modulate_variant = @core.Variant::from_color(modulate)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -4135,7 +4499,7 @@ pub fn CanvasItem::draw_multiline_string_outline(
   font : Font,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   max_lines : Int64,
@@ -4143,8 +4507,8 @@ pub fn CanvasItem::draw_multiline_string_outline(
   modulate : @core.Color,
   brk_flags : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -4153,7 +4517,7 @@ pub fn CanvasItem::draw_multiline_string_outline(
   let font_variant = @core.Variant::from_object(font.gd())
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let max_lines_variant = @core.Variant::from_int(max_lines)
@@ -4161,8 +4525,8 @@ pub fn CanvasItem::draw_multiline_string_outline(
   let modulate_variant = @core.Variant::from_color(modulate)
   let brk_flags_variant = @core.Variant::from_int(brk_flags)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -4835,145 +5199,127 @@ pub fn CanvasItem::get_visibility_layer_bit(
 }
 
 ///|
-pub fn CanvasItem::set_texture_filter(self : CanvasItem, mode : Int64) -> Unit {
+pub fn CanvasItem::set_texture_filter(
+  self : CanvasItem,
+  mode : CanvasItemTextureFilter,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItem", "set_texture_filter", 1037999706L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItem::get_texture_filter(self : CanvasItem) -> Int64 {
+pub fn CanvasItem::get_texture_filter(
+  self : CanvasItem,
+) -> CanvasItemTextureFilter {
   let bind = @raw.get_method_bind(
     "CanvasItem", "get_texture_filter", 121960042L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemTextureFilter::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn CanvasItem::set_texture_repeat(self : CanvasItem, mode : Int64) -> Unit {
+pub fn CanvasItem::set_texture_repeat(
+  self : CanvasItem,
+  mode : CanvasItemTextureRepeat,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItem", "set_texture_repeat", 1716472974L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItem::get_texture_repeat(self : CanvasItem) -> Int64 {
+pub fn CanvasItem::get_texture_repeat(
+  self : CanvasItem,
+) -> CanvasItemTextureRepeat {
   let bind = @raw.get_method_bind(
     "CanvasItem", "get_texture_repeat", 2667158319L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemTextureRepeat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn CanvasItem::set_clip_children_mode(
   self : CanvasItem,
-  mode : Int64,
+  mode : CanvasItemClipChildrenMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItem", "set_clip_children_mode", 1319393776L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItem::get_clip_children_mode(self : CanvasItem) -> Int64 {
+pub fn CanvasItem::get_clip_children_mode(
+  self : CanvasItem,
+) -> CanvasItemClipChildrenMode {
   let bind = @raw.get_method_bind(
     "CanvasItem", "get_clip_children_mode", 3581808349L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemClipChildrenMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn CanvasItem::set_oversampling_with_scale(
   self : CanvasItem,
-  enabled : Int64,
+  enabled : CanvasItemOversamplingWithScale,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItem", "set_oversampling_with_scale", 872218804L,
   )
-  let enabled_variant = @core.Variant::from_int(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let enabled_storage = @core.encode_int64_storage(enabled.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(enabled_storage)],
+    ret_storage,
   )
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItem::get_oversampling_with_scale(self : CanvasItem) -> Int64 {
+pub fn CanvasItem::get_oversampling_with_scale(
+  self : CanvasItem,
+) -> CanvasItemOversamplingWithScale {
   let bind = @raw.get_method_bind(
     "CanvasItem", "get_oversampling_with_scale", 2026097197L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemOversamplingWithScale::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5085,6 +5431,90 @@ pub fn CanvasItem::signal_item_rect_changed(self : CanvasItem) -> @core.Signal {
 }
 
 ///|
+pub fn CanvasItem::visible(self : CanvasItem) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn CanvasItem::modulate(self : CanvasItem) -> @core.Color {
+  self.get_modulate()
+}
+
+///|
+pub fn CanvasItem::self_modulate(self : CanvasItem) -> @core.Color {
+  self.get_self_modulate()
+}
+
+///|
+pub fn CanvasItem::show_behind_parent(self : CanvasItem) -> Bool {
+  self.is_draw_behind_parent_enabled()
+}
+
+///|
+pub fn CanvasItem::top_level(self : CanvasItem) -> Bool {
+  self.is_set_as_top_level()
+}
+
+///|
+pub fn CanvasItem::clip_children(
+  self : CanvasItem,
+) -> CanvasItemClipChildrenMode {
+  self.get_clip_children_mode()
+}
+
+///|
+pub fn CanvasItem::oversampling_with_scale(
+  self : CanvasItem,
+) -> CanvasItemOversamplingWithScale {
+  self.get_oversampling_with_scale()
+}
+
+///|
+pub fn CanvasItem::light_mask(self : CanvasItem) -> Int64 {
+  self.get_light_mask()
+}
+
+///|
+pub fn CanvasItem::visibility_layer(self : CanvasItem) -> Int64 {
+  self.get_visibility_layer()
+}
+
+///|
+pub fn CanvasItem::z_index(self : CanvasItem) -> Int64 {
+  self.get_z_index()
+}
+
+///|
+pub fn CanvasItem::z_as_relative(self : CanvasItem) -> Bool {
+  self.is_z_relative()
+}
+
+///|
+pub fn CanvasItem::y_sort_enabled(self : CanvasItem) -> Bool {
+  self.is_y_sort_enabled()
+}
+
+///|
+pub fn CanvasItem::texture_filter(self : CanvasItem) -> CanvasItemTextureFilter {
+  self.get_texture_filter()
+}
+
+///|
+pub fn CanvasItem::texture_repeat(self : CanvasItem) -> CanvasItemTextureRepeat {
+  self.get_texture_repeat()
+}
+
+///|
+pub fn CanvasItem::material(self : CanvasItem) -> Material {
+  self.get_material()
+}
+
+///|
+pub fn CanvasItem::use_parent_material(self : CanvasItem) -> Bool {
+  self.get_use_parent_material()
+}
+
+///|
 pub struct CanvasItemMaterial {
   obj : @core.Gd
 }
@@ -5107,75 +5537,65 @@ pub fn CanvasItemMaterial::as_material(self : CanvasItemMaterial) -> Material {
 ///|
 pub fn CanvasItemMaterial::set_blend_mode(
   self : CanvasItemMaterial,
-  blend_mode : Int64,
+  blend_mode : CanvasItemMaterialBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItemMaterial", "set_blend_mode", 1786054936L,
   )
-  let blend_mode_variant = @core.Variant::from_int(blend_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_mode_storage = @core.encode_int64_storage(blend_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [blend_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(blend_mode_storage)],
+    ret_storage,
   )
-  blend_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItemMaterial::get_blend_mode(self : CanvasItemMaterial) -> Int64 {
+pub fn CanvasItemMaterial::get_blend_mode(
+  self : CanvasItemMaterial,
+) -> CanvasItemMaterialBlendMode {
   let bind = @raw.get_method_bind(
     "CanvasItemMaterial", "get_blend_mode", 3318684035L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemMaterialBlendMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn CanvasItemMaterial::set_light_mode(
   self : CanvasItemMaterial,
-  light_mode : Int64,
+  light_mode : CanvasItemMaterialLightMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasItemMaterial", "set_light_mode", 628074070L,
   )
-  let light_mode_variant = @core.Variant::from_int(light_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_mode_storage = @core.encode_int64_storage(light_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_mode_storage)],
+    ret_storage,
   )
-  light_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasItemMaterial::get_light_mode(self : CanvasItemMaterial) -> Int64 {
+pub fn CanvasItemMaterial::get_light_mode(
+  self : CanvasItemMaterial,
+) -> CanvasItemMaterialLightMode {
   let bind = @raw.get_method_bind(
     "CanvasItemMaterial", "get_light_mode", 3863292382L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemMaterialLightMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5296,6 +5716,48 @@ pub fn CanvasItemMaterial::get_particles_anim_loop(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn CanvasItemMaterial::blend_mode(
+  self : CanvasItemMaterial,
+) -> CanvasItemMaterialBlendMode {
+  self.get_blend_mode()
+}
+
+///|
+pub fn CanvasItemMaterial::light_mode(
+  self : CanvasItemMaterial,
+) -> CanvasItemMaterialLightMode {
+  self.get_light_mode()
+}
+
+///|
+pub fn CanvasItemMaterial::particles_animation(
+  self : CanvasItemMaterial,
+) -> Bool {
+  self.get_particles_animation()
+}
+
+///|
+pub fn CanvasItemMaterial::particles_anim_h_frames(
+  self : CanvasItemMaterial,
+) -> Int64 {
+  self.get_particles_anim_h_frames()
+}
+
+///|
+pub fn CanvasItemMaterial::particles_anim_v_frames(
+  self : CanvasItemMaterial,
+) -> Int64 {
+  self.get_particles_anim_v_frames()
+}
+
+///|
+pub fn CanvasItemMaterial::particles_anim_loop(
+  self : CanvasItemMaterial,
+) -> Bool {
+  self.get_particles_anim_loop()
 }
 
 ///|
@@ -5616,6 +6078,51 @@ pub fn CanvasLayer::signal_visibility_changed(
 }
 
 ///|
+pub fn CanvasLayer::layer(self : CanvasLayer) -> Int64 {
+  self.get_layer()
+}
+
+///|
+pub fn CanvasLayer::visible(self : CanvasLayer) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn CanvasLayer::offset(self : CanvasLayer) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn CanvasLayer::rotation(self : CanvasLayer) -> Double {
+  self.get_rotation()
+}
+
+///|
+pub fn CanvasLayer::scale(self : CanvasLayer) -> @core.Vector2 {
+  self.get_scale()
+}
+
+///|
+pub fn CanvasLayer::transform(self : CanvasLayer) -> @core.Transform2D {
+  self.get_transform()
+}
+
+///|
+pub fn CanvasLayer::custom_viewport(self : CanvasLayer) -> Node {
+  self.get_custom_viewport()
+}
+
+///|
+pub fn CanvasLayer::follow_viewport_enabled(self : CanvasLayer) -> Bool {
+  self.is_following_viewport()
+}
+
+///|
+pub fn CanvasLayer::follow_viewport_scale(self : CanvasLayer) -> Double {
+  self.get_follow_viewport_scale()
+}
+
+///|
 pub struct CanvasModulate {
   obj : @core.Gd
 }
@@ -5660,6 +6167,11 @@ pub fn CanvasModulate::get_color(self : CanvasModulate) -> @core.Color {
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Color::from_storage(ret_storage)
+}
+
+///|
+pub fn CanvasModulate::color(self : CanvasModulate) -> @core.Color {
+  self.get_color()
 }
 
 ///|
@@ -5828,75 +6340,100 @@ pub fn CanvasTexture::get_specular_shininess(self : CanvasTexture) -> Double {
 ///|
 pub fn CanvasTexture::set_texture_filter(
   self : CanvasTexture,
-  filter : Int64,
+  filter : CanvasItemTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasTexture", "set_texture_filter", 1037999706L,
   )
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasTexture::get_texture_filter(self : CanvasTexture) -> Int64 {
+pub fn CanvasTexture::get_texture_filter(
+  self : CanvasTexture,
+) -> CanvasItemTextureFilter {
   let bind = @raw.get_method_bind(
     "CanvasTexture", "get_texture_filter", 121960042L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemTextureFilter::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn CanvasTexture::set_texture_repeat(
   self : CanvasTexture,
-  repeat : Int64,
+  repeat : CanvasItemTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CanvasTexture", "set_texture_repeat", 1716472974L,
   )
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CanvasTexture::get_texture_repeat(self : CanvasTexture) -> Int64 {
+pub fn CanvasTexture::get_texture_repeat(
+  self : CanvasTexture,
+) -> CanvasItemTextureRepeat {
   let bind = @raw.get_method_bind(
     "CanvasTexture", "get_texture_repeat", 2667158319L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CanvasItemTextureRepeat::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn CanvasTexture::diffuse_texture(self : CanvasTexture) -> Texture2D {
+  self.get_diffuse_texture()
+}
+
+///|
+pub fn CanvasTexture::normal_texture(self : CanvasTexture) -> Texture2D {
+  self.get_normal_texture()
+}
+
+///|
+pub fn CanvasTexture::specular_texture(self : CanvasTexture) -> Texture2D {
+  self.get_specular_texture()
+}
+
+///|
+pub fn CanvasTexture::specular_color(self : CanvasTexture) -> @core.Color {
+  self.get_specular_color()
+}
+
+///|
+pub fn CanvasTexture::specular_shininess(self : CanvasTexture) -> Double {
+  self.get_specular_shininess()
+}
+
+///|
+pub fn CanvasTexture::texture_filter(
+  self : CanvasTexture,
+) -> CanvasItemTextureFilter {
+  self.get_texture_filter()
+}
+
+///|
+pub fn CanvasTexture::texture_repeat(
+  self : CanvasTexture,
+) -> CanvasItemTextureRepeat {
+  self.get_texture_repeat()
 }
 
 ///|
@@ -6011,6 +6548,26 @@ pub fn CapsuleMesh::get_rings(self : CapsuleMesh) -> Int64 {
 }
 
 ///|
+pub fn CapsuleMesh::radius(self : CapsuleMesh) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn CapsuleMesh::height(self : CapsuleMesh) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CapsuleMesh::radial_segments(self : CapsuleMesh) -> Int64 {
+  self.get_radial_segments()
+}
+
+///|
+pub fn CapsuleMesh::rings(self : CapsuleMesh) -> Int64 {
+  self.get_rings()
+}
+
+///|
 pub struct CapsuleShape2D {
   obj : @core.Gd
 }
@@ -6107,6 +6664,21 @@ pub fn CapsuleShape2D::get_mid_height(self : CapsuleShape2D) -> Double {
 }
 
 ///|
+pub fn CapsuleShape2D::radius(self : CapsuleShape2D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn CapsuleShape2D::height(self : CapsuleShape2D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CapsuleShape2D::mid_height(self : CapsuleShape2D) -> Double {
+  self.get_mid_height()
+}
+
+///|
 pub struct CapsuleShape3D {
   obj : @core.Gd
 }
@@ -6200,4 +6772,19 @@ pub fn CapsuleShape3D::get_mid_height(self : CapsuleShape3D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn CapsuleShape3D::radius(self : CapsuleShape3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn CapsuleShape3D::height(self : CapsuleShape3D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CapsuleShape3D::mid_height(self : CapsuleShape3D) -> Double {
+  self.get_mid_height()
 }

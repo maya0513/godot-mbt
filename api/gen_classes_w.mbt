@@ -92,55 +92,47 @@ pub fn WebRTCDataChannel::was_string_packet(self : WebRTCDataChannel) -> Bool {
 ///|
 pub fn WebRTCDataChannel::set_write_mode(
   self : WebRTCDataChannel,
-  write_mode : Int64,
+  write_mode : WebRTCDataChannelWriteMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannel", "set_write_mode", 1999768052L,
   )
-  let write_mode_variant = @core.Variant::from_int(write_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let write_mode_storage = @core.encode_int64_storage(write_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [write_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(write_mode_storage)],
+    ret_storage,
   )
-  write_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn WebRTCDataChannel::get_write_mode(self : WebRTCDataChannel) -> Int64 {
+pub fn WebRTCDataChannel::get_write_mode(
+  self : WebRTCDataChannel,
+) -> WebRTCDataChannelWriteMode {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannel", "get_write_mode", 2848495172L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCDataChannelWriteMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
-pub fn WebRTCDataChannel::get_ready_state(self : WebRTCDataChannel) -> Int64 {
+pub fn WebRTCDataChannel::get_ready_state(
+  self : WebRTCDataChannel,
+) -> WebRTCDataChannelChannelState {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannel", "get_ready_state", 3501143017L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCDataChannelChannelState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -240,6 +232,13 @@ pub fn WebRTCDataChannel::get_buffered_amount(
 }
 
 ///|
+pub fn WebRTCDataChannel::write_mode(
+  self : WebRTCDataChannel,
+) -> WebRTCDataChannelWriteMode {
+  self.get_write_mode()
+}
+
+///|
 pub struct WebRTCDataChannelExtension {
   obj : @core.Gd
 }
@@ -322,40 +321,33 @@ pub fn WebRTCDataChannelExtension::_close(
 ///|
 pub fn WebRTCDataChannelExtension::_set_write_mode(
   self : WebRTCDataChannelExtension,
-  write_mode : Int64,
+  write_mode : WebRTCDataChannelWriteMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannelExtension", "_set_write_mode", 1999768052L,
   )
-  let write_mode_variant = @core.Variant::from_int(write_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let write_mode_storage = @core.encode_int64_storage(write_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [write_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(write_mode_storage)],
+    ret_storage,
   )
-  write_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn WebRTCDataChannelExtension::_get_write_mode(
   self : WebRTCDataChannelExtension,
-) -> Int64 {
+) -> WebRTCDataChannelWriteMode {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannelExtension", "_get_write_mode", 2848495172L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCDataChannelWriteMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -373,20 +365,15 @@ pub fn WebRTCDataChannelExtension::_was_string_packet(
 ///|
 pub fn WebRTCDataChannelExtension::_get_ready_state(
   self : WebRTCDataChannelExtension,
-) -> Int64 {
+) -> WebRTCDataChannelChannelState {
   let bind = @raw.get_method_bind(
     "WebRTCDataChannelExtension", "_get_ready_state", 3501143017L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCDataChannelChannelState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -913,58 +900,43 @@ pub fn WebRTCPeerConnection::close(self : WebRTCPeerConnection) -> Unit {
 ///|
 pub fn WebRTCPeerConnection::get_connection_state(
   self : WebRTCPeerConnection,
-) -> Int64 {
+) -> WebRTCPeerConnectionConnectionState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnection", "get_connection_state", 2275710506L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionConnectionState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn WebRTCPeerConnection::get_gathering_state(
   self : WebRTCPeerConnection,
-) -> Int64 {
+) -> WebRTCPeerConnectionGatheringState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnection", "get_gathering_state", 4262591401L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionGatheringState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn WebRTCPeerConnection::get_signaling_state(
   self : WebRTCPeerConnection,
-) -> Int64 {
+) -> WebRTCPeerConnectionSignalingState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnection", "get_signaling_state", 3342956226L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionSignalingState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1083,58 +1055,43 @@ pub fn WebRTCPeerConnectionExtension::as_web_rtc_peer_connection(
 ///|
 pub fn WebRTCPeerConnectionExtension::_get_connection_state(
   self : WebRTCPeerConnectionExtension,
-) -> Int64 {
+) -> WebRTCPeerConnectionConnectionState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnectionExtension", "_get_connection_state", 2275710506L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionConnectionState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn WebRTCPeerConnectionExtension::_get_gathering_state(
   self : WebRTCPeerConnectionExtension,
-) -> Int64 {
+) -> WebRTCPeerConnectionGatheringState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnectionExtension", "_get_gathering_state", 4262591401L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionGatheringState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn WebRTCPeerConnectionExtension::_get_signaling_state(
   self : WebRTCPeerConnectionExtension,
-) -> Int64 {
+) -> WebRTCPeerConnectionSignalingState {
   let bind = @raw.get_method_bind(
     "WebRTCPeerConnectionExtension", "_get_signaling_state", 3342956226L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebRTCPeerConnectionSignalingState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1662,6 +1619,48 @@ pub fn WebSocketMultiplayerPeer::get_max_queued_packets(
 }
 
 ///|
+pub fn WebSocketMultiplayerPeer::supported_protocols(
+  self : WebSocketMultiplayerPeer,
+) -> @core.PackedStringArray {
+  self.get_supported_protocols()
+}
+
+///|
+pub fn WebSocketMultiplayerPeer::handshake_headers(
+  self : WebSocketMultiplayerPeer,
+) -> @core.PackedStringArray {
+  self.get_handshake_headers()
+}
+
+///|
+pub fn WebSocketMultiplayerPeer::inbound_buffer_size(
+  self : WebSocketMultiplayerPeer,
+) -> Int64 {
+  self.get_inbound_buffer_size()
+}
+
+///|
+pub fn WebSocketMultiplayerPeer::outbound_buffer_size(
+  self : WebSocketMultiplayerPeer,
+) -> Int64 {
+  self.get_outbound_buffer_size()
+}
+
+///|
+pub fn WebSocketMultiplayerPeer::handshake_timeout(
+  self : WebSocketMultiplayerPeer,
+) -> Double {
+  self.get_handshake_timeout()
+}
+
+///|
+pub fn WebSocketMultiplayerPeer::max_queued_packets(
+  self : WebSocketMultiplayerPeer,
+) -> Int64 {
+  self.get_max_queued_packets()
+}
+
+///|
 pub struct WebSocketPeer {
   obj : @core.Gd
 }
@@ -1732,11 +1731,11 @@ pub fn WebSocketPeer::accept_stream(
 pub fn WebSocketPeer::send(
   self : WebSocketPeer,
   message : @core.PackedByteArray,
-  write_mode : Int64,
+  write_mode : WebSocketPeerWriteMode,
 ) -> Int64 {
   let bind = @raw.get_method_bind("WebSocketPeer", "send", 2780360567L)
   let message_variant = @core.Variant::from_packed_byte_array(message)
-  let write_mode_variant = @core.Variant::from_int(write_mode)
+  let write_mode_variant = @core.Variant::from_int(write_mode.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -1909,20 +1908,15 @@ pub fn WebSocketPeer::get_current_outbound_buffered_amount(
 }
 
 ///|
-pub fn WebSocketPeer::get_ready_state(self : WebSocketPeer) -> Int64 {
+pub fn WebSocketPeer::get_ready_state(
+  self : WebSocketPeer,
+) -> WebSocketPeerState {
   let bind = @raw.get_method_bind(
     "WebSocketPeer", "get_ready_state", 346482985L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WebSocketPeerState::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2129,6 +2123,40 @@ pub fn WebSocketPeer::get_heartbeat_interval(self : WebSocketPeer) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn WebSocketPeer::supported_protocols(
+  self : WebSocketPeer,
+) -> @core.PackedStringArray {
+  self.get_supported_protocols()
+}
+
+///|
+pub fn WebSocketPeer::handshake_headers(
+  self : WebSocketPeer,
+) -> @core.PackedStringArray {
+  self.get_handshake_headers()
+}
+
+///|
+pub fn WebSocketPeer::inbound_buffer_size(self : WebSocketPeer) -> Int64 {
+  self.get_inbound_buffer_size()
+}
+
+///|
+pub fn WebSocketPeer::outbound_buffer_size(self : WebSocketPeer) -> Int64 {
+  self.get_outbound_buffer_size()
+}
+
+///|
+pub fn WebSocketPeer::max_queued_packets(self : WebSocketPeer) -> Int64 {
+  self.get_max_queued_packets()
+}
+
+///|
+pub fn WebSocketPeer::heartbeat_interval(self : WebSocketPeer) -> Double {
+  self.get_heartbeat_interval()
 }
 
 ///|
@@ -2447,22 +2475,21 @@ pub fn WebXRInterface::get_input_source_tracker(
 pub fn WebXRInterface::get_input_source_target_ray_mode(
   self : WebXRInterface,
   input_source_id : Int64,
-) -> Int64 {
+) -> WebXRInterfaceTargetRayMode {
   let bind = @raw.get_method_bind(
     "WebXRInterface", "get_input_source_target_ray_mode", 2852387453L,
   )
-  let input_source_id_variant = @core.Variant::from_int(input_source_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let input_source_id_storage = @core.encode_int64_storage(input_source_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [input_source_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(input_source_id_storage)],
+    ret_storage,
   )
-  input_source_id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  WebXRInterfaceTargetRayMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -2898,6 +2925,43 @@ pub fn WebXRInterface::signal_display_refresh_rate_changed(
 }
 
 ///|
+pub fn WebXRInterface::session_mode(self : WebXRInterface) -> String {
+  self.get_session_mode()
+}
+
+///|
+pub fn WebXRInterface::required_features(self : WebXRInterface) -> String {
+  self.get_required_features()
+}
+
+///|
+pub fn WebXRInterface::optional_features(self : WebXRInterface) -> String {
+  self.get_optional_features()
+}
+
+///|
+pub fn WebXRInterface::requested_reference_space_types(
+  self : WebXRInterface,
+) -> String {
+  self.get_requested_reference_space_types()
+}
+
+///|
+pub fn WebXRInterface::reference_space_type(self : WebXRInterface) -> String {
+  self.get_reference_space_type()
+}
+
+///|
+pub fn WebXRInterface::enabled_features(self : WebXRInterface) -> String {
+  self.get_enabled_features()
+}
+
+///|
+pub fn WebXRInterface::visibility_state(self : WebXRInterface) -> String {
+  self.get_visibility_state()
+}
+
+///|
 pub struct Window {
   obj : @core.Gd
 }
@@ -2972,34 +3036,31 @@ pub fn Window::get_title(self : Window) -> String {
 ///|
 pub fn Window::set_initial_position(
   self : Window,
-  initial_position : Int64,
+  initial_position : WindowWindowInitialPosition,
 ) -> Unit {
   let bind = @raw.get_method_bind("Window", "set_initial_position", 4084468099L)
-  let initial_position_variant = @core.Variant::from_int(initial_position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let initial_position_storage = @core.encode_int64_storage(
+    initial_position.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [initial_position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(initial_position_storage)],
+    ret_storage,
   )
-  initial_position_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_initial_position(self : Window) -> Int64 {
+pub fn Window::get_initial_position(
+  self : Window,
+) -> WindowWindowInitialPosition {
   let bind = @raw.get_method_bind("Window", "get_initial_position", 4294066647L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WindowWindowInitialPosition::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3160,67 +3221,56 @@ pub fn Window::get_min_size(self : Window) -> @core.Vector2i {
 }
 
 ///|
-pub fn Window::set_mode(self : Window, mode : Int64) -> Unit {
+pub fn Window::set_mode(self : Window, mode : WindowMode) -> Unit {
   let bind = @raw.get_method_bind("Window", "set_mode", 3095236531L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_mode(self : Window) -> Int64 {
+pub fn Window::get_mode(self : Window) -> WindowMode {
   let bind = @raw.get_method_bind("Window", "get_mode", 2566346114L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WindowMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Window::set_flag(self : Window, flag : Int64, enabled : Bool) -> Unit {
+pub fn Window::set_flag(
+  self : Window,
+  flag : WindowFlags,
+  enabled : Bool,
+) -> Unit {
   let bind = @raw.get_method_bind("Window", "set_flag", 3426449779L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(enabled_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_flag(self : Window, flag : Int64) -> Bool {
+pub fn Window::get_flag(self : Window, flag : WindowFlags) -> Bool {
   let bind = @raw.get_method_bind("Window", "get_flag", 3062752289L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -3295,20 +3345,21 @@ pub fn Window::set_taskbar_progress_value(
 }
 
 ///|
-pub fn Window::set_taskbar_progress_state(self : Window, state : Int64) -> Unit {
+pub fn Window::set_taskbar_progress_state(
+  self : Window,
+  state : DisplayServerProgressState,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Window", "set_taskbar_progress_state", 824071031L,
   )
-  let state_variant = @core.Variant::from_int(state)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let state_storage = @core.encode_int64_storage(state.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [state_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(state_storage)],
+    ret_storage,
   )
-  state_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3469,18 +3520,19 @@ pub fn Window::start_drag(self : Window) -> Unit {
 }
 
 ///|
-pub fn Window::start_resize(self : Window, edge : Int64) -> Unit {
+pub fn Window::start_resize(
+  self : Window,
+  edge : DisplayServerWindowResizeEdge,
+) -> Unit {
   let bind = @raw.get_method_bind("Window", "start_resize", 122288853L)
-  let edge_variant = @core.Variant::from_int(edge)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let edge_storage = @core.encode_int64_storage(edge.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [edge_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(edge_storage)],
+    ret_storage,
   )
-  edge_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3586,108 +3638,91 @@ pub fn Window::get_content_scale_size(self : Window) -> @core.Vector2i {
 }
 
 ///|
-pub fn Window::set_content_scale_mode(self : Window, mode : Int64) -> Unit {
+pub fn Window::set_content_scale_mode(
+  self : Window,
+  mode : WindowContentScaleMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Window", "set_content_scale_mode", 2937716473L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_content_scale_mode(self : Window) -> Int64 {
+pub fn Window::get_content_scale_mode(self : Window) -> WindowContentScaleMode {
   let bind = @raw.get_method_bind(
     "Window", "get_content_scale_mode", 161585230L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WindowContentScaleMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Window::set_content_scale_aspect(self : Window, aspect : Int64) -> Unit {
+pub fn Window::set_content_scale_aspect(
+  self : Window,
+  aspect : WindowContentScaleAspect,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Window", "set_content_scale_aspect", 2370399418L,
   )
-  let aspect_variant = @core.Variant::from_int(aspect)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let aspect_storage = @core.encode_int64_storage(aspect.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [aspect_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(aspect_storage)],
+    ret_storage,
   )
-  aspect_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_content_scale_aspect(self : Window) -> Int64 {
+pub fn Window::get_content_scale_aspect(
+  self : Window,
+) -> WindowContentScaleAspect {
   let bind = @raw.get_method_bind(
     "Window", "get_content_scale_aspect", 4158790715L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WindowContentScaleAspect::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Window::set_content_scale_stretch(
   self : Window,
-  stretch : Int64,
+  stretch : WindowContentScaleStretch,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Window", "set_content_scale_stretch", 349355940L,
   )
-  let stretch_variant = @core.Variant::from_int(stretch)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stretch_storage = @core.encode_int64_storage(stretch.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [stretch_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(stretch_storage)],
+    ret_storage,
   )
-  stretch_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Window::get_content_scale_stretch(self : Window) -> Int64 {
+pub fn Window::get_content_scale_stretch(
+  self : Window,
+) -> WindowContentScaleStretch {
   let bind = @raw.get_method_bind(
     "Window", "get_content_scale_stretch", 536857316L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  WindowContentScaleStretch::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5307,6 +5342,215 @@ pub fn Window::signal_output_max_linear_value_changed(
 }
 
 ///|
+pub fn Window::mode(self : Window) -> WindowMode {
+  self.get_mode()
+}
+
+///|
+pub fn Window::title(self : Window) -> String {
+  self.get_title()
+}
+
+///|
+pub fn Window::initial_position(self : Window) -> WindowWindowInitialPosition {
+  self.get_initial_position()
+}
+
+///|
+pub fn Window::position(self : Window) -> @core.Vector2i {
+  self.get_position()
+}
+
+///|
+pub fn Window::size(self : Window) -> @core.Vector2i {
+  self.get_size()
+}
+
+///|
+pub fn Window::current_screen(self : Window) -> Int64 {
+  self.get_current_screen()
+}
+
+///|
+pub fn Window::nonclient_area(self : Window) -> @core.Rect2i {
+  self.get_nonclient_area()
+}
+
+///|
+pub fn Window::mouse_passthrough_polygon(
+  self : Window,
+) -> @core.PackedVector2Array {
+  self.get_mouse_passthrough_polygon()
+}
+
+///|
+pub fn Window::visible(self : Window) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn Window::wrap_controls(self : Window) -> Bool {
+  self.is_wrapping_controls()
+}
+
+///|
+pub fn Window::transient(self : Window) -> Bool {
+  self.is_transient()
+}
+
+///|
+pub fn Window::transient_to_focused(self : Window) -> Bool {
+  self.is_transient_to_focused()
+}
+
+///|
+pub fn Window::exclusive(self : Window) -> Bool {
+  self.is_exclusive()
+}
+
+///|
+pub fn Window::unresizable(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::borderless(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::always_on_top(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::transparent(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::unfocusable(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::popup_window(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::extend_to_title(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::mouse_passthrough(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::sharp_corners(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::exclude_from_capture(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::popup_wm_hint(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::minimize_disabled(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::maximize_disabled(self : Window, flag : WindowFlags) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn Window::force_native(self : Window) -> Bool {
+  self.get_force_native()
+}
+
+///|
+pub fn Window::min_size(self : Window) -> @core.Vector2i {
+  self.get_min_size()
+}
+
+///|
+pub fn Window::max_size(self : Window) -> @core.Vector2i {
+  self.get_max_size()
+}
+
+///|
+pub fn Window::keep_title_visible(self : Window) -> Bool {
+  self.get_keep_title_visible()
+}
+
+///|
+pub fn Window::content_scale_size(self : Window) -> @core.Vector2i {
+  self.get_content_scale_size()
+}
+
+///|
+pub fn Window::content_scale_mode(self : Window) -> WindowContentScaleMode {
+  self.get_content_scale_mode()
+}
+
+///|
+pub fn Window::content_scale_aspect(self : Window) -> WindowContentScaleAspect {
+  self.get_content_scale_aspect()
+}
+
+///|
+pub fn Window::content_scale_stretch(
+  self : Window,
+) -> WindowContentScaleStretch {
+  self.get_content_scale_stretch()
+}
+
+///|
+pub fn Window::content_scale_factor(self : Window) -> Double {
+  self.get_content_scale_factor()
+}
+
+///|
+pub fn Window::hdr_output_requested(self : Window) -> Bool {
+  self.is_hdr_output_requested()
+}
+
+///|
+pub fn Window::auto_translate(self : Window) -> Bool {
+  self.is_auto_translating()
+}
+
+///|
+pub fn Window::accessibility_name(self : Window) -> String {
+  self.get_accessibility_name()
+}
+
+///|
+pub fn Window::accessibility_description(self : Window) -> String {
+  self.get_accessibility_description()
+}
+
+///|
+pub fn Window::theme(self : Window) -> Theme {
+  self.get_theme()
+}
+
+///|
+pub fn Window::theme_type_variation(self : Window) -> @core.StringName {
+  self.get_theme_type_variation()
+}
+
+///|
 pub struct WorkerThreadPool {
   obj : @core.Gd
 }
@@ -5594,6 +5838,26 @@ pub fn World2D::get_direct_space_state(
 }
 
 ///|
+pub fn World2D::canvas(self : World2D) -> @core.RID {
+  self.get_canvas()
+}
+
+///|
+pub fn World2D::navigation_map(self : World2D) -> @core.RID {
+  self.get_navigation_map()
+}
+
+///|
+pub fn World2D::space(self : World2D) -> @core.RID {
+  self.get_space()
+}
+
+///|
+pub fn World2D::direct_space_state(self : World2D) -> PhysicsDirectSpaceState2D {
+  self.get_direct_space_state()
+}
+
+///|
 pub struct World3D {
   obj : @core.Gd
 }
@@ -5736,6 +6000,41 @@ pub fn World3D::get_direct_space_state(
 }
 
 ///|
+pub fn World3D::environment(self : World3D) -> Environment {
+  self.get_environment()
+}
+
+///|
+pub fn World3D::fallback_environment(self : World3D) -> Environment {
+  self.get_fallback_environment()
+}
+
+///|
+pub fn World3D::camera_attributes(self : World3D) -> CameraAttributes {
+  self.get_camera_attributes()
+}
+
+///|
+pub fn World3D::space(self : World3D) -> @core.RID {
+  self.get_space()
+}
+
+///|
+pub fn World3D::navigation_map(self : World3D) -> @core.RID {
+  self.get_navigation_map()
+}
+
+///|
+pub fn World3D::scenario(self : World3D) -> @core.RID {
+  self.get_scenario()
+}
+
+///|
+pub fn World3D::direct_space_state(self : World3D) -> PhysicsDirectSpaceState3D {
+  self.get_direct_space_state()
+}
+
+///|
 pub struct WorldBoundaryShape2D {
   obj : @core.Gd
 }
@@ -5819,6 +6118,18 @@ pub fn WorldBoundaryShape2D::get_distance(
 }
 
 ///|
+pub fn WorldBoundaryShape2D::normal(
+  self : WorldBoundaryShape2D,
+) -> @core.Vector2 {
+  self.get_normal()
+}
+
+///|
+pub fn WorldBoundaryShape2D::distance(self : WorldBoundaryShape2D) -> Double {
+  self.get_distance()
+}
+
+///|
 pub struct WorldBoundaryShape3D {
   obj : @core.Gd
 }
@@ -5869,6 +6180,11 @@ pub fn WorldBoundaryShape3D::get_plane(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Plane::from_storage(ret_storage)
+}
+
+///|
+pub fn WorldBoundaryShape3D::plane(self : WorldBoundaryShape3D) -> @core.Plane {
+  self.get_plane()
 }
 
 ///|
@@ -5979,4 +6295,21 @@ pub fn WorldEnvironment::get_compositor(self : WorldEnvironment) -> Compositor {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Compositor::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn WorldEnvironment::environment(self : WorldEnvironment) -> Environment {
+  self.get_environment()
+}
+
+///|
+pub fn WorldEnvironment::camera_attributes(
+  self : WorldEnvironment,
+) -> CameraAttributes {
+  self.get_camera_attributes()
+}
+
+///|
+pub fn WorldEnvironment::compositor(self : WorldEnvironment) -> Compositor {
+  self.get_compositor()
 }

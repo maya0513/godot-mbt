@@ -132,6 +132,11 @@ pub fn UDPServer::get_max_pending_connections(self : UDPServer) -> Int64 {
 }
 
 ///|
+pub fn UDPServer::max_pending_connections(self : UDPServer) -> Int64 {
+  self.get_max_pending_connections()
+}
+
+///|
 pub struct UDSServer {
   obj : @core.Gd
 }
@@ -498,6 +503,21 @@ pub fn UPNP::is_discover_ipv6(self : UPNP) -> Bool {
 }
 
 ///|
+pub fn UPNP::discover_multicast_if(self : UPNP) -> String {
+  self.get_discover_multicast_if()
+}
+
+///|
+pub fn UPNP::discover_local_port(self : UPNP) -> Int64 {
+  self.get_discover_local_port()
+}
+
+///|
+pub fn UPNP::discover_ipv6(self : UPNP) -> Bool {
+  self.is_discover_ipv6()
+}
+
+///|
 pub struct UPNPDevice {
   obj : @core.Gd
 }
@@ -836,33 +856,57 @@ pub fn UPNPDevice::get_igd_our_addr(self : UPNPDevice) -> String {
 }
 
 ///|
-pub fn UPNPDevice::set_igd_status(self : UPNPDevice, status : Int64) -> Unit {
+pub fn UPNPDevice::set_igd_status(
+  self : UPNPDevice,
+  status : UPNPDeviceIGDStatus,
+) -> Unit {
   let bind = @raw.get_method_bind("UPNPDevice", "set_igd_status", 519504122L)
-  let status_variant = @core.Variant::from_int(status)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let status_storage = @core.encode_int64_storage(status.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [status_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(status_storage)],
+    ret_storage,
   )
-  status_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn UPNPDevice::get_igd_status(self : UPNPDevice) -> Int64 {
+pub fn UPNPDevice::get_igd_status(self : UPNPDevice) -> UPNPDeviceIGDStatus {
   let bind = @raw.get_method_bind("UPNPDevice", "get_igd_status", 180887011L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  UPNPDeviceIGDStatus::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn UPNPDevice::description_url(self : UPNPDevice) -> String {
+  self.get_description_url()
+}
+
+///|
+pub fn UPNPDevice::service_type(self : UPNPDevice) -> String {
+  self.get_service_type()
+}
+
+///|
+pub fn UPNPDevice::igd_control_url(self : UPNPDevice) -> String {
+  self.get_igd_control_url()
+}
+
+///|
+pub fn UPNPDevice::igd_service_type(self : UPNPDevice) -> String {
+  self.get_igd_service_type()
+}
+
+///|
+pub fn UPNPDevice::igd_our_addr(self : UPNPDevice) -> String {
+  self.get_igd_our_addr()
+}
+
+///|
+pub fn UPNPDevice::igd_status(self : UPNPDevice) -> UPNPDeviceIGDStatus {
+  self.get_igd_status()
 }
 
 ///|
@@ -889,28 +933,34 @@ pub fn UndoRedo::as_object(self : UndoRedo) -> Object {
 pub fn UndoRedo::create_action(
   self : UndoRedo,
   name : String,
-  merge_mode : Int64,
+  merge_mode : UndoRedoMergeMode,
   backward_undo_ops : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("UndoRedo", "create_action", 3171901514L)
   let name_variant = @core.Variant::from_string(name)
-  let merge_mode_variant = @core.Variant::from_int(merge_mode)
-  let backward_undo_ops_variant = @core.Variant::from_bool(backward_undo_ops)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    name_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    name_storage,
+  )
+  let merge_mode_storage = @core.encode_int64_storage(merge_mode.to_int64())
+  let backward_undo_ops_storage = @core.encode_bool_storage(backward_undo_ops)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      merge_mode_variant.raw_ptr(),
-      backward_undo_ops_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(merge_mode_storage),
+      @raw.storage_ptr(backward_undo_ops_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   name_variant.dispose()
-  merge_mode_variant.dispose()
-  backward_undo_ops_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1212,6 +1262,11 @@ pub fn UndoRedo::signal_version_changed(self : UndoRedo) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn UndoRedo::max_steps(self : UndoRedo) -> Int64 {
+  self.get_max_steps()
 }
 
 ///|

@@ -226,45 +226,43 @@ pub fn ChainIK3D::is_end_bone_extended(self : ChainIK3D, index : Int64) -> Bool 
 pub fn ChainIK3D::set_end_bone_direction(
   self : ChainIK3D,
   index : Int64,
-  bone_direction : Int64,
+  bone_direction : SkeletonModifier3DBoneDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ChainIK3D", "set_end_bone_direction", 2838484201L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let bone_direction_variant = @core.Variant::from_int(bone_direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let bone_direction_storage = @core.encode_int64_storage(
+    bone_direction.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), bone_direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(bone_direction_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  bone_direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ChainIK3D::get_end_bone_direction(
   self : ChainIK3D,
   index : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DBoneDirection {
   let bind = @raw.get_method_bind(
     "ChainIK3D", "get_end_bone_direction", 1843036459L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DBoneDirection::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -753,6 +751,71 @@ pub fn CharFXTransform::set_font(
 }
 
 ///|
+pub fn CharFXTransform::transform(self : CharFXTransform) -> @core.Transform2D {
+  self.get_transform()
+}
+
+///|
+pub fn CharFXTransform::range(self : CharFXTransform) -> @core.Vector2i {
+  self.get_range()
+}
+
+///|
+pub fn CharFXTransform::elapsed_time(self : CharFXTransform) -> Double {
+  self.get_elapsed_time()
+}
+
+///|
+pub fn CharFXTransform::visible(self : CharFXTransform) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn CharFXTransform::outline(self : CharFXTransform) -> Bool {
+  self.is_outline()
+}
+
+///|
+pub fn CharFXTransform::offset(self : CharFXTransform) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn CharFXTransform::color(self : CharFXTransform) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn CharFXTransform::env(self : CharFXTransform) -> @core.Dictionary {
+  self.get_environment()
+}
+
+///|
+pub fn CharFXTransform::glyph_index(self : CharFXTransform) -> Int64 {
+  self.get_glyph_index()
+}
+
+///|
+pub fn CharFXTransform::glyph_count(self : CharFXTransform) -> Int64 {
+  self.get_glyph_count()
+}
+
+///|
+pub fn CharFXTransform::glyph_flags(self : CharFXTransform) -> Int64 {
+  self.get_glyph_flags()
+}
+
+///|
+pub fn CharFXTransform::relative_index(self : CharFXTransform) -> Int64 {
+  self.get_relative_index()
+}
+
+///|
+pub fn CharFXTransform::font(self : CharFXTransform) -> @core.RID {
+  self.get_font()
+}
+
+///|
 pub struct CharacterBody2D {
   obj : @core.Gd
 }
@@ -1180,77 +1243,65 @@ pub fn CharacterBody2D::set_up_direction(
 ///|
 pub fn CharacterBody2D::set_motion_mode(
   self : CharacterBody2D,
-  mode : Int64,
+  mode : CharacterBody2DMotionMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CharacterBody2D", "set_motion_mode", 1224392233L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CharacterBody2D::get_motion_mode(self : CharacterBody2D) -> Int64 {
+pub fn CharacterBody2D::get_motion_mode(
+  self : CharacterBody2D,
+) -> CharacterBody2DMotionMode {
   let bind = @raw.get_method_bind(
     "CharacterBody2D", "get_motion_mode", 1160151236L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CharacterBody2DMotionMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn CharacterBody2D::set_platform_on_leave(
   self : CharacterBody2D,
-  on_leave_apply_velocity : Int64,
+  on_leave_apply_velocity : CharacterBody2DPlatformOnLeave,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CharacterBody2D", "set_platform_on_leave", 2423324375L,
   )
-  let on_leave_apply_velocity_variant = @core.Variant::from_int(
-    on_leave_apply_velocity,
+  let on_leave_apply_velocity_storage = @core.encode_int64_storage(
+    on_leave_apply_velocity.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [on_leave_apply_velocity_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(on_leave_apply_velocity_storage)],
+    ret_storage,
   )
-  on_leave_apply_velocity_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CharacterBody2D::get_platform_on_leave(self : CharacterBody2D) -> Int64 {
+pub fn CharacterBody2D::get_platform_on_leave(
+  self : CharacterBody2D,
+) -> CharacterBody2DPlatformOnLeave {
   let bind = @raw.get_method_bind(
     "CharacterBody2D", "get_platform_on_leave", 4054324341L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CharacterBody2DPlatformOnLeave::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1457,6 +1508,85 @@ pub fn CharacterBody2D::get_last_slide_collision(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   KinematicCollision2D::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn CharacterBody2D::motion_mode(
+  self : CharacterBody2D,
+) -> CharacterBody2DMotionMode {
+  self.get_motion_mode()
+}
+
+///|
+pub fn CharacterBody2D::up_direction(self : CharacterBody2D) -> @core.Vector2 {
+  self.get_up_direction()
+}
+
+///|
+pub fn CharacterBody2D::velocity(self : CharacterBody2D) -> @core.Vector2 {
+  self.get_velocity()
+}
+
+///|
+pub fn CharacterBody2D::slide_on_ceiling(self : CharacterBody2D) -> Bool {
+  self.is_slide_on_ceiling_enabled()
+}
+
+///|
+pub fn CharacterBody2D::max_slides(self : CharacterBody2D) -> Int64 {
+  self.get_max_slides()
+}
+
+///|
+pub fn CharacterBody2D::wall_min_slide_angle(self : CharacterBody2D) -> Double {
+  self.get_wall_min_slide_angle()
+}
+
+///|
+pub fn CharacterBody2D::floor_stop_on_slope(self : CharacterBody2D) -> Bool {
+  self.is_floor_stop_on_slope_enabled()
+}
+
+///|
+pub fn CharacterBody2D::floor_constant_speed(self : CharacterBody2D) -> Bool {
+  self.is_floor_constant_speed_enabled()
+}
+
+///|
+pub fn CharacterBody2D::floor_block_on_wall(self : CharacterBody2D) -> Bool {
+  self.is_floor_block_on_wall_enabled()
+}
+
+///|
+pub fn CharacterBody2D::floor_max_angle(self : CharacterBody2D) -> Double {
+  self.get_floor_max_angle()
+}
+
+///|
+pub fn CharacterBody2D::floor_snap_length(self : CharacterBody2D) -> Double {
+  self.get_floor_snap_length()
+}
+
+///|
+pub fn CharacterBody2D::platform_on_leave(
+  self : CharacterBody2D,
+) -> CharacterBody2DPlatformOnLeave {
+  self.get_platform_on_leave()
+}
+
+///|
+pub fn CharacterBody2D::platform_floor_layers(self : CharacterBody2D) -> Int64 {
+  self.get_platform_floor_layers()
+}
+
+///|
+pub fn CharacterBody2D::platform_wall_layers(self : CharacterBody2D) -> Int64 {
+  self.get_platform_wall_layers()
+}
+
+///|
+pub fn CharacterBody2D::safe_margin(self : CharacterBody2D) -> Double {
+  self.get_safe_margin()
 }
 
 ///|
@@ -1889,77 +2019,65 @@ pub fn CharacterBody3D::set_up_direction(
 ///|
 pub fn CharacterBody3D::set_motion_mode(
   self : CharacterBody3D,
-  mode : Int64,
+  mode : CharacterBody3DMotionMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CharacterBody3D", "set_motion_mode", 2690739026L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CharacterBody3D::get_motion_mode(self : CharacterBody3D) -> Int64 {
+pub fn CharacterBody3D::get_motion_mode(
+  self : CharacterBody3D,
+) -> CharacterBody3DMotionMode {
   let bind = @raw.get_method_bind(
     "CharacterBody3D", "get_motion_mode", 3529553604L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CharacterBody3DMotionMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn CharacterBody3D::set_platform_on_leave(
   self : CharacterBody3D,
-  on_leave_apply_velocity : Int64,
+  on_leave_apply_velocity : CharacterBody3DPlatformOnLeave,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CharacterBody3D", "set_platform_on_leave", 1459986142L,
   )
-  let on_leave_apply_velocity_variant = @core.Variant::from_int(
-    on_leave_apply_velocity,
+  let on_leave_apply_velocity_storage = @core.encode_int64_storage(
+    on_leave_apply_velocity.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [on_leave_apply_velocity_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(on_leave_apply_velocity_storage)],
+    ret_storage,
   )
-  on_leave_apply_velocity_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CharacterBody3D::get_platform_on_leave(self : CharacterBody3D) -> Int64 {
+pub fn CharacterBody3D::get_platform_on_leave(
+  self : CharacterBody3D,
+) -> CharacterBody3DPlatformOnLeave {
   let bind = @raw.get_method_bind(
     "CharacterBody3D", "get_platform_on_leave", 996491171L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CharacterBody3DPlatformOnLeave::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2181,6 +2299,85 @@ pub fn CharacterBody3D::get_last_slide_collision(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   KinematicCollision3D::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn CharacterBody3D::motion_mode(
+  self : CharacterBody3D,
+) -> CharacterBody3DMotionMode {
+  self.get_motion_mode()
+}
+
+///|
+pub fn CharacterBody3D::up_direction(self : CharacterBody3D) -> @core.Vector3 {
+  self.get_up_direction()
+}
+
+///|
+pub fn CharacterBody3D::slide_on_ceiling(self : CharacterBody3D) -> Bool {
+  self.is_slide_on_ceiling_enabled()
+}
+
+///|
+pub fn CharacterBody3D::velocity(self : CharacterBody3D) -> @core.Vector3 {
+  self.get_velocity()
+}
+
+///|
+pub fn CharacterBody3D::max_slides(self : CharacterBody3D) -> Int64 {
+  self.get_max_slides()
+}
+
+///|
+pub fn CharacterBody3D::wall_min_slide_angle(self : CharacterBody3D) -> Double {
+  self.get_wall_min_slide_angle()
+}
+
+///|
+pub fn CharacterBody3D::floor_stop_on_slope(self : CharacterBody3D) -> Bool {
+  self.is_floor_stop_on_slope_enabled()
+}
+
+///|
+pub fn CharacterBody3D::floor_constant_speed(self : CharacterBody3D) -> Bool {
+  self.is_floor_constant_speed_enabled()
+}
+
+///|
+pub fn CharacterBody3D::floor_block_on_wall(self : CharacterBody3D) -> Bool {
+  self.is_floor_block_on_wall_enabled()
+}
+
+///|
+pub fn CharacterBody3D::floor_max_angle(self : CharacterBody3D) -> Double {
+  self.get_floor_max_angle()
+}
+
+///|
+pub fn CharacterBody3D::floor_snap_length(self : CharacterBody3D) -> Double {
+  self.get_floor_snap_length()
+}
+
+///|
+pub fn CharacterBody3D::platform_on_leave(
+  self : CharacterBody3D,
+) -> CharacterBody3DPlatformOnLeave {
+  self.get_platform_on_leave()
+}
+
+///|
+pub fn CharacterBody3D::platform_floor_layers(self : CharacterBody3D) -> Int64 {
+  self.get_platform_floor_layers()
+}
+
+///|
+pub fn CharacterBody3D::platform_wall_layers(self : CharacterBody3D) -> Int64 {
+  self.get_platform_wall_layers()
+}
+
+///|
+pub fn CharacterBody3D::safe_margin(self : CharacterBody3D) -> Double {
+  self.get_safe_margin()
 }
 
 ///|

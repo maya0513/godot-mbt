@@ -132,8 +132,8 @@
   "class_methods": {
     "total": 16822,
     "generated": 16762,
-    "ptrcall": 13946,
-    "variant": 2816,
+    "ptrcall": 15644,
+    "variant": 1118,
     "skipped": [
       {
         "class": "AudioEffectInstance",
@@ -439,6 +439,210 @@
   },
   "signals": {
     "generated": 503
+  },
+  "enum_signatures": {
+    "typed_enum_types": 726,
+    "fallback_enums": 19,
+    "bitfield_enums": 41,
+    "typed_arguments": 1196,
+    "typed_returns": 687,
+    "fallback_arguments": 49,
+    "fallback_returns": 283,
+    "bitfield_arguments": 104,
+    "bitfield_returns": 42,
+    "note": "typed_* use the generated MoonBit enum type in signatures and convert to Int64 at the ptrcall / Variant boundary; fallback_* belong to enums that were generated as Int64 constants; bitfield_* are Int64 by design (flags compose with bitwise ops) with generated constants for each flag."
+  },
+  "property_accessors": {
+    "total": 4162,
+    "generated": 4125,
+    "skipped": [
+      {
+        "class": "AnimationNode",
+        "property": "filters",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "AnimationNodeBlendSpace2D",
+        "property": "triangles",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "AudioStreamMP3",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "AudioStreamOggVorbis",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "AudioStreamPlaylist",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "BitMap",
+        "property": "data",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "Control",
+        "property": "layout_mode",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "Control",
+        "property": "anchors_preset",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "GLTFAccessor",
+        "property": "type",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "GLTFAnimation",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "Image",
+        "property": "data",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "LightmapGIData",
+        "property": "user_data",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "LightmapGIData",
+        "property": "probe_data",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "LightmapGIData",
+        "property": "light_textures",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "LimitAngularVelocityModifier3D",
+        "property": "joint_count",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "MultiMesh",
+        "property": "transform_array",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "MultiMesh",
+        "property": "transform_2d_array",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "MultiMesh",
+        "property": "color_array",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "MultiMesh",
+        "property": "custom_data_array",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "NavigationMesh",
+        "property": "polygons",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "NavigationPolygon",
+        "property": "polygons",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "NavigationPolygon",
+        "property": "outlines",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "PathFollow2D",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "PathFollow3D",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "Polygon2D",
+        "property": "bones",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "PolygonPathFinder",
+        "property": "data",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "ResourcePreloader",
+        "property": "resources",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "SpriteFrames",
+        "property": "animations",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "Translation",
+        "property": "messages",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "VideoStreamPlayer",
+        "property": "loop",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "VisualShaderNode",
+        "property": "expanded_output_ports",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "VisualShaderNodeCompare",
+        "property": "type",
+        "reason": "property name is not a plain MoonBit identifier"
+      },
+      {
+        "class": "VisualShaderNodeCustom",
+        "property": "initialized",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "VisualShaderNodeCustom",
+        "property": "properties",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "VisualShaderNodeParameterRef",
+        "property": "param_type",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "VisualShaderNodeVec4Constant",
+        "property": "constant_v4",
+        "reason": "getter method was not generated for this class or its ancestors"
+      },
+      {
+        "class": "XRTracker",
+        "property": "type",
+        "reason": "property name is not a plain MoonBit identifier"
+      }
+    ],
+    "rules": "Accessor is generated only when the property has a getter that was generated as a non-static, non-variadic method of the same class or one of its ancestors, the property name is a plain MoonBit identifier, and it does not collide with another generated function of the class. Indexed properties take the getter's arguments. Setters are not wrapped: set_<name> methods are already generated."
   },
   "singletons": {
     "total": 41,

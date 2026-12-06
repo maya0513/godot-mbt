@@ -68,6 +68,16 @@ pub fn CSGBox3D::get_material(self : CSGBox3D) -> Material {
 }
 
 ///|
+pub fn CSGBox3D::size(self : CSGBox3D) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn CSGBox3D::material(self : CSGBox3D) -> Material {
+  self.get_material()
+}
+
+///|
 pub struct CSGCombiner3D {
   obj : @core.Gd
 }
@@ -246,6 +256,36 @@ pub fn CSGCylinder3D::get_smooth_faces(self : CSGCylinder3D) -> Bool {
 }
 
 ///|
+pub fn CSGCylinder3D::radius(self : CSGCylinder3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn CSGCylinder3D::height(self : CSGCylinder3D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CSGCylinder3D::sides(self : CSGCylinder3D) -> Int64 {
+  self.get_sides()
+}
+
+///|
+pub fn CSGCylinder3D::cone(self : CSGCylinder3D) -> Bool {
+  self.is_cone()
+}
+
+///|
+pub fn CSGCylinder3D::smooth_faces(self : CSGCylinder3D) -> Bool {
+  self.get_smooth_faces()
+}
+
+///|
+pub fn CSGCylinder3D::material(self : CSGCylinder3D) -> Material {
+  self.get_material()
+}
+
+///|
 pub struct CSGMesh3D {
   obj : @core.Gd
 }
@@ -308,6 +348,16 @@ pub fn CSGMesh3D::get_material(self : CSGMesh3D) -> Material {
 }
 
 ///|
+pub fn CSGMesh3D::mesh(self : CSGMesh3D) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn CSGMesh3D::material(self : CSGMesh3D) -> Material {
+  self.get_material()
+}
+
+///|
 pub struct CSGPolygon3D {
   obj : @core.Gd
 }
@@ -357,33 +407,27 @@ pub fn CSGPolygon3D::get_polygon(
 }
 
 ///|
-pub fn CSGPolygon3D::set_mode(self : CSGPolygon3D, mode : Int64) -> Unit {
+pub fn CSGPolygon3D::set_mode(
+  self : CSGPolygon3D,
+  mode : CSGPolygon3DMode,
+) -> Unit {
   let bind = @raw.get_method_bind("CSGPolygon3D", "set_mode", 3158377035L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CSGPolygon3D::get_mode(self : CSGPolygon3D) -> Int64 {
+pub fn CSGPolygon3D::get_mode(self : CSGPolygon3D) -> CSGPolygon3DMode {
   let bind = @raw.get_method_bind("CSGPolygon3D", "get_mode", 1201612222L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CSGPolygon3DMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -489,38 +533,35 @@ pub fn CSGPolygon3D::get_path_node(self : CSGPolygon3D) -> @core.NodePath {
 ///|
 pub fn CSGPolygon3D::set_path_interval_type(
   self : CSGPolygon3D,
-  interval_type : Int64,
+  interval_type : CSGPolygon3DPathIntervalType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CSGPolygon3D", "set_path_interval_type", 3744240707L,
   )
-  let interval_type_variant = @core.Variant::from_int(interval_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let interval_type_storage = @core.encode_int64_storage(
+    interval_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [interval_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(interval_type_storage)],
+    ret_storage,
   )
-  interval_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CSGPolygon3D::get_path_interval_type(self : CSGPolygon3D) -> Int64 {
+pub fn CSGPolygon3D::get_path_interval_type(
+  self : CSGPolygon3D,
+) -> CSGPolygon3DPathIntervalType {
   let bind = @raw.get_method_bind(
     "CSGPolygon3D", "get_path_interval_type", 3434618397L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CSGPolygon3DPathIntervalType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -582,38 +623,33 @@ pub fn CSGPolygon3D::get_path_simplify_angle(self : CSGPolygon3D) -> Double {
 ///|
 pub fn CSGPolygon3D::set_path_rotation(
   self : CSGPolygon3D,
-  path_rotation : Int64,
+  path_rotation : CSGPolygon3DPathRotation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CSGPolygon3D", "set_path_rotation", 1412947288L,
   )
-  let path_rotation_variant = @core.Variant::from_int(path_rotation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_rotation_storage = @core.encode_int64_storage(
+    path_rotation.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_rotation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_rotation_storage)],
+    ret_storage,
   )
-  path_rotation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CSGPolygon3D::get_path_rotation(self : CSGPolygon3D) -> Int64 {
+pub fn CSGPolygon3D::get_path_rotation(
+  self : CSGPolygon3D,
+) -> CSGPolygon3DPathRotation {
   let bind = @raw.get_method_bind(
     "CSGPolygon3D", "get_path_rotation", 647219346L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CSGPolygon3DPathRotation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -798,6 +834,95 @@ pub fn CSGPolygon3D::get_smooth_faces(self : CSGPolygon3D) -> Bool {
 }
 
 ///|
+pub fn CSGPolygon3D::polygon(self : CSGPolygon3D) -> @core.PackedVector2Array {
+  self.get_polygon()
+}
+
+///|
+pub fn CSGPolygon3D::mode(self : CSGPolygon3D) -> CSGPolygon3DMode {
+  self.get_mode()
+}
+
+///|
+pub fn CSGPolygon3D::depth(self : CSGPolygon3D) -> Double {
+  self.get_depth()
+}
+
+///|
+pub fn CSGPolygon3D::spin_degrees(self : CSGPolygon3D) -> Double {
+  self.get_spin_degrees()
+}
+
+///|
+pub fn CSGPolygon3D::spin_sides(self : CSGPolygon3D) -> Int64 {
+  self.get_spin_sides()
+}
+
+///|
+pub fn CSGPolygon3D::path_node(self : CSGPolygon3D) -> @core.NodePath {
+  self.get_path_node()
+}
+
+///|
+pub fn CSGPolygon3D::path_interval_type(
+  self : CSGPolygon3D,
+) -> CSGPolygon3DPathIntervalType {
+  self.get_path_interval_type()
+}
+
+///|
+pub fn CSGPolygon3D::path_interval(self : CSGPolygon3D) -> Double {
+  self.get_path_interval()
+}
+
+///|
+pub fn CSGPolygon3D::path_simplify_angle(self : CSGPolygon3D) -> Double {
+  self.get_path_simplify_angle()
+}
+
+///|
+pub fn CSGPolygon3D::path_rotation(
+  self : CSGPolygon3D,
+) -> CSGPolygon3DPathRotation {
+  self.get_path_rotation()
+}
+
+///|
+pub fn CSGPolygon3D::path_rotation_accurate(self : CSGPolygon3D) -> Bool {
+  self.get_path_rotation_accurate()
+}
+
+///|
+pub fn CSGPolygon3D::path_local(self : CSGPolygon3D) -> Bool {
+  self.is_path_local()
+}
+
+///|
+pub fn CSGPolygon3D::path_continuous_u(self : CSGPolygon3D) -> Bool {
+  self.is_path_continuous_u()
+}
+
+///|
+pub fn CSGPolygon3D::path_u_distance(self : CSGPolygon3D) -> Double {
+  self.get_path_u_distance()
+}
+
+///|
+pub fn CSGPolygon3D::path_joined(self : CSGPolygon3D) -> Bool {
+  self.is_path_joined()
+}
+
+///|
+pub fn CSGPolygon3D::smooth_faces(self : CSGPolygon3D) -> Bool {
+  self.get_smooth_faces()
+}
+
+///|
+pub fn CSGPolygon3D::material(self : CSGPolygon3D) -> Material {
+  self.get_material()
+}
+
+///|
 pub struct CSGPrimitive3D {
   obj : @core.Gd
 }
@@ -846,6 +971,11 @@ pub fn CSGPrimitive3D::get_flip_faces(self : CSGPrimitive3D) -> Bool {
 }
 
 ///|
+pub fn CSGPrimitive3D::flip_faces(self : CSGPrimitive3D) -> Bool {
+  self.get_flip_faces()
+}
+
+///|
 pub struct CSGShape3D {
   obj : @core.Gd
 }
@@ -876,33 +1006,27 @@ pub fn CSGShape3D::is_root_shape(self : CSGShape3D) -> Bool {
 }
 
 ///|
-pub fn CSGShape3D::set_operation(self : CSGShape3D, operation : Int64) -> Unit {
+pub fn CSGShape3D::set_operation(
+  self : CSGShape3D,
+  operation : CSGShape3DOperation,
+) -> Unit {
   let bind = @raw.get_method_bind("CSGShape3D", "set_operation", 811425055L)
-  let operation_variant = @core.Variant::from_int(operation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let operation_storage = @core.encode_int64_storage(operation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [operation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(operation_storage)],
+    ret_storage,
   )
-  operation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CSGShape3D::get_operation(self : CSGShape3D) -> Int64 {
+pub fn CSGShape3D::get_operation(self : CSGShape3D) -> CSGShape3DOperation {
   let bind = @raw.get_method_bind("CSGShape3D", "get_operation", 2662425879L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CSGShape3DOperation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1220,6 +1344,51 @@ pub fn CSGShape3D::get_smoothing_angle(self : CSGShape3D) -> Double {
 }
 
 ///|
+pub fn CSGShape3D::autosmooth(self : CSGShape3D) -> Bool {
+  self.is_autosmooth()
+}
+
+///|
+pub fn CSGShape3D::smoothing_angle(self : CSGShape3D) -> Double {
+  self.get_smoothing_angle()
+}
+
+///|
+pub fn CSGShape3D::operation(self : CSGShape3D) -> CSGShape3DOperation {
+  self.get_operation()
+}
+
+///|
+pub fn CSGShape3D::snap(self : CSGShape3D) -> Double {
+  self.get_snap()
+}
+
+///|
+pub fn CSGShape3D::calculate_tangents(self : CSGShape3D) -> Bool {
+  self.is_calculating_tangents()
+}
+
+///|
+pub fn CSGShape3D::use_collision(self : CSGShape3D) -> Bool {
+  self.is_using_collision()
+}
+
+///|
+pub fn CSGShape3D::collision_layer(self : CSGShape3D) -> Int64 {
+  self.get_collision_layer()
+}
+
+///|
+pub fn CSGShape3D::collision_mask(self : CSGShape3D) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn CSGShape3D::collision_priority(self : CSGShape3D) -> Double {
+  self.get_collision_priority()
+}
+
+///|
 pub struct CSGSphere3D {
   obj : @core.Gd
 }
@@ -1357,6 +1526,31 @@ pub fn CSGSphere3D::get_material(self : CSGSphere3D) -> Material {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Material::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn CSGSphere3D::radius(self : CSGSphere3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn CSGSphere3D::radial_segments(self : CSGSphere3D) -> Int64 {
+  self.get_radial_segments()
+}
+
+///|
+pub fn CSGSphere3D::rings(self : CSGSphere3D) -> Int64 {
+  self.get_rings()
+}
+
+///|
+pub fn CSGSphere3D::smooth_faces(self : CSGSphere3D) -> Bool {
+  self.get_smooth_faces()
+}
+
+///|
+pub fn CSGSphere3D::material(self : CSGSphere3D) -> Material {
+  self.get_material()
 }
 
 ///|
@@ -1506,4 +1700,34 @@ pub fn CSGTorus3D::get_smooth_faces(self : CSGTorus3D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn CSGTorus3D::inner_radius(self : CSGTorus3D) -> Double {
+  self.get_inner_radius()
+}
+
+///|
+pub fn CSGTorus3D::outer_radius(self : CSGTorus3D) -> Double {
+  self.get_outer_radius()
+}
+
+///|
+pub fn CSGTorus3D::sides(self : CSGTorus3D) -> Int64 {
+  self.get_sides()
+}
+
+///|
+pub fn CSGTorus3D::ring_sides(self : CSGTorus3D) -> Int64 {
+  self.get_ring_sides()
+}
+
+///|
+pub fn CSGTorus3D::smooth_faces(self : CSGTorus3D) -> Bool {
+  self.get_smooth_faces()
+}
+
+///|
+pub fn CSGTorus3D::material(self : CSGTorus3D) -> Material {
+  self.get_material()
 }

@@ -49,3 +49,8 @@ pub fn CenterContainer::is_using_top_left(self : CenterContainer) -> Bool {
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
 }
+
+///|
+pub fn CenterContainer::use_top_left(self : CenterContainer) -> Bool {
+  self.is_using_top_left()
+}

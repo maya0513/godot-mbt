@@ -159,33 +159,27 @@ pub fn TextEdit::is_editable(self : TextEdit) -> Bool {
 }
 
 ///|
-pub fn TextEdit::set_text_direction(self : TextEdit, direction : Int64) -> Unit {
+pub fn TextEdit::set_text_direction(
+  self : TextEdit,
+  direction : ControlTextDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "set_text_direction", 119160795L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_text_direction(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_text_direction(self : TextEdit) -> ControlTextDirection {
   let bind = @raw.get_method_bind("TextEdit", "get_text_direction", 797257663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -230,38 +224,33 @@ pub fn TextEdit::get_language(self : TextEdit) -> String {
 ///|
 pub fn TextEdit::set_structured_text_bidi_override(
   self : TextEdit,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextEdit", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_structured_text_bidi_override(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_structured_text_bidi_override(
+  self : TextEdit,
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "TextEdit", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1140,18 +1129,19 @@ pub fn TextEdit::paste_primary_clipboard(
 }
 
 ///|
-pub fn TextEdit::start_action(self : TextEdit, action : Int64) -> Unit {
+pub fn TextEdit::start_action(
+  self : TextEdit,
+  action : TextEditEditAction,
+) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "start_action", 2834827583L)
-  let action_variant = @core.Variant::from_int(action)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let action_storage = @core.encode_int64_storage(action.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [action_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(action_storage)],
+    ret_storage,
   )
-  action_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1499,33 +1489,27 @@ pub fn TextEdit::is_mouse_over_selection(
 }
 
 ///|
-pub fn TextEdit::set_caret_type(self : TextEdit, type_ : Int64) -> Unit {
+pub fn TextEdit::set_caret_type(
+  self : TextEdit,
+  type_ : TextEditCaretType,
+) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "set_caret_type", 1211596914L)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_caret_type(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_caret_type(self : TextEdit) -> TextEditCaretType {
   let bind = @raw.get_method_bind("TextEdit", "get_caret_type", 2830252959L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextEditCaretType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2261,33 +2245,27 @@ pub fn TextEdit::is_drag_and_drop_selection_enabled(self : TextEdit) -> Bool {
 }
 
 ///|
-pub fn TextEdit::set_selection_mode(self : TextEdit, mode : Int64) -> Unit {
+pub fn TextEdit::set_selection_mode(
+  self : TextEdit,
+  mode : TextEditSelectionMode,
+) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "set_selection_mode", 1658801786L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_selection_mode(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_selection_mode(self : TextEdit) -> TextEditSelectionMode {
   let bind = @raw.get_method_bind("TextEdit", "get_selection_mode", 3750106938L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextEditSelectionMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2666,70 +2644,59 @@ pub fn TextEdit::delete_selection(self : TextEdit, caret_index : Int64) -> Unit 
 }
 
 ///|
-pub fn TextEdit::set_line_wrapping_mode(self : TextEdit, mode : Int64) -> Unit {
+pub fn TextEdit::set_line_wrapping_mode(
+  self : TextEdit,
+  mode : TextEditLineWrappingMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "TextEdit", "set_line_wrapping_mode", 2525115309L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_line_wrapping_mode(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_line_wrapping_mode(
+  self : TextEdit,
+) -> TextEditLineWrappingMode {
   let bind = @raw.get_method_bind(
     "TextEdit", "get_line_wrapping_mode", 3562716114L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextEditLineWrappingMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextEdit::set_autowrap_mode(
   self : TextEdit,
-  autowrap_mode : Int64,
+  autowrap_mode : TextServerAutowrapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "set_autowrap_mode", 3289138044L)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_autowrap_mode(self : TextEdit) -> Int64 {
+pub fn TextEdit::get_autowrap_mode(self : TextEdit) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("TextEdit", "get_autowrap_mode", 1549071663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3340,38 +3307,35 @@ pub fn TextEdit::get_gutter_name(self : TextEdit, gutter : Int64) -> String {
 pub fn TextEdit::set_gutter_type(
   self : TextEdit,
   gutter : Int64,
-  type_ : Int64,
+  type_ : TextEditGutterType,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextEdit", "set_gutter_type", 1088959071L)
-  let gutter_variant = @core.Variant::from_int(gutter)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let gutter_storage = @core.encode_int64_storage(gutter)
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [gutter_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(gutter_storage), @raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  gutter_variant.dispose()
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextEdit::get_gutter_type(self : TextEdit, gutter : Int64) -> Int64 {
+pub fn TextEdit::get_gutter_type(
+  self : TextEdit,
+  gutter : Int64,
+) -> TextEditGutterType {
   let bind = @raw.get_method_bind("TextEdit", "get_gutter_type", 1159699127L)
-  let gutter_variant = @core.Variant::from_int(gutter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let gutter_storage = @core.encode_int64_storage(gutter)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [gutter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(gutter_storage)],
+    ret_storage,
   )
-  gutter_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextEditGutterType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4317,6 +4281,247 @@ pub fn TextEdit::signal_gutter_removed(self : TextEdit) -> @core.Signal {
 }
 
 ///|
+pub fn TextEdit::text(self : TextEdit) -> String {
+  self.get_text()
+}
+
+///|
+pub fn TextEdit::placeholder_text(self : TextEdit) -> String {
+  self.get_placeholder()
+}
+
+///|
+pub fn TextEdit::editable(self : TextEdit) -> Bool {
+  self.is_editable()
+}
+
+///|
+pub fn TextEdit::context_menu_enabled(self : TextEdit) -> Bool {
+  self.is_context_menu_enabled()
+}
+
+///|
+pub fn TextEdit::emoji_menu_enabled(self : TextEdit) -> Bool {
+  self.is_emoji_menu_enabled()
+}
+
+///|
+pub fn TextEdit::backspace_deletes_composite_character_enabled(
+  self : TextEdit,
+) -> Bool {
+  self.is_backspace_deletes_composite_character_enabled()
+}
+
+///|
+pub fn TextEdit::shortcut_keys_enabled(self : TextEdit) -> Bool {
+  self.is_shortcut_keys_enabled()
+}
+
+///|
+pub fn TextEdit::selecting_enabled(self : TextEdit) -> Bool {
+  self.is_selecting_enabled()
+}
+
+///|
+pub fn TextEdit::deselect_on_focus_loss_enabled(self : TextEdit) -> Bool {
+  self.is_deselect_on_focus_loss_enabled()
+}
+
+///|
+pub fn TextEdit::drag_and_drop_selection_enabled(self : TextEdit) -> Bool {
+  self.is_drag_and_drop_selection_enabled()
+}
+
+///|
+pub fn TextEdit::middle_mouse_paste_enabled(self : TextEdit) -> Bool {
+  self.is_middle_mouse_paste_enabled()
+}
+
+///|
+pub fn TextEdit::empty_selection_clipboard_enabled(self : TextEdit) -> Bool {
+  self.is_empty_selection_clipboard_enabled()
+}
+
+///|
+pub fn TextEdit::wrap_mode(self : TextEdit) -> TextEditLineWrappingMode {
+  self.get_line_wrapping_mode()
+}
+
+///|
+pub fn TextEdit::autowrap_mode(self : TextEdit) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn TextEdit::indent_wrapped_lines(self : TextEdit) -> Bool {
+  self.is_indent_wrapped_lines()
+}
+
+///|
+pub fn TextEdit::tab_input_mode(self : TextEdit) -> Bool {
+  self.get_tab_input_mode()
+}
+
+///|
+pub fn TextEdit::virtual_keyboard_enabled(self : TextEdit) -> Bool {
+  self.is_virtual_keyboard_enabled()
+}
+
+///|
+pub fn TextEdit::virtual_keyboard_show_on_focus(self : TextEdit) -> Bool {
+  self.get_virtual_keyboard_show_on_focus()
+}
+
+///|
+pub fn TextEdit::scroll_smooth(self : TextEdit) -> Bool {
+  self.is_smooth_scroll_enabled()
+}
+
+///|
+pub fn TextEdit::scroll_v_scroll_speed(self : TextEdit) -> Double {
+  self.get_v_scroll_speed()
+}
+
+///|
+pub fn TextEdit::scroll_past_end_of_file(self : TextEdit) -> Bool {
+  self.is_scroll_past_end_of_file_enabled()
+}
+
+///|
+pub fn TextEdit::scroll_vertical(self : TextEdit) -> Double {
+  self.get_v_scroll()
+}
+
+///|
+pub fn TextEdit::scroll_horizontal(self : TextEdit) -> Int64 {
+  self.get_h_scroll()
+}
+
+///|
+pub fn TextEdit::scroll_fit_content_height(self : TextEdit) -> Bool {
+  self.is_fit_content_height_enabled()
+}
+
+///|
+pub fn TextEdit::scroll_fit_content_width(self : TextEdit) -> Bool {
+  self.is_fit_content_width_enabled()
+}
+
+///|
+pub fn TextEdit::minimap_draw(self : TextEdit) -> Bool {
+  self.is_drawing_minimap()
+}
+
+///|
+pub fn TextEdit::minimap_width(self : TextEdit) -> Int64 {
+  self.get_minimap_width()
+}
+
+///|
+pub fn TextEdit::caret_type(self : TextEdit) -> TextEditCaretType {
+  self.get_caret_type()
+}
+
+///|
+pub fn TextEdit::caret_blink(self : TextEdit) -> Bool {
+  self.is_caret_blink_enabled()
+}
+
+///|
+pub fn TextEdit::caret_blink_interval(self : TextEdit) -> Double {
+  self.get_caret_blink_interval()
+}
+
+///|
+pub fn TextEdit::caret_draw_when_editable_disabled(self : TextEdit) -> Bool {
+  self.is_drawing_caret_when_editable_disabled()
+}
+
+///|
+pub fn TextEdit::caret_move_on_right_click(self : TextEdit) -> Bool {
+  self.is_move_caret_on_right_click_enabled()
+}
+
+///|
+pub fn TextEdit::caret_mid_grapheme(self : TextEdit) -> Bool {
+  self.is_caret_mid_grapheme_enabled()
+}
+
+///|
+pub fn TextEdit::caret_multiple(self : TextEdit) -> Bool {
+  self.is_multiple_carets_enabled()
+}
+
+///|
+pub fn TextEdit::use_default_word_separators(self : TextEdit) -> Bool {
+  self.is_default_word_separators_enabled()
+}
+
+///|
+pub fn TextEdit::use_custom_word_separators(self : TextEdit) -> Bool {
+  self.is_custom_word_separators_enabled()
+}
+
+///|
+pub fn TextEdit::custom_word_separators(self : TextEdit) -> String {
+  self.get_custom_word_separators()
+}
+
+///|
+pub fn TextEdit::syntax_highlighter(self : TextEdit) -> SyntaxHighlighter {
+  self.get_syntax_highlighter()
+}
+
+///|
+pub fn TextEdit::highlight_all_occurrences(self : TextEdit) -> Bool {
+  self.is_highlight_all_occurrences_enabled()
+}
+
+///|
+pub fn TextEdit::highlight_current_line(self : TextEdit) -> Bool {
+  self.is_highlight_current_line_enabled()
+}
+
+///|
+pub fn TextEdit::draw_control_chars(self : TextEdit) -> Bool {
+  self.get_draw_control_chars()
+}
+
+///|
+pub fn TextEdit::draw_tabs(self : TextEdit) -> Bool {
+  self.is_drawing_tabs()
+}
+
+///|
+pub fn TextEdit::draw_spaces(self : TextEdit) -> Bool {
+  self.is_drawing_spaces()
+}
+
+///|
+pub fn TextEdit::text_direction(self : TextEdit) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn TextEdit::language(self : TextEdit) -> String {
+  self.get_language()
+}
+
+///|
+pub fn TextEdit::structured_text_bidi_override(
+  self : TextEdit,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn TextEdit::structured_text_bidi_override_options(
+  self : TextEdit,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
+}
+
+///|
 pub struct TextLine {
   obj : @core.Gd
 }
@@ -4352,80 +4557,61 @@ pub fn TextLine::duplicate(self : TextLine) -> TextLine {
 }
 
 ///|
-pub fn TextLine::set_direction(self : TextLine, direction : Int64) -> Unit {
+pub fn TextLine::set_direction(
+  self : TextLine,
+  direction : TextServerDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("TextLine", "set_direction", 1418190634L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextLine::get_direction(self : TextLine) -> Int64 {
+pub fn TextLine::get_direction(self : TextLine) -> TextServerDirection {
   let bind = @raw.get_method_bind("TextLine", "get_direction", 2516697328L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TextLine::get_inferred_direction(self : TextLine) -> Int64 {
+pub fn TextLine::get_inferred_direction(self : TextLine) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextLine", "get_inferred_direction", 2516697328L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TextLine::set_orientation(self : TextLine, orientation : Int64) -> Unit {
+pub fn TextLine::set_orientation(
+  self : TextLine,
+  orientation : TextServerOrientation,
+) -> Unit {
   let bind = @raw.get_method_bind("TextLine", "set_orientation", 42823726L)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  orientation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextLine::get_orientation(self : TextLine) -> Int64 {
+pub fn TextLine::get_orientation(self : TextLine) -> TextServerOrientation {
   let bind = @raw.get_method_bind("TextLine", "get_orientation", 175768116L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOrientation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4633,38 +4819,31 @@ pub fn TextLine::get_width(self : TextLine) -> Double {
 ///|
 pub fn TextLine::set_horizontal_alignment(
   self : TextLine,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextLine", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextLine::get_horizontal_alignment(self : TextLine) -> Int64 {
+pub fn TextLine::get_horizontal_alignment(
+  self : TextLine,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "TextLine", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4716,38 +4895,33 @@ pub fn TextLine::get_flags(self : TextLine) -> Int64 {
 ///|
 pub fn TextLine::set_text_overrun_behavior(
   self : TextLine,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextLine", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextLine::get_text_overrun_behavior(self : TextLine) -> Int64 {
+pub fn TextLine::get_text_overrun_behavior(
+  self : TextLine,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "TextLine", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4956,6 +5130,53 @@ pub fn TextLine::hit_test(self : TextLine, coords : Double) -> Int64 {
 }
 
 ///|
+pub fn TextLine::direction(self : TextLine) -> TextServerDirection {
+  self.get_direction()
+}
+
+///|
+pub fn TextLine::orientation(self : TextLine) -> TextServerOrientation {
+  self.get_orientation()
+}
+
+///|
+pub fn TextLine::preserve_invalid(self : TextLine) -> Bool {
+  self.get_preserve_invalid()
+}
+
+///|
+pub fn TextLine::preserve_control(self : TextLine) -> Bool {
+  self.get_preserve_control()
+}
+
+///|
+pub fn TextLine::width(self : TextLine) -> Double {
+  self.get_width()
+}
+
+///|
+pub fn TextLine::alignment(self : TextLine) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn TextLine::flags(self : TextLine) -> Int64 {
+  self.get_flags()
+}
+
+///|
+pub fn TextLine::text_overrun_behavior(
+  self : TextLine,
+) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn TextLine::ellipsis_char(self : TextLine) -> String {
+  self.get_ellipsis_char()
+}
+
+///|
 pub struct TextMesh {
   obj : @core.Gd
 }
@@ -4978,75 +5199,59 @@ pub fn TextMesh::as_primitive_mesh(self : TextMesh) -> PrimitiveMesh {
 ///|
 pub fn TextMesh::set_horizontal_alignment(
   self : TextMesh,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextMesh", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextMesh::get_horizontal_alignment(self : TextMesh) -> Int64 {
+pub fn TextMesh::get_horizontal_alignment(
+  self : TextMesh,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "TextMesh", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextMesh::set_vertical_alignment(
   self : TextMesh,
-  alignment : Int64,
+  alignment : VerticalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextMesh", "set_vertical_alignment", 1796458609L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextMesh::get_vertical_alignment(self : TextMesh) -> Int64 {
+pub fn TextMesh::get_vertical_alignment(self : TextMesh) -> VerticalAlignment {
   let bind = @raw.get_method_bind(
     "TextMesh", "get_vertical_alignment", 3274884059L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VerticalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5157,34 +5362,27 @@ pub fn TextMesh::get_line_spacing(self : TextMesh) -> Double {
 ///|
 pub fn TextMesh::set_autowrap_mode(
   self : TextMesh,
-  autowrap_mode : Int64,
+  autowrap_mode : TextServerAutowrapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextMesh", "set_autowrap_mode", 3289138044L)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextMesh::get_autowrap_mode(self : TextMesh) -> Int64 {
+pub fn TextMesh::get_autowrap_mode(self : TextMesh) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("TextMesh", "get_autowrap_mode", 1549071663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5333,33 +5531,27 @@ pub fn TextMesh::get_curve_step(self : TextMesh) -> Double {
 }
 
 ///|
-pub fn TextMesh::set_text_direction(self : TextMesh, direction : Int64) -> Unit {
+pub fn TextMesh::set_text_direction(
+  self : TextMesh,
+  direction : TextServerDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("TextMesh", "set_text_direction", 1418190634L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextMesh::get_text_direction(self : TextMesh) -> Int64 {
+pub fn TextMesh::get_text_direction(self : TextMesh) -> TextServerDirection {
   let bind = @raw.get_method_bind("TextMesh", "get_text_direction", 2516697328L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5404,38 +5596,33 @@ pub fn TextMesh::get_language(self : TextMesh) -> String {
 ///|
 pub fn TextMesh::set_structured_text_bidi_override(
   self : TextMesh,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextMesh", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextMesh::get_structured_text_bidi_override(self : TextMesh) -> Int64 {
+pub fn TextMesh::get_structured_text_bidi_override(
+  self : TextMesh,
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "TextMesh", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5493,6 +5680,100 @@ pub fn TextMesh::is_uppercase(self : TextMesh) -> Bool {
 }
 
 ///|
+pub fn TextMesh::text(self : TextMesh) -> String {
+  self.get_text()
+}
+
+///|
+pub fn TextMesh::font(self : TextMesh) -> Font {
+  self.get_font()
+}
+
+///|
+pub fn TextMesh::font_size(self : TextMesh) -> Int64 {
+  self.get_font_size()
+}
+
+///|
+pub fn TextMesh::horizontal_alignment(self : TextMesh) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn TextMesh::vertical_alignment(self : TextMesh) -> VerticalAlignment {
+  self.get_vertical_alignment()
+}
+
+///|
+pub fn TextMesh::uppercase(self : TextMesh) -> Bool {
+  self.is_uppercase()
+}
+
+///|
+pub fn TextMesh::line_spacing(self : TextMesh) -> Double {
+  self.get_line_spacing()
+}
+
+///|
+pub fn TextMesh::autowrap_mode(self : TextMesh) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn TextMesh::justification_flags(self : TextMesh) -> Int64 {
+  self.get_justification_flags()
+}
+
+///|
+pub fn TextMesh::pixel_size(self : TextMesh) -> Double {
+  self.get_pixel_size()
+}
+
+///|
+pub fn TextMesh::curve_step(self : TextMesh) -> Double {
+  self.get_curve_step()
+}
+
+///|
+pub fn TextMesh::depth(self : TextMesh) -> Double {
+  self.get_depth()
+}
+
+///|
+pub fn TextMesh::width(self : TextMesh) -> Double {
+  self.get_width()
+}
+
+///|
+pub fn TextMesh::offset(self : TextMesh) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn TextMesh::text_direction(self : TextMesh) -> TextServerDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn TextMesh::language(self : TextMesh) -> String {
+  self.get_language()
+}
+
+///|
+pub fn TextMesh::structured_text_bidi_override(
+  self : TextMesh,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn TextMesh::structured_text_bidi_override_options(
+  self : TextMesh,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
+}
+
+///|
 pub struct TextParagraph {
   obj : @core.Gd
 }
@@ -5530,51 +5811,39 @@ pub fn TextParagraph::duplicate(self : TextParagraph) -> TextParagraph {
 ///|
 pub fn TextParagraph::set_direction(
   self : TextParagraph,
-  direction : Int64,
+  direction : TextServerDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextParagraph", "set_direction", 1418190634L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextParagraph::get_direction(self : TextParagraph) -> Int64 {
+pub fn TextParagraph::get_direction(
+  self : TextParagraph,
+) -> TextServerDirection {
   let bind = @raw.get_method_bind("TextParagraph", "get_direction", 2516697328L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TextParagraph::get_inferred_direction(self : TextParagraph) -> Int64 {
+pub fn TextParagraph::get_inferred_direction(
+  self : TextParagraph,
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextParagraph", "get_inferred_direction", 2516697328L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5628,36 +5897,29 @@ pub fn TextParagraph::get_custom_punctuation(self : TextParagraph) -> String {
 ///|
 pub fn TextParagraph::set_orientation(
   self : TextParagraph,
-  orientation : Int64,
+  orientation : TextServerOrientation,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextParagraph", "set_orientation", 42823726L)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  orientation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextParagraph::get_orientation(self : TextParagraph) -> Int64 {
+pub fn TextParagraph::get_orientation(
+  self : TextParagraph,
+) -> TextServerOrientation {
   let bind = @raw.get_method_bind(
     "TextParagraph", "get_orientation", 175768116L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOrientation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5917,34 +6179,27 @@ pub fn TextParagraph::has_object(
 ///|
 pub fn TextParagraph::set_alignment(
   self : TextParagraph,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextParagraph", "set_alignment", 2312603777L)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextParagraph::get_alignment(self : TextParagraph) -> Int64 {
+pub fn TextParagraph::get_alignment(
+  self : TextParagraph,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind("TextParagraph", "get_alignment", 341400642L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6040,38 +6295,33 @@ pub fn TextParagraph::get_justification_flags(self : TextParagraph) -> Int64 {
 ///|
 pub fn TextParagraph::set_text_overrun_behavior(
   self : TextParagraph,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextParagraph", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextParagraph::get_text_overrun_behavior(self : TextParagraph) -> Int64 {
+pub fn TextParagraph::get_text_overrun_behavior(
+  self : TextParagraph,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "TextParagraph", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6696,6 +6946,75 @@ pub fn TextParagraph::hit_test(
 }
 
 ///|
+pub fn TextParagraph::direction(self : TextParagraph) -> TextServerDirection {
+  self.get_direction()
+}
+
+///|
+pub fn TextParagraph::custom_punctuation(self : TextParagraph) -> String {
+  self.get_custom_punctuation()
+}
+
+///|
+pub fn TextParagraph::orientation(
+  self : TextParagraph,
+) -> TextServerOrientation {
+  self.get_orientation()
+}
+
+///|
+pub fn TextParagraph::preserve_invalid(self : TextParagraph) -> Bool {
+  self.get_preserve_invalid()
+}
+
+///|
+pub fn TextParagraph::preserve_control(self : TextParagraph) -> Bool {
+  self.get_preserve_control()
+}
+
+///|
+pub fn TextParagraph::alignment(self : TextParagraph) -> HorizontalAlignment {
+  self.get_alignment()
+}
+
+///|
+pub fn TextParagraph::break_flags(self : TextParagraph) -> Int64 {
+  self.get_break_flags()
+}
+
+///|
+pub fn TextParagraph::justification_flags(self : TextParagraph) -> Int64 {
+  self.get_justification_flags()
+}
+
+///|
+pub fn TextParagraph::text_overrun_behavior(
+  self : TextParagraph,
+) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn TextParagraph::ellipsis_char(self : TextParagraph) -> String {
+  self.get_ellipsis_char()
+}
+
+///|
+pub fn TextParagraph::width(self : TextParagraph) -> Double {
+  self.get_width()
+}
+
+///|
+pub fn TextParagraph::max_lines_visible(self : TextParagraph) -> Int64 {
+  self.get_max_lines_visible()
+}
+
+///|
+pub fn TextParagraph::line_spacing(self : TextParagraph) -> Double {
+  self.get_line_spacing()
+}
+
+///|
 pub struct TextServer {
   obj : @core.Gd
 }
@@ -6716,20 +7035,20 @@ pub fn TextServer::as_ref_counted(self : TextServer) -> RefCounted {
 }
 
 ///|
-pub fn TextServer::has_feature(self : TextServer, feature : Int64) -> Bool {
+pub fn TextServer::has_feature(
+  self : TextServer,
+  feature : TextServerFeature,
+) -> Bool {
   let bind = @raw.get_method_bind("TextServer", "has_feature", 3967367083L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -7348,45 +7667,41 @@ pub fn TextServer::font_get_stretch(
 pub fn TextServer::font_set_antialiasing(
   self : TextServer,
   font_rid : @core.RID,
-  antialiasing : Int64,
+  antialiasing : TextServerFontAntialiasing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "font_set_antialiasing", 958337235L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let antialiasing_variant = @core.Variant::from_int(antialiasing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let antialiasing_storage = @core.encode_int64_storage(antialiasing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), antialiasing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(antialiasing_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  antialiasing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::font_get_antialiasing(
   self : TextServer,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerFontAntialiasing {
   let bind = @raw.get_method_bind(
     "TextServer", "font_get_antialiasing", 3389420495L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerFontAntialiasing::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -7638,47 +7953,46 @@ pub fn TextServer::font_get_fixed_size(
 pub fn TextServer::font_set_fixed_size_scale_mode(
   self : TextServer,
   font_rid : @core.RID,
-  fixed_size_scale_mode : Int64,
+  fixed_size_scale_mode : TextServerFixedSizeScaleMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "font_set_fixed_size_scale_mode", 1029390307L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let fixed_size_scale_mode_variant = @core.Variant::from_int(
-    fixed_size_scale_mode,
+  let font_rid_storage = font_rid.storage()
+  let fixed_size_scale_mode_storage = @core.encode_int64_storage(
+    fixed_size_scale_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), fixed_size_scale_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(fixed_size_scale_mode_storage),
+    ],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  fixed_size_scale_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::font_get_fixed_size_scale_mode(
   self : TextServer,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerFixedSizeScaleMode {
   let bind = @raw.get_method_bind(
     "TextServer", "font_get_fixed_size_scale_mode", 4113120379L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerFixedSizeScaleMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -7972,88 +8286,81 @@ pub fn TextServer::font_set_used_palette(
 pub fn TextServer::font_set_hinting(
   self : TextServer,
   font_rid : @core.RID,
-  hinting : Int64,
+  hinting : TextServerHinting,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextServer", "font_set_hinting", 1520010864L)
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let hinting_variant = @core.Variant::from_int(hinting)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let hinting_storage = @core.encode_int64_storage(hinting.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), hinting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(hinting_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  hinting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::font_get_hinting(
   self : TextServer,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerHinting {
   let bind = @raw.get_method_bind("TextServer", "font_get_hinting", 3971592737L)
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerHinting::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextServer::font_set_subpixel_positioning(
   self : TextServer,
   font_rid : @core.RID,
-  subpixel_positioning : Int64,
+  subpixel_positioning : TextServerSubpixelPositioning,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "font_set_subpixel_positioning", 3830459669L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let subpixel_positioning_variant = @core.Variant::from_int(
-    subpixel_positioning,
+  let font_rid_storage = font_rid.storage()
+  let subpixel_positioning_storage = @core.encode_int64_storage(
+    subpixel_positioning.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), subpixel_positioning_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(subpixel_positioning_storage),
+    ],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  subpixel_positioning_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::font_get_subpixel_positioning(
   self : TextServer,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerSubpixelPositioning {
   let bind = @raw.get_method_bind(
     "TextServer", "font_get_subpixel_positioning", 2752233671L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerSubpixelPositioning::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -8141,51 +8448,43 @@ pub fn TextServer::font_get_embolden(
 pub fn TextServer::font_set_spacing(
   self : TextServer,
   font_rid : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextServer", "font_set_spacing", 1307259930L)
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      font_rid_variant.raw_ptr(),
-      spacing_variant.raw_ptr(),
-      value_variant.raw_ptr(),
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(spacing_storage),
+      @raw.storage_ptr(value_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::font_get_spacing(
   self : TextServer,
   font_rid : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
 ) -> Int64 {
   let bind = @raw.get_method_bind("TextServer", "font_get_spacing", 1213653558L)
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -10157,26 +10456,25 @@ pub fn TextServer::draw_hex_code_box(
 ///|
 pub fn TextServer::create_shaped_text(
   self : TextServer,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "TextServer", "create_shaped_text", 1231398698L,
   )
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr(), orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage), @raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  orientation_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -10223,67 +10521,58 @@ pub fn TextServer::shaped_text_duplicate(
 pub fn TextServer::shaped_text_set_direction(
   self : TextServer,
   shaped : @core.RID,
-  direction : Int64,
+  direction : TextServerDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_set_direction", 1551430183L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::shaped_text_get_direction(
   self : TextServer,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_get_direction", 3065904362L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextServer::shaped_text_get_inferred_direction(
   self : TextServer,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_get_inferred_direction", 3065904362L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -10406,45 +10695,39 @@ pub fn TextServer::shaped_text_get_custom_ellipsis(
 pub fn TextServer::shaped_text_set_orientation(
   self : TextServer,
   shaped : @core.RID,
-  orientation : Int64,
+  orientation : TextServerOrientation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_set_orientation", 3019609126L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  orientation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::shaped_text_get_orientation(
   self : TextServer,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerOrientation {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_get_orientation", 3142708106L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerOrientation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -10529,55 +10812,47 @@ pub fn TextServer::shaped_text_get_preserve_control(
 pub fn TextServer::shaped_text_set_spacing(
   self : TextServer,
   shaped : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_set_spacing", 1307259930L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      shaped_variant.raw_ptr(),
-      spacing_variant.raw_ptr(),
-      value_variant.raw_ptr(),
+      @raw.storage_ptr(shaped_storage),
+      @raw.storage_ptr(spacing_storage),
+      @raw.storage_ptr(value_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  shaped_variant.dispose()
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServer::shaped_text_get_spacing(
   self : TextServer,
   shaped : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_get_spacing", 1213653558L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -11088,24 +11363,20 @@ pub fn TextServer::shaped_get_run_direction(
   self : TextServer,
   shaped : @core.RID,
   index : Int64,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_get_run_direction", 2413896864L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -12133,26 +12404,25 @@ pub fn TextServer::shaped_text_get_dominant_direction_in_range(
   shaped : @core.RID,
   start : Int64,
   end : Int64,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServer", "shaped_text_get_dominant_direction_in_range", 3326907668L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let start_variant = @core.Variant::from_int(start)
-  let end_variant = @core.Variant::from_int(end)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let start_storage = @core.encode_int64_storage(start)
+  let end_storage = @core.encode_int64_storage(end)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), start_variant.raw_ptr(), end_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(shaped_storage),
+      @raw.storage_ptr(start_storage),
+      @raw.storage_ptr(end_storage),
+    ],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  start_variant.dispose()
-  end_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -12650,14 +12920,14 @@ pub fn TextServer::string_to_title(
 ///|
 pub fn TextServer::parse_structured_text(
   self : TextServer,
-  parser_type : Int64,
+  parser_type : TextServerStructuredTextParser,
   args : @core.GArray,
   text : String,
 ) -> @core.GArray {
   let bind = @raw.get_method_bind(
     "TextServer", "parse_structured_text", 3310685015L,
   )
-  let parser_type_variant = @core.Variant::from_int(parser_type)
+  let parser_type_variant = @core.Variant::from_int(parser_type.to_int64())
   let args_variant = @core.Variant::from_array(args)
   let text_variant = @core.Variant::from_string(text)
   let ret_variant = @core.Variant::nil()
@@ -12748,23 +13018,20 @@ pub fn TextServerExtension::as_text_server(
 ///|
 pub fn TextServerExtension::_has_feature(
   self : TextServerExtension,
-  feature : Int64,
+  feature : TextServerFeature,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_has_feature", 3967367083L,
   )
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -13435,45 +13702,41 @@ pub fn TextServerExtension::_font_get_stretch(
 pub fn TextServerExtension::_font_set_antialiasing(
   self : TextServerExtension,
   font_rid : @core.RID,
-  antialiasing : Int64,
+  antialiasing : TextServerFontAntialiasing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_set_antialiasing", 958337235L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let antialiasing_variant = @core.Variant::from_int(antialiasing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let antialiasing_storage = @core.encode_int64_storage(antialiasing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), antialiasing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(antialiasing_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  antialiasing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_font_get_antialiasing(
   self : TextServerExtension,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerFontAntialiasing {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_get_antialiasing", 3389420495L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerFontAntialiasing::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -13725,47 +13988,46 @@ pub fn TextServerExtension::_font_get_fixed_size(
 pub fn TextServerExtension::_font_set_fixed_size_scale_mode(
   self : TextServerExtension,
   font_rid : @core.RID,
-  fixed_size_scale_mode : Int64,
+  fixed_size_scale_mode : TextServerFixedSizeScaleMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_set_fixed_size_scale_mode", 1029390307L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let fixed_size_scale_mode_variant = @core.Variant::from_int(
-    fixed_size_scale_mode,
+  let font_rid_storage = font_rid.storage()
+  let fixed_size_scale_mode_storage = @core.encode_int64_storage(
+    fixed_size_scale_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), fixed_size_scale_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(fixed_size_scale_mode_storage),
+    ],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  fixed_size_scale_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_font_get_fixed_size_scale_mode(
   self : TextServerExtension,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerFixedSizeScaleMode {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_get_fixed_size_scale_mode", 4113120379L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerFixedSizeScaleMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -14061,92 +14323,85 @@ pub fn TextServerExtension::_font_set_used_palette(
 pub fn TextServerExtension::_font_set_hinting(
   self : TextServerExtension,
   font_rid : @core.RID,
-  hinting : Int64,
+  hinting : TextServerHinting,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_set_hinting", 1520010864L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let hinting_variant = @core.Variant::from_int(hinting)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let hinting_storage = @core.encode_int64_storage(hinting.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), hinting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(hinting_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  hinting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_font_get_hinting(
   self : TextServerExtension,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerHinting {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_get_hinting", 3971592737L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerHinting::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextServerExtension::_font_set_subpixel_positioning(
   self : TextServerExtension,
   font_rid : @core.RID,
-  subpixel_positioning : Int64,
+  subpixel_positioning : TextServerSubpixelPositioning,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_set_subpixel_positioning", 3830459669L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let subpixel_positioning_variant = @core.Variant::from_int(
-    subpixel_positioning,
+  let font_rid_storage = font_rid.storage()
+  let subpixel_positioning_storage = @core.encode_int64_storage(
+    subpixel_positioning.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), subpixel_positioning_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(subpixel_positioning_storage),
+    ],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  subpixel_positioning_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_font_get_subpixel_positioning(
   self : TextServerExtension,
   font_rid : @core.RID,
-) -> Int64 {
+) -> TextServerSubpixelPositioning {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_get_subpixel_positioning", 2752233671L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerSubpixelPositioning::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -14236,55 +14491,47 @@ pub fn TextServerExtension::_font_get_embolden(
 pub fn TextServerExtension::_font_set_spacing(
   self : TextServerExtension,
   font_rid : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_set_spacing", 1307259930L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      font_rid_variant.raw_ptr(),
-      spacing_variant.raw_ptr(),
-      value_variant.raw_ptr(),
+      @raw.storage_ptr(font_rid_storage),
+      @raw.storage_ptr(spacing_storage),
+      @raw.storage_ptr(value_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_font_get_spacing(
   self : TextServerExtension,
   font_rid : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_font_get_spacing", 1213653558L,
   )
-  let font_rid_variant = @core.Variant::from_rid(font_rid)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let font_rid_storage = font_rid.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [font_rid_variant.raw_ptr(), spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(font_rid_storage), @raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  font_rid_variant.dispose()
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -16314,26 +16561,25 @@ pub fn TextServerExtension::_draw_hex_code_box(
 ///|
 pub fn TextServerExtension::_create_shaped_text(
   self : TextServerExtension,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_create_shaped_text", 1431128392L,
   )
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr(), orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage), @raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  orientation_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -16380,67 +16626,58 @@ pub fn TextServerExtension::_shaped_text_duplicate(
 pub fn TextServerExtension::_shaped_text_set_direction(
   self : TextServerExtension,
   shaped : @core.RID,
-  direction : Int64,
+  direction : TextServerDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_set_direction", 4276135416L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_shaped_text_get_direction(
   self : TextServerExtension,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_get_direction", 3065904362L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TextServerExtension::_shaped_text_get_inferred_direction(
   self : TextServerExtension,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_get_inferred_direction", 3065904362L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -16563,45 +16800,39 @@ pub fn TextServerExtension::_shaped_text_get_custom_ellipsis(
 pub fn TextServerExtension::_shaped_text_set_orientation(
   self : TextServerExtension,
   shaped : @core.RID,
-  orientation : Int64,
+  orientation : TextServerOrientation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_set_orientation", 2306444742L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  orientation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_shaped_text_get_orientation(
   self : TextServerExtension,
   shaped : @core.RID,
-) -> Int64 {
+) -> TextServerOrientation {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_get_orientation", 3142708106L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerOrientation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -16686,55 +16917,47 @@ pub fn TextServerExtension::_shaped_text_get_preserve_control(
 pub fn TextServerExtension::_shaped_text_set_spacing(
   self : TextServerExtension,
   shaped : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_set_spacing", 1307259930L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      shaped_variant.raw_ptr(),
-      spacing_variant.raw_ptr(),
-      value_variant.raw_ptr(),
+      @raw.storage_ptr(shaped_storage),
+      @raw.storage_ptr(spacing_storage),
+      @raw.storage_ptr(value_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  shaped_variant.dispose()
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextServerExtension::_shaped_text_get_spacing(
   self : TextServerExtension,
   shaped : @core.RID,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_text_get_spacing", 1213653558L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -17247,24 +17470,20 @@ pub fn TextServerExtension::_shaped_get_run_direction(
   self : TextServerExtension,
   shaped : @core.RID,
   index : Int64,
-) -> Int64 {
+) -> TextServerDirection {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_shaped_get_run_direction", 2413896864L,
   )
-  let shaped_variant = @core.Variant::from_rid(shaped)
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shaped_storage = shaped.storage()
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shaped_variant.raw_ptr(), index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shaped_storage), @raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  shaped_variant.dispose()
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18768,14 +18987,14 @@ pub fn TextServerExtension::_string_to_title(
 ///|
 pub fn TextServerExtension::_parse_structured_text(
   self : TextServerExtension,
-  parser_type : Int64,
+  parser_type : TextServerStructuredTextParser,
   args : @core.GArray,
   text : String,
 ) -> @core.GArray {
   let bind = @raw.get_method_bind(
     "TextServerExtension", "_parse_structured_text", 3310685015L,
   )
-  let parser_type_variant = @core.Variant::from_int(parser_type)
+  let parser_type_variant = @core.Variant::from_int(parser_type.to_int64())
   let args_variant = @core.Variant::from_array(args)
   let text_variant = @core.Variant::from_string(text)
   let ret_variant = @core.Variant::nil()
@@ -19085,18 +19304,11 @@ pub fn Texture2D::_get_image(self : Texture2D) -> Image {
 }
 
 ///|
-pub fn Texture2D::_get_format(self : Texture2D) -> Int64 {
+pub fn Texture2D::_get_format(self : Texture2D) -> ImageFormat {
   let bind = @raw.get_method_bind("Texture2D", "_get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19249,18 +19461,11 @@ pub fn Texture2D::_draw_rect_region(
 }
 
 ///|
-pub fn Texture2D::get_format(self : Texture2D) -> Int64 {
+pub fn Texture2D::get_format(self : Texture2D) -> ImageFormat {
   let bind = @raw.get_method_bind("Texture2D", "get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19526,6 +19731,11 @@ pub fn Texture2DRD::get_texture_rd_rid(self : Texture2DRD) -> @core.RID {
 }
 
 ///|
+pub fn Texture2DRD::texture_rd_rid(self : Texture2DRD) -> @core.RID {
+  self.get_texture_rd_rid()
+}
+
+///|
 pub struct Texture3D {
   obj : @core.Gd
 }
@@ -19546,18 +19756,11 @@ pub fn Texture3D::as_texture(self : Texture3D) -> Texture {
 }
 
 ///|
-pub fn Texture3D::_get_format(self : Texture3D) -> Int64 {
+pub fn Texture3D::_get_format(self : Texture3D) -> ImageFormat {
   let bind = @raw.get_method_bind("Texture3D", "_get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19608,18 +19811,11 @@ pub fn Texture3D::_get_data(self : Texture3D) -> @core.GArray {
 }
 
 ///|
-pub fn Texture3D::get_format(self : Texture3D) -> Int64 {
+pub fn Texture3D::get_format(self : Texture3D) -> ImageFormat {
   let bind = @raw.get_method_bind("Texture3D", "get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19726,6 +19922,11 @@ pub fn Texture3DRD::get_texture_rd_rid(self : Texture3DRD) -> @core.RID {
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.RID::from_storage(ret_storage)
+}
+
+///|
+pub fn Texture3DRD::texture_rd_rid(self : Texture3DRD) -> @core.RID {
+  self.get_texture_rd_rid()
 }
 
 ///|
@@ -19875,21 +20076,19 @@ pub fn TextureButton::set_ignore_texture_size(
 ///|
 pub fn TextureButton::set_stretch_mode(
   self : TextureButton,
-  mode : Int64,
+  mode : TextureButtonStretchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextureButton", "set_stretch_mode", 252530840L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -20005,20 +20204,67 @@ pub fn TextureButton::get_ignore_texture_size(self : TextureButton) -> Bool {
 }
 
 ///|
-pub fn TextureButton::get_stretch_mode(self : TextureButton) -> Int64 {
+pub fn TextureButton::get_stretch_mode(
+  self : TextureButton,
+) -> TextureButtonStretchMode {
   let bind = @raw.get_method_bind(
     "TextureButton", "get_stretch_mode", 33815122L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextureButtonStretchMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn TextureButton::texture_normal(self : TextureButton) -> Texture2D {
+  self.get_texture_normal()
+}
+
+///|
+pub fn TextureButton::texture_pressed(self : TextureButton) -> Texture2D {
+  self.get_texture_pressed()
+}
+
+///|
+pub fn TextureButton::texture_hover(self : TextureButton) -> Texture2D {
+  self.get_texture_hover()
+}
+
+///|
+pub fn TextureButton::texture_disabled(self : TextureButton) -> Texture2D {
+  self.get_texture_disabled()
+}
+
+///|
+pub fn TextureButton::texture_focused(self : TextureButton) -> Texture2D {
+  self.get_texture_focused()
+}
+
+///|
+pub fn TextureButton::texture_click_mask(self : TextureButton) -> BitMap {
+  self.get_click_mask()
+}
+
+///|
+pub fn TextureButton::ignore_texture_size(self : TextureButton) -> Bool {
+  self.get_ignore_texture_size()
+}
+
+///|
+pub fn TextureButton::stretch_mode(
+  self : TextureButton,
+) -> TextureButtonStretchMode {
+  self.get_stretch_mode()
+}
+
+///|
+pub fn TextureButton::flip_h(self : TextureButton) -> Bool {
+  self.is_flipped_h()
+}
+
+///|
+pub fn TextureButton::flip_v(self : TextureButton) -> Bool {
+  self.is_flipped_v()
 }
 
 ///|
@@ -20086,18 +20332,11 @@ pub fn TextureLayered::as_texture(self : TextureLayered) -> Texture {
 }
 
 ///|
-pub fn TextureLayered::_get_format(self : TextureLayered) -> Int64 {
+pub fn TextureLayered::_get_format(self : TextureLayered) -> ImageFormat {
   let bind = @raw.get_method_bind("TextureLayered", "_get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -20162,35 +20401,23 @@ pub fn TextureLayered::_get_layer_data(
 }
 
 ///|
-pub fn TextureLayered::get_format(self : TextureLayered) -> Int64 {
+pub fn TextureLayered::get_format(self : TextureLayered) -> ImageFormat {
   let bind = @raw.get_method_bind("TextureLayered", "get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TextureLayered::get_layered_type(self : TextureLayered) -> Int64 {
+pub fn TextureLayered::get_layered_type(
+  self : TextureLayered,
+) -> TextureLayeredLayeredType {
   let bind = @raw.get_method_bind(
     "TextureLayered", "get_layered_type", 518123893L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextureLayeredLayeredType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -20297,6 +20524,11 @@ pub fn TextureLayeredRD::get_texture_rd_rid(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.RID::from_storage(ret_storage)
+}
+
+///|
+pub fn TextureLayeredRD::texture_rd_rid(self : TextureLayeredRD) -> @core.RID {
+  self.get_texture_rd_rid()
 }
 
 ///|
@@ -20665,46 +20897,40 @@ pub fn TextureProgressBar::get_fill_degrees(
 ///|
 pub fn TextureProgressBar::set_stretch_margin(
   self : TextureProgressBar,
-  margin : Int64,
+  margin : Side,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TextureProgressBar", "set_stretch_margin", 437707142L,
   )
-  let margin_variant = @core.Variant::from_int(margin)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TextureProgressBar::get_stretch_margin(
   self : TextureProgressBar,
-  margin : Int64,
+  margin : Side,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "TextureProgressBar", "get_stretch_margin", 1983885014L,
   )
-  let margin_variant = @core.Variant::from_int(margin)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -20735,6 +20961,114 @@ pub fn TextureProgressBar::get_nine_patch_stretch(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn TextureProgressBar::fill_mode(self : TextureProgressBar) -> Int64 {
+  self.get_fill_mode()
+}
+
+///|
+pub fn TextureProgressBar::radial_initial_angle(
+  self : TextureProgressBar,
+) -> Double {
+  self.get_radial_initial_angle()
+}
+
+///|
+pub fn TextureProgressBar::radial_fill_degrees(
+  self : TextureProgressBar,
+) -> Double {
+  self.get_fill_degrees()
+}
+
+///|
+pub fn TextureProgressBar::radial_center_offset(
+  self : TextureProgressBar,
+) -> @core.Vector2 {
+  self.get_radial_center_offset()
+}
+
+///|
+pub fn TextureProgressBar::nine_patch_stretch(
+  self : TextureProgressBar,
+) -> Bool {
+  self.get_nine_patch_stretch()
+}
+
+///|
+pub fn TextureProgressBar::stretch_margin_left(
+  self : TextureProgressBar,
+  margin : Side,
+) -> Int64 {
+  self.get_stretch_margin(margin)
+}
+
+///|
+pub fn TextureProgressBar::stretch_margin_top(
+  self : TextureProgressBar,
+  margin : Side,
+) -> Int64 {
+  self.get_stretch_margin(margin)
+}
+
+///|
+pub fn TextureProgressBar::stretch_margin_right(
+  self : TextureProgressBar,
+  margin : Side,
+) -> Int64 {
+  self.get_stretch_margin(margin)
+}
+
+///|
+pub fn TextureProgressBar::stretch_margin_bottom(
+  self : TextureProgressBar,
+  margin : Side,
+) -> Int64 {
+  self.get_stretch_margin(margin)
+}
+
+///|
+pub fn TextureProgressBar::texture_under(
+  self : TextureProgressBar,
+) -> Texture2D {
+  self.get_under_texture()
+}
+
+///|
+pub fn TextureProgressBar::texture_over(self : TextureProgressBar) -> Texture2D {
+  self.get_over_texture()
+}
+
+///|
+pub fn TextureProgressBar::texture_progress(
+  self : TextureProgressBar,
+) -> Texture2D {
+  self.get_progress_texture()
+}
+
+///|
+pub fn TextureProgressBar::texture_progress_offset(
+  self : TextureProgressBar,
+) -> @core.Vector2 {
+  self.get_texture_progress_offset()
+}
+
+///|
+pub fn TextureProgressBar::tint_under(self : TextureProgressBar) -> @core.Color {
+  self.get_tint_under()
+}
+
+///|
+pub fn TextureProgressBar::tint_over(self : TextureProgressBar) -> @core.Color {
+  self.get_tint_over()
+}
+
+///|
+pub fn TextureProgressBar::tint_progress(
+  self : TextureProgressBar,
+) -> @core.Color {
+  self.get_tint_progress()
 }
 
 ///|
@@ -20784,34 +21118,27 @@ pub fn TextureRect::get_texture(self : TextureRect) -> Texture2D {
 ///|
 pub fn TextureRect::set_expand_mode(
   self : TextureRect,
-  expand_mode : Int64,
+  expand_mode : TextureRectExpandMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextureRect", "set_expand_mode", 1870766882L)
-  let expand_mode_variant = @core.Variant::from_int(expand_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let expand_mode_storage = @core.encode_int64_storage(expand_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [expand_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(expand_mode_storage)],
+    ret_storage,
   )
-  expand_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextureRect::get_expand_mode(self : TextureRect) -> Int64 {
+pub fn TextureRect::get_expand_mode(
+  self : TextureRect,
+) -> TextureRectExpandMode {
   let bind = @raw.get_method_bind("TextureRect", "get_expand_mode", 3863824733L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextureRectExpandMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -20859,32 +21186,50 @@ pub fn TextureRect::is_flipped_v(self : TextureRect) -> Bool {
 ///|
 pub fn TextureRect::set_stretch_mode(
   self : TextureRect,
-  stretch_mode : Int64,
+  stretch_mode : TextureRectStretchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TextureRect", "set_stretch_mode", 58788729L)
-  let stretch_mode_variant = @core.Variant::from_int(stretch_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stretch_mode_storage = @core.encode_int64_storage(stretch_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [stretch_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(stretch_mode_storage)],
+    ret_storage,
   )
-  stretch_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TextureRect::get_stretch_mode(self : TextureRect) -> Int64 {
+pub fn TextureRect::get_stretch_mode(
+  self : TextureRect,
+) -> TextureRectStretchMode {
   let bind = @raw.get_method_bind("TextureRect", "get_stretch_mode", 346396079L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextureRectStretchMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn TextureRect::texture(self : TextureRect) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn TextureRect::expand_mode(self : TextureRect) -> TextureRectExpandMode {
+  self.get_expand_mode()
+}
+
+///|
+pub fn TextureRect::stretch_mode(self : TextureRect) -> TextureRectStretchMode {
+  self.get_stretch_mode()
+}
+
+///|
+pub fn TextureRect::flip_h(self : TextureRect) -> Bool {
+  self.is_flipped_h()
+}
+
+///|
+pub fn TextureRect::flip_v(self : TextureRect) -> Bool {
+  self.is_flipped_v()
 }

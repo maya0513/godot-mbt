@@ -220,6 +220,21 @@ pub fn VehicleBody3D::get_steering(self : VehicleBody3D) -> Double {
 }
 
 ///|
+pub fn VehicleBody3D::engine_force(self : VehicleBody3D) -> Double {
+  self.get_engine_force()
+}
+
+///|
+pub fn VehicleBody3D::brake(self : VehicleBody3D) -> Double {
+  self.get_brake()
+}
+
+///|
+pub fn VehicleBody3D::steering(self : VehicleBody3D) -> Double {
+  self.get_steering()
+}
+
+///|
 pub struct VehicleWheel3D {
   obj : @core.Gd
 }
@@ -687,6 +702,76 @@ pub fn VehicleWheel3D::get_steering(self : VehicleWheel3D) -> Double {
 }
 
 ///|
+pub fn VehicleWheel3D::engine_force(self : VehicleWheel3D) -> Double {
+  self.get_engine_force()
+}
+
+///|
+pub fn VehicleWheel3D::brake(self : VehicleWheel3D) -> Double {
+  self.get_brake()
+}
+
+///|
+pub fn VehicleWheel3D::steering(self : VehicleWheel3D) -> Double {
+  self.get_steering()
+}
+
+///|
+pub fn VehicleWheel3D::use_as_traction(self : VehicleWheel3D) -> Bool {
+  self.is_used_as_traction()
+}
+
+///|
+pub fn VehicleWheel3D::use_as_steering(self : VehicleWheel3D) -> Bool {
+  self.is_used_as_steering()
+}
+
+///|
+pub fn VehicleWheel3D::wheel_roll_influence(self : VehicleWheel3D) -> Double {
+  self.get_roll_influence()
+}
+
+///|
+pub fn VehicleWheel3D::wheel_radius(self : VehicleWheel3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn VehicleWheel3D::wheel_rest_length(self : VehicleWheel3D) -> Double {
+  self.get_suspension_rest_length()
+}
+
+///|
+pub fn VehicleWheel3D::wheel_friction_slip(self : VehicleWheel3D) -> Double {
+  self.get_friction_slip()
+}
+
+///|
+pub fn VehicleWheel3D::suspension_travel(self : VehicleWheel3D) -> Double {
+  self.get_suspension_travel()
+}
+
+///|
+pub fn VehicleWheel3D::suspension_stiffness(self : VehicleWheel3D) -> Double {
+  self.get_suspension_stiffness()
+}
+
+///|
+pub fn VehicleWheel3D::suspension_max_force(self : VehicleWheel3D) -> Double {
+  self.get_suspension_max_force()
+}
+
+///|
+pub fn VehicleWheel3D::damping_compression(self : VehicleWheel3D) -> Double {
+  self.get_damping_compression()
+}
+
+///|
+pub fn VehicleWheel3D::damping_relaxation(self : VehicleWheel3D) -> Double {
+  self.get_damping_relaxation()
+}
+
+///|
 pub struct VideoStream {
   obj : @core.Gd
 }
@@ -755,6 +840,11 @@ pub fn VideoStream::get_file(self : VideoStream) -> String {
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn VideoStream::file(self : VideoStream) -> String {
+  self.get_file()
 }
 
 ///|
@@ -1395,6 +1485,61 @@ pub fn VideoStreamPlayer::signal_finished(
 }
 
 ///|
+pub fn VideoStreamPlayer::audio_track(self : VideoStreamPlayer) -> Int64 {
+  self.get_audio_track()
+}
+
+///|
+pub fn VideoStreamPlayer::stream(self : VideoStreamPlayer) -> VideoStream {
+  self.get_stream()
+}
+
+///|
+pub fn VideoStreamPlayer::volume_db(self : VideoStreamPlayer) -> Double {
+  self.get_volume_db()
+}
+
+///|
+pub fn VideoStreamPlayer::volume(self : VideoStreamPlayer) -> Double {
+  self.get_volume()
+}
+
+///|
+pub fn VideoStreamPlayer::speed_scale(self : VideoStreamPlayer) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn VideoStreamPlayer::autoplay(self : VideoStreamPlayer) -> Bool {
+  self.has_autoplay()
+}
+
+///|
+pub fn VideoStreamPlayer::paused(self : VideoStreamPlayer) -> Bool {
+  self.is_paused()
+}
+
+///|
+pub fn VideoStreamPlayer::expand(self : VideoStreamPlayer) -> Bool {
+  self.has_expand()
+}
+
+///|
+pub fn VideoStreamPlayer::buffering_msec(self : VideoStreamPlayer) -> Int64 {
+  self.get_buffering_msec()
+}
+
+///|
+pub fn VideoStreamPlayer::stream_position(self : VideoStreamPlayer) -> Double {
+  self.get_stream_position()
+}
+
+///|
+pub fn VideoStreamPlayer::bus(self : VideoStreamPlayer) -> @core.StringName {
+  self.get_bus()
+}
+
+///|
 pub struct VideoStreamTheora {
   obj : @core.Gd
 }
@@ -1629,100 +1774,75 @@ pub fn Viewport::is_using_hdr_2d(self : Viewport) -> Bool {
 }
 
 ///|
-pub fn Viewport::set_msaa_2d(self : Viewport, msaa : Int64) -> Unit {
+pub fn Viewport::set_msaa_2d(self : Viewport, msaa : ViewportMSAA) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_msaa_2d", 3330258708L)
-  let msaa_variant = @core.Variant::from_int(msaa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let msaa_storage = @core.encode_int64_storage(msaa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [msaa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(msaa_storage)],
+    ret_storage,
   )
-  msaa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_msaa_2d(self : Viewport) -> Int64 {
+pub fn Viewport::get_msaa_2d(self : Viewport) -> ViewportMSAA {
   let bind = @raw.get_method_bind("Viewport", "get_msaa_2d", 2542055527L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportMSAA::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Viewport::set_msaa_3d(self : Viewport, msaa : Int64) -> Unit {
+pub fn Viewport::set_msaa_3d(self : Viewport, msaa : ViewportMSAA) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_msaa_3d", 3330258708L)
-  let msaa_variant = @core.Variant::from_int(msaa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let msaa_storage = @core.encode_int64_storage(msaa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [msaa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(msaa_storage)],
+    ret_storage,
   )
-  msaa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_msaa_3d(self : Viewport) -> Int64 {
+pub fn Viewport::get_msaa_3d(self : Viewport) -> ViewportMSAA {
   let bind = @raw.get_method_bind("Viewport", "get_msaa_3d", 2542055527L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportMSAA::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Viewport::set_screen_space_aa(
   self : Viewport,
-  screen_space_aa : Int64,
+  screen_space_aa : ViewportScreenSpaceAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_screen_space_aa", 3544169389L,
   )
-  let screen_space_aa_variant = @core.Variant::from_int(screen_space_aa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let screen_space_aa_storage = @core.encode_int64_storage(
+    screen_space_aa.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [screen_space_aa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(screen_space_aa_storage)],
+    ret_storage,
   )
-  screen_space_aa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_screen_space_aa(self : Viewport) -> Int64 {
+pub fn Viewport::get_screen_space_aa(self : Viewport) -> ViewportScreenSpaceAA {
   let bind = @raw.get_method_bind(
     "Viewport", "get_screen_space_aa", 1390814124L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportScreenSpaceAA::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1796,33 +1916,27 @@ pub fn Viewport::is_using_occlusion_culling(self : Viewport) -> Bool {
 }
 
 ///|
-pub fn Viewport::set_debug_draw(self : Viewport, debug_draw : Int64) -> Unit {
+pub fn Viewport::set_debug_draw(
+  self : Viewport,
+  debug_draw : ViewportDebugDraw,
+) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_debug_draw", 1970246205L)
-  let debug_draw_variant = @core.Variant::from_int(debug_draw)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let debug_draw_storage = @core.encode_int64_storage(debug_draw.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [debug_draw_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(debug_draw_storage)],
+    ret_storage,
   )
-  debug_draw_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_debug_draw(self : Viewport) -> Int64 {
+pub fn Viewport::get_debug_draw(self : Viewport) -> ViewportDebugDraw {
   let bind = @raw.get_method_bind("Viewport", "get_debug_draw", 579191299L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportDebugDraw::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1889,24 +2003,20 @@ pub fn Viewport::get_oversampling(self : Viewport) -> Double {
 ///|
 pub fn Viewport::get_render_info(
   self : Viewport,
-  type_ : Int64,
-  info : Int64,
+  type_ : ViewportRenderInfoType,
+  info : ViewportRenderInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Viewport", "get_render_info", 481977019L)
-  let type__variant = @core.Variant::from_int(type_)
-  let info_variant = @core.Variant::from_int(info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let info_storage = @core.encode_int64_storage(info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(info_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -2402,45 +2512,41 @@ pub fn Viewport::is_snap_2d_vertices_to_pixel_enabled(self : Viewport) -> Bool {
 pub fn Viewport::set_positional_shadow_atlas_quadrant_subdiv(
   self : Viewport,
   quadrant : Int64,
-  subdiv : Int64,
+  subdiv : ViewportPositionalShadowAtlasQuadrantSubdiv,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_positional_shadow_atlas_quadrant_subdiv", 2596956071L,
   )
-  let quadrant_variant = @core.Variant::from_int(quadrant)
-  let subdiv_variant = @core.Variant::from_int(subdiv)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quadrant_storage = @core.encode_int64_storage(quadrant)
+  let subdiv_storage = @core.encode_int64_storage(subdiv.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quadrant_variant.raw_ptr(), subdiv_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quadrant_storage), @raw.storage_ptr(subdiv_storage)],
+    ret_storage,
   )
-  quadrant_variant.dispose()
-  subdiv_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Viewport::get_positional_shadow_atlas_quadrant_subdiv(
   self : Viewport,
   quadrant : Int64,
-) -> Int64 {
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
   let bind = @raw.get_method_bind(
     "Viewport", "get_positional_shadow_atlas_quadrant_subdiv", 2676778355L,
   )
-  let quadrant_variant = @core.Variant::from_int(quadrant)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quadrant_storage = @core.encode_int64_storage(quadrant)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quadrant_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quadrant_storage)],
+    ret_storage,
   )
-  quadrant_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ViewportPositionalShadowAtlasQuadrantSubdiv::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -2491,40 +2597,33 @@ pub fn Viewport::is_handling_input_locally(self : Viewport) -> Bool {
 ///|
 pub fn Viewport::set_default_canvas_item_texture_filter(
   self : Viewport,
-  mode : Int64,
+  mode : ViewportDefaultCanvasItemTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_default_canvas_item_texture_filter", 2815160100L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Viewport::get_default_canvas_item_texture_filter(
   self : Viewport,
-) -> Int64 {
+) -> ViewportDefaultCanvasItemTextureFilter {
   let bind = @raw.get_method_bind(
     "Viewport", "get_default_canvas_item_texture_filter", 896601198L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportDefaultCanvasItemTextureFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2660,100 +2759,81 @@ pub fn Viewport::get_canvas_cull_mask_bit(
 ///|
 pub fn Viewport::set_default_canvas_item_texture_repeat(
   self : Viewport,
-  mode : Int64,
+  mode : ViewportDefaultCanvasItemTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_default_canvas_item_texture_repeat", 1658513413L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Viewport::get_default_canvas_item_texture_repeat(
   self : Viewport,
-) -> Int64 {
+) -> ViewportDefaultCanvasItemTextureRepeat {
   let bind = @raw.get_method_bind(
     "Viewport", "get_default_canvas_item_texture_repeat", 4049774160L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportDefaultCanvasItemTextureRepeat::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
-pub fn Viewport::set_sdf_oversize(self : Viewport, oversize : Int64) -> Unit {
+pub fn Viewport::set_sdf_oversize(
+  self : Viewport,
+  oversize : ViewportSDFOversize,
+) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_sdf_oversize", 2574159017L)
-  let oversize_variant = @core.Variant::from_int(oversize)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let oversize_storage = @core.encode_int64_storage(oversize.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [oversize_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(oversize_storage)],
+    ret_storage,
   )
-  oversize_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_sdf_oversize(self : Viewport) -> Int64 {
+pub fn Viewport::get_sdf_oversize(self : Viewport) -> ViewportSDFOversize {
   let bind = @raw.get_method_bind("Viewport", "get_sdf_oversize", 2631427510L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportSDFOversize::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Viewport::set_sdf_scale(self : Viewport, scale : Int64) -> Unit {
+pub fn Viewport::set_sdf_scale(
+  self : Viewport,
+  scale : ViewportSDFScale,
+) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_sdf_scale", 1402773951L)
-  let scale_variant = @core.Variant::from_int(scale)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scale_storage = @core.encode_int64_storage(scale.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scale_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scale_storage)],
+    ret_storage,
   )
-  scale_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_sdf_scale(self : Viewport) -> Int64 {
+pub fn Viewport::get_sdf_scale(self : Viewport) -> ViewportSDFScale {
   let bind = @raw.get_method_bind("Viewport", "get_sdf_scale", 3162688184L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportSDFScale::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2971,38 +3051,31 @@ pub fn Viewport::is_using_xr(self : Viewport) -> Bool {
 ///|
 pub fn Viewport::set_scaling_3d_mode(
   self : Viewport,
-  scaling_3d_mode : Int64,
+  scaling_3d_mode : ViewportScaling3DMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_scaling_3d_mode", 1531597597L,
   )
-  let scaling_3d_mode_variant = @core.Variant::from_int(scaling_3d_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scaling_3d_mode_storage = @core.encode_int64_storage(
+    scaling_3d_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scaling_3d_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scaling_3d_mode_storage)],
+    ret_storage,
   )
-  scaling_3d_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_scaling_3d_mode(self : Viewport) -> Int64 {
+pub fn Viewport::get_scaling_3d_mode(self : Viewport) -> ViewportScaling3DMode {
   let bind = @raw.get_method_bind(
     "Viewport", "get_scaling_3d_mode", 2597660574L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportScaling3DMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3087,104 +3160,84 @@ pub fn Viewport::get_texture_mipmap_bias(self : Viewport) -> Double {
 ///|
 pub fn Viewport::set_anisotropic_filtering_level(
   self : Viewport,
-  anisotropic_filtering_level : Int64,
+  anisotropic_filtering_level : ViewportAnisotropicFiltering,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_anisotropic_filtering_level", 3445583046L,
   )
-  let anisotropic_filtering_level_variant = @core.Variant::from_int(
-    anisotropic_filtering_level,
+  let anisotropic_filtering_level_storage = @core.encode_int64_storage(
+    anisotropic_filtering_level.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [anisotropic_filtering_level_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(anisotropic_filtering_level_storage)],
+    ret_storage,
   )
-  anisotropic_filtering_level_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_anisotropic_filtering_level(self : Viewport) -> Int64 {
+pub fn Viewport::get_anisotropic_filtering_level(
+  self : Viewport,
+) -> ViewportAnisotropicFiltering {
   let bind = @raw.get_method_bind(
     "Viewport", "get_anisotropic_filtering_level", 3991528932L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportAnisotropicFiltering::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
-pub fn Viewport::set_vrs_mode(self : Viewport, mode : Int64) -> Unit {
+pub fn Viewport::set_vrs_mode(self : Viewport, mode : ViewportVRSMode) -> Unit {
   let bind = @raw.get_method_bind("Viewport", "set_vrs_mode", 2749867817L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_vrs_mode(self : Viewport) -> Int64 {
+pub fn Viewport::get_vrs_mode(self : Viewport) -> ViewportVRSMode {
   let bind = @raw.get_method_bind("Viewport", "get_vrs_mode", 349660525L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportVRSMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Viewport::set_vrs_update_mode(self : Viewport, mode : Int64) -> Unit {
+pub fn Viewport::set_vrs_update_mode(
+  self : Viewport,
+  mode : ViewportVRSUpdateMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Viewport", "set_vrs_update_mode", 3182412319L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Viewport::get_vrs_update_mode(self : Viewport) -> Int64 {
+pub fn Viewport::get_vrs_update_mode(self : Viewport) -> ViewportVRSUpdateMode {
   let bind = @raw.get_method_bind(
     "Viewport", "get_vrs_update_mode", 2255951583L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ViewportVRSUpdateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3263,6 +3316,274 @@ pub fn Viewport::signal_gui_focus_changed(self : Viewport) -> @core.Signal {
 }
 
 ///|
+pub fn Viewport::disable_3d(self : Viewport) -> Bool {
+  self.is_3d_disabled()
+}
+
+///|
+pub fn Viewport::use_xr(self : Viewport) -> Bool {
+  self.is_using_xr()
+}
+
+///|
+pub fn Viewport::own_world_3d(self : Viewport) -> Bool {
+  self.is_using_own_world_3d()
+}
+
+///|
+pub fn Viewport::world_3d(self : Viewport) -> World3D {
+  self.get_world_3d()
+}
+
+///|
+pub fn Viewport::world_2d(self : Viewport) -> World2D {
+  self.get_world_2d()
+}
+
+///|
+pub fn Viewport::transparent_bg(self : Viewport) -> Bool {
+  self.has_transparent_background()
+}
+
+///|
+pub fn Viewport::handle_input_locally(self : Viewport) -> Bool {
+  self.is_handling_input_locally()
+}
+
+///|
+pub fn Viewport::snap_2d_transforms_to_pixel(self : Viewport) -> Bool {
+  self.is_snap_2d_transforms_to_pixel_enabled()
+}
+
+///|
+pub fn Viewport::snap_2d_vertices_to_pixel(self : Viewport) -> Bool {
+  self.is_snap_2d_vertices_to_pixel_enabled()
+}
+
+///|
+pub fn Viewport::msaa_2d(self : Viewport) -> ViewportMSAA {
+  self.get_msaa_2d()
+}
+
+///|
+pub fn Viewport::msaa_3d(self : Viewport) -> ViewportMSAA {
+  self.get_msaa_3d()
+}
+
+///|
+pub fn Viewport::screen_space_aa(self : Viewport) -> ViewportScreenSpaceAA {
+  self.get_screen_space_aa()
+}
+
+///|
+pub fn Viewport::use_taa(self : Viewport) -> Bool {
+  self.is_using_taa()
+}
+
+///|
+pub fn Viewport::use_debanding(self : Viewport) -> Bool {
+  self.is_using_debanding()
+}
+
+///|
+pub fn Viewport::use_occlusion_culling(self : Viewport) -> Bool {
+  self.is_using_occlusion_culling()
+}
+
+///|
+pub fn Viewport::mesh_lod_threshold(self : Viewport) -> Double {
+  self.get_mesh_lod_threshold()
+}
+
+///|
+pub fn Viewport::debug_draw(self : Viewport) -> ViewportDebugDraw {
+  self.get_debug_draw()
+}
+
+///|
+pub fn Viewport::use_hdr_2d(self : Viewport) -> Bool {
+  self.is_using_hdr_2d()
+}
+
+///|
+pub fn Viewport::scaling_3d_mode(self : Viewport) -> ViewportScaling3DMode {
+  self.get_scaling_3d_mode()
+}
+
+///|
+pub fn Viewport::scaling_3d_scale(self : Viewport) -> Double {
+  self.get_scaling_3d_scale()
+}
+
+///|
+pub fn Viewport::texture_mipmap_bias(self : Viewport) -> Double {
+  self.get_texture_mipmap_bias()
+}
+
+///|
+pub fn Viewport::anisotropic_filtering_level(
+  self : Viewport,
+) -> ViewportAnisotropicFiltering {
+  self.get_anisotropic_filtering_level()
+}
+
+///|
+pub fn Viewport::fsr_sharpness(self : Viewport) -> Double {
+  self.get_fsr_sharpness()
+}
+
+///|
+pub fn Viewport::vrs_mode(self : Viewport) -> ViewportVRSMode {
+  self.get_vrs_mode()
+}
+
+///|
+pub fn Viewport::vrs_update_mode(self : Viewport) -> ViewportVRSUpdateMode {
+  self.get_vrs_update_mode()
+}
+
+///|
+pub fn Viewport::vrs_texture(self : Viewport) -> Texture2D {
+  self.get_vrs_texture()
+}
+
+///|
+pub fn Viewport::canvas_item_default_texture_filter(
+  self : Viewport,
+) -> ViewportDefaultCanvasItemTextureFilter {
+  self.get_default_canvas_item_texture_filter()
+}
+
+///|
+pub fn Viewport::canvas_item_default_texture_repeat(
+  self : Viewport,
+) -> ViewportDefaultCanvasItemTextureRepeat {
+  self.get_default_canvas_item_texture_repeat()
+}
+
+///|
+pub fn Viewport::audio_listener_enable_2d(self : Viewport) -> Bool {
+  self.is_audio_listener_2d()
+}
+
+///|
+pub fn Viewport::audio_listener_enable_3d(self : Viewport) -> Bool {
+  self.is_audio_listener_3d()
+}
+
+///|
+pub fn Viewport::physics_object_picking(self : Viewport) -> Bool {
+  self.get_physics_object_picking()
+}
+
+///|
+pub fn Viewport::physics_object_picking_sort(self : Viewport) -> Bool {
+  self.get_physics_object_picking_sort()
+}
+
+///|
+pub fn Viewport::physics_object_picking_first_only(self : Viewport) -> Bool {
+  self.get_physics_object_picking_first_only()
+}
+
+///|
+pub fn Viewport::gui_disable_input(self : Viewport) -> Bool {
+  self.is_input_disabled()
+}
+
+///|
+pub fn Viewport::gui_snap_controls_to_pixels(self : Viewport) -> Bool {
+  self.is_snap_controls_to_pixels_enabled()
+}
+
+///|
+pub fn Viewport::gui_embed_subwindows(self : Viewport) -> Bool {
+  self.is_embedding_subwindows()
+}
+
+///|
+pub fn Viewport::gui_drag_threshold(self : Viewport) -> Int64 {
+  self.get_drag_threshold()
+}
+
+///|
+pub fn Viewport::sdf_oversize(self : Viewport) -> ViewportSDFOversize {
+  self.get_sdf_oversize()
+}
+
+///|
+pub fn Viewport::sdf_scale(self : Viewport) -> ViewportSDFScale {
+  self.get_sdf_scale()
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_size(self : Viewport) -> Int64 {
+  self.get_positional_shadow_atlas_size()
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_16_bits(self : Viewport) -> Bool {
+  self.get_positional_shadow_atlas_16_bits()
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_quad_0(
+  self : Viewport,
+  quadrant : Int64,
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
+  self.get_positional_shadow_atlas_quadrant_subdiv(quadrant)
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_quad_1(
+  self : Viewport,
+  quadrant : Int64,
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
+  self.get_positional_shadow_atlas_quadrant_subdiv(quadrant)
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_quad_2(
+  self : Viewport,
+  quadrant : Int64,
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
+  self.get_positional_shadow_atlas_quadrant_subdiv(quadrant)
+}
+
+///|
+pub fn Viewport::positional_shadow_atlas_quad_3(
+  self : Viewport,
+  quadrant : Int64,
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
+  self.get_positional_shadow_atlas_quadrant_subdiv(quadrant)
+}
+
+///|
+pub fn Viewport::canvas_transform(self : Viewport) -> @core.Transform2D {
+  self.get_canvas_transform()
+}
+
+///|
+pub fn Viewport::global_canvas_transform(self : Viewport) -> @core.Transform2D {
+  self.get_global_canvas_transform()
+}
+
+///|
+pub fn Viewport::canvas_cull_mask(self : Viewport) -> Int64 {
+  self.get_canvas_cull_mask()
+}
+
+///|
+pub fn Viewport::oversampling(self : Viewport) -> Bool {
+  self.is_using_oversampling()
+}
+
+///|
+pub fn Viewport::oversampling_override(self : Viewport) -> Double {
+  self.get_oversampling_override()
+}
+
+///|
 pub struct ViewportTexture {
   obj : @core.Gd
 }
@@ -3316,6 +3637,11 @@ pub fn ViewportTexture::get_viewport_path_in_scene(
 }
 
 ///|
+pub fn ViewportTexture::viewport_path(self : ViewportTexture) -> @core.NodePath {
+  self.get_viewport_path_in_scene()
+}
+
+///|
 pub struct VirtualJoystick {
   obj : @core.Gd
 }
@@ -3338,38 +3664,33 @@ pub fn VirtualJoystick::as_control(self : VirtualJoystick) -> Control {
 ///|
 pub fn VirtualJoystick::set_joystick_mode(
   self : VirtualJoystick,
-  mode : Int64,
+  mode : VirtualJoystickJoystickMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VirtualJoystick", "set_joystick_mode", 1316760817L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VirtualJoystick::get_joystick_mode(self : VirtualJoystick) -> Int64 {
+pub fn VirtualJoystick::get_joystick_mode(
+  self : VirtualJoystick,
+) -> VirtualJoystickJoystickMode {
   let bind = @raw.get_method_bind(
     "VirtualJoystick", "get_joystick_mode", 2694680530L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VirtualJoystickJoystickMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3650,38 +3971,33 @@ pub fn VirtualJoystick::get_action_down(
 ///|
 pub fn VirtualJoystick::set_visibility_mode(
   self : VirtualJoystick,
-  mode : Int64,
+  mode : VirtualJoystickVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VirtualJoystick", "set_visibility_mode", 2638298545L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VirtualJoystick::get_visibility_mode(self : VirtualJoystick) -> Int64 {
+pub fn VirtualJoystick::get_visibility_mode(
+  self : VirtualJoystick,
+) -> VirtualJoystickVisibilityMode {
   let bind = @raw.get_method_bind(
     "VirtualJoystick", "get_visibility_mode", 3530872950L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VirtualJoystickVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3822,6 +4138,69 @@ pub fn VirtualJoystick::signal_flick_canceled(
 }
 
 ///|
+pub fn VirtualJoystick::joystick_mode(
+  self : VirtualJoystick,
+) -> VirtualJoystickJoystickMode {
+  self.get_joystick_mode()
+}
+
+///|
+pub fn VirtualJoystick::joystick_size(self : VirtualJoystick) -> Double {
+  self.get_joystick_size()
+}
+
+///|
+pub fn VirtualJoystick::tip_size(self : VirtualJoystick) -> Double {
+  self.get_tip_size()
+}
+
+///|
+pub fn VirtualJoystick::deadzone_ratio(self : VirtualJoystick) -> Double {
+  self.get_deadzone_ratio()
+}
+
+///|
+pub fn VirtualJoystick::clampzone_ratio(self : VirtualJoystick) -> Double {
+  self.get_clampzone_ratio()
+}
+
+///|
+pub fn VirtualJoystick::initial_offset_ratio(
+  self : VirtualJoystick,
+) -> @core.Vector2 {
+  self.get_initial_offset_ratio()
+}
+
+///|
+pub fn VirtualJoystick::action_left(self : VirtualJoystick) -> @core.StringName {
+  self.get_action_left()
+}
+
+///|
+pub fn VirtualJoystick::action_right(
+  self : VirtualJoystick,
+) -> @core.StringName {
+  self.get_action_right()
+}
+
+///|
+pub fn VirtualJoystick::action_up(self : VirtualJoystick) -> @core.StringName {
+  self.get_action_up()
+}
+
+///|
+pub fn VirtualJoystick::action_down(self : VirtualJoystick) -> @core.StringName {
+  self.get_action_down()
+}
+
+///|
+pub fn VirtualJoystick::visibility_mode(
+  self : VirtualJoystick,
+) -> VirtualJoystickVisibilityMode {
+  self.get_visibility_mode()
+}
+
+///|
 pub struct VisibleOnScreenEnabler2D {
   obj : @core.Gd
 }
@@ -3850,40 +4229,33 @@ pub fn VisibleOnScreenEnabler2D::as_visible_on_screen_notifier2d(
 ///|
 pub fn VisibleOnScreenEnabler2D::set_enable_mode(
   self : VisibleOnScreenEnabler2D,
-  mode : Int64,
+  mode : VisibleOnScreenEnabler2DEnableMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisibleOnScreenEnabler2D", "set_enable_mode", 2961788752L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisibleOnScreenEnabler2D::get_enable_mode(
   self : VisibleOnScreenEnabler2D,
-) -> Int64 {
+) -> VisibleOnScreenEnabler2DEnableMode {
   let bind = @raw.get_method_bind(
     "VisibleOnScreenEnabler2D", "get_enable_mode", 2650445576L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisibleOnScreenEnabler2DEnableMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3920,6 +4292,20 @@ pub fn VisibleOnScreenEnabler2D::get_enable_node_path(
 }
 
 ///|
+pub fn VisibleOnScreenEnabler2D::enable_mode(
+  self : VisibleOnScreenEnabler2D,
+) -> VisibleOnScreenEnabler2DEnableMode {
+  self.get_enable_mode()
+}
+
+///|
+pub fn VisibleOnScreenEnabler2D::enable_node_path(
+  self : VisibleOnScreenEnabler2D,
+) -> @core.NodePath {
+  self.get_enable_node_path()
+}
+
+///|
 pub struct VisibleOnScreenEnabler3D {
   obj : @core.Gd
 }
@@ -3948,40 +4334,33 @@ pub fn VisibleOnScreenEnabler3D::as_visible_on_screen_notifier3d(
 ///|
 pub fn VisibleOnScreenEnabler3D::set_enable_mode(
   self : VisibleOnScreenEnabler3D,
-  mode : Int64,
+  mode : VisibleOnScreenEnabler3DEnableMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisibleOnScreenEnabler3D", "set_enable_mode", 320303646L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisibleOnScreenEnabler3D::get_enable_mode(
   self : VisibleOnScreenEnabler3D,
-) -> Int64 {
+) -> VisibleOnScreenEnabler3DEnableMode {
   let bind = @raw.get_method_bind(
     "VisibleOnScreenEnabler3D", "get_enable_mode", 3352990031L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisibleOnScreenEnabler3DEnableMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4015,6 +4394,20 @@ pub fn VisibleOnScreenEnabler3D::get_enable_node_path(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.NodePath::from_storage(ret_storage)
+}
+
+///|
+pub fn VisibleOnScreenEnabler3D::enable_mode(
+  self : VisibleOnScreenEnabler3D,
+) -> VisibleOnScreenEnabler3DEnableMode {
+  self.get_enable_mode()
+}
+
+///|
+pub fn VisibleOnScreenEnabler3D::enable_node_path(
+  self : VisibleOnScreenEnabler3D,
+) -> @core.NodePath {
+  self.get_enable_node_path()
 }
 
 ///|
@@ -4177,6 +4570,20 @@ pub fn VisibleOnScreenNotifier2D::signal_screen_exited(
 }
 
 ///|
+pub fn VisibleOnScreenNotifier2D::rect(
+  self : VisibleOnScreenNotifier2D,
+) -> @core.Rect2 {
+  self.get_rect()
+}
+
+///|
+pub fn VisibleOnScreenNotifier2D::show_rect(
+  self : VisibleOnScreenNotifier2D,
+) -> Bool {
+  self.is_showing_rect()
+}
+
+///|
 pub struct VisibleOnScreenNotifier3D {
   obj : @core.Gd
 }
@@ -4288,6 +4695,13 @@ pub fn VisibleOnScreenNotifier3D::signal_screen_exited(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn VisibleOnScreenNotifier3D::aabb(
+  self : VisibleOnScreenNotifier3D,
+) -> @core.AABB {
+  self.as_visual_instance3d().get_aabb()
 }
 
 ///|
@@ -4498,6 +4912,23 @@ pub fn VisualInstance3D::get_aabb(self : VisualInstance3D) -> @core.AABB {
 }
 
 ///|
+pub fn VisualInstance3D::layers(self : VisualInstance3D) -> Int64 {
+  self.get_layer_mask()
+}
+
+///|
+pub fn VisualInstance3D::sorting_offset(self : VisualInstance3D) -> Double {
+  self.get_sorting_offset()
+}
+
+///|
+pub fn VisualInstance3D::sorting_use_aabb_center(
+  self : VisualInstance3D,
+) -> Bool {
+  self.is_sorting_use_aabb_center()
+}
+
+///|
 pub struct VisualShader {
   obj : @core.Gd
 }
@@ -4518,217 +4949,199 @@ pub fn VisualShader::as_shader(self : VisualShader) -> Shader {
 }
 
 ///|
-pub fn VisualShader::set_mode(self : VisualShader, mode : Int64) -> Unit {
+pub fn VisualShader::set_mode(self : VisualShader, mode : ShaderMode) -> Unit {
   let bind = @raw.get_method_bind("VisualShader", "set_mode", 3978014962L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::add_node(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   node : VisualShaderNode,
   position : @core.Vector2,
   id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("VisualShader", "add_node", 1560769431L)
-  let type__variant = @core.Variant::from_int(type_)
-  let node_variant = @core.Variant::from_object(node.gd())
-  let position_variant = @core.Variant::from_vector2(position)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let node_storage = @core.encode_object_storage(node.gd())
+  let position_storage = position.storage()
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      node_variant.raw_ptr(),
-      position_variant.raw_ptr(),
-      id_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(node_storage),
+      @raw.storage_ptr(position_storage),
+      @raw.storage_ptr(id_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  node_variant.dispose()
-  position_variant.dispose()
-  id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::get_node(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
 ) -> VisualShaderNode {
   let bind = @raw.get_method_bind("VisualShader", "get_node", 3784670312L)
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  let result = VisualShaderNode::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  VisualShaderNode::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn VisualShader::set_node_position(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
   position : @core.Vector2,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShader", "set_node_position", 2726660721L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let position_variant = @core.Variant::from_vector2(position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let position_storage = position.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr(), position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(position_storage),
+    ],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  position_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::get_node_position(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
 ) -> @core.Vector2 {
   let bind = @raw.get_method_bind(
     "VisualShader", "get_node_position", 2175036082L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR2),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  let result = ret_variant.to_vector2()
-  ret_variant.dispose()
-  result
+  @core.Vector2::from_storage(ret_storage)
 }
 
 ///|
 pub fn VisualShader::get_node_list(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
 ) -> @core.PackedInt32Array {
   let bind = @raw.get_method_bind("VisualShader", "get_node_list", 2370592410L)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_INT32_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = ret_variant.to_packed_int32_array()
-  ret_variant.dispose()
-  result
+  @core.PackedInt32Array::from_storage(ret_storage)
 }
 
 ///|
 pub fn VisualShader::get_valid_node_id(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "VisualShader", "get_valid_node_id", 629467342L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
 pub fn VisualShader::remove_node(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("VisualShader", "remove_node", 844050912L)
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::replace_node(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
   new_class : @core.StringName,
 ) -> Unit {
   let bind = @raw.get_method_bind("VisualShader", "replace_node", 3144735253L)
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let new_class_variant = @core.Variant::from_string_name(new_class)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let new_class_storage = new_class.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr(), new_class_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(new_class_storage),
+    ],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  new_class_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::is_node_connection(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   from_node : Int64,
   from_port : Int64,
   to_node : Int64,
@@ -4737,38 +5150,31 @@ pub fn VisualShader::is_node_connection(
   let bind = @raw.get_method_bind(
     "VisualShader", "is_node_connection", 3922381898L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let from_node_variant = @core.Variant::from_int(from_node)
-  let from_port_variant = @core.Variant::from_int(from_port)
-  let to_node_variant = @core.Variant::from_int(to_node)
-  let to_port_variant = @core.Variant::from_int(to_port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let from_node_storage = @core.encode_int64_storage(from_node)
+  let from_port_storage = @core.encode_int64_storage(from_port)
+  let to_node_storage = @core.encode_int64_storage(to_node)
+  let to_port_storage = @core.encode_int64_storage(to_port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      from_node_variant.raw_ptr(),
-      from_port_variant.raw_ptr(),
-      to_node_variant.raw_ptr(),
-      to_port_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(from_node_storage),
+      @raw.storage_ptr(from_port_storage),
+      @raw.storage_ptr(to_node_storage),
+      @raw.storage_ptr(to_port_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  from_node_variant.dispose()
-  from_port_variant.dispose()
-  to_node_variant.dispose()
-  to_port_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn VisualShader::can_connect_nodes(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   from_node : Int64,
   from_port : Int64,
   to_node : Int64,
@@ -4777,45 +5183,38 @@ pub fn VisualShader::can_connect_nodes(
   let bind = @raw.get_method_bind(
     "VisualShader", "can_connect_nodes", 3922381898L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let from_node_variant = @core.Variant::from_int(from_node)
-  let from_port_variant = @core.Variant::from_int(from_port)
-  let to_node_variant = @core.Variant::from_int(to_node)
-  let to_port_variant = @core.Variant::from_int(to_port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let from_node_storage = @core.encode_int64_storage(from_node)
+  let from_port_storage = @core.encode_int64_storage(from_port)
+  let to_node_storage = @core.encode_int64_storage(to_node)
+  let to_port_storage = @core.encode_int64_storage(to_port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      from_node_variant.raw_ptr(),
-      from_port_variant.raw_ptr(),
-      to_node_variant.raw_ptr(),
-      to_port_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(from_node_storage),
+      @raw.storage_ptr(from_port_storage),
+      @raw.storage_ptr(to_node_storage),
+      @raw.storage_ptr(to_port_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  from_node_variant.dispose()
-  from_port_variant.dispose()
-  to_node_variant.dispose()
-  to_port_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn VisualShader::connect_nodes(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   from_node : Int64,
   from_port : Int64,
   to_node : Int64,
   to_port : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind("VisualShader", "connect_nodes", 3081049573L)
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let from_node_variant = @core.Variant::from_int(from_node)
   let from_port_variant = @core.Variant::from_int(from_port)
   let to_node_variant = @core.Variant::from_int(to_node)
@@ -4846,7 +5245,7 @@ pub fn VisualShader::connect_nodes(
 ///|
 pub fn VisualShader::disconnect_nodes(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   from_node : Int64,
   from_port : Int64,
   to_node : Int64,
@@ -4855,36 +5254,30 @@ pub fn VisualShader::disconnect_nodes(
   let bind = @raw.get_method_bind(
     "VisualShader", "disconnect_nodes", 2268060358L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let from_node_variant = @core.Variant::from_int(from_node)
-  let from_port_variant = @core.Variant::from_int(from_port)
-  let to_node_variant = @core.Variant::from_int(to_node)
-  let to_port_variant = @core.Variant::from_int(to_port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let from_node_storage = @core.encode_int64_storage(from_node)
+  let from_port_storage = @core.encode_int64_storage(from_port)
+  let to_node_storage = @core.encode_int64_storage(to_node)
+  let to_port_storage = @core.encode_int64_storage(to_port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      from_node_variant.raw_ptr(),
-      from_port_variant.raw_ptr(),
-      to_node_variant.raw_ptr(),
-      to_port_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(from_node_storage),
+      @raw.storage_ptr(from_port_storage),
+      @raw.storage_ptr(to_node_storage),
+      @raw.storage_ptr(to_port_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  from_node_variant.dispose()
-  from_port_variant.dispose()
-  to_node_variant.dispose()
-  to_port_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::connect_nodes_forced(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   from_node : Int64,
   from_port : Int64,
   to_node : Int64,
@@ -4893,41 +5286,35 @@ pub fn VisualShader::connect_nodes_forced(
   let bind = @raw.get_method_bind(
     "VisualShader", "connect_nodes_forced", 2268060358L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let from_node_variant = @core.Variant::from_int(from_node)
-  let from_port_variant = @core.Variant::from_int(from_port)
-  let to_node_variant = @core.Variant::from_int(to_node)
-  let to_port_variant = @core.Variant::from_int(to_port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let from_node_storage = @core.encode_int64_storage(from_node)
+  let from_port_storage = @core.encode_int64_storage(from_port)
+  let to_node_storage = @core.encode_int64_storage(to_node)
+  let to_port_storage = @core.encode_int64_storage(to_port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      from_node_variant.raw_ptr(),
-      from_port_variant.raw_ptr(),
-      to_node_variant.raw_ptr(),
-      to_port_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(from_node_storage),
+      @raw.storage_ptr(from_port_storage),
+      @raw.storage_ptr(to_node_storage),
+      @raw.storage_ptr(to_port_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  from_node_variant.dispose()
-  from_port_variant.dispose()
-  to_node_variant.dispose()
-  to_port_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::get_node_connections(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
 ) -> @core.GArray {
   let bind = @raw.get_method_bind(
     "VisualShader", "get_node_connections", 1441964831L,
   )
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -4944,74 +5331,81 @@ pub fn VisualShader::get_node_connections(
 ///|
 pub fn VisualShader::attach_node_to_frame(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
   frame : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShader", "attach_node_to_frame", 2479945279L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let frame_variant = @core.Variant::from_int(frame)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let frame_storage = @core.encode_int64_storage(frame)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr(), frame_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(frame_storage),
+    ],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  frame_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::detach_node_from_frame(
   self : VisualShader,
-  type_ : Int64,
+  type_ : VisualShaderType,
   id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShader", "detach_node_from_frame", 844050912L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShader::add_varying(
   self : VisualShader,
   name : String,
-  mode : Int64,
-  type_ : Int64,
+  mode : VisualShaderVaryingMode,
+  type_ : VisualShaderVaryingType,
 ) -> Unit {
   let bind = @raw.get_method_bind("VisualShader", "add_varying", 2084110726L)
   let name_variant = @core.Variant::from_string(name)
-  let mode_variant = @core.Variant::from_int(mode)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    name_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    name_storage,
+  )
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [name_variant.raw_ptr(), mode_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(mode_storage),
+      @raw.storage_ptr(type__storage),
+    ],
+    ret_storage,
   )
   name_variant.dispose()
-  mode_variant.dispose()
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -5093,6 +5487,11 @@ pub fn VisualShader::get_graph_offset(self : VisualShader) -> @core.Vector2 {
 }
 
 ///|
+pub fn VisualShader::graph_offset(self : VisualShader) -> @core.Vector2 {
+  self.get_graph_offset()
+}
+
+///|
 pub struct VisualShaderNode {
   obj : @core.Gd
 }
@@ -5115,23 +5514,20 @@ pub fn VisualShaderNode::as_resource(self : VisualShaderNode) -> Resource {
 ///|
 pub fn VisualShaderNode::get_default_input_port(
   self : VisualShaderNode,
-  type_ : Int64,
+  type_ : VisualShaderNodePortType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "VisualShaderNode", "get_default_input_port", 1894493699L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -5293,6 +5689,27 @@ pub fn VisualShaderNode::get_frame(self : VisualShaderNode) -> Int64 {
 }
 
 ///|
+pub fn VisualShaderNode::output_port_for_preview(
+  self : VisualShaderNode,
+) -> Int64 {
+  self.get_output_port_for_preview()
+}
+
+///|
+pub fn VisualShaderNode::default_input_values(
+  self : VisualShaderNode,
+) -> @core.GArray {
+  self.get_default_input_values()
+}
+
+///|
+pub fn VisualShaderNode::linked_parent_graph_frame(
+  self : VisualShaderNode,
+) -> Int64 {
+  self.get_frame()
+}
+
+///|
 pub struct VisualShaderNodeBillboard {
   obj : @core.Gd
 }
@@ -5321,40 +5738,35 @@ pub fn VisualShaderNodeBillboard::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeBillboard::set_billboard_type(
   self : VisualShaderNodeBillboard,
-  billboard_type : Int64,
+  billboard_type : VisualShaderNodeBillboardBillboardType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeBillboard", "set_billboard_type", 1227463289L,
   )
-  let billboard_type_variant = @core.Variant::from_int(billboard_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let billboard_type_storage = @core.encode_int64_storage(
+    billboard_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [billboard_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(billboard_type_storage)],
+    ret_storage,
   )
-  billboard_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeBillboard::get_billboard_type(
   self : VisualShaderNodeBillboard,
-) -> Int64 {
+) -> VisualShaderNodeBillboardBillboardType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeBillboard", "get_billboard_type", 3724188517L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeBillboardBillboardType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5385,6 +5797,20 @@ pub fn VisualShaderNodeBillboard::is_keep_scale_enabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeBillboard::billboard_type(
+  self : VisualShaderNodeBillboard,
+) -> VisualShaderNodeBillboardBillboardType {
+  self.get_billboard_type()
+}
+
+///|
+pub fn VisualShaderNodeBillboard::keep_scale(
+  self : VisualShaderNodeBillboard,
+) -> Bool {
+  self.is_keep_scale_enabled()
 }
 
 ///|
@@ -5441,6 +5867,13 @@ pub fn VisualShaderNodeBooleanConstant::get_constant(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeBooleanConstant::constant(
+  self : VisualShaderNodeBooleanConstant,
+) -> Bool {
+  self.get_constant()
 }
 
 ///|
@@ -5530,6 +5963,20 @@ pub fn VisualShaderNodeBooleanParameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeBooleanParameter::default_value_enabled(
+  self : VisualShaderNodeBooleanParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeBooleanParameter::default_value(
+  self : VisualShaderNodeBooleanParameter,
+) -> Bool {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeClamp {
   obj : @core.Gd
 }
@@ -5554,40 +6001,40 @@ pub fn VisualShaderNodeClamp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeClamp::set_op_type(
   self : VisualShaderNodeClamp,
-  op_type : Int64,
+  op_type : VisualShaderNodeClampOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeClamp", "set_op_type", 405010749L,
   )
-  let op_type_variant = @core.Variant::from_int(op_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_type_storage = @core.encode_int64_storage(op_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_type_storage)],
+    ret_storage,
   )
-  op_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeClamp::get_op_type(
   self : VisualShaderNodeClamp,
-) -> Int64 {
+) -> VisualShaderNodeClampOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeClamp", "get_op_type", 233276050L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeClampOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeClamp::op_type(
+  self : VisualShaderNodeClamp,
+) -> VisualShaderNodeClampOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -5650,6 +6097,13 @@ pub fn VisualShaderNodeColorConstant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeColorConstant::constant(
+  self : VisualShaderNodeColorConstant,
+) -> @core.Color {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeColorFunc {
   obj : @core.Gd
 }
@@ -5678,40 +6132,40 @@ pub fn VisualShaderNodeColorFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeColorFunc::set_function(
   self : VisualShaderNodeColorFunc,
-  func : Int64,
+  func : VisualShaderNodeColorFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeColorFunc", "set_function", 3973396138L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeColorFunc::get_function(
   self : VisualShaderNodeColorFunc,
-) -> Int64 {
+) -> VisualShaderNodeColorFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeColorFunc", "get_function", 554863321L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeColorFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeColorFunc::function(
+  self : VisualShaderNodeColorFunc,
+) -> VisualShaderNodeColorFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -5741,40 +6195,40 @@ pub fn VisualShaderNodeColorOp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeColorOp::set_operator(
   self : VisualShaderNodeColorOp,
-  op : Int64,
+  op : VisualShaderNodeColorOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeColorOp", "set_operator", 4260370673L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeColorOp::get_operator(
   self : VisualShaderNodeColorOp,
-) -> Int64 {
+) -> VisualShaderNodeColorOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeColorOp", "get_operator", 1950956529L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeColorOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeColorOp::operator(
+  self : VisualShaderNodeColorOp,
+) -> VisualShaderNodeColorOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -5867,6 +6321,20 @@ pub fn VisualShaderNodeColorParameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeColorParameter::default_value_enabled(
+  self : VisualShaderNodeColorParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeColorParameter::default_value(
+  self : VisualShaderNodeColorParameter,
+) -> @core.Color {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeComment {
   obj : @core.Gd
 }
@@ -5939,6 +6407,13 @@ pub fn VisualShaderNodeComment::get_description(
 }
 
 ///|
+pub fn VisualShaderNodeComment::description(
+  self : VisualShaderNodeComment,
+) -> String {
+  self.get_description()
+}
+
+///|
 pub struct VisualShaderNodeCompare {
   obj : @core.Gd
 }
@@ -5965,118 +6440,111 @@ pub fn VisualShaderNodeCompare::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeCompare::set_comparison_type(
   self : VisualShaderNodeCompare,
-  type_ : Int64,
+  type_ : VisualShaderNodeCompareComparisonType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "set_comparison_type", 516558320L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeCompare::get_comparison_type(
   self : VisualShaderNodeCompare,
-) -> Int64 {
+) -> VisualShaderNodeCompareComparisonType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "get_comparison_type", 3495315961L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeCompareComparisonType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeCompare::set_function(
   self : VisualShaderNodeCompare,
-  func : Int64,
+  func : VisualShaderNodeCompareFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "set_function", 2370951349L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeCompare::get_function(
   self : VisualShaderNodeCompare,
-) -> Int64 {
+) -> VisualShaderNodeCompareFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "get_function", 4089164265L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeCompareFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeCompare::set_condition(
   self : VisualShaderNodeCompare,
-  condition : Int64,
+  condition : VisualShaderNodeCompareCondition,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "set_condition", 918742392L,
   )
-  let condition_variant = @core.Variant::from_int(condition)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let condition_storage = @core.encode_int64_storage(condition.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [condition_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(condition_storage)],
+    ret_storage,
   )
-  condition_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeCompare::get_condition(
   self : VisualShaderNodeCompare,
-) -> Int64 {
+) -> VisualShaderNodeCompareCondition {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCompare", "get_condition", 3281078941L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeCompareCondition::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeCompare::function(
+  self : VisualShaderNodeCompare,
+) -> VisualShaderNodeCompareFunction {
+  self.get_function()
+}
+
+///|
+pub fn VisualShaderNodeCompare::condition(
+  self : VisualShaderNodeCompare,
+) -> VisualShaderNodeCompareCondition {
+  self.get_condition()
 }
 
 ///|
@@ -6132,40 +6600,33 @@ pub fn VisualShaderNodeCubemap::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeCubemap::set_source(
   self : VisualShaderNodeCubemap,
-  value : Int64,
+  value : VisualShaderNodeCubemapSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCubemap", "set_source", 1625400621L,
   )
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let value_storage = @core.encode_int64_storage(value.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeCubemap::get_source(
   self : VisualShaderNodeCubemap,
-) -> Int64 {
+) -> VisualShaderNodeCubemapSource {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCubemap", "get_source", 2222048781L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeCubemapSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6201,40 +6662,54 @@ pub fn VisualShaderNodeCubemap::get_cube_map(
 ///|
 pub fn VisualShaderNodeCubemap::set_texture_type(
   self : VisualShaderNodeCubemap,
-  value : Int64,
+  value : VisualShaderNodeCubemapTextureType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCubemap", "set_texture_type", 1899718876L,
   )
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let value_storage = @core.encode_int64_storage(value.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeCubemap::get_texture_type(
   self : VisualShaderNodeCubemap,
-) -> Int64 {
+) -> VisualShaderNodeCubemapTextureType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCubemap", "get_texture_type", 3356498888L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeCubemapTextureType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeCubemap::source(
+  self : VisualShaderNodeCubemap,
+) -> VisualShaderNodeCubemapSource {
+  self.get_source()
+}
+
+///|
+pub fn VisualShaderNodeCubemap::cube_map(
+  self : VisualShaderNodeCubemap,
+) -> TextureLayered {
+  self.get_cube_map()
+}
+
+///|
+pub fn VisualShaderNodeCubemap::texture_type(
+  self : VisualShaderNodeCubemap,
+) -> VisualShaderNodeCubemapTextureType {
+  self.get_texture_type()
 }
 
 ///|
@@ -6320,6 +6795,13 @@ pub fn VisualShaderNodeCurveTexture::get_texture(
 }
 
 ///|
+pub fn VisualShaderNodeCurveTexture::texture(
+  self : VisualShaderNodeCurveTexture,
+) -> CurveTexture {
+  self.get_texture()
+}
+
+///|
 pub struct VisualShaderNodeCurveXYZTexture {
   obj : @core.Gd
 }
@@ -6373,6 +6855,13 @@ pub fn VisualShaderNodeCurveXYZTexture::get_texture(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   CurveXYZTexture::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn VisualShaderNodeCurveXYZTexture::texture(
+  self : VisualShaderNodeCurveXYZTexture,
+) -> CurveXYZTexture {
+  self.get_texture()
 }
 
 ///|
@@ -6460,20 +6949,13 @@ pub fn VisualShaderNodeCustom::_get_category(
 ///|
 pub fn VisualShaderNodeCustom::_get_return_icon_type(
   self : VisualShaderNodeCustom,
-) -> Int64 {
+) -> VisualShaderNodePortType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_return_icon_type", 1287173294L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodePortType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6492,22 +6974,19 @@ pub fn VisualShaderNodeCustom::_get_input_port_count(
 pub fn VisualShaderNodeCustom::_get_input_port_type(
   self : VisualShaderNodeCustom,
   port : Int64,
-) -> Int64 {
+) -> VisualShaderNodePortType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_input_port_type", 4102573379L,
   )
-  let port_variant = @core.Variant::from_int(port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let port_storage = @core.encode_int64_storage(port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [port_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(port_storage)],
+    ret_storage,
   )
-  port_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  VisualShaderNodePortType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6560,23 +7039,20 @@ pub fn VisualShaderNodeCustom::_get_input_port_default_value(
 ///|
 pub fn VisualShaderNodeCustom::_get_default_input_port(
   self : VisualShaderNodeCustom,
-  type_ : Int64,
+  type_ : VisualShaderNodePortType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_default_input_port", 1894493699L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -6595,22 +7071,19 @@ pub fn VisualShaderNodeCustom::_get_output_port_count(
 pub fn VisualShaderNodeCustom::_get_output_port_type(
   self : VisualShaderNodeCustom,
   port : Int64,
-) -> Int64 {
+) -> VisualShaderNodePortType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_output_port_type", 4102573379L,
   )
-  let port_variant = @core.Variant::from_int(port)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let port_storage = @core.encode_int64_storage(port)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [port_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(port_storage)],
+    ret_storage,
   )
-  port_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  VisualShaderNodePortType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6725,16 +7198,16 @@ pub fn VisualShaderNodeCustom::_get_code(
   self : VisualShaderNodeCustom,
   input_vars : @core.GArray,
   output_vars : @core.GArray,
-  mode : Int64,
-  type_ : Int64,
+  mode : ShaderMode,
+  type_ : VisualShaderType,
 ) -> String {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_code", 4287175357L,
   )
   let input_vars_variant = @core.Variant::from_array(input_vars)
   let output_vars_variant = @core.Variant::from_array(output_vars)
-  let mode_variant = @core.Variant::from_int(mode)
-  let type__variant = @core.Variant::from_int(type_)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -6759,23 +7232,27 @@ pub fn VisualShaderNodeCustom::_get_code(
 ///|
 pub fn VisualShaderNodeCustom::_get_func_code(
   self : VisualShaderNodeCustom,
-  mode : Int64,
-  type_ : Int64,
+  mode : ShaderMode,
+  type_ : VisualShaderType,
 ) -> String {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_func_code", 1924221678L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage), @raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  type__variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -6784,20 +7261,25 @@ pub fn VisualShaderNodeCustom::_get_func_code(
 ///|
 pub fn VisualShaderNodeCustom::_get_global_code(
   self : VisualShaderNodeCustom,
-  mode : Int64,
+  mode : ShaderMode,
 ) -> String {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_get_global_code", 3956542358L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -6818,26 +7300,22 @@ pub fn VisualShaderNodeCustom::_is_highend(
 ///|
 pub fn VisualShaderNodeCustom::_is_available(
   self : VisualShaderNodeCustom,
-  mode : Int64,
-  type_ : Int64,
+  mode : ShaderMode,
+  type_ : VisualShaderType,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeCustom", "_is_available", 1932120545L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage), @raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  type__variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -6888,118 +7366,118 @@ pub fn VisualShaderNodeDerivativeFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeDerivativeFunc::set_op_type(
   self : VisualShaderNodeDerivativeFunc,
-  type_ : Int64,
+  type_ : VisualShaderNodeDerivativeFuncOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "set_op_type", 377800221L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeDerivativeFunc::get_op_type(
   self : VisualShaderNodeDerivativeFunc,
-) -> Int64 {
+) -> VisualShaderNodeDerivativeFuncOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "get_op_type", 3997800514L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeDerivativeFuncOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeDerivativeFunc::set_function(
   self : VisualShaderNodeDerivativeFunc,
-  func : Int64,
+  func : VisualShaderNodeDerivativeFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "set_function", 1944704156L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeDerivativeFunc::get_function(
   self : VisualShaderNodeDerivativeFunc,
-) -> Int64 {
+) -> VisualShaderNodeDerivativeFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "get_function", 2389093396L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeDerivativeFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeDerivativeFunc::set_precision(
   self : VisualShaderNodeDerivativeFunc,
-  precision : Int64,
+  precision : VisualShaderNodeDerivativeFuncPrecision,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "set_precision", 797270566L,
   )
-  let precision_variant = @core.Variant::from_int(precision)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let precision_storage = @core.encode_int64_storage(precision.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [precision_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(precision_storage)],
+    ret_storage,
   )
-  precision_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeDerivativeFunc::get_precision(
   self : VisualShaderNodeDerivativeFunc,
-) -> Int64 {
+) -> VisualShaderNodeDerivativeFuncPrecision {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeDerivativeFunc", "get_precision", 3822547323L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeDerivativeFuncPrecision::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFunc::op_type(
+  self : VisualShaderNodeDerivativeFunc,
+) -> VisualShaderNodeDerivativeFuncOpType {
+  self.get_op_type()
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFunc::function(
+  self : VisualShaderNodeDerivativeFunc,
+) -> VisualShaderNodeDerivativeFuncFunction {
+  self.get_function()
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFunc::precision(
+  self : VisualShaderNodeDerivativeFunc,
+) -> VisualShaderNodeDerivativeFuncPrecision {
+  self.get_precision()
 }
 
 ///|
@@ -7155,6 +7633,13 @@ pub fn VisualShaderNodeExpression::get_expression(
 }
 
 ///|
+pub fn VisualShaderNodeExpression::expression(
+  self : VisualShaderNodeExpression,
+) -> String {
+  self.get_expression()
+}
+
+///|
 pub struct VisualShaderNodeFaceForward {
   obj : @core.Gd
 }
@@ -7237,6 +7722,13 @@ pub fn VisualShaderNodeFloatConstant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeFloatConstant::constant(
+  self : VisualShaderNodeFloatConstant,
+) -> Double {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeFloatFunc {
   obj : @core.Gd
 }
@@ -7265,40 +7757,40 @@ pub fn VisualShaderNodeFloatFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeFloatFunc::set_function(
   self : VisualShaderNodeFloatFunc,
-  func : Int64,
+  func : VisualShaderNodeFloatFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatFunc", "set_function", 536026177L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeFloatFunc::get_function(
   self : VisualShaderNodeFloatFunc,
-) -> Int64 {
+) -> VisualShaderNodeFloatFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatFunc", "get_function", 2033948868L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeFloatFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeFloatFunc::function(
+  self : VisualShaderNodeFloatFunc,
+) -> VisualShaderNodeFloatFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -7328,40 +7820,40 @@ pub fn VisualShaderNodeFloatOp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeFloatOp::set_operator(
   self : VisualShaderNodeFloatOp,
-  op : Int64,
+  op : VisualShaderNodeFloatOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatOp", "set_operator", 2488468047L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeFloatOp::get_operator(
   self : VisualShaderNodeFloatOp,
-) -> Int64 {
+) -> VisualShaderNodeFloatOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatOp", "get_operator", 1867979390L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeFloatOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeFloatOp::operator(
+  self : VisualShaderNodeFloatOp,
+) -> VisualShaderNodeFloatOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -7393,40 +7885,33 @@ pub fn VisualShaderNodeFloatParameter::as_visual_shader_node_parameter(
 ///|
 pub fn VisualShaderNodeFloatParameter::set_hint(
   self : VisualShaderNodeFloatParameter,
-  hint : Int64,
+  hint : VisualShaderNodeFloatParameterHint,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatParameter", "set_hint", 3712586466L,
   )
-  let hint_variant = @core.Variant::from_int(hint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hint_storage = @core.encode_int64_storage(hint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hint_storage)],
+    ret_storage,
   )
-  hint_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeFloatParameter::get_hint(
   self : VisualShaderNodeFloatParameter,
-) -> Int64 {
+) -> VisualShaderNodeFloatParameterHint {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeFloatParameter", "get_hint", 3042240429L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeFloatParameterHint::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -7577,6 +8062,48 @@ pub fn VisualShaderNodeFloatParameter::get_default_value(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::hint(
+  self : VisualShaderNodeFloatParameter,
+) -> VisualShaderNodeFloatParameterHint {
+  self.get_hint()
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::min(
+  self : VisualShaderNodeFloatParameter,
+) -> Double {
+  self.get_min()
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::max(
+  self : VisualShaderNodeFloatParameter,
+) -> Double {
+  self.get_max()
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::step(
+  self : VisualShaderNodeFloatParameter,
+) -> Double {
+  self.get_step()
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::default_value_enabled(
+  self : VisualShaderNodeFloatParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeFloatParameter::default_value(
+  self : VisualShaderNodeFloatParameter,
+) -> Double {
+  self.get_default_value()
 }
 
 ///|
@@ -7807,6 +8334,37 @@ pub fn VisualShaderNodeFrame::get_attached_nodes(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.PackedInt32Array::from_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeFrame::title(self : VisualShaderNodeFrame) -> String {
+  self.get_title()
+}
+
+///|
+pub fn VisualShaderNodeFrame::tint_color_enabled(
+  self : VisualShaderNodeFrame,
+) -> Bool {
+  self.is_tint_color_enabled()
+}
+
+///|
+pub fn VisualShaderNodeFrame::tint_color(
+  self : VisualShaderNodeFrame,
+) -> @core.Color {
+  self.get_tint_color()
+}
+
+///|
+pub fn VisualShaderNodeFrame::autoshrink(self : VisualShaderNodeFrame) -> Bool {
+  self.is_autoshrink_enabled()
+}
+
+///|
+pub fn VisualShaderNodeFrame::attached_nodes(
+  self : VisualShaderNodeFrame,
+) -> @core.PackedInt32Array {
+  self.get_attached_nodes()
 }
 
 ///|
@@ -8468,6 +9026,13 @@ pub fn VisualShaderNodeInput::signal_input_type_changed(
 }
 
 ///|
+pub fn VisualShaderNodeInput::input_name(
+  self : VisualShaderNodeInput,
+) -> String {
+  self.get_input_name()
+}
+
+///|
 pub struct VisualShaderNodeIntConstant {
   obj : @core.Gd
 }
@@ -8524,6 +9089,13 @@ pub fn VisualShaderNodeIntConstant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeIntConstant::constant(
+  self : VisualShaderNodeIntConstant,
+) -> Int64 {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeIntFunc {
   obj : @core.Gd
 }
@@ -8550,40 +9122,40 @@ pub fn VisualShaderNodeIntFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeIntFunc::set_function(
   self : VisualShaderNodeIntFunc,
-  func : Int64,
+  func : VisualShaderNodeIntFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntFunc", "set_function", 424195284L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeIntFunc::get_function(
   self : VisualShaderNodeIntFunc,
-) -> Int64 {
+) -> VisualShaderNodeIntFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntFunc", "get_function", 2753496911L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeIntFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeIntFunc::function(
+  self : VisualShaderNodeIntFunc,
+) -> VisualShaderNodeIntFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -8611,40 +9183,40 @@ pub fn VisualShaderNodeIntOp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeIntOp::set_operator(
   self : VisualShaderNodeIntOp,
-  op : Int64,
+  op : VisualShaderNodeIntOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntOp", "set_operator", 1677909323L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeIntOp::get_operator(
   self : VisualShaderNodeIntOp,
-) -> Int64 {
+) -> VisualShaderNodeIntOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntOp", "get_operator", 1236987913L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeIntOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeIntOp::operator(
+  self : VisualShaderNodeIntOp,
+) -> VisualShaderNodeIntOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -8676,40 +9248,33 @@ pub fn VisualShaderNodeIntParameter::as_visual_shader_node_parameter(
 ///|
 pub fn VisualShaderNodeIntParameter::set_hint(
   self : VisualShaderNodeIntParameter,
-  hint : Int64,
+  hint : VisualShaderNodeIntParameterHint,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntParameter", "set_hint", 2540512075L,
   )
-  let hint_variant = @core.Variant::from_int(hint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hint_storage = @core.encode_int64_storage(hint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hint_storage)],
+    ret_storage,
   )
-  hint_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeIntParameter::get_hint(
   self : VisualShaderNodeIntParameter,
-) -> Int64 {
+) -> VisualShaderNodeIntParameterHint {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIntParameter", "get_hint", 4250814924L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeIntParameterHint::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -8896,6 +9461,55 @@ pub fn VisualShaderNodeIntParameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeIntParameter::hint(
+  self : VisualShaderNodeIntParameter,
+) -> VisualShaderNodeIntParameterHint {
+  self.get_hint()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::min(
+  self : VisualShaderNodeIntParameter,
+) -> Int64 {
+  self.get_min()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::max(
+  self : VisualShaderNodeIntParameter,
+) -> Int64 {
+  self.get_max()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::step(
+  self : VisualShaderNodeIntParameter,
+) -> Int64 {
+  self.get_step()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::enum_names(
+  self : VisualShaderNodeIntParameter,
+) -> @core.PackedStringArray {
+  self.get_enum_names()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::default_value_enabled(
+  self : VisualShaderNodeIntParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeIntParameter::default_value(
+  self : VisualShaderNodeIntParameter,
+) -> Int64 {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeIs {
   obj : @core.Gd
 }
@@ -8920,38 +9534,40 @@ pub fn VisualShaderNodeIs::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeIs::set_function(
   self : VisualShaderNodeIs,
-  func : Int64,
+  func : VisualShaderNodeIsFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIs", "set_function", 1438374690L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VisualShaderNodeIs::get_function(self : VisualShaderNodeIs) -> Int64 {
+pub fn VisualShaderNodeIs::get_function(
+  self : VisualShaderNodeIs,
+) -> VisualShaderNodeIsFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeIs", "get_function", 580678557L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeIsFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeIs::function(
+  self : VisualShaderNodeIs,
+) -> VisualShaderNodeIsFunction {
+  self.get_function()
 }
 
 ///|
@@ -9005,38 +9621,38 @@ pub fn VisualShaderNodeMix::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeMix::set_op_type(
   self : VisualShaderNodeMix,
-  op_type : Int64,
+  op_type : VisualShaderNodeMixOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeMix", "set_op_type", 3397501671L,
   )
-  let op_type_variant = @core.Variant::from_int(op_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_type_storage = @core.encode_int64_storage(op_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_type_storage)],
+    ret_storage,
   )
-  op_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VisualShaderNodeMix::get_op_type(self : VisualShaderNodeMix) -> Int64 {
+pub fn VisualShaderNodeMix::get_op_type(
+  self : VisualShaderNodeMix,
+) -> VisualShaderNodeMixOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeMix", "get_op_type", 4013957297L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeMixOpType::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn VisualShaderNodeMix::op_type(
+  self : VisualShaderNodeMix,
+) -> VisualShaderNodeMixOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -9068,40 +9684,40 @@ pub fn VisualShaderNodeMultiplyAdd::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeMultiplyAdd::set_op_type(
   self : VisualShaderNodeMultiplyAdd,
-  type_ : Int64,
+  type_ : VisualShaderNodeMultiplyAddOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeMultiplyAdd", "set_op_type", 1409862380L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeMultiplyAdd::get_op_type(
   self : VisualShaderNodeMultiplyAdd,
-) -> Int64 {
+) -> VisualShaderNodeMultiplyAddOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeMultiplyAdd", "get_op_type", 2823201991L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeMultiplyAddOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeMultiplyAdd::op_type(
+  self : VisualShaderNodeMultiplyAdd,
+) -> VisualShaderNodeMultiplyAddOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -9229,40 +9845,33 @@ pub fn VisualShaderNodeParameter::get_parameter_name(
 ///|
 pub fn VisualShaderNodeParameter::set_qualifier(
   self : VisualShaderNodeParameter,
-  qualifier : Int64,
+  qualifier : VisualShaderNodeParameterQualifier,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParameter", "set_qualifier", 1276489447L,
   )
-  let qualifier_variant = @core.Variant::from_int(qualifier)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let qualifier_storage = @core.encode_int64_storage(qualifier.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [qualifier_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(qualifier_storage)],
+    ret_storage,
   )
-  qualifier_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeParameter::get_qualifier(
   self : VisualShaderNodeParameter,
-) -> Int64 {
+) -> VisualShaderNodeParameterQualifier {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParameter", "get_qualifier", 3558406205L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeParameterQualifier::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9293,6 +9902,27 @@ pub fn VisualShaderNodeParameter::get_instance_index(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeParameter::parameter_name(
+  self : VisualShaderNodeParameter,
+) -> String {
+  self.get_parameter_name()
+}
+
+///|
+pub fn VisualShaderNodeParameter::qualifier(
+  self : VisualShaderNodeParameter,
+) -> VisualShaderNodeParameterQualifier {
+  self.get_qualifier()
+}
+
+///|
+pub fn VisualShaderNodeParameter::instance_index(
+  self : VisualShaderNodeParameter,
+) -> Int64 {
+  self.get_instance_index()
 }
 
 ///|
@@ -9370,6 +10000,13 @@ pub fn VisualShaderNodeParameterRef::get_parameter_name(
 }
 
 ///|
+pub fn VisualShaderNodeParameterRef::parameter_name(
+  self : VisualShaderNodeParameterRef,
+) -> String {
+  self.get_parameter_name()
+}
+
+///|
 pub struct VisualShaderNodeParticleAccelerator {
   obj : @core.Gd
 }
@@ -9398,40 +10035,40 @@ pub fn VisualShaderNodeParticleAccelerator::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeParticleAccelerator::set_mode(
   self : VisualShaderNodeParticleAccelerator,
-  mode : Int64,
+  mode : VisualShaderNodeParticleAcceleratorMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleAccelerator", "set_mode", 3457585749L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeParticleAccelerator::get_mode(
   self : VisualShaderNodeParticleAccelerator,
-) -> Int64 {
+) -> VisualShaderNodeParticleAcceleratorMode {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleAccelerator", "get_mode", 2660365633L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeParticleAcceleratorMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeParticleAccelerator::mode(
+  self : VisualShaderNodeParticleAccelerator,
+) -> VisualShaderNodeParticleAcceleratorMode {
+  self.get_mode()
 }
 
 ///|
@@ -9515,40 +10152,40 @@ pub fn VisualShaderNodeParticleEmit::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeParticleEmit::set_flags(
   self : VisualShaderNodeParticleEmit,
-  flags : Int64,
+  flags : VisualShaderNodeParticleEmitEmitFlags,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleEmit", "set_flags", 3960756792L,
   )
-  let flags_variant = @core.Variant::from_int(flags)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flags_storage = @core.encode_int64_storage(flags.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flags_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flags_storage)],
+    ret_storage,
   )
-  flags_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeParticleEmit::get_flags(
   self : VisualShaderNodeParticleEmit,
-) -> Int64 {
+) -> VisualShaderNodeParticleEmitEmitFlags {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleEmit", "get_flags", 171277835L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeParticleEmitEmitFlags::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeParticleEmit::flags(
+  self : VisualShaderNodeParticleEmit,
+) -> VisualShaderNodeParticleEmitEmitFlags {
+  self.get_flags()
 }
 
 ///|
@@ -9605,6 +10242,13 @@ pub fn VisualShaderNodeParticleEmitter::is_mode_2d(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeParticleEmitter::mode_2d(
+  self : VisualShaderNodeParticleEmitter,
+) -> Bool {
+  self.is_mode_2d()
 }
 
 ///|
@@ -9724,6 +10368,27 @@ pub fn VisualShaderNodeParticleMeshEmitter::get_surface_index(
 }
 
 ///|
+pub fn VisualShaderNodeParticleMeshEmitter::mesh(
+  self : VisualShaderNodeParticleMeshEmitter,
+) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn VisualShaderNodeParticleMeshEmitter::use_all_surfaces(
+  self : VisualShaderNodeParticleMeshEmitter,
+) -> Bool {
+  self.is_use_all_surfaces()
+}
+
+///|
+pub fn VisualShaderNodeParticleMeshEmitter::surface_index(
+  self : VisualShaderNodeParticleMeshEmitter,
+) -> Int64 {
+  self.get_surface_index()
+}
+
+///|
 pub struct VisualShaderNodeParticleMultiplyByAxisAngle {
   obj : @core.Gd
 }
@@ -9777,6 +10442,13 @@ pub fn VisualShaderNodeParticleMultiplyByAxisAngle::is_degrees_mode(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeParticleMultiplyByAxisAngle::degrees_mode(
+  self : VisualShaderNodeParticleMultiplyByAxisAngle,
+) -> Bool {
+  self.is_degrees_mode()
 }
 
 ///|
@@ -9834,40 +10506,40 @@ pub fn VisualShaderNodeParticleRandomness::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeParticleRandomness::set_op_type(
   self : VisualShaderNodeParticleRandomness,
-  type_ : Int64,
+  type_ : VisualShaderNodeParticleRandomnessOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleRandomness", "set_op_type", 2060089061L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeParticleRandomness::get_op_type(
   self : VisualShaderNodeParticleRandomness,
-) -> Int64 {
+) -> VisualShaderNodeParticleRandomnessOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeParticleRandomness", "get_op_type", 3597061078L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeParticleRandomnessOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeParticleRandomness::op_type(
+  self : VisualShaderNodeParticleRandomness,
+) -> VisualShaderNodeParticleRandomnessOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -9999,40 +10671,40 @@ pub fn VisualShaderNodeRemap::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeRemap::set_op_type(
   self : VisualShaderNodeRemap,
-  op_type : Int64,
+  op_type : VisualShaderNodeRemapOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeRemap", "set_op_type", 1703697889L,
   )
-  let op_type_variant = @core.Variant::from_int(op_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_type_storage = @core.encode_int64_storage(op_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_type_storage)],
+    ret_storage,
   )
-  op_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeRemap::get_op_type(
   self : VisualShaderNodeRemap,
-) -> Int64 {
+) -> VisualShaderNodeRemapOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeRemap", "get_op_type", 1678380563L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeRemapOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeRemap::op_type(
+  self : VisualShaderNodeRemap,
+) -> VisualShaderNodeRemapOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -10062,20 +10734,20 @@ pub fn VisualShaderNodeReroute::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeReroute::get_port_type(
   self : VisualShaderNodeReroute,
-) -> Int64 {
+) -> VisualShaderNodePortType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeReroute", "get_port_type", 1287173294L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodePortType::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn VisualShaderNodeReroute::port_type(
+  self : VisualShaderNodeReroute,
+) -> VisualShaderNodePortType {
+  self.get_port_type()
 }
 
 ///|
@@ -10135,6 +10807,13 @@ pub fn VisualShaderNodeResizableBase::get_size(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeResizableBase::size(
+  self : VisualShaderNodeResizableBase,
+) -> @core.Vector2 {
+  self.get_size()
 }
 
 ///|
@@ -10244,40 +10923,40 @@ pub fn VisualShaderNodeSample3D::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeSample3D::set_source(
   self : VisualShaderNodeSample3D,
-  value : Int64,
+  value : VisualShaderNodeSample3DSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSample3D", "set_source", 3315130991L,
   )
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let value_storage = @core.encode_int64_storage(value.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeSample3D::get_source(
   self : VisualShaderNodeSample3D,
-) -> Int64 {
+) -> VisualShaderNodeSample3DSource {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSample3D", "get_source", 1079494121L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeSample3DSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeSample3D::source(
+  self : VisualShaderNodeSample3D,
+) -> VisualShaderNodeSample3DSource {
+  self.get_source()
 }
 
 ///|
@@ -10361,40 +11040,40 @@ pub fn VisualShaderNodeSmoothStep::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeSmoothStep::set_op_type(
   self : VisualShaderNodeSmoothStep,
-  op_type : Int64,
+  op_type : VisualShaderNodeSmoothStepOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSmoothStep", "set_op_type", 2427426148L,
   )
-  let op_type_variant = @core.Variant::from_int(op_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_type_storage = @core.encode_int64_storage(op_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_type_storage)],
+    ret_storage,
   )
-  op_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeSmoothStep::get_op_type(
   self : VisualShaderNodeSmoothStep,
-) -> Int64 {
+) -> VisualShaderNodeSmoothStepOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSmoothStep", "get_op_type", 359640855L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeSmoothStepOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeSmoothStep::op_type(
+  self : VisualShaderNodeSmoothStep,
+) -> VisualShaderNodeSmoothStepOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -10422,38 +11101,40 @@ pub fn VisualShaderNodeStep::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeStep::set_op_type(
   self : VisualShaderNodeStep,
-  op_type : Int64,
+  op_type : VisualShaderNodeStepOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeStep", "set_op_type", 715172489L,
   )
-  let op_type_variant = @core.Variant::from_int(op_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_type_storage = @core.encode_int64_storage(op_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_type_storage)],
+    ret_storage,
   )
-  op_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VisualShaderNodeStep::get_op_type(self : VisualShaderNodeStep) -> Int64 {
+pub fn VisualShaderNodeStep::get_op_type(
+  self : VisualShaderNodeStep,
+) -> VisualShaderNodeStepOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeStep", "get_op_type", 3274022781L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeStepOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeStep::op_type(
+  self : VisualShaderNodeStep,
+) -> VisualShaderNodeStepOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -10481,40 +11162,40 @@ pub fn VisualShaderNodeSwitch::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeSwitch::set_op_type(
   self : VisualShaderNodeSwitch,
-  type_ : Int64,
+  type_ : VisualShaderNodeSwitchOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSwitch", "set_op_type", 510471861L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeSwitch::get_op_type(
   self : VisualShaderNodeSwitch,
-) -> Int64 {
+) -> VisualShaderNodeSwitchOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeSwitch", "get_op_type", 2517845071L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeSwitchOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeSwitch::op_type(
+  self : VisualShaderNodeSwitch,
+) -> VisualShaderNodeSwitchOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -10544,40 +11225,33 @@ pub fn VisualShaderNodeTexture::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeTexture::set_source(
   self : VisualShaderNodeTexture,
-  value : Int64,
+  value : VisualShaderNodeTextureSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTexture", "set_source", 905262939L,
   )
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let value_storage = @core.encode_int64_storage(value.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTexture::get_source(
   self : VisualShaderNodeTexture,
-) -> Int64 {
+) -> VisualShaderNodeTextureSource {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTexture", "get_source", 2896297444L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10613,40 +11287,54 @@ pub fn VisualShaderNodeTexture::get_texture(
 ///|
 pub fn VisualShaderNodeTexture::set_texture_type(
   self : VisualShaderNodeTexture,
-  value : Int64,
+  value : VisualShaderNodeTextureTextureType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTexture", "set_texture_type", 986314081L,
   )
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let value_storage = @core.encode_int64_storage(value.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTexture::get_texture_type(
   self : VisualShaderNodeTexture,
-) -> Int64 {
+) -> VisualShaderNodeTextureTextureType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTexture", "get_texture_type", 3290430153L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureTextureType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeTexture::source(
+  self : VisualShaderNodeTexture,
+) -> VisualShaderNodeTextureSource {
+  self.get_source()
+}
+
+///|
+pub fn VisualShaderNodeTexture::texture(
+  self : VisualShaderNodeTexture,
+) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn VisualShaderNodeTexture::texture_type(
+  self : VisualShaderNodeTexture,
+) -> VisualShaderNodeTextureTextureType {
+  self.get_texture_type()
 }
 
 ///|
@@ -10703,6 +11391,13 @@ pub fn VisualShaderNodeTexture2DArray::get_texture_array(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   TextureLayered::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn VisualShaderNodeTexture2DArray::texture_array(
+  self : VisualShaderNodeTexture2DArray,
+) -> TextureLayered {
+  self.get_texture_array()
 }
 
 ///|
@@ -10814,6 +11509,13 @@ pub fn VisualShaderNodeTexture3D::get_texture(
 }
 
 ///|
+pub fn VisualShaderNodeTexture3D::texture(
+  self : VisualShaderNodeTexture3D,
+) -> Texture3D {
+  self.get_texture()
+}
+
+///|
 pub struct VisualShaderNodeTexture3DParameter {
   obj : @core.Gd
 }
@@ -10868,196 +11570,196 @@ pub fn VisualShaderNodeTextureParameter::as_visual_shader_node_parameter(
 ///|
 pub fn VisualShaderNodeTextureParameter::set_texture_type(
   self : VisualShaderNodeTextureParameter,
-  type_ : Int64,
+  type_ : VisualShaderNodeTextureParameterTextureType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "set_texture_type", 2227296876L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::get_texture_type(
   self : VisualShaderNodeTextureParameter,
-) -> Int64 {
+) -> VisualShaderNodeTextureParameterTextureType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "get_texture_type", 367922070L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureParameterTextureType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::set_color_default(
   self : VisualShaderNodeTextureParameter,
-  color : Int64,
+  color : VisualShaderNodeTextureParameterColorDefault,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "set_color_default", 4217624432L,
   )
-  let color_variant = @core.Variant::from_int(color)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let color_storage = @core.encode_int64_storage(color.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [color_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(color_storage)],
+    ret_storage,
   )
-  color_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::get_color_default(
   self : VisualShaderNodeTextureParameter,
-) -> Int64 {
+) -> VisualShaderNodeTextureParameterColorDefault {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "get_color_default", 3837060134L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureParameterColorDefault::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::set_texture_filter(
   self : VisualShaderNodeTextureParameter,
-  filter : Int64,
+  filter : VisualShaderNodeTextureParameterTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "set_texture_filter", 2147684752L,
   )
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::get_texture_filter(
   self : VisualShaderNodeTextureParameter,
-) -> Int64 {
+) -> VisualShaderNodeTextureParameterTextureFilter {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "get_texture_filter", 4184490817L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureParameterTextureFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::set_texture_repeat(
   self : VisualShaderNodeTextureParameter,
-  repeat : Int64,
+  repeat : VisualShaderNodeTextureParameterTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "set_texture_repeat", 2036143070L,
   )
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::get_texture_repeat(
   self : VisualShaderNodeTextureParameter,
-) -> Int64 {
+) -> VisualShaderNodeTextureParameterTextureRepeat {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "get_texture_repeat", 1690132794L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureParameterTextureRepeat::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::set_texture_source(
   self : VisualShaderNodeTextureParameter,
-  source : Int64,
+  source : VisualShaderNodeTextureParameterTextureSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "set_texture_source", 1212687372L,
   )
-  let source_variant = @core.Variant::from_int(source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let source_storage = @core.encode_int64_storage(source.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [source_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(source_storage)],
+    ret_storage,
   )
-  source_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTextureParameter::get_texture_source(
   self : VisualShaderNodeTextureParameter,
-) -> Int64 {
+) -> VisualShaderNodeTextureParameterTextureSource {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTextureParameter", "get_texture_source", 2039092262L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTextureParameterTextureSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeTextureParameter::texture_type(
+  self : VisualShaderNodeTextureParameter,
+) -> VisualShaderNodeTextureParameterTextureType {
+  self.get_texture_type()
+}
+
+///|
+pub fn VisualShaderNodeTextureParameter::color_default(
+  self : VisualShaderNodeTextureParameter,
+) -> VisualShaderNodeTextureParameterColorDefault {
+  self.get_color_default()
+}
+
+///|
+pub fn VisualShaderNodeTextureParameter::texture_filter(
+  self : VisualShaderNodeTextureParameter,
+) -> VisualShaderNodeTextureParameterTextureFilter {
+  self.get_texture_filter()
+}
+
+///|
+pub fn VisualShaderNodeTextureParameter::texture_repeat(
+  self : VisualShaderNodeTextureParameter,
+) -> VisualShaderNodeTextureParameterTextureRepeat {
+  self.get_texture_repeat()
+}
+
+///|
+pub fn VisualShaderNodeTextureParameter::texture_source(
+  self : VisualShaderNodeTextureParameter,
+) -> VisualShaderNodeTextureParameterTextureSource {
+  self.get_texture_source()
 }
 
 ///|
@@ -11224,6 +11926,13 @@ pub fn VisualShaderNodeTransformConstant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeTransformConstant::constant(
+  self : VisualShaderNodeTransformConstant,
+) -> @core.Transform3D {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeTransformDecompose {
   obj : @core.Gd
 }
@@ -11278,40 +11987,40 @@ pub fn VisualShaderNodeTransformFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeTransformFunc::set_function(
   self : VisualShaderNodeTransformFunc,
-  func : Int64,
+  func : VisualShaderNodeTransformFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformFunc", "set_function", 2900990409L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTransformFunc::get_function(
   self : VisualShaderNodeTransformFunc,
-) -> Int64 {
+) -> VisualShaderNodeTransformFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformFunc", "get_function", 2839926569L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTransformFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeTransformFunc::function(
+  self : VisualShaderNodeTransformFunc,
+) -> VisualShaderNodeTransformFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -11343,40 +12052,40 @@ pub fn VisualShaderNodeTransformOp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeTransformOp::set_operator(
   self : VisualShaderNodeTransformOp,
-  op : Int64,
+  op : VisualShaderNodeTransformOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformOp", "set_operator", 2287310733L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTransformOp::get_operator(
   self : VisualShaderNodeTransformOp,
-) -> Int64 {
+) -> VisualShaderNodeTransformOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformOp", "get_operator", 1238663601L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTransformOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeTransformOp::operator(
+  self : VisualShaderNodeTransformOp,
+) -> VisualShaderNodeTransformOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -11469,6 +12178,20 @@ pub fn VisualShaderNodeTransformParameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeTransformParameter::default_value_enabled(
+  self : VisualShaderNodeTransformParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeTransformParameter::default_value(
+  self : VisualShaderNodeTransformParameter,
+) -> @core.Transform3D {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeTransformVecMult {
   obj : @core.Gd
 }
@@ -11497,40 +12220,40 @@ pub fn VisualShaderNodeTransformVecMult::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeTransformVecMult::set_operator(
   self : VisualShaderNodeTransformVecMult,
-  op : Int64,
+  op : VisualShaderNodeTransformVecMultOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformVecMult", "set_operator", 1785665912L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeTransformVecMult::get_operator(
   self : VisualShaderNodeTransformVecMult,
-) -> Int64 {
+) -> VisualShaderNodeTransformVecMultOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeTransformVecMult", "get_operator", 1622088722L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeTransformVecMultOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeTransformVecMult::operator(
+  self : VisualShaderNodeTransformVecMult,
+) -> VisualShaderNodeTransformVecMultOperator {
+  self.get_operator()
 }
 
 ///|
@@ -11590,6 +12313,13 @@ pub fn VisualShaderNodeUIntConstant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeUIntConstant::constant(
+  self : VisualShaderNodeUIntConstant,
+) -> Int64 {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeUIntFunc {
   obj : @core.Gd
 }
@@ -11618,40 +12348,40 @@ pub fn VisualShaderNodeUIntFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeUIntFunc::set_function(
   self : VisualShaderNodeUIntFunc,
-  func : Int64,
+  func : VisualShaderNodeUIntFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUIntFunc", "set_function", 2273148961L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeUIntFunc::get_function(
   self : VisualShaderNodeUIntFunc,
-) -> Int64 {
+) -> VisualShaderNodeUIntFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUIntFunc", "get_function", 4187123296L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeUIntFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeUIntFunc::function(
+  self : VisualShaderNodeUIntFunc,
+) -> VisualShaderNodeUIntFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -11679,40 +12409,40 @@ pub fn VisualShaderNodeUIntOp::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeUIntOp::set_operator(
   self : VisualShaderNodeUIntOp,
-  op : Int64,
+  op : VisualShaderNodeUIntOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUIntOp", "set_operator", 3463048345L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeUIntOp::get_operator(
   self : VisualShaderNodeUIntOp,
-) -> Int64 {
+) -> VisualShaderNodeUIntOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUIntOp", "get_operator", 256631461L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeUIntOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeUIntOp::operator(
+  self : VisualShaderNodeUIntOp,
+) -> VisualShaderNodeUIntOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -11802,6 +12532,20 @@ pub fn VisualShaderNodeUIntParameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeUIntParameter::default_value_enabled(
+  self : VisualShaderNodeUIntParameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeUIntParameter::default_value(
+  self : VisualShaderNodeUIntParameter,
+) -> Int64 {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeUVFunc {
   obj : @core.Gd
 }
@@ -11826,40 +12570,40 @@ pub fn VisualShaderNodeUVFunc::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeUVFunc::set_function(
   self : VisualShaderNodeUVFunc,
-  func : Int64,
+  func : VisualShaderNodeUVFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUVFunc", "set_function", 765791915L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeUVFunc::get_function(
   self : VisualShaderNodeUVFunc,
-) -> Int64 {
+) -> VisualShaderNodeUVFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeUVFunc", "get_function", 3772902164L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeUVFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeUVFunc::function(
+  self : VisualShaderNodeUVFunc,
+) -> VisualShaderNodeUVFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -11963,40 +12707,45 @@ pub fn VisualShaderNodeVarying::get_varying_name(
 ///|
 pub fn VisualShaderNodeVarying::set_varying_type(
   self : VisualShaderNodeVarying,
-  type_ : Int64,
+  type_ : VisualShaderVaryingType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVarying", "set_varying_type", 3565867981L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeVarying::get_varying_type(
   self : VisualShaderNodeVarying,
-) -> Int64 {
+) -> VisualShaderVaryingType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVarying", "get_varying_type", 523183580L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderVaryingType::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn VisualShaderNodeVarying::varying_name(
+  self : VisualShaderNodeVarying,
+) -> String {
+  self.get_varying_name()
+}
+
+///|
+pub fn VisualShaderNodeVarying::varying_type(
+  self : VisualShaderNodeVarying,
+) -> VisualShaderVaryingType {
+  self.get_varying_type()
 }
 
 ///|
@@ -12111,6 +12860,13 @@ pub fn VisualShaderNodeVec2Constant::get_constant(
 }
 
 ///|
+pub fn VisualShaderNodeVec2Constant::constant(
+  self : VisualShaderNodeVec2Constant,
+) -> @core.Vector2 {
+  self.get_constant()
+}
+
+///|
 pub struct VisualShaderNodeVec2Parameter {
   obj : @core.Gd
 }
@@ -12200,6 +12956,20 @@ pub fn VisualShaderNodeVec2Parameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeVec2Parameter::default_value_enabled(
+  self : VisualShaderNodeVec2Parameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeVec2Parameter::default_value(
+  self : VisualShaderNodeVec2Parameter,
+) -> @core.Vector2 {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeVec3Constant {
   obj : @core.Gd
 }
@@ -12256,6 +13026,13 @@ pub fn VisualShaderNodeVec3Constant::get_constant(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector3::from_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeVec3Constant::constant(
+  self : VisualShaderNodeVec3Constant,
+) -> @core.Vector3 {
+  self.get_constant()
 }
 
 ///|
@@ -12348,6 +13125,20 @@ pub fn VisualShaderNodeVec3Parameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeVec3Parameter::default_value_enabled(
+  self : VisualShaderNodeVec3Parameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeVec3Parameter::default_value(
+  self : VisualShaderNodeVec3Parameter,
+) -> @core.Vector3 {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeVec4Constant {
   obj : @core.Gd
 }
@@ -12404,6 +13195,13 @@ pub fn VisualShaderNodeVec4Constant::get_constant(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Quaternion::from_storage(ret_storage)
+}
+
+///|
+pub fn VisualShaderNodeVec4Constant::constant(
+  self : VisualShaderNodeVec4Constant,
+) -> @core.Quaternion {
+  self.get_constant()
 }
 
 ///|
@@ -12496,6 +13294,20 @@ pub fn VisualShaderNodeVec4Parameter::get_default_value(
 }
 
 ///|
+pub fn VisualShaderNodeVec4Parameter::default_value_enabled(
+  self : VisualShaderNodeVec4Parameter,
+) -> Bool {
+  self.is_default_value_enabled()
+}
+
+///|
+pub fn VisualShaderNodeVec4Parameter::default_value(
+  self : VisualShaderNodeVec4Parameter,
+) -> @core.Vector4 {
+  self.get_default_value()
+}
+
+///|
 pub struct VisualShaderNodeVectorBase {
   obj : @core.Gd
 }
@@ -12524,40 +13336,40 @@ pub fn VisualShaderNodeVectorBase::as_visual_shader_node(
 ///|
 pub fn VisualShaderNodeVectorBase::set_op_type(
   self : VisualShaderNodeVectorBase,
-  type_ : Int64,
+  type_ : VisualShaderNodeVectorBaseOpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorBase", "set_op_type", 1692596998L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeVectorBase::get_op_type(
   self : VisualShaderNodeVectorBase,
-) -> Int64 {
+) -> VisualShaderNodeVectorBaseOpType {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorBase", "get_op_type", 2568738462L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeVectorBaseOpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeVectorBase::op_type(
+  self : VisualShaderNodeVectorBase,
+) -> VisualShaderNodeVectorBaseOpType {
+  self.get_op_type()
 }
 
 ///|
@@ -12667,40 +13479,40 @@ pub fn VisualShaderNodeVectorFunc::as_visual_shader_node_vector_base(
 ///|
 pub fn VisualShaderNodeVectorFunc::set_function(
   self : VisualShaderNodeVectorFunc,
-  func : Int64,
+  func : VisualShaderNodeVectorFuncFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorFunc", "set_function", 629964457L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeVectorFunc::get_function(
   self : VisualShaderNodeVectorFunc,
-) -> Int64 {
+) -> VisualShaderNodeVectorFuncFunction {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorFunc", "get_function", 4047776843L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeVectorFuncFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeVectorFunc::function(
+  self : VisualShaderNodeVectorFunc,
+) -> VisualShaderNodeVectorFuncFunction {
+  self.get_function()
 }
 
 ///|
@@ -12758,40 +13570,40 @@ pub fn VisualShaderNodeVectorOp::as_visual_shader_node_vector_base(
 ///|
 pub fn VisualShaderNodeVectorOp::set_operator(
   self : VisualShaderNodeVectorOp,
-  op : Int64,
+  op : VisualShaderNodeVectorOpOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorOp", "set_operator", 3371507302L,
   )
-  let op_variant = @core.Variant::from_int(op)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let op_storage = @core.encode_int64_storage(op.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [op_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(op_storage)],
+    ret_storage,
   )
-  op_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn VisualShaderNodeVectorOp::get_operator(
   self : VisualShaderNodeVectorOp,
-) -> Int64 {
+) -> VisualShaderNodeVectorOpOperator {
   let bind = @raw.get_method_bind(
     "VisualShaderNodeVectorOp", "get_operator", 11793929L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VisualShaderNodeVectorOpOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn VisualShaderNodeVectorOp::operator(
+  self : VisualShaderNodeVectorOp,
+) -> VisualShaderNodeVectorOpOperator {
+  self.get_operator()
 }
 
 ///|
@@ -12888,33 +13700,24 @@ pub fn VoxelGI::get_probe_data(self : VoxelGI) -> VoxelGIData {
 }
 
 ///|
-pub fn VoxelGI::set_subdiv(self : VoxelGI, subdiv : Int64) -> Unit {
+pub fn VoxelGI::set_subdiv(self : VoxelGI, subdiv : VoxelGISubdiv) -> Unit {
   let bind = @raw.get_method_bind("VoxelGI", "set_subdiv", 2240898472L)
-  let subdiv_variant = @core.Variant::from_int(subdiv)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let subdiv_storage = @core.encode_int64_storage(subdiv.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [subdiv_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(subdiv_storage)],
+    ret_storage,
   )
-  subdiv_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn VoxelGI::get_subdiv(self : VoxelGI) -> Int64 {
+pub fn VoxelGI::get_subdiv(self : VoxelGI) -> VoxelGISubdiv {
   let bind = @raw.get_method_bind("VoxelGI", "get_subdiv", 4261647950L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VoxelGISubdiv::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -12999,6 +13802,26 @@ pub fn VoxelGI::debug_bake(self : VoxelGI) -> Unit {
   let bind = @raw.get_method_bind("VoxelGI", "debug_bake", 3218959716L)
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+}
+
+///|
+pub fn VoxelGI::subdiv(self : VoxelGI) -> VoxelGISubdiv {
+  self.get_subdiv()
+}
+
+///|
+pub fn VoxelGI::size(self : VoxelGI) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn VoxelGI::camera_attributes(self : VoxelGI) -> CameraAttributes {
+  self.get_camera_attributes()
+}
+
+///|
+pub fn VoxelGI::data(self : VoxelGI) -> VoxelGIData {
+  self.get_probe_data()
 }
 
 ///|
@@ -13295,4 +14118,39 @@ pub fn VoxelGIData::is_using_two_bounces(self : VoxelGIData) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn VoxelGIData::dynamic_range(self : VoxelGIData) -> Double {
+  self.get_dynamic_range()
+}
+
+///|
+pub fn VoxelGIData::energy(self : VoxelGIData) -> Double {
+  self.get_energy()
+}
+
+///|
+pub fn VoxelGIData::bias(self : VoxelGIData) -> Double {
+  self.get_bias()
+}
+
+///|
+pub fn VoxelGIData::normal_bias(self : VoxelGIData) -> Double {
+  self.get_normal_bias()
+}
+
+///|
+pub fn VoxelGIData::propagation(self : VoxelGIData) -> Double {
+  self.get_propagation()
+}
+
+///|
+pub fn VoxelGIData::use_two_bounces(self : VoxelGIData) -> Bool {
+  self.is_using_two_bounces()
+}
+
+///|
+pub fn VoxelGIData::interior(self : VoxelGIData) -> Bool {
+  self.is_interior()
 }

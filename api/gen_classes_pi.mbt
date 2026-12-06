@@ -185,6 +185,36 @@ pub fn PinJoint2D::is_angular_limit_enabled(self : PinJoint2D) -> Bool {
 }
 
 ///|
+pub fn PinJoint2D::softness(self : PinJoint2D) -> Double {
+  self.get_softness()
+}
+
+///|
+pub fn PinJoint2D::angular_limit_enabled(self : PinJoint2D) -> Bool {
+  self.is_angular_limit_enabled()
+}
+
+///|
+pub fn PinJoint2D::angular_limit_lower(self : PinJoint2D) -> Double {
+  self.get_angular_limit_lower()
+}
+
+///|
+pub fn PinJoint2D::angular_limit_upper(self : PinJoint2D) -> Double {
+  self.get_angular_limit_upper()
+}
+
+///|
+pub fn PinJoint2D::motor_enabled(self : PinJoint2D) -> Bool {
+  self.is_motor_enabled()
+}
+
+///|
+pub fn PinJoint2D::motor_target_velocity(self : PinJoint2D) -> Double {
+  self.get_motor_target_velocity()
+}
+
+///|
 pub struct PinJoint3D {
   obj : @core.Gd
 }
@@ -207,37 +237,34 @@ pub fn PinJoint3D::as_joint3d(self : PinJoint3D) -> Joint3D {
 ///|
 pub fn PinJoint3D::set_param(
   self : PinJoint3D,
-  param : Int64,
+  param : PinJoint3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("PinJoint3D", "set_param", 2059913726L)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PinJoint3D::get_param(self : PinJoint3D, param : Int64) -> Double {
+pub fn PinJoint3D::get_param(
+  self : PinJoint3D,
+  param : PinJoint3DParam,
+) -> Double {
   let bind = @raw.get_method_bind("PinJoint3D", "get_param", 1758438771L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }

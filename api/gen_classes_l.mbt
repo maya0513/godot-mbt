@@ -23,71 +23,59 @@ pub fn Label::as_control(self : Label) -> Control {
 }
 
 ///|
-pub fn Label::set_horizontal_alignment(self : Label, alignment : Int64) -> Unit {
+pub fn Label::set_horizontal_alignment(
+  self : Label,
+  alignment : HorizontalAlignment,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Label", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_horizontal_alignment(self : Label) -> Int64 {
+pub fn Label::get_horizontal_alignment(self : Label) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "Label", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Label::set_vertical_alignment(self : Label, alignment : Int64) -> Unit {
+pub fn Label::set_vertical_alignment(
+  self : Label,
+  alignment : VerticalAlignment,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Label", "set_vertical_alignment", 1796458609L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_vertical_alignment(self : Label) -> Int64 {
+pub fn Label::get_vertical_alignment(self : Label) -> VerticalAlignment {
   let bind = @raw.get_method_bind(
     "Label", "get_vertical_alignment", 3274884059L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VerticalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -154,33 +142,27 @@ pub fn Label::get_label_settings(self : Label) -> LabelSettings {
 }
 
 ///|
-pub fn Label::set_text_direction(self : Label, direction : Int64) -> Unit {
+pub fn Label::set_text_direction(
+  self : Label,
+  direction : ControlTextDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("Label", "set_text_direction", 119160795L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_text_direction(self : Label) -> Int64 {
+pub fn Label::get_text_direction(self : Label) -> ControlTextDirection {
   let bind = @raw.get_method_bind("Label", "get_text_direction", 797257663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -269,33 +251,29 @@ pub fn Label::get_paragraph_separator(self : Label) -> String {
 }
 
 ///|
-pub fn Label::set_autowrap_mode(self : Label, autowrap_mode : Int64) -> Unit {
+pub fn Label::set_autowrap_mode(
+  self : Label,
+  autowrap_mode : TextServerAutowrapMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Label", "set_autowrap_mode", 3289138044L)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_autowrap_mode(self : Label) -> Int64 {
+pub fn Label::get_autowrap_mode(self : Label) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("Label", "get_autowrap_mode", 1549071663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -423,38 +401,33 @@ pub fn Label::get_tab_stops(self : Label) -> @core.PackedFloat32Array {
 ///|
 pub fn Label::set_text_overrun_behavior(
   self : Label,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_text_overrun_behavior(self : Label) -> Int64 {
+pub fn Label::get_text_overrun_behavior(
+  self : Label,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "Label", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -585,40 +558,35 @@ pub fn Label::get_visible_characters(self : Label) -> Int64 {
 }
 
 ///|
-pub fn Label::get_visible_characters_behavior(self : Label) -> Int64 {
+pub fn Label::get_visible_characters_behavior(
+  self : Label,
+) -> TextServerVisibleCharactersBehavior {
   let bind = @raw.get_method_bind(
     "Label", "get_visible_characters_behavior", 258789322L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerVisibleCharactersBehavior::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn Label::set_visible_characters_behavior(
   self : Label,
-  behavior : Int64,
+  behavior : TextServerVisibleCharactersBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label", "set_visible_characters_behavior", 3383839701L,
   )
-  let behavior_variant = @core.Variant::from_int(behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let behavior_storage = @core.encode_int64_storage(behavior.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(behavior_storage)],
+    ret_storage,
   )
-  behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -690,38 +658,33 @@ pub fn Label::get_max_lines_visible(self : Label) -> Int64 {
 ///|
 pub fn Label::set_structured_text_bidi_override(
   self : Label,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label::get_structured_text_bidi_override(self : Label) -> Int64 {
+pub fn Label::get_structured_text_bidi_override(
+  self : Label,
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "Label", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -775,6 +738,122 @@ pub fn Label::get_character_bounds(self : Label, pos : Int64) -> @core.Rect2 {
 }
 
 ///|
+pub fn Label::text(self : Label) -> String {
+  self.get_text()
+}
+
+///|
+pub fn Label::label_settings(self : Label) -> LabelSettings {
+  self.get_label_settings()
+}
+
+///|
+pub fn Label::horizontal_alignment(self : Label) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn Label::vertical_alignment(self : Label) -> VerticalAlignment {
+  self.get_vertical_alignment()
+}
+
+///|
+pub fn Label::autowrap_mode(self : Label) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn Label::autowrap_trim_flags(self : Label) -> Int64 {
+  self.get_autowrap_trim_flags()
+}
+
+///|
+pub fn Label::justification_flags(self : Label) -> Int64 {
+  self.get_justification_flags()
+}
+
+///|
+pub fn Label::paragraph_separator(self : Label) -> String {
+  self.get_paragraph_separator()
+}
+
+///|
+pub fn Label::clip_text(self : Label) -> Bool {
+  self.is_clipping_text()
+}
+
+///|
+pub fn Label::text_overrun_behavior(self : Label) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn Label::ellipsis_char(self : Label) -> String {
+  self.get_ellipsis_char()
+}
+
+///|
+pub fn Label::uppercase(self : Label) -> Bool {
+  self.is_uppercase()
+}
+
+///|
+pub fn Label::tab_stops(self : Label) -> @core.PackedFloat32Array {
+  self.get_tab_stops()
+}
+
+///|
+pub fn Label::lines_skipped(self : Label) -> Int64 {
+  self.get_lines_skipped()
+}
+
+///|
+pub fn Label::max_lines_visible(self : Label) -> Int64 {
+  self.get_max_lines_visible()
+}
+
+///|
+pub fn Label::visible_characters(self : Label) -> Int64 {
+  self.get_visible_characters()
+}
+
+///|
+pub fn Label::visible_characters_behavior(
+  self : Label,
+) -> TextServerVisibleCharactersBehavior {
+  self.get_visible_characters_behavior()
+}
+
+///|
+pub fn Label::visible_ratio(self : Label) -> Double {
+  self.get_visible_ratio()
+}
+
+///|
+pub fn Label::text_direction(self : Label) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn Label::language(self : Label) -> String {
+  self.get_language()
+}
+
+///|
+pub fn Label::structured_text_bidi_override(
+  self : Label,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn Label::structured_text_bidi_override_options(
+  self : Label,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
+}
+
+///|
 pub struct Label3D {
   obj : @core.Gd
 }
@@ -797,75 +876,57 @@ pub fn Label3D::as_geometry_instance3d(self : Label3D) -> GeometryInstance3D {
 ///|
 pub fn Label3D::set_horizontal_alignment(
   self : Label3D,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label3D", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_horizontal_alignment(self : Label3D) -> Int64 {
+pub fn Label3D::get_horizontal_alignment(self : Label3D) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "Label3D", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Label3D::set_vertical_alignment(
   self : Label3D,
-  alignment : Int64,
+  alignment : VerticalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label3D", "set_vertical_alignment", 1796458609L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_vertical_alignment(self : Label3D) -> Int64 {
+pub fn Label3D::get_vertical_alignment(self : Label3D) -> VerticalAlignment {
   let bind = @raw.get_method_bind(
     "Label3D", "get_vertical_alignment", 3274884059L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VerticalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -963,33 +1024,27 @@ pub fn Label3D::get_text(self : Label3D) -> String {
 }
 
 ///|
-pub fn Label3D::set_text_direction(self : Label3D, direction : Int64) -> Unit {
+pub fn Label3D::set_text_direction(
+  self : Label3D,
+  direction : TextServerDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_text_direction", 1418190634L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_text_direction(self : Label3D) -> Int64 {
+pub fn Label3D::get_text_direction(self : Label3D) -> TextServerDirection {
   let bind = @raw.get_method_bind("Label3D", "get_text_direction", 2516697328L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1034,38 +1089,33 @@ pub fn Label3D::get_language(self : Label3D) -> String {
 ///|
 pub fn Label3D::set_structured_text_bidi_override(
   self : Label3D,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label3D", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_structured_text_bidi_override(self : Label3D) -> Int64 {
+pub fn Label3D::get_structured_text_bidi_override(
+  self : Label3D,
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "Label3D", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1258,34 +1308,27 @@ pub fn Label3D::get_line_spacing(self : Label3D) -> Double {
 ///|
 pub fn Label3D::set_autowrap_mode(
   self : Label3D,
-  autowrap_mode : Int64,
+  autowrap_mode : TextServerAutowrapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_autowrap_mode", 3289138044L)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_autowrap_mode(self : Label3D) -> Int64 {
+pub fn Label3D::get_autowrap_mode(self : Label3D) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("Label3D", "get_autowrap_mode", 1549071663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1431,99 +1474,85 @@ pub fn Label3D::get_offset(self : Label3D) -> @core.Vector2 {
 ///|
 pub fn Label3D::set_draw_flag(
   self : Label3D,
-  flag : Int64,
+  flag : Label3DDrawFlags,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_draw_flag", 1285833066L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(enabled_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_draw_flag(self : Label3D, flag : Int64) -> Bool {
+pub fn Label3D::get_draw_flag(self : Label3D, flag : Label3DDrawFlags) -> Bool {
   let bind = @raw.get_method_bind("Label3D", "get_draw_flag", 259226453L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn Label3D::set_billboard_mode(self : Label3D, mode : Int64) -> Unit {
+pub fn Label3D::set_billboard_mode(
+  self : Label3D,
+  mode : BaseMaterial3DBillboardMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_billboard_mode", 4202036497L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_billboard_mode(self : Label3D) -> Int64 {
+pub fn Label3D::get_billboard_mode(
+  self : Label3D,
+) -> BaseMaterial3DBillboardMode {
   let bind = @raw.get_method_bind("Label3D", "get_billboard_mode", 1283840139L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DBillboardMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
-pub fn Label3D::set_alpha_cut_mode(self : Label3D, mode : Int64) -> Unit {
+pub fn Label3D::set_alpha_cut_mode(
+  self : Label3D,
+  mode : Label3DAlphaCutMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_alpha_cut_mode", 2549142916L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_alpha_cut_mode(self : Label3D) -> Int64 {
+pub fn Label3D::get_alpha_cut_mode(self : Label3D) -> Label3DAlphaCutMode {
   let bind = @raw.get_method_bind("Label3D", "get_alpha_cut_mode", 219468601L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Label3DAlphaCutMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1583,38 +1612,33 @@ pub fn Label3D::get_alpha_hash_scale(self : Label3D) -> Double {
 ///|
 pub fn Label3D::set_alpha_antialiasing(
   self : Label3D,
-  alpha_aa : Int64,
+  alpha_aa : BaseMaterial3DAlphaAntiAliasing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Label3D", "set_alpha_antialiasing", 3212649852L,
   )
-  let alpha_aa_variant = @core.Variant::from_int(alpha_aa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alpha_aa_storage = @core.encode_int64_storage(alpha_aa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alpha_aa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alpha_aa_storage)],
+    ret_storage,
   )
-  alpha_aa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_alpha_antialiasing(self : Label3D) -> Int64 {
+pub fn Label3D::get_alpha_antialiasing(
+  self : Label3D,
+) -> BaseMaterial3DAlphaAntiAliasing {
   let bind = @raw.get_method_bind(
     "Label3D", "get_alpha_antialiasing", 2889939400L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DAlphaAntiAliasing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1646,33 +1670,31 @@ pub fn Label3D::get_alpha_antialiasing_edge(self : Label3D) -> Double {
 }
 
 ///|
-pub fn Label3D::set_texture_filter(self : Label3D, mode : Int64) -> Unit {
+pub fn Label3D::set_texture_filter(
+  self : Label3D,
+  mode : BaseMaterial3DTextureFilter,
+) -> Unit {
   let bind = @raw.get_method_bind("Label3D", "set_texture_filter", 22904437L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Label3D::get_texture_filter(self : Label3D) -> Int64 {
+pub fn Label3D::get_texture_filter(
+  self : Label3D,
+) -> BaseMaterial3DTextureFilter {
   let bind = @raw.get_method_bind("Label3D", "get_texture_filter", 3289213076L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1683,6 +1705,177 @@ pub fn Label3D::generate_triangle_mesh(self : Label3D) -> TriangleMesh {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   TriangleMesh::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn Label3D::pixel_size(self : Label3D) -> Double {
+  self.get_pixel_size()
+}
+
+///|
+pub fn Label3D::offset(self : Label3D) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn Label3D::billboard(self : Label3D) -> BaseMaterial3DBillboardMode {
+  self.get_billboard_mode()
+}
+
+///|
+pub fn Label3D::shaded(self : Label3D, flag : Label3DDrawFlags) -> Bool {
+  self.get_draw_flag(flag)
+}
+
+///|
+pub fn Label3D::double_sided(self : Label3D, flag : Label3DDrawFlags) -> Bool {
+  self.get_draw_flag(flag)
+}
+
+///|
+pub fn Label3D::no_depth_test(self : Label3D, flag : Label3DDrawFlags) -> Bool {
+  self.get_draw_flag(flag)
+}
+
+///|
+pub fn Label3D::fixed_size(self : Label3D, flag : Label3DDrawFlags) -> Bool {
+  self.get_draw_flag(flag)
+}
+
+///|
+pub fn Label3D::alpha_cut(self : Label3D) -> Label3DAlphaCutMode {
+  self.get_alpha_cut_mode()
+}
+
+///|
+pub fn Label3D::alpha_scissor_threshold(self : Label3D) -> Double {
+  self.get_alpha_scissor_threshold()
+}
+
+///|
+pub fn Label3D::alpha_hash_scale(self : Label3D) -> Double {
+  self.get_alpha_hash_scale()
+}
+
+///|
+pub fn Label3D::alpha_antialiasing_mode(
+  self : Label3D,
+) -> BaseMaterial3DAlphaAntiAliasing {
+  self.get_alpha_antialiasing()
+}
+
+///|
+pub fn Label3D::alpha_antialiasing_edge(self : Label3D) -> Double {
+  self.get_alpha_antialiasing_edge()
+}
+
+///|
+pub fn Label3D::texture_filter(self : Label3D) -> BaseMaterial3DTextureFilter {
+  self.get_texture_filter()
+}
+
+///|
+pub fn Label3D::render_priority(self : Label3D) -> Int64 {
+  self.get_render_priority()
+}
+
+///|
+pub fn Label3D::outline_render_priority(self : Label3D) -> Int64 {
+  self.get_outline_render_priority()
+}
+
+///|
+pub fn Label3D::modulate(self : Label3D) -> @core.Color {
+  self.get_modulate()
+}
+
+///|
+pub fn Label3D::outline_modulate(self : Label3D) -> @core.Color {
+  self.get_outline_modulate()
+}
+
+///|
+pub fn Label3D::text(self : Label3D) -> String {
+  self.get_text()
+}
+
+///|
+pub fn Label3D::font(self : Label3D) -> Font {
+  self.get_font()
+}
+
+///|
+pub fn Label3D::font_size(self : Label3D) -> Int64 {
+  self.get_font_size()
+}
+
+///|
+pub fn Label3D::outline_size(self : Label3D) -> Int64 {
+  self.get_outline_size()
+}
+
+///|
+pub fn Label3D::horizontal_alignment(self : Label3D) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn Label3D::vertical_alignment(self : Label3D) -> VerticalAlignment {
+  self.get_vertical_alignment()
+}
+
+///|
+pub fn Label3D::uppercase(self : Label3D) -> Bool {
+  self.is_uppercase()
+}
+
+///|
+pub fn Label3D::line_spacing(self : Label3D) -> Double {
+  self.get_line_spacing()
+}
+
+///|
+pub fn Label3D::autowrap_mode(self : Label3D) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn Label3D::autowrap_trim_flags(self : Label3D) -> Int64 {
+  self.get_autowrap_trim_flags()
+}
+
+///|
+pub fn Label3D::justification_flags(self : Label3D) -> Int64 {
+  self.get_justification_flags()
+}
+
+///|
+pub fn Label3D::width(self : Label3D) -> Double {
+  self.get_width()
+}
+
+///|
+pub fn Label3D::text_direction(self : Label3D) -> TextServerDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn Label3D::language(self : Label3D) -> String {
+  self.get_language()
+}
+
+///|
+pub fn Label3D::structured_text_bidi_override(
+  self : Label3D,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn Label3D::structured_text_bidi_override_options(
+  self : Label3D,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
 }
 
 ///|
@@ -2362,6 +2555,66 @@ pub fn LabelSettings::get_stacked_shadow_outline_size(
 }
 
 ///|
+pub fn LabelSettings::line_spacing(self : LabelSettings) -> Double {
+  self.get_line_spacing()
+}
+
+///|
+pub fn LabelSettings::paragraph_spacing(self : LabelSettings) -> Double {
+  self.get_paragraph_spacing()
+}
+
+///|
+pub fn LabelSettings::font(self : LabelSettings) -> Font {
+  self.get_font()
+}
+
+///|
+pub fn LabelSettings::font_size(self : LabelSettings) -> Int64 {
+  self.get_font_size()
+}
+
+///|
+pub fn LabelSettings::font_color(self : LabelSettings) -> @core.Color {
+  self.get_font_color()
+}
+
+///|
+pub fn LabelSettings::outline_size(self : LabelSettings) -> Int64 {
+  self.get_outline_size()
+}
+
+///|
+pub fn LabelSettings::outline_color(self : LabelSettings) -> @core.Color {
+  self.get_outline_color()
+}
+
+///|
+pub fn LabelSettings::shadow_size(self : LabelSettings) -> Int64 {
+  self.get_shadow_size()
+}
+
+///|
+pub fn LabelSettings::shadow_color(self : LabelSettings) -> @core.Color {
+  self.get_shadow_color()
+}
+
+///|
+pub fn LabelSettings::shadow_offset(self : LabelSettings) -> @core.Vector2 {
+  self.get_shadow_offset()
+}
+
+///|
+pub fn LabelSettings::stacked_outline_count(self : LabelSettings) -> Int64 {
+  self.get_stacked_outline_count()
+}
+
+///|
+pub fn LabelSettings::stacked_shadow_count(self : LabelSettings) -> Int64 {
+  self.get_stacked_shadow_count()
+}
+
+///|
 pub struct Light2D {
   obj : @core.Gd
 }
@@ -2649,33 +2902,27 @@ pub fn Light2D::get_shadow_smooth(self : Light2D) -> Double {
 }
 
 ///|
-pub fn Light2D::set_shadow_filter(self : Light2D, filter : Int64) -> Unit {
+pub fn Light2D::set_shadow_filter(
+  self : Light2D,
+  filter : Light2DShadowFilter,
+) -> Unit {
   let bind = @raw.get_method_bind("Light2D", "set_shadow_filter", 3209356555L)
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Light2D::get_shadow_filter(self : Light2D) -> Int64 {
+pub fn Light2D::get_shadow_filter(self : Light2D) -> Light2DShadowFilter {
   let bind = @raw.get_method_bind("Light2D", "get_shadow_filter", 1973619177L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Light2DShadowFilter::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2706,33 +2953,24 @@ pub fn Light2D::get_shadow_color(self : Light2D) -> @core.Color {
 }
 
 ///|
-pub fn Light2D::set_blend_mode(self : Light2D, mode : Int64) -> Unit {
+pub fn Light2D::set_blend_mode(self : Light2D, mode : Light2DBlendMode) -> Unit {
   let bind = @raw.get_method_bind("Light2D", "set_blend_mode", 2916638796L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Light2D::get_blend_mode(self : Light2D) -> Int64 {
+pub fn Light2D::get_blend_mode(self : Light2D) -> Light2DBlendMode {
   let bind = @raw.get_method_bind("Light2D", "get_blend_mode", 936255250L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Light2DBlendMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2754,6 +2992,81 @@ pub fn Light2D::get_height(self : Light2D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn Light2D::enabled(self : Light2D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn Light2D::editor_only(self : Light2D) -> Bool {
+  self.is_editor_only()
+}
+
+///|
+pub fn Light2D::color(self : Light2D) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn Light2D::energy(self : Light2D) -> Double {
+  self.get_energy()
+}
+
+///|
+pub fn Light2D::blend_mode(self : Light2D) -> Light2DBlendMode {
+  self.get_blend_mode()
+}
+
+///|
+pub fn Light2D::range_z_min(self : Light2D) -> Int64 {
+  self.get_z_range_min()
+}
+
+///|
+pub fn Light2D::range_z_max(self : Light2D) -> Int64 {
+  self.get_z_range_max()
+}
+
+///|
+pub fn Light2D::range_layer_min(self : Light2D) -> Int64 {
+  self.get_layer_range_min()
+}
+
+///|
+pub fn Light2D::range_layer_max(self : Light2D) -> Int64 {
+  self.get_layer_range_max()
+}
+
+///|
+pub fn Light2D::range_item_cull_mask(self : Light2D) -> Int64 {
+  self.get_item_cull_mask()
+}
+
+///|
+pub fn Light2D::shadow_enabled(self : Light2D) -> Bool {
+  self.is_shadow_enabled()
+}
+
+///|
+pub fn Light2D::shadow_color(self : Light2D) -> @core.Color {
+  self.get_shadow_color()
+}
+
+///|
+pub fn Light2D::shadow_filter(self : Light2D) -> Light2DShadowFilter {
+  self.get_shadow_filter()
+}
+
+///|
+pub fn Light2D::shadow_filter_smooth(self : Light2D) -> Double {
+  self.get_shadow_smooth()
+}
+
+///|
+pub fn Light2D::shadow_item_cull_mask(self : Light2D) -> Int64 {
+  self.get_item_shadow_cull_mask()
 }
 
 ///|
@@ -2800,39 +3113,33 @@ pub fn Light3D::is_editor_only(self : Light3D) -> Bool {
 ///|
 pub fn Light3D::set_param(
   self : Light3D,
-  param : Int64,
+  param : Light3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("Light3D", "set_param", 1722734213L)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Light3D::get_param(self : Light3D, param : Int64) -> Double {
+pub fn Light3D::get_param(self : Light3D, param : Light3DParam) -> Double {
   let bind = @raw.get_method_bind("Light3D", "get_param", 1844084987L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -3088,33 +3395,27 @@ pub fn Light3D::get_shadow_caster_mask(self : Light3D) -> Int64 {
 }
 
 ///|
-pub fn Light3D::set_bake_mode(self : Light3D, bake_mode : Int64) -> Unit {
+pub fn Light3D::set_bake_mode(
+  self : Light3D,
+  bake_mode : Light3DBakeMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Light3D", "set_bake_mode", 37739303L)
-  let bake_mode_variant = @core.Variant::from_int(bake_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bake_mode_storage = @core.encode_int64_storage(bake_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [bake_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(bake_mode_storage)],
+    ret_storage,
   )
-  bake_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Light3D::get_bake_mode(self : Light3D) -> Int64 {
+pub fn Light3D::get_bake_mode(self : Light3D) -> Light3DBakeMode {
   let bind = @raw.get_method_bind("Light3D", "get_bake_mode", 371737608L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Light3DBakeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3170,6 +3471,162 @@ pub fn Light3D::get_correlated_color(self : Light3D) -> @core.Color {
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Color::from_storage(ret_storage)
+}
+
+///|
+pub fn Light3D::light_intensity_lumens(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_intensity_lux(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_temperature(self : Light3D) -> Double {
+  self.get_temperature()
+}
+
+///|
+pub fn Light3D::light_color(self : Light3D) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn Light3D::light_energy(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_indirect_energy(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_volumetric_fog_energy(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_projector(self : Light3D) -> Texture2D {
+  self.get_projector()
+}
+
+///|
+pub fn Light3D::light_size(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_angular_distance(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_negative(self : Light3D) -> Bool {
+  self.is_negative()
+}
+
+///|
+pub fn Light3D::light_specular(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::light_bake_mode(self : Light3D) -> Light3DBakeMode {
+  self.get_bake_mode()
+}
+
+///|
+pub fn Light3D::light_cull_mask(self : Light3D) -> Int64 {
+  self.get_cull_mask()
+}
+
+///|
+pub fn Light3D::shadow_enabled(self : Light3D) -> Bool {
+  self.has_shadow()
+}
+
+///|
+pub fn Light3D::shadow_bias(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::shadow_normal_bias(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::shadow_reverse_cull_face(self : Light3D) -> Bool {
+  self.get_shadow_reverse_cull_face()
+}
+
+///|
+pub fn Light3D::shadow_transmittance_bias(
+  self : Light3D,
+  param : Light3DParam,
+) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::shadow_opacity(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::shadow_blur(self : Light3D, param : Light3DParam) -> Double {
+  self.get_param(param)
+}
+
+///|
+pub fn Light3D::shadow_caster_mask(self : Light3D) -> Int64 {
+  self.get_shadow_caster_mask()
+}
+
+///|
+pub fn Light3D::distance_fade_enabled(self : Light3D) -> Bool {
+  self.is_distance_fade_enabled()
+}
+
+///|
+pub fn Light3D::distance_fade_begin(self : Light3D) -> Double {
+  self.get_distance_fade_begin()
+}
+
+///|
+pub fn Light3D::distance_fade_shadow(self : Light3D) -> Double {
+  self.get_distance_fade_shadow()
+}
+
+///|
+pub fn Light3D::distance_fade_length(self : Light3D) -> Double {
+  self.get_distance_fade_length()
+}
+
+///|
+pub fn Light3D::editor_only(self : Light3D) -> Bool {
+  self.is_editor_only()
 }
 
 ///|
@@ -3281,6 +3738,21 @@ pub fn LightOccluder2D::is_set_as_sdf_collision(self : LightOccluder2D) -> Bool 
 }
 
 ///|
+pub fn LightOccluder2D::occluder(self : LightOccluder2D) -> OccluderPolygon2D {
+  self.get_occluder_polygon()
+}
+
+///|
+pub fn LightOccluder2D::sdf_collision(self : LightOccluder2D) -> Bool {
+  self.is_set_as_sdf_collision()
+}
+
+///|
+pub fn LightOccluder2D::occluder_light_mask(self : LightOccluder2D) -> Int64 {
+  self.get_occluder_light_mask()
+}
+
+///|
 pub struct LightmapGI {
   obj : @core.Gd
 }
@@ -3327,34 +3799,25 @@ pub fn LightmapGI::get_light_data(self : LightmapGI) -> LightmapGIData {
 ///|
 pub fn LightmapGI::set_bake_quality(
   self : LightmapGI,
-  bake_quality : Int64,
+  bake_quality : LightmapGIBakeQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind("LightmapGI", "set_bake_quality", 1192215803L)
-  let bake_quality_variant = @core.Variant::from_int(bake_quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bake_quality_storage = @core.encode_int64_storage(bake_quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [bake_quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(bake_quality_storage)],
+    ret_storage,
   )
-  bake_quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LightmapGI::get_bake_quality(self : LightmapGI) -> Int64 {
+pub fn LightmapGI::get_bake_quality(self : LightmapGI) -> LightmapGIBakeQuality {
   let bind = @raw.get_method_bind("LightmapGI", "get_bake_quality", 688832735L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LightmapGIBakeQuality::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3411,38 +3874,31 @@ pub fn LightmapGI::get_bounce_indirect_energy(self : LightmapGI) -> Double {
 ///|
 pub fn LightmapGI::set_generate_probes(
   self : LightmapGI,
-  subdivision : Int64,
+  subdivision : LightmapGIGenerateProbes,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LightmapGI", "set_generate_probes", 549981046L,
   )
-  let subdivision_variant = @core.Variant::from_int(subdivision)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let subdivision_storage = @core.encode_int64_storage(subdivision.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [subdivision_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(subdivision_storage)],
+    ret_storage,
   )
-  subdivision_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LightmapGI::get_generate_probes(self : LightmapGI) -> Int64 {
+pub fn LightmapGI::get_generate_probes(
+  self : LightmapGI,
+) -> LightmapGIGenerateProbes {
   let bind = @raw.get_method_bind(
     "LightmapGI", "get_generate_probes", 3930596226L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LightmapGIGenerateProbes::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3469,38 +3925,31 @@ pub fn LightmapGI::get_bias(self : LightmapGI) -> Double {
 ///|
 pub fn LightmapGI::set_environment_mode(
   self : LightmapGI,
-  mode : Int64,
+  mode : LightmapGIEnvironmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LightmapGI", "set_environment_mode", 2282650285L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LightmapGI::get_environment_mode(self : LightmapGI) -> Int64 {
+pub fn LightmapGI::get_environment_mode(
+  self : LightmapGI,
+) -> LightmapGIEnvironmentMode {
   let bind = @raw.get_method_bind(
     "LightmapGI", "get_environment_mode", 4128646479L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LightmapGIEnvironmentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3826,37 +4275,35 @@ pub fn LightmapGI::is_directional(self : LightmapGI) -> Bool {
 }
 
 ///|
-pub fn LightmapGI::set_shadowmask_mode(self : LightmapGI, mode : Int64) -> Unit {
+pub fn LightmapGI::set_shadowmask_mode(
+  self : LightmapGI,
+  mode : LightmapGIDataShadowmaskMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "LightmapGI", "set_shadowmask_mode", 3451066572L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LightmapGI::get_shadowmask_mode(self : LightmapGI) -> Int64 {
+pub fn LightmapGI::get_shadowmask_mode(
+  self : LightmapGI,
+) -> LightmapGIDataShadowmaskMode {
   let bind = @raw.get_method_bind(
     "LightmapGI", "get_shadowmask_mode", 785478560L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LightmapGIDataShadowmaskMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3917,6 +4364,122 @@ pub fn LightmapGI::get_camera_attributes(self : LightmapGI) -> CameraAttributes 
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   CameraAttributes::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn LightmapGI::quality(self : LightmapGI) -> LightmapGIBakeQuality {
+  self.get_bake_quality()
+}
+
+///|
+pub fn LightmapGI::supersampling(self : LightmapGI) -> Bool {
+  self.is_supersampling_enabled()
+}
+
+///|
+pub fn LightmapGI::supersampling_factor(self : LightmapGI) -> Double {
+  self.get_supersampling_factor()
+}
+
+///|
+pub fn LightmapGI::bounces(self : LightmapGI) -> Int64 {
+  self.get_bounces()
+}
+
+///|
+pub fn LightmapGI::bounce_indirect_energy(self : LightmapGI) -> Double {
+  self.get_bounce_indirect_energy()
+}
+
+///|
+pub fn LightmapGI::directional(self : LightmapGI) -> Bool {
+  self.is_directional()
+}
+
+///|
+pub fn LightmapGI::shadowmask_mode(
+  self : LightmapGI,
+) -> LightmapGIDataShadowmaskMode {
+  self.get_shadowmask_mode()
+}
+
+///|
+pub fn LightmapGI::use_texture_for_bounces(self : LightmapGI) -> Bool {
+  self.is_using_texture_for_bounces()
+}
+
+///|
+pub fn LightmapGI::interior(self : LightmapGI) -> Bool {
+  self.is_interior()
+}
+
+///|
+pub fn LightmapGI::use_denoiser(self : LightmapGI) -> Bool {
+  self.is_using_denoiser()
+}
+
+///|
+pub fn LightmapGI::denoiser_strength(self : LightmapGI) -> Double {
+  self.get_denoiser_strength()
+}
+
+///|
+pub fn LightmapGI::denoiser_range(self : LightmapGI) -> Int64 {
+  self.get_denoiser_range()
+}
+
+///|
+pub fn LightmapGI::bias(self : LightmapGI) -> Double {
+  self.get_bias()
+}
+
+///|
+pub fn LightmapGI::texel_scale(self : LightmapGI) -> Double {
+  self.get_texel_scale()
+}
+
+///|
+pub fn LightmapGI::max_texture_size(self : LightmapGI) -> Int64 {
+  self.get_max_texture_size()
+}
+
+///|
+pub fn LightmapGI::environment_mode(
+  self : LightmapGI,
+) -> LightmapGIEnvironmentMode {
+  self.get_environment_mode()
+}
+
+///|
+pub fn LightmapGI::environment_custom_sky(self : LightmapGI) -> Sky {
+  self.get_environment_custom_sky()
+}
+
+///|
+pub fn LightmapGI::environment_custom_color(self : LightmapGI) -> @core.Color {
+  self.get_environment_custom_color()
+}
+
+///|
+pub fn LightmapGI::environment_custom_energy(self : LightmapGI) -> Double {
+  self.get_environment_custom_energy()
+}
+
+///|
+pub fn LightmapGI::camera_attributes(self : LightmapGI) -> CameraAttributes {
+  self.get_camera_attributes()
+}
+
+///|
+pub fn LightmapGI::generate_probes_subdiv(
+  self : LightmapGI,
+) -> LightmapGIGenerateProbes {
+  self.get_generate_probes()
+}
+
+///|
+pub fn LightmapGI::light_data(self : LightmapGI) -> LightmapGIData {
+  self.get_light_data()
 }
 
 ///|
@@ -4143,6 +4706,28 @@ pub fn LightmapGIData::get_light_texture(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   TextureLayered::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn LightmapGIData::lightmap_textures(self : LightmapGIData) -> @core.GArray {
+  self.get_lightmap_textures()
+}
+
+///|
+pub fn LightmapGIData::shadowmask_textures(
+  self : LightmapGIData,
+) -> @core.GArray {
+  self.get_shadowmask_textures()
+}
+
+///|
+pub fn LightmapGIData::uses_spherical_harmonics(self : LightmapGIData) -> Bool {
+  self.is_using_spherical_harmonics()
+}
+
+///|
+pub fn LightmapGIData::light_texture(self : LightmapGIData) -> TextureLayered {
+  self.get_light_texture()
 }
 
 ///|
@@ -4536,6 +5121,27 @@ pub fn LimitAngularVelocityModifier3D::reset(
 }
 
 ///|
+pub fn LimitAngularVelocityModifier3D::max_angular_velocity(
+  self : LimitAngularVelocityModifier3D,
+) -> Double {
+  self.get_max_angular_velocity()
+}
+
+///|
+pub fn LimitAngularVelocityModifier3D::exclude(
+  self : LimitAngularVelocityModifier3D,
+) -> Bool {
+  self.is_exclude()
+}
+
+///|
+pub fn LimitAngularVelocityModifier3D::chain_count(
+  self : LimitAngularVelocityModifier3D,
+) -> Int64 {
+  self.get_chain_count()
+}
+
+///|
 pub struct Line2D {
   obj : @core.Gd
 }
@@ -4796,123 +5402,99 @@ pub fn Line2D::get_texture(self : Line2D) -> Texture2D {
 }
 
 ///|
-pub fn Line2D::set_texture_mode(self : Line2D, mode : Int64) -> Unit {
+pub fn Line2D::set_texture_mode(
+  self : Line2D,
+  mode : Line2DLineTextureMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Line2D", "set_texture_mode", 1952559516L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Line2D::get_texture_mode(self : Line2D) -> Int64 {
+pub fn Line2D::get_texture_mode(self : Line2D) -> Line2DLineTextureMode {
   let bind = @raw.get_method_bind("Line2D", "get_texture_mode", 2341040722L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Line2DLineTextureMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Line2D::set_joint_mode(self : Line2D, mode : Int64) -> Unit {
+pub fn Line2D::set_joint_mode(
+  self : Line2D,
+  mode : Line2DLineJointMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Line2D", "set_joint_mode", 604292979L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Line2D::get_joint_mode(self : Line2D) -> Int64 {
+pub fn Line2D::get_joint_mode(self : Line2D) -> Line2DLineJointMode {
   let bind = @raw.get_method_bind("Line2D", "get_joint_mode", 2546544037L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Line2DLineJointMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Line2D::set_begin_cap_mode(self : Line2D, mode : Int64) -> Unit {
+pub fn Line2D::set_begin_cap_mode(
+  self : Line2D,
+  mode : Line2DLineCapMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Line2D", "set_begin_cap_mode", 1669024546L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Line2D::get_begin_cap_mode(self : Line2D) -> Int64 {
+pub fn Line2D::get_begin_cap_mode(self : Line2D) -> Line2DLineCapMode {
   let bind = @raw.get_method_bind("Line2D", "get_begin_cap_mode", 1107511441L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Line2DLineCapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Line2D::set_end_cap_mode(self : Line2D, mode : Int64) -> Unit {
+pub fn Line2D::set_end_cap_mode(
+  self : Line2D,
+  mode : Line2DLineCapMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Line2D", "set_end_cap_mode", 1669024546L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Line2D::get_end_cap_mode(self : Line2D) -> Int64 {
+pub fn Line2D::get_end_cap_mode(self : Line2D) -> Line2DLineCapMode {
   let bind = @raw.get_method_bind("Line2D", "get_end_cap_mode", 1107511441L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Line2DLineCapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4979,6 +5561,76 @@ pub fn Line2D::get_antialiased(self : Line2D) -> Bool {
 }
 
 ///|
+pub fn Line2D::points(self : Line2D) -> @core.PackedVector2Array {
+  self.get_points()
+}
+
+///|
+pub fn Line2D::closed(self : Line2D) -> Bool {
+  self.is_closed()
+}
+
+///|
+pub fn Line2D::width(self : Line2D) -> Double {
+  self.get_width()
+}
+
+///|
+pub fn Line2D::width_curve(self : Line2D) -> Curve {
+  self.get_curve()
+}
+
+///|
+pub fn Line2D::default_color(self : Line2D) -> @core.Color {
+  self.get_default_color()
+}
+
+///|
+pub fn Line2D::gradient(self : Line2D) -> Gradient {
+  self.get_gradient()
+}
+
+///|
+pub fn Line2D::texture(self : Line2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn Line2D::texture_mode(self : Line2D) -> Line2DLineTextureMode {
+  self.get_texture_mode()
+}
+
+///|
+pub fn Line2D::joint_mode(self : Line2D) -> Line2DLineJointMode {
+  self.get_joint_mode()
+}
+
+///|
+pub fn Line2D::begin_cap_mode(self : Line2D) -> Line2DLineCapMode {
+  self.get_begin_cap_mode()
+}
+
+///|
+pub fn Line2D::end_cap_mode(self : Line2D) -> Line2DLineCapMode {
+  self.get_end_cap_mode()
+}
+
+///|
+pub fn Line2D::sharp_limit(self : Line2D) -> Double {
+  self.get_sharp_limit()
+}
+
+///|
+pub fn Line2D::round_precision(self : Line2D) -> Int64 {
+  self.get_round_precision()
+}
+
+///|
+pub fn Line2D::antialiased(self : Line2D) -> Bool {
+  self.get_antialiased()
+}
+
+///|
 pub struct LineEdit {
   obj : @core.Gd
 }
@@ -5023,38 +5675,31 @@ pub fn LineEdit::apply_ime(self : LineEdit) -> Unit {
 ///|
 pub fn LineEdit::set_horizontal_alignment(
   self : LineEdit,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LineEdit", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LineEdit::get_horizontal_alignment(self : LineEdit) -> Int64 {
+pub fn LineEdit::get_horizontal_alignment(
+  self : LineEdit,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "LineEdit", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5273,33 +5918,27 @@ pub fn LineEdit::set_draw_control_chars(self : LineEdit, enable : Bool) -> Unit 
 }
 
 ///|
-pub fn LineEdit::set_text_direction(self : LineEdit, direction : Int64) -> Unit {
+pub fn LineEdit::set_text_direction(
+  self : LineEdit,
+  direction : ControlTextDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("LineEdit", "set_text_direction", 119160795L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LineEdit::get_text_direction(self : LineEdit) -> Int64 {
+pub fn LineEdit::get_text_direction(self : LineEdit) -> ControlTextDirection {
   let bind = @raw.get_method_bind("LineEdit", "get_text_direction", 797257663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5344,38 +5983,33 @@ pub fn LineEdit::get_language(self : LineEdit) -> String {
 ///|
 pub fn LineEdit::set_structured_text_bidi_override(
   self : LineEdit,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LineEdit", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LineEdit::get_structured_text_bidi_override(self : LineEdit) -> Int64 {
+pub fn LineEdit::get_structured_text_bidi_override(
+  self : LineEdit,
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "LineEdit", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5985,38 +6619,33 @@ pub fn LineEdit::get_virtual_keyboard_show_on_focus(self : LineEdit) -> Bool {
 ///|
 pub fn LineEdit::set_virtual_keyboard_type(
   self : LineEdit,
-  type_ : Int64,
+  type_ : LineEditVirtualKeyboardType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LineEdit", "set_virtual_keyboard_type", 2696893573L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LineEdit::get_virtual_keyboard_type(self : LineEdit) -> Int64 {
+pub fn LineEdit::get_virtual_keyboard_type(
+  self : LineEdit,
+) -> LineEditVirtualKeyboardType {
   let bind = @raw.get_method_bind(
     "LineEdit", "get_virtual_keyboard_type", 1928699316L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LineEditVirtualKeyboardType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6204,37 +6833,31 @@ pub fn LineEdit::get_right_icon(self : LineEdit) -> Texture2D {
 }
 
 ///|
-pub fn LineEdit::set_icon_expand_mode(self : LineEdit, mode : Int64) -> Unit {
+pub fn LineEdit::set_icon_expand_mode(
+  self : LineEdit,
+  mode : LineEditExpandMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "LineEdit", "set_icon_expand_mode", 3019903192L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LineEdit::get_icon_expand_mode(self : LineEdit) -> Int64 {
+pub fn LineEdit::get_icon_expand_mode(self : LineEdit) -> LineEditExpandMode {
   let bind = @raw.get_method_bind(
     "LineEdit", "get_icon_expand_mode", 3273584435L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LineEditExpandMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6420,6 +7043,194 @@ pub fn LineEdit::signal_editing_toggled(self : LineEdit) -> @core.Signal {
 }
 
 ///|
+pub fn LineEdit::text(self : LineEdit) -> String {
+  self.get_text()
+}
+
+///|
+pub fn LineEdit::placeholder_text(self : LineEdit) -> String {
+  self.get_placeholder()
+}
+
+///|
+pub fn LineEdit::alignment(self : LineEdit) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn LineEdit::max_length(self : LineEdit) -> Int64 {
+  self.get_max_length()
+}
+
+///|
+pub fn LineEdit::editable(self : LineEdit) -> Bool {
+  self.is_editable()
+}
+
+///|
+pub fn LineEdit::keep_editing_on_text_submit(self : LineEdit) -> Bool {
+  self.is_editing_kept_on_text_submit()
+}
+
+///|
+pub fn LineEdit::expand_to_text_length(self : LineEdit) -> Bool {
+  self.is_expand_to_text_length_enabled()
+}
+
+///|
+pub fn LineEdit::context_menu_enabled(self : LineEdit) -> Bool {
+  self.is_context_menu_enabled()
+}
+
+///|
+pub fn LineEdit::emoji_menu_enabled(self : LineEdit) -> Bool {
+  self.is_emoji_menu_enabled()
+}
+
+///|
+pub fn LineEdit::backspace_deletes_composite_character_enabled(
+  self : LineEdit,
+) -> Bool {
+  self.is_backspace_deletes_composite_character_enabled()
+}
+
+///|
+pub fn LineEdit::clear_button_enabled(self : LineEdit) -> Bool {
+  self.is_clear_button_enabled()
+}
+
+///|
+pub fn LineEdit::shortcut_keys_enabled(self : LineEdit) -> Bool {
+  self.is_shortcut_keys_enabled()
+}
+
+///|
+pub fn LineEdit::middle_mouse_paste_enabled(self : LineEdit) -> Bool {
+  self.is_middle_mouse_paste_enabled()
+}
+
+///|
+pub fn LineEdit::selecting_enabled(self : LineEdit) -> Bool {
+  self.is_selecting_enabled()
+}
+
+///|
+pub fn LineEdit::deselect_on_focus_loss_enabled(self : LineEdit) -> Bool {
+  self.is_deselect_on_focus_loss_enabled()
+}
+
+///|
+pub fn LineEdit::drag_and_drop_selection_enabled(self : LineEdit) -> Bool {
+  self.is_drag_and_drop_selection_enabled()
+}
+
+///|
+pub fn LineEdit::flat(self : LineEdit) -> Bool {
+  self.is_flat()
+}
+
+///|
+pub fn LineEdit::draw_control_chars(self : LineEdit) -> Bool {
+  self.get_draw_control_chars()
+}
+
+///|
+pub fn LineEdit::select_all_on_focus(self : LineEdit) -> Bool {
+  self.is_select_all_on_focus()
+}
+
+///|
+pub fn LineEdit::virtual_keyboard_enabled(self : LineEdit) -> Bool {
+  self.is_virtual_keyboard_enabled()
+}
+
+///|
+pub fn LineEdit::virtual_keyboard_show_on_focus(self : LineEdit) -> Bool {
+  self.get_virtual_keyboard_show_on_focus()
+}
+
+///|
+pub fn LineEdit::virtual_keyboard_type(
+  self : LineEdit,
+) -> LineEditVirtualKeyboardType {
+  self.get_virtual_keyboard_type()
+}
+
+///|
+pub fn LineEdit::caret_blink(self : LineEdit) -> Bool {
+  self.is_caret_blink_enabled()
+}
+
+///|
+pub fn LineEdit::caret_blink_interval(self : LineEdit) -> Double {
+  self.get_caret_blink_interval()
+}
+
+///|
+pub fn LineEdit::caret_column(self : LineEdit) -> Int64 {
+  self.get_caret_column()
+}
+
+///|
+pub fn LineEdit::caret_force_displayed(self : LineEdit) -> Bool {
+  self.is_caret_force_displayed()
+}
+
+///|
+pub fn LineEdit::caret_mid_grapheme(self : LineEdit) -> Bool {
+  self.is_caret_mid_grapheme_enabled()
+}
+
+///|
+pub fn LineEdit::secret(self : LineEdit) -> Bool {
+  self.is_secret()
+}
+
+///|
+pub fn LineEdit::secret_character(self : LineEdit) -> String {
+  self.get_secret_character()
+}
+
+///|
+pub fn LineEdit::text_direction(self : LineEdit) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn LineEdit::language(self : LineEdit) -> String {
+  self.get_language()
+}
+
+///|
+pub fn LineEdit::structured_text_bidi_override(
+  self : LineEdit,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn LineEdit::structured_text_bidi_override_options(
+  self : LineEdit,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
+}
+
+///|
+pub fn LineEdit::right_icon(self : LineEdit) -> Texture2D {
+  self.get_right_icon()
+}
+
+///|
+pub fn LineEdit::icon_expand_mode(self : LineEdit) -> LineEditExpandMode {
+  self.get_icon_expand_mode()
+}
+
+///|
+pub fn LineEdit::right_icon_scale(self : LineEdit) -> Double {
+  self.get_right_icon_scale()
+}
+
+///|
 pub struct LinkButton {
   obj : @core.Gd
 }
@@ -6481,38 +7292,33 @@ pub fn LinkButton::get_text(self : LinkButton) -> String {
 ///|
 pub fn LinkButton::set_text_overrun_behavior(
   self : LinkButton,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LinkButton", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LinkButton::get_text_overrun_behavior(self : LinkButton) -> Int64 {
+pub fn LinkButton::get_text_overrun_behavior(
+  self : LinkButton,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "LinkButton", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6557,38 +7363,31 @@ pub fn LinkButton::get_ellipsis_char(self : LinkButton) -> String {
 ///|
 pub fn LinkButton::set_text_direction(
   self : LinkButton,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LinkButton", "set_text_direction", 119160795L,
   )
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LinkButton::get_text_direction(self : LinkButton) -> Int64 {
+pub fn LinkButton::get_text_direction(
+  self : LinkButton,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "LinkButton", "get_text_direction", 797257663L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6672,77 +7471,65 @@ pub fn LinkButton::get_uri(self : LinkButton) -> String {
 ///|
 pub fn LinkButton::set_underline_mode(
   self : LinkButton,
-  underline_mode : Int64,
+  underline_mode : LinkButtonUnderlineMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LinkButton", "set_underline_mode", 4032947085L,
   )
-  let underline_mode_variant = @core.Variant::from_int(underline_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let underline_mode_storage = @core.encode_int64_storage(
+    underline_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [underline_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(underline_mode_storage)],
+    ret_storage,
   )
-  underline_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LinkButton::get_underline_mode(self : LinkButton) -> Int64 {
+pub fn LinkButton::get_underline_mode(
+  self : LinkButton,
+) -> LinkButtonUnderlineMode {
   let bind = @raw.get_method_bind(
     "LinkButton", "get_underline_mode", 568343738L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LinkButtonUnderlineMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn LinkButton::set_structured_text_bidi_override(
   self : LinkButton,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LinkButton", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn LinkButton::get_structured_text_bidi_override(
   self : LinkButton,
-) -> Int64 {
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "LinkButton", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6776,6 +7563,57 @@ pub fn LinkButton::get_structured_text_bidi_override_options(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.GArray::from_storage(ret_storage)
+}
+
+///|
+pub fn LinkButton::text(self : LinkButton) -> String {
+  self.get_text()
+}
+
+///|
+pub fn LinkButton::underline(self : LinkButton) -> LinkButtonUnderlineMode {
+  self.get_underline_mode()
+}
+
+///|
+pub fn LinkButton::uri(self : LinkButton) -> String {
+  self.get_uri()
+}
+
+///|
+pub fn LinkButton::text_overrun_behavior(
+  self : LinkButton,
+) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn LinkButton::ellipsis_char(self : LinkButton) -> String {
+  self.get_ellipsis_char()
+}
+
+///|
+pub fn LinkButton::text_direction(self : LinkButton) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn LinkButton::language(self : LinkButton) -> String {
+  self.get_language()
+}
+
+///|
+pub fn LinkButton::structured_text_bidi_override(
+  self : LinkButton,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn LinkButton::structured_text_bidi_override_options(
+  self : LinkButton,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
 }
 
 ///|
@@ -7002,38 +7840,33 @@ pub fn LookAtModifier3D::get_bone(self : LookAtModifier3D) -> Int64 {
 ///|
 pub fn LookAtModifier3D::set_forward_axis(
   self : LookAtModifier3D,
-  forward_axis : Int64,
+  forward_axis : SkeletonModifier3DBoneAxis,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "set_forward_axis", 3199955933L,
   )
-  let forward_axis_variant = @core.Variant::from_int(forward_axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let forward_axis_storage = @core.encode_int64_storage(forward_axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [forward_axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(forward_axis_storage)],
+    ret_storage,
   )
-  forward_axis_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LookAtModifier3D::get_forward_axis(self : LookAtModifier3D) -> Int64 {
+pub fn LookAtModifier3D::get_forward_axis(
+  self : LookAtModifier3D,
+) -> SkeletonModifier3DBoneAxis {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "get_forward_axis", 4076020284L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  SkeletonModifier3DBoneAxis::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -7164,38 +7997,33 @@ pub fn LookAtModifier3D::get_origin_safe_margin(
 ///|
 pub fn LookAtModifier3D::set_origin_from(
   self : LookAtModifier3D,
-  origin_from : Int64,
+  origin_from : LookAtModifier3DOriginFrom,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "set_origin_from", 4254695669L,
   )
-  let origin_from_variant = @core.Variant::from_int(origin_from)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let origin_from_storage = @core.encode_int64_storage(origin_from.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [origin_from_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(origin_from_storage)],
+    ret_storage,
   )
-  origin_from_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LookAtModifier3D::get_origin_from(self : LookAtModifier3D) -> Int64 {
+pub fn LookAtModifier3D::get_origin_from(
+  self : LookAtModifier3D,
+) -> LookAtModifier3DOriginFrom {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "get_origin_from", 4057166297L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  LookAtModifier3DOriginFrom::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -7371,75 +8199,63 @@ pub fn LookAtModifier3D::get_duration(self : LookAtModifier3D) -> Double {
 ///|
 pub fn LookAtModifier3D::set_transition_type(
   self : LookAtModifier3D,
-  transition_type : Int64,
+  transition_type : TweenTransitionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "set_transition_type", 1058637742L,
   )
-  let transition_type_variant = @core.Variant::from_int(transition_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let transition_type_storage = @core.encode_int64_storage(
+    transition_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [transition_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(transition_type_storage)],
+    ret_storage,
   )
-  transition_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LookAtModifier3D::get_transition_type(self : LookAtModifier3D) -> Int64 {
+pub fn LookAtModifier3D::get_transition_type(
+  self : LookAtModifier3D,
+) -> TweenTransitionType {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "get_transition_type", 3842314528L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TweenTransitionType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn LookAtModifier3D::set_ease_type(
   self : LookAtModifier3D,
-  ease_type : Int64,
+  ease_type : TweenEaseType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "set_ease_type", 1208105857L,
   )
-  let ease_type_variant = @core.Variant::from_int(ease_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ease_type_storage = @core.encode_int64_storage(ease_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ease_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ease_type_storage)],
+    ret_storage,
   )
-  ease_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn LookAtModifier3D::get_ease_type(self : LookAtModifier3D) -> Int64 {
+pub fn LookAtModifier3D::get_ease_type(
+  self : LookAtModifier3D,
+) -> TweenEaseType {
   let bind = @raw.get_method_bind(
     "LookAtModifier3D", "get_ease_type", 631880200L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TweenEaseType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7894,4 +8710,190 @@ pub fn LookAtModifier3D::is_target_within_limitation(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn LookAtModifier3D::target_node(self : LookAtModifier3D) -> @core.NodePath {
+  self.get_target_node()
+}
+
+///|
+pub fn LookAtModifier3D::bone_name(self : LookAtModifier3D) -> String {
+  self.get_bone_name()
+}
+
+///|
+pub fn LookAtModifier3D::bone(self : LookAtModifier3D) -> Int64 {
+  self.get_bone()
+}
+
+///|
+pub fn LookAtModifier3D::forward_axis(
+  self : LookAtModifier3D,
+) -> SkeletonModifier3DBoneAxis {
+  self.get_forward_axis()
+}
+
+///|
+pub fn LookAtModifier3D::primary_rotation_axis(
+  self : LookAtModifier3D,
+) -> Int64 {
+  self.get_primary_rotation_axis()
+}
+
+///|
+pub fn LookAtModifier3D::use_secondary_rotation(
+  self : LookAtModifier3D,
+) -> Bool {
+  self.is_using_secondary_rotation()
+}
+
+///|
+pub fn LookAtModifier3D::relative(self : LookAtModifier3D) -> Bool {
+  self.is_relative()
+}
+
+///|
+pub fn LookAtModifier3D::origin_from(
+  self : LookAtModifier3D,
+) -> LookAtModifier3DOriginFrom {
+  self.get_origin_from()
+}
+
+///|
+pub fn LookAtModifier3D::origin_bone_name(self : LookAtModifier3D) -> String {
+  self.get_origin_bone_name()
+}
+
+///|
+pub fn LookAtModifier3D::origin_bone(self : LookAtModifier3D) -> Int64 {
+  self.get_origin_bone()
+}
+
+///|
+pub fn LookAtModifier3D::origin_external_node(
+  self : LookAtModifier3D,
+) -> @core.NodePath {
+  self.get_origin_external_node()
+}
+
+///|
+pub fn LookAtModifier3D::origin_offset(
+  self : LookAtModifier3D,
+) -> @core.Vector3 {
+  self.get_origin_offset()
+}
+
+///|
+pub fn LookAtModifier3D::origin_safe_margin(self : LookAtModifier3D) -> Double {
+  self.get_origin_safe_margin()
+}
+
+///|
+pub fn LookAtModifier3D::duration(self : LookAtModifier3D) -> Double {
+  self.get_duration()
+}
+
+///|
+pub fn LookAtModifier3D::transition_type(
+  self : LookAtModifier3D,
+) -> TweenTransitionType {
+  self.get_transition_type()
+}
+
+///|
+pub fn LookAtModifier3D::ease_type(self : LookAtModifier3D) -> TweenEaseType {
+  self.get_ease_type()
+}
+
+///|
+pub fn LookAtModifier3D::use_angle_limitation(self : LookAtModifier3D) -> Bool {
+  self.is_using_angle_limitation()
+}
+
+///|
+pub fn LookAtModifier3D::symmetry_limitation(self : LookAtModifier3D) -> Bool {
+  self.is_limitation_symmetry()
+}
+
+///|
+pub fn LookAtModifier3D::primary_limit_angle(self : LookAtModifier3D) -> Double {
+  self.get_primary_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::primary_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_primary_damp_threshold()
+}
+
+///|
+pub fn LookAtModifier3D::primary_positive_limit_angle(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_primary_positive_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::primary_positive_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_primary_positive_damp_threshold()
+}
+
+///|
+pub fn LookAtModifier3D::primary_negative_limit_angle(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_primary_negative_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::primary_negative_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_primary_negative_damp_threshold()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_limit_angle(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_damp_threshold()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_positive_limit_angle(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_positive_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_positive_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_positive_damp_threshold()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_negative_limit_angle(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_negative_limit_angle()
+}
+
+///|
+pub fn LookAtModifier3D::secondary_negative_damp_threshold(
+  self : LookAtModifier3D,
+) -> Double {
+  self.get_secondary_negative_damp_threshold()
 }

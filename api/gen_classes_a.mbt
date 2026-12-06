@@ -25,12 +25,12 @@ pub fn AESContext::as_ref_counted(self : AESContext) -> RefCounted {
 ///|
 pub fn AESContext::start(
   self : AESContext,
-  mode : Int64,
+  mode : AESContextMode,
   key : @core.PackedByteArray,
   iv : @core.PackedByteArray,
 ) -> Int64 {
   let bind = @raw.get_method_bind("AESContext", "start", 3122411423L)
-  let mode_variant = @core.Variant::from_int(mode)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
   let key_variant = @core.Variant::from_packed_byte_array(key)
   let iv_variant = @core.Variant::from_packed_byte_array(iv)
   let ret_variant = @core.Variant::nil()
@@ -600,6 +600,11 @@ pub fn AStar2D::get_id_path(
 }
 
 ///|
+pub fn AStar2D::neighbor_filter_enabled(self : AStar2D) -> Bool {
+  self.is_neighbor_filter_enabled()
+}
+
+///|
 pub struct AStar3D {
   obj : @core.Gd
 }
@@ -1113,6 +1118,11 @@ pub fn AStar3D::get_id_path(
 }
 
 ///|
+pub fn AStar3D::neighbor_filter_enabled(self : AStar3D) -> Bool {
+  self.is_neighbor_filter_enabled()
+}
+
+///|
 pub struct AStarGrid2D {
   obj : @core.Gd
 }
@@ -1278,34 +1288,25 @@ pub fn AStarGrid2D::get_cell_size(self : AStarGrid2D) -> @core.Vector2 {
 ///|
 pub fn AStarGrid2D::set_cell_shape(
   self : AStarGrid2D,
-  cell_shape : Int64,
+  cell_shape : AStarGrid2DCellShape,
 ) -> Unit {
   let bind = @raw.get_method_bind("AStarGrid2D", "set_cell_shape", 4130591146L)
-  let cell_shape_variant = @core.Variant::from_int(cell_shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cell_shape_storage = @core.encode_int64_storage(cell_shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [cell_shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(cell_shape_storage)],
+    ret_storage,
   )
-  cell_shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AStarGrid2D::get_cell_shape(self : AStarGrid2D) -> Int64 {
+pub fn AStarGrid2D::get_cell_shape(self : AStarGrid2D) -> AStarGrid2DCellShape {
   let bind = @raw.get_method_bind("AStarGrid2D", "get_cell_shape", 3293463634L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AStarGrid2DCellShape::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1388,111 +1389,93 @@ pub fn AStarGrid2D::is_jumping_enabled(self : AStarGrid2D) -> Bool {
 }
 
 ///|
-pub fn AStarGrid2D::set_diagonal_mode(self : AStarGrid2D, mode : Int64) -> Unit {
+pub fn AStarGrid2D::set_diagonal_mode(
+  self : AStarGrid2D,
+  mode : AStarGrid2DDiagonalMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "set_diagonal_mode", 1017829798L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AStarGrid2D::get_diagonal_mode(self : AStarGrid2D) -> Int64 {
+pub fn AStarGrid2D::get_diagonal_mode(
+  self : AStarGrid2D,
+) -> AStarGrid2DDiagonalMode {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "get_diagonal_mode", 3129282674L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AStarGrid2DDiagonalMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn AStarGrid2D::set_default_compute_heuristic(
   self : AStarGrid2D,
-  heuristic : Int64,
+  heuristic : AStarGrid2DHeuristic,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "set_default_compute_heuristic", 1044375519L,
   )
-  let heuristic_variant = @core.Variant::from_int(heuristic)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let heuristic_storage = @core.encode_int64_storage(heuristic.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [heuristic_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(heuristic_storage)],
+    ret_storage,
   )
-  heuristic_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AStarGrid2D::get_default_compute_heuristic(self : AStarGrid2D) -> Int64 {
+pub fn AStarGrid2D::get_default_compute_heuristic(
+  self : AStarGrid2D,
+) -> AStarGrid2DHeuristic {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "get_default_compute_heuristic", 2074731422L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AStarGrid2DHeuristic::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn AStarGrid2D::set_default_estimate_heuristic(
   self : AStarGrid2D,
-  heuristic : Int64,
+  heuristic : AStarGrid2DHeuristic,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "set_default_estimate_heuristic", 1044375519L,
   )
-  let heuristic_variant = @core.Variant::from_int(heuristic)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let heuristic_storage = @core.encode_int64_storage(heuristic.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [heuristic_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(heuristic_storage)],
+    ret_storage,
   )
-  heuristic_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AStarGrid2D::get_default_estimate_heuristic(self : AStarGrid2D) -> Int64 {
+pub fn AStarGrid2D::get_default_estimate_heuristic(
+  self : AStarGrid2D,
+) -> AStarGrid2DHeuristic {
   let bind = @raw.get_method_bind(
     "AStarGrid2D", "get_default_estimate_heuristic", 2074731422L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AStarGrid2DHeuristic::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1716,6 +1699,57 @@ pub fn AStarGrid2D::get_id_path(
   let result = ret_variant.to_array()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn AStarGrid2D::region(self : AStarGrid2D) -> @core.Rect2i {
+  self.get_region()
+}
+
+///|
+pub fn AStarGrid2D::size(self : AStarGrid2D) -> @core.Vector2i {
+  self.get_size()
+}
+
+///|
+pub fn AStarGrid2D::offset(self : AStarGrid2D) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn AStarGrid2D::cell_size(self : AStarGrid2D) -> @core.Vector2 {
+  self.get_cell_size()
+}
+
+///|
+pub fn AStarGrid2D::cell_shape(self : AStarGrid2D) -> AStarGrid2DCellShape {
+  self.get_cell_shape()
+}
+
+///|
+pub fn AStarGrid2D::jumping_enabled(self : AStarGrid2D) -> Bool {
+  self.is_jumping_enabled()
+}
+
+///|
+pub fn AStarGrid2D::default_compute_heuristic(
+  self : AStarGrid2D,
+) -> AStarGrid2DHeuristic {
+  self.get_default_compute_heuristic()
+}
+
+///|
+pub fn AStarGrid2D::default_estimate_heuristic(
+  self : AStarGrid2D,
+) -> AStarGrid2DHeuristic {
+  self.get_default_estimate_heuristic()
+}
+
+///|
+pub fn AStarGrid2D::diagonal_mode(
+  self : AStarGrid2D,
+) -> AStarGrid2DDiagonalMode {
+  self.get_diagonal_mode()
 }
 
 ///|
@@ -2102,6 +2136,31 @@ pub fn AcceptDialog::signal_custom_action(self : AcceptDialog) -> @core.Signal {
 }
 
 ///|
+pub fn AcceptDialog::ok_button_text(self : AcceptDialog) -> String {
+  self.get_ok_button_text()
+}
+
+///|
+pub fn AcceptDialog::dialog_text(self : AcceptDialog) -> String {
+  self.get_text()
+}
+
+///|
+pub fn AcceptDialog::dialog_hide_on_ok(self : AcceptDialog) -> Bool {
+  self.get_hide_on_ok()
+}
+
+///|
+pub fn AcceptDialog::dialog_close_on_escape(self : AcceptDialog) -> Bool {
+  self.get_close_on_escape()
+}
+
+///|
+pub fn AcceptDialog::dialog_autowrap(self : AcceptDialog) -> Bool {
+  self.has_autowrap()
+}
+
+///|
 pub struct AccessibilityServer {
   obj : @core.Gd
 }
@@ -2142,57 +2201,54 @@ pub fn AccessibilityServer::is_supported(self : AccessibilityServer) -> Bool {
 pub fn AccessibilityServer::create_element(
   self : AccessibilityServer,
   window_id : Int64,
-  role : Int64,
+  role : AccessibilityServerAccessibilityRole,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "create_element", 3846965249L,
   )
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let role_variant = @core.Variant::from_int(role)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [window_id_variant.raw_ptr(), role_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(window_id_storage), @raw.storage_ptr(role_storage)],
+    ret_storage,
   )
-  window_id_variant.dispose()
-  role_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
 pub fn AccessibilityServer::create_sub_element(
   self : AccessibilityServer,
   parent_rid : @core.RID,
-  role : Int64,
+  role : AccessibilityServerAccessibilityRole,
   insert_pos : Int64,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "create_sub_element", 1151690429L,
   )
-  let parent_rid_variant = @core.Variant::from_rid(parent_rid)
-  let role_variant = @core.Variant::from_int(role)
-  let insert_pos_variant = @core.Variant::from_int(insert_pos)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parent_rid_storage = parent_rid.storage()
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let insert_pos_storage = @core.encode_int64_storage(insert_pos)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      parent_rid_variant.raw_ptr(),
-      role_variant.raw_ptr(),
-      insert_pos_variant.raw_ptr(),
+      @raw.storage_ptr(parent_rid_storage),
+      @raw.storage_ptr(role_storage),
+      @raw.storage_ptr(insert_pos_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  parent_rid_variant.dispose()
-  role_variant.dispose()
-  insert_pos_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -2399,23 +2455,20 @@ pub fn AccessibilityServer::get_window_root(
 pub fn AccessibilityServer::update_set_role(
   self : AccessibilityServer,
   id : @core.RID,
-  role : Int64,
+  role : AccessibilityServerAccessibilityRole,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_set_role", 3747886520L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let role_variant = @core.Variant::from_int(role)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), role_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(role_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  role_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2932,49 +2985,46 @@ pub fn AccessibilityServer::update_set_error_message(
 pub fn AccessibilityServer::update_set_live(
   self : AccessibilityServer,
   id : @core.RID,
-  live : Int64,
+  live : AccessibilityServerAccessibilityLiveMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_set_live", 2993365237L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let live_variant = @core.Variant::from_int(live)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let live_storage = @core.encode_int64_storage(live.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), live_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(live_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  live_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AccessibilityServer::update_add_action(
   self : AccessibilityServer,
   id : @core.RID,
-  action : Int64,
+  action : AccessibilityServerAccessibilityAction,
   callable : @core.Callable,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_add_action", 3960092835L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let action_variant = @core.Variant::from_int(action)
-  let callable_variant = @core.Variant::from_callable(callable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let action_storage = @core.encode_int64_storage(action.to_int64())
+  let callable_storage = callable.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), action_variant.raw_ptr(), callable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(action_storage),
+      @raw.storage_ptr(callable_storage),
+    ],
+    ret_storage,
   )
-  id_variant.dispose()
-  action_variant.dispose()
-  callable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3251,23 +3301,20 @@ pub fn AccessibilityServer::update_set_list_item_expanded(
 pub fn AccessibilityServer::update_set_popup_type(
   self : AccessibilityServer,
   id : @core.RID,
-  popup : Int64,
+  popup : AccessibilityServerAccessibilityPopupType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_set_popup_type", 690307634L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let popup_variant = @core.Variant::from_int(popup)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let popup_storage = @core.encode_int64_storage(popup.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), popup_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(popup_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  popup_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3504,23 +3551,20 @@ pub fn AccessibilityServer::update_set_text_decorations(
 pub fn AccessibilityServer::update_set_text_align(
   self : AccessibilityServer,
   id : @core.RID,
-  align : Int64,
+  align : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_set_text_align", 3725995085L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let align_variant = @core.Variant::from_int(align)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let align_storage = @core.encode_int64_storage(align.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), align_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(align_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  align_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3559,26 +3603,26 @@ pub fn AccessibilityServer::update_set_text_selection(
 pub fn AccessibilityServer::update_set_flag(
   self : AccessibilityServer,
   id : @core.RID,
-  flag : Int64,
+  flag : AccessibilityServerAccessibilityFlags,
   value : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AccessibilityServer", "update_set_flag", 1473043386L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let flag_variant = @core.Variant::from_int(flag)
-  let value_variant = @core.Variant::from_bool(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let value_storage = @core.encode_bool_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), flag_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  id_variant.dispose()
-  flag_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3917,45 +3961,41 @@ pub fn AimModifier3D::as_bone_constraint3d(
 pub fn AimModifier3D::set_forward_axis(
   self : AimModifier3D,
   index : Int64,
-  axis : Int64,
+  axis : SkeletonModifier3DBoneAxis,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AimModifier3D", "set_forward_axis", 2496831085L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let axis_variant = @core.Variant::from_int(axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(axis_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  axis_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AimModifier3D::get_forward_axis(
   self : AimModifier3D,
   index : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DBoneAxis {
   let bind = @raw.get_method_bind(
     "AimModifier3D", "get_forward_axis", 3949866735L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DBoneAxis::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -4112,6 +4152,11 @@ pub fn AimModifier3D::is_relative(self : AimModifier3D, index : Int64) -> Bool {
 }
 
 ///|
+pub fn AimModifier3D::setting_count(self : AimModifier3D) -> Int64 {
+  self.as_bone_constraint3d().get_setting_count()
+}
+
+///|
 pub struct AnimatableBody2D {
   obj : @core.Gd
 }
@@ -4164,6 +4209,11 @@ pub fn AnimatableBody2D::is_sync_to_physics_enabled(
 }
 
 ///|
+pub fn AnimatableBody2D::sync_to_physics(self : AnimatableBody2D) -> Bool {
+  self.is_sync_to_physics_enabled()
+}
+
+///|
 pub struct AnimatableBody3D {
   obj : @core.Gd
 }
@@ -4213,6 +4263,11 @@ pub fn AnimatableBody3D::is_sync_to_physics_enabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AnimatableBody3D::sync_to_physics(self : AnimatableBody3D) -> Bool {
+  self.is_sync_to_physics_enabled()
 }
 
 ///|
@@ -4763,6 +4818,56 @@ pub fn AnimatedSprite2D::signal_animation_finished(
 }
 
 ///|
+pub fn AnimatedSprite2D::sprite_frames(self : AnimatedSprite2D) -> SpriteFrames {
+  self.get_sprite_frames()
+}
+
+///|
+pub fn AnimatedSprite2D::animation(self : AnimatedSprite2D) -> @core.StringName {
+  self.get_animation()
+}
+
+///|
+pub fn AnimatedSprite2D::autoplay(self : AnimatedSprite2D) -> String {
+  self.get_autoplay()
+}
+
+///|
+pub fn AnimatedSprite2D::frame(self : AnimatedSprite2D) -> Int64 {
+  self.get_frame()
+}
+
+///|
+pub fn AnimatedSprite2D::frame_progress(self : AnimatedSprite2D) -> Double {
+  self.get_frame_progress()
+}
+
+///|
+pub fn AnimatedSprite2D::speed_scale(self : AnimatedSprite2D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn AnimatedSprite2D::centered(self : AnimatedSprite2D) -> Bool {
+  self.is_centered()
+}
+
+///|
+pub fn AnimatedSprite2D::offset(self : AnimatedSprite2D) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn AnimatedSprite2D::flip_h(self : AnimatedSprite2D) -> Bool {
+  self.is_flipped_h()
+}
+
+///|
+pub fn AnimatedSprite2D::flip_v(self : AnimatedSprite2D) -> Bool {
+  self.is_flipped_v()
+}
+
+///|
 pub struct AnimatedSprite3D {
   obj : @core.Gd
 }
@@ -5211,6 +5316,36 @@ pub fn AnimatedSprite3D::signal_animation_finished(
 }
 
 ///|
+pub fn AnimatedSprite3D::sprite_frames(self : AnimatedSprite3D) -> SpriteFrames {
+  self.get_sprite_frames()
+}
+
+///|
+pub fn AnimatedSprite3D::animation(self : AnimatedSprite3D) -> @core.StringName {
+  self.get_animation()
+}
+
+///|
+pub fn AnimatedSprite3D::autoplay(self : AnimatedSprite3D) -> String {
+  self.get_autoplay()
+}
+
+///|
+pub fn AnimatedSprite3D::frame(self : AnimatedSprite3D) -> Int64 {
+  self.get_frame()
+}
+
+///|
+pub fn AnimatedSprite3D::frame_progress(self : AnimatedSprite3D) -> Double {
+  self.get_frame_progress()
+}
+
+///|
+pub fn AnimatedSprite3D::speed_scale(self : AnimatedSprite3D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
 pub struct AnimatedTexture {
   obj : @core.Gd
 }
@@ -5436,6 +5571,31 @@ pub fn AnimatedTexture::get_frame_duration(
 }
 
 ///|
+pub fn AnimatedTexture::frames(self : AnimatedTexture) -> Int64 {
+  self.get_frames()
+}
+
+///|
+pub fn AnimatedTexture::current_frame(self : AnimatedTexture) -> Int64 {
+  self.get_current_frame()
+}
+
+///|
+pub fn AnimatedTexture::pause(self : AnimatedTexture) -> Bool {
+  self.get_pause()
+}
+
+///|
+pub fn AnimatedTexture::one_shot(self : AnimatedTexture) -> Bool {
+  self.get_one_shot()
+}
+
+///|
+pub fn AnimatedTexture::speed_scale(self : AnimatedTexture) -> Double {
+  self.get_speed_scale()
+}
+
+///|
 pub struct Animation {
   obj : @core.Gd
 }
@@ -5458,24 +5618,20 @@ pub fn Animation::as_resource(self : Animation) -> Resource {
 ///|
 pub fn Animation::add_track(
   self : Animation,
-  type_ : Int64,
+  type_ : AnimationTrackType,
   at_position : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Animation", "add_track", 3843682357L)
-  let type__variant = @core.Variant::from_int(type_)
-  let at_position_variant = @core.Variant::from_int(at_position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let at_position_storage = @core.encode_int64_storage(at_position)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), at_position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(at_position_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  at_position_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -5500,20 +5656,20 @@ pub fn Animation::get_track_count(self : Animation) -> Int64 {
 }
 
 ///|
-pub fn Animation::track_get_type(self : Animation, track_idx : Int64) -> Int64 {
+pub fn Animation::track_get_type(
+  self : Animation,
+  track_idx : Int64,
+) -> AnimationTrackType {
   let bind = @raw.get_method_bind("Animation", "track_get_type", 3445944217L)
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [track_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(track_idx_storage)],
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AnimationTrackType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5558,23 +5714,19 @@ pub fn Animation::track_set_path(
 pub fn Animation::find_track(
   self : Animation,
   path : @core.NodePath,
-  type_ : Int64,
+  type_ : AnimationTrackType,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Animation", "find_track", 245376003L)
-  let path_variant = @core.Variant::from_node_path(path)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage = path.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage), @raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  path_variant.dispose()
-  type__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -6166,82 +6318,76 @@ pub fn Animation::track_find_key(
   self : Animation,
   track_idx : Int64,
   time : Double,
-  find_mode : Int64,
+  find_mode : AnimationFindMode,
   limit : Bool,
   backward : Bool,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Animation", "track_find_key", 4230953007L)
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let time_variant = @core.Variant::from_double(time)
-  let find_mode_variant = @core.Variant::from_int(find_mode)
-  let limit_variant = @core.Variant::from_bool(limit)
-  let backward_variant = @core.Variant::from_bool(backward)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let time_storage = @core.encode_double_storage(time)
+  let find_mode_storage = @core.encode_int64_storage(find_mode.to_int64())
+  let limit_storage = @core.encode_bool_storage(limit)
+  let backward_storage = @core.encode_bool_storage(backward)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      track_idx_variant.raw_ptr(),
-      time_variant.raw_ptr(),
-      find_mode_variant.raw_ptr(),
-      limit_variant.raw_ptr(),
-      backward_variant.raw_ptr(),
+      @raw.storage_ptr(track_idx_storage),
+      @raw.storage_ptr(time_storage),
+      @raw.storage_ptr(find_mode_storage),
+      @raw.storage_ptr(limit_storage),
+      @raw.storage_ptr(backward_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  time_variant.dispose()
-  find_mode_variant.dispose()
-  limit_variant.dispose()
-  backward_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
 pub fn Animation::track_set_interpolation_type(
   self : Animation,
   track_idx : Int64,
-  interpolation : Int64,
+  interpolation : AnimationInterpolationType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Animation", "track_set_interpolation_type", 4112932513L,
   )
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let interpolation_variant = @core.Variant::from_int(interpolation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let interpolation_storage = @core.encode_int64_storage(
+    interpolation.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [track_idx_variant.raw_ptr(), interpolation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(track_idx_storage),
+      @raw.storage_ptr(interpolation_storage),
+    ],
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  interpolation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Animation::track_get_interpolation_type(
   self : Animation,
   track_idx : Int64,
-) -> Int64 {
+) -> AnimationInterpolationType {
   let bind = @raw.get_method_bind(
     "Animation", "track_get_interpolation_type", 1530756894L,
   )
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [track_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(track_idx_storage)],
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AnimationInterpolationType::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -6309,45 +6455,39 @@ pub fn Animation::track_is_compressed(
 pub fn Animation::value_track_set_update_mode(
   self : Animation,
   track_idx : Int64,
-  mode : Int64,
+  mode : AnimationUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Animation", "value_track_set_update_mode", 2854058312L,
   )
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [track_idx_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(track_idx_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Animation::value_track_get_update_mode(
   self : Animation,
   track_idx : Int64,
-) -> Int64 {
+) -> AnimationUpdateMode {
   let bind = @raw.get_method_bind(
     "Animation", "value_track_get_update_mode", 1440326473L,
   )
-  let track_idx_variant = @core.Variant::from_int(track_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let track_idx_storage = @core.encode_int64_storage(track_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [track_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(track_idx_storage)],
+    ret_storage,
   )
-  track_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AnimationUpdateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7127,33 +7267,27 @@ pub fn Animation::get_length(self : Animation) -> Double {
 }
 
 ///|
-pub fn Animation::set_loop_mode(self : Animation, loop_mode : Int64) -> Unit {
+pub fn Animation::set_loop_mode(
+  self : Animation,
+  loop_mode : AnimationLoopMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Animation", "set_loop_mode", 3155355575L)
-  let loop_mode_variant = @core.Variant::from_int(loop_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let loop_mode_storage = @core.encode_int64_storage(loop_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [loop_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(loop_mode_storage)],
+    ret_storage,
   )
-  loop_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Animation::get_loop_mode(self : Animation) -> Int64 {
+pub fn Animation::get_loop_mode(self : Animation) -> AnimationLoopMode {
   let bind = @raw.get_method_bind("Animation", "get_loop_mode", 1988889481L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationLoopMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7263,6 +7397,26 @@ pub fn Animation::is_capture_included(self : Animation) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn Animation::length(self : Animation) -> Double {
+  self.get_length()
+}
+
+///|
+pub fn Animation::loop_mode(self : Animation) -> AnimationLoopMode {
+  self.get_loop_mode()
+}
+
+///|
+pub fn Animation::step(self : Animation) -> Double {
+  self.get_step()
+}
+
+///|
+pub fn Animation::capture_included(self : Animation) -> Bool {
+  self.is_capture_included()
 }
 
 ///|
@@ -7845,116 +7999,97 @@ pub fn AnimationMixer::get_root_node(self : AnimationMixer) -> @core.NodePath {
 ///|
 pub fn AnimationMixer::set_callback_mode_process(
   self : AnimationMixer,
-  mode : Int64,
+  mode : AnimationMixerAnimationCallbackModeProcess,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "set_callback_mode_process", 2153733086L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationMixer::get_callback_mode_process(
   self : AnimationMixer,
-) -> Int64 {
+) -> AnimationMixerAnimationCallbackModeProcess {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "get_callback_mode_process", 1394468472L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationMixerAnimationCallbackModeProcess::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AnimationMixer::set_callback_mode_method(
   self : AnimationMixer,
-  mode : Int64,
+  mode : AnimationMixerAnimationCallbackModeMethod,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "set_callback_mode_method", 742218271L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AnimationMixer::get_callback_mode_method(self : AnimationMixer) -> Int64 {
+pub fn AnimationMixer::get_callback_mode_method(
+  self : AnimationMixer,
+) -> AnimationMixerAnimationCallbackModeMethod {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "get_callback_mode_method", 489449656L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationMixerAnimationCallbackModeMethod::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AnimationMixer::set_callback_mode_discrete(
   self : AnimationMixer,
-  mode : Int64,
+  mode : AnimationMixerAnimationCallbackModeDiscrete,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "set_callback_mode_discrete", 1998944670L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationMixer::get_callback_mode_discrete(
   self : AnimationMixer,
-) -> Int64 {
+) -> AnimationMixerAnimationCallbackModeDiscrete {
   let bind = @raw.get_method_bind(
     "AnimationMixer", "get_callback_mode_discrete", 3493168860L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationMixerAnimationCallbackModeDiscrete::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -8161,31 +8296,26 @@ pub fn AnimationMixer::capture(
   self : AnimationMixer,
   name : @core.StringName,
   duration : Double,
-  trans_type : Int64,
-  ease_type : Int64,
+  trans_type : TweenTransitionType,
+  ease_type : TweenEaseType,
 ) -> Unit {
   let bind = @raw.get_method_bind("AnimationMixer", "capture", 1333632127L)
-  let name_variant = @core.Variant::from_string_name(name)
-  let duration_variant = @core.Variant::from_double(duration)
-  let trans_type_variant = @core.Variant::from_int(trans_type)
-  let ease_type_variant = @core.Variant::from_int(ease_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage = name.storage()
+  let duration_storage = @core.encode_double_storage(duration)
+  let trans_type_storage = @core.encode_int64_storage(trans_type.to_int64())
+  let ease_type_storage = @core.encode_int64_storage(ease_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      duration_variant.raw_ptr(),
-      trans_type_variant.raw_ptr(),
-      ease_type_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(duration_storage),
+      @raw.storage_ptr(trans_type_storage),
+      @raw.storage_ptr(ease_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  name_variant.dispose()
-  duration_variant.dispose()
-  trans_type_variant.dispose()
-  ease_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8461,6 +8591,64 @@ pub fn AnimationMixer::signal_mixer_updated(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AnimationMixer::active(self : AnimationMixer) -> Bool {
+  self.is_active()
+}
+
+///|
+pub fn AnimationMixer::deterministic(self : AnimationMixer) -> Bool {
+  self.is_deterministic()
+}
+
+///|
+pub fn AnimationMixer::reset_on_save(self : AnimationMixer) -> Bool {
+  self.is_reset_on_save_enabled()
+}
+
+///|
+pub fn AnimationMixer::root_node(self : AnimationMixer) -> @core.NodePath {
+  self.get_root_node()
+}
+
+///|
+pub fn AnimationMixer::root_motion_track(
+  self : AnimationMixer,
+) -> @core.NodePath {
+  self.get_root_motion_track()
+}
+
+///|
+pub fn AnimationMixer::root_motion_local(self : AnimationMixer) -> Bool {
+  self.is_root_motion_local()
+}
+
+///|
+pub fn AnimationMixer::audio_max_polyphony(self : AnimationMixer) -> Int64 {
+  self.get_audio_max_polyphony()
+}
+
+///|
+pub fn AnimationMixer::callback_mode_process(
+  self : AnimationMixer,
+) -> AnimationMixerAnimationCallbackModeProcess {
+  self.get_callback_mode_process()
+}
+
+///|
+pub fn AnimationMixer::callback_mode_method(
+  self : AnimationMixer,
+) -> AnimationMixerAnimationCallbackModeMethod {
+  self.get_callback_mode_method()
+}
+
+///|
+pub fn AnimationMixer::callback_mode_discrete(
+  self : AnimationMixer,
+) -> AnimationMixerAnimationCallbackModeDiscrete {
+  self.get_callback_mode_discrete()
 }
 
 ///|
@@ -8846,43 +9034,35 @@ pub fn AnimationNode::blend_animation(
   seeked : Bool,
   is_external_seeking : Bool,
   blend : Double,
-  looped_flag : Int64,
+  looped_flag : AnimationLoopedFlag,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNode", "blend_animation", 1630801826L,
   )
-  let animation_variant = @core.Variant::from_string_name(animation)
-  let time_variant = @core.Variant::from_double(time)
-  let delta_variant = @core.Variant::from_double(delta)
-  let seeked_variant = @core.Variant::from_bool(seeked)
-  let is_external_seeking_variant = @core.Variant::from_bool(
+  let animation_storage = animation.storage()
+  let time_storage = @core.encode_double_storage(time)
+  let delta_storage = @core.encode_double_storage(delta)
+  let seeked_storage = @core.encode_bool_storage(seeked)
+  let is_external_seeking_storage = @core.encode_bool_storage(
     is_external_seeking,
   )
-  let blend_variant = @core.Variant::from_double(blend)
-  let looped_flag_variant = @core.Variant::from_int(looped_flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_storage = @core.encode_double_storage(blend)
+  let looped_flag_storage = @core.encode_int64_storage(looped_flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      animation_variant.raw_ptr(),
-      time_variant.raw_ptr(),
-      delta_variant.raw_ptr(),
-      seeked_variant.raw_ptr(),
-      is_external_seeking_variant.raw_ptr(),
-      blend_variant.raw_ptr(),
-      looped_flag_variant.raw_ptr(),
+      @raw.storage_ptr(animation_storage),
+      @raw.storage_ptr(time_storage),
+      @raw.storage_ptr(delta_storage),
+      @raw.storage_ptr(seeked_storage),
+      @raw.storage_ptr(is_external_seeking_storage),
+      @raw.storage_ptr(blend_storage),
+      @raw.storage_ptr(looped_flag_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  animation_variant.dispose()
-  time_variant.dispose()
-  delta_variant.dispose()
-  seeked_variant.dispose()
-  is_external_seeking_variant.dispose()
-  blend_variant.dispose()
-  looped_flag_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8894,51 +9074,40 @@ pub fn AnimationNode::blend_node(
   seek : Bool,
   is_external_seeking : Bool,
   blend : Double,
-  filter : Int64,
+  filter : AnimationNodeFilterAction,
   sync : Bool,
   test_only : Bool,
 ) -> Double {
   let bind = @raw.get_method_bind("AnimationNode", "blend_node", 1746075988L)
-  let name_variant = @core.Variant::from_string_name(name)
-  let node_variant = @core.Variant::from_object(node.gd())
-  let time_variant = @core.Variant::from_double(time)
-  let seek_variant = @core.Variant::from_bool(seek)
-  let is_external_seeking_variant = @core.Variant::from_bool(
+  let name_storage = name.storage()
+  let node_storage = @core.encode_object_storage(node.gd())
+  let time_storage = @core.encode_double_storage(time)
+  let seek_storage = @core.encode_bool_storage(seek)
+  let is_external_seeking_storage = @core.encode_bool_storage(
     is_external_seeking,
   )
-  let blend_variant = @core.Variant::from_double(blend)
-  let filter_variant = @core.Variant::from_int(filter)
-  let sync_variant = @core.Variant::from_bool(sync)
-  let test_only_variant = @core.Variant::from_bool(test_only)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_storage = @core.encode_double_storage(blend)
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let sync_storage = @core.encode_bool_storage(sync)
+  let test_only_storage = @core.encode_bool_storage(test_only)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      node_variant.raw_ptr(),
-      time_variant.raw_ptr(),
-      seek_variant.raw_ptr(),
-      is_external_seeking_variant.raw_ptr(),
-      blend_variant.raw_ptr(),
-      filter_variant.raw_ptr(),
-      sync_variant.raw_ptr(),
-      test_only_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(node_storage),
+      @raw.storage_ptr(time_storage),
+      @raw.storage_ptr(seek_storage),
+      @raw.storage_ptr(is_external_seeking_storage),
+      @raw.storage_ptr(blend_storage),
+      @raw.storage_ptr(filter_storage),
+      @raw.storage_ptr(sync_storage),
+      @raw.storage_ptr(test_only_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  name_variant.dispose()
-  node_variant.dispose()
-  time_variant.dispose()
-  seek_variant.dispose()
-  is_external_seeking_variant.dispose()
-  blend_variant.dispose()
-  filter_variant.dispose()
-  sync_variant.dispose()
-  test_only_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -8949,48 +9118,38 @@ pub fn AnimationNode::blend_input(
   seek : Bool,
   is_external_seeking : Bool,
   blend : Double,
-  filter : Int64,
+  filter : AnimationNodeFilterAction,
   sync : Bool,
   test_only : Bool,
 ) -> Double {
   let bind = @raw.get_method_bind("AnimationNode", "blend_input", 1361527350L)
-  let input_index_variant = @core.Variant::from_int(input_index)
-  let time_variant = @core.Variant::from_double(time)
-  let seek_variant = @core.Variant::from_bool(seek)
-  let is_external_seeking_variant = @core.Variant::from_bool(
+  let input_index_storage = @core.encode_int64_storage(input_index)
+  let time_storage = @core.encode_double_storage(time)
+  let seek_storage = @core.encode_bool_storage(seek)
+  let is_external_seeking_storage = @core.encode_bool_storage(
     is_external_seeking,
   )
-  let blend_variant = @core.Variant::from_double(blend)
-  let filter_variant = @core.Variant::from_int(filter)
-  let sync_variant = @core.Variant::from_bool(sync)
-  let test_only_variant = @core.Variant::from_bool(test_only)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_storage = @core.encode_double_storage(blend)
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let sync_storage = @core.encode_bool_storage(sync)
+  let test_only_storage = @core.encode_bool_storage(test_only)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      input_index_variant.raw_ptr(),
-      time_variant.raw_ptr(),
-      seek_variant.raw_ptr(),
-      is_external_seeking_variant.raw_ptr(),
-      blend_variant.raw_ptr(),
-      filter_variant.raw_ptr(),
-      sync_variant.raw_ptr(),
-      test_only_variant.raw_ptr(),
+      @raw.storage_ptr(input_index_storage),
+      @raw.storage_ptr(time_storage),
+      @raw.storage_ptr(seek_storage),
+      @raw.storage_ptr(is_external_seeking_storage),
+      @raw.storage_ptr(blend_storage),
+      @raw.storage_ptr(filter_storage),
+      @raw.storage_ptr(sync_storage),
+      @raw.storage_ptr(test_only_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  input_index_variant.dispose()
-  time_variant.dispose()
-  seek_variant.dispose()
-  is_external_seeking_variant.dispose()
-  blend_variant.dispose()
-  filter_variant.dispose()
-  sync_variant.dispose()
-  test_only_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -9143,6 +9302,11 @@ pub fn AnimationNode::signal_animation_node_removed(
 }
 
 ///|
+pub fn AnimationNode::filter_enabled(self : AnimationNode) -> Bool {
+  self.is_filter_enabled()
+}
+
+///|
 pub struct AnimationNodeAdd2 {
   obj : @core.Gd
 }
@@ -9244,40 +9408,33 @@ pub fn AnimationNodeAnimation::get_animation(
 ///|
 pub fn AnimationNodeAnimation::set_play_mode(
   self : AnimationNodeAnimation,
-  mode : Int64,
+  mode : AnimationNodeAnimationPlayMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeAnimation", "set_play_mode", 3347718873L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeAnimation::get_play_mode(
   self : AnimationNodeAnimation,
-) -> Int64 {
+) -> AnimationNodeAnimationPlayMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeAnimation", "get_play_mode", 2061244637L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeAnimationPlayMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9435,40 +9592,87 @@ pub fn AnimationNodeAnimation::get_start_offset(
 ///|
 pub fn AnimationNodeAnimation::set_loop_mode(
   self : AnimationNodeAnimation,
-  loop_mode : Int64,
+  loop_mode : AnimationLoopMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeAnimation", "set_loop_mode", 3155355575L,
   )
-  let loop_mode_variant = @core.Variant::from_int(loop_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let loop_mode_storage = @core.encode_int64_storage(loop_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [loop_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(loop_mode_storage)],
+    ret_storage,
   )
-  loop_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeAnimation::get_loop_mode(
   self : AnimationNodeAnimation,
-) -> Int64 {
+) -> AnimationLoopMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeAnimation", "get_loop_mode", 1988889481L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationLoopMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn AnimationNodeAnimation::animation(
+  self : AnimationNodeAnimation,
+) -> @core.StringName {
+  self.get_animation()
+}
+
+///|
+pub fn AnimationNodeAnimation::play_mode(
+  self : AnimationNodeAnimation,
+) -> AnimationNodeAnimationPlayMode {
+  self.get_play_mode()
+}
+
+///|
+pub fn AnimationNodeAnimation::advance_on_start(
+  self : AnimationNodeAnimation,
+) -> Bool {
+  self.is_advance_on_start()
+}
+
+///|
+pub fn AnimationNodeAnimation::use_custom_timeline(
+  self : AnimationNodeAnimation,
+) -> Bool {
+  self.is_using_custom_timeline()
+}
+
+///|
+pub fn AnimationNodeAnimation::timeline_length(
+  self : AnimationNodeAnimation,
+) -> Double {
+  self.get_timeline_length()
+}
+
+///|
+pub fn AnimationNodeAnimation::stretch_time_scale(
+  self : AnimationNodeAnimation,
+) -> Bool {
+  self.is_stretching_time_scale()
+}
+
+///|
+pub fn AnimationNodeAnimation::start_offset(
+  self : AnimationNodeAnimation,
+) -> Double {
+  self.get_start_offset()
+}
+
+///|
+pub fn AnimationNodeAnimation::loop_mode(
+  self : AnimationNodeAnimation,
+) -> AnimationLoopMode {
+  self.get_loop_mode()
 }
 
 ///|
@@ -9900,40 +10104,33 @@ pub fn AnimationNodeBlendSpace1D::get_value_label(
 ///|
 pub fn AnimationNodeBlendSpace1D::set_blend_mode(
   self : AnimationNodeBlendSpace1D,
-  mode : Int64,
+  mode : AnimationNodeBlendSpace1DBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace1D", "set_blend_mode", 2600869457L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeBlendSpace1D::get_blend_mode(
   self : AnimationNodeBlendSpace1D,
-) -> Int64 {
+) -> AnimationNodeBlendSpace1DBlendMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace1D", "get_blend_mode", 1547667849L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeBlendSpace1DBlendMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9969,40 +10166,33 @@ pub fn AnimationNodeBlendSpace1D::is_using_sync(
 ///|
 pub fn AnimationNodeBlendSpace1D::set_sync_mode(
   self : AnimationNodeBlendSpace1D,
-  sync_mode : Int64,
+  sync_mode : AnimationNodeBlendSpace1DSyncMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace1D", "set_sync_mode", 1065895142L,
   )
-  let sync_mode_variant = @core.Variant::from_int(sync_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let sync_mode_storage = @core.encode_int64_storage(sync_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sync_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sync_mode_storage)],
+    ret_storage,
   )
-  sync_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeBlendSpace1D::get_sync_mode(
   self : AnimationNodeBlendSpace1D,
-) -> Int64 {
+) -> AnimationNodeBlendSpace1DSyncMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace1D", "get_sync_mode", 132474921L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeBlendSpace1DSyncMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10033,6 +10223,62 @@ pub fn AnimationNodeBlendSpace1D::get_cyclic_length(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::min_space(
+  self : AnimationNodeBlendSpace1D,
+) -> Double {
+  self.get_min_space()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::max_space(
+  self : AnimationNodeBlendSpace1D,
+) -> Double {
+  self.get_max_space()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::snap(
+  self : AnimationNodeBlendSpace1D,
+) -> Double {
+  self.get_snap()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::value_label(
+  self : AnimationNodeBlendSpace1D,
+) -> String {
+  self.get_value_label()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::blend_mode(
+  self : AnimationNodeBlendSpace1D,
+) -> AnimationNodeBlendSpace1DBlendMode {
+  self.get_blend_mode()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::sync(
+  self : AnimationNodeBlendSpace1D,
+) -> Bool {
+  self.is_using_sync()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::sync_mode(
+  self : AnimationNodeBlendSpace1D,
+) -> AnimationNodeBlendSpace1DSyncMode {
+  self.get_sync_mode()
+}
+
+///|
+pub fn AnimationNodeBlendSpace1D::cyclic_length(
+  self : AnimationNodeBlendSpace1D,
+) -> Double {
+  self.get_cyclic_length()
 }
 
 ///|
@@ -10590,40 +10836,33 @@ pub fn AnimationNodeBlendSpace2D::get_auto_triangles(
 ///|
 pub fn AnimationNodeBlendSpace2D::set_blend_mode(
   self : AnimationNodeBlendSpace2D,
-  mode : Int64,
+  mode : AnimationNodeBlendSpace2DBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace2D", "set_blend_mode", 81193520L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeBlendSpace2D::get_blend_mode(
   self : AnimationNodeBlendSpace2D,
-) -> Int64 {
+) -> AnimationNodeBlendSpace2DBlendMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace2D", "get_blend_mode", 1398433632L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeBlendSpace2DBlendMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10659,40 +10898,33 @@ pub fn AnimationNodeBlendSpace2D::is_using_sync(
 ///|
 pub fn AnimationNodeBlendSpace2D::set_sync_mode(
   self : AnimationNodeBlendSpace2D,
-  sync_mode : Int64,
+  sync_mode : AnimationNodeBlendSpace2DSyncMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace2D", "set_sync_mode", 2615784488L,
   )
-  let sync_mode_variant = @core.Variant::from_int(sync_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let sync_mode_storage = @core.encode_int64_storage(sync_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sync_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sync_mode_storage)],
+    ret_storage,
   )
-  sync_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeBlendSpace2D::get_sync_mode(
   self : AnimationNodeBlendSpace2D,
-) -> Int64 {
+) -> AnimationNodeBlendSpace2DSyncMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeBlendSpace2D", "get_sync_mode", 242032665L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeBlendSpace2DSyncMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10752,6 +10984,76 @@ pub fn AnimationNodeBlendSpace2D::signal_triangles_updated(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::auto_triangles(
+  self : AnimationNodeBlendSpace2D,
+) -> Bool {
+  self.get_auto_triangles()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::min_space(
+  self : AnimationNodeBlendSpace2D,
+) -> @core.Vector2 {
+  self.get_min_space()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::max_space(
+  self : AnimationNodeBlendSpace2D,
+) -> @core.Vector2 {
+  self.get_max_space()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::snap(
+  self : AnimationNodeBlendSpace2D,
+) -> @core.Vector2 {
+  self.get_snap()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::x_label(
+  self : AnimationNodeBlendSpace2D,
+) -> String {
+  self.get_x_label()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::y_label(
+  self : AnimationNodeBlendSpace2D,
+) -> String {
+  self.get_y_label()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::blend_mode(
+  self : AnimationNodeBlendSpace2D,
+) -> AnimationNodeBlendSpace2DBlendMode {
+  self.get_blend_mode()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::sync(
+  self : AnimationNodeBlendSpace2D,
+) -> Bool {
+  self.is_using_sync()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::sync_mode(
+  self : AnimationNodeBlendSpace2D,
+) -> AnimationNodeBlendSpace2DSyncMode {
+  self.get_sync_mode()
+}
+
+///|
+pub fn AnimationNodeBlendSpace2D::cyclic_length(
+  self : AnimationNodeBlendSpace2D,
+) -> Double {
+  self.get_cyclic_length()
 }
 
 ///|
@@ -11048,6 +11350,13 @@ pub fn AnimationNodeBlendTree::signal_node_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AnimationNodeBlendTree::graph_offset(
+  self : AnimationNodeBlendTree,
+) -> @core.Vector2 {
+  self.get_graph_offset()
 }
 
 ///|
@@ -11432,38 +11741,97 @@ pub fn AnimationNodeOneShot::get_autorestart_random_delay(
 ///|
 pub fn AnimationNodeOneShot::set_mix_mode(
   self : AnimationNodeOneShot,
-  mode : Int64,
+  mode : AnimationNodeOneShotMixMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeOneShot", "set_mix_mode", 1018899799L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AnimationNodeOneShot::get_mix_mode(self : AnimationNodeOneShot) -> Int64 {
+pub fn AnimationNodeOneShot::get_mix_mode(
+  self : AnimationNodeOneShot,
+) -> AnimationNodeOneShotMixMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeOneShot", "get_mix_mode", 3076550526L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeOneShotMixMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AnimationNodeOneShot::mix_mode(
+  self : AnimationNodeOneShot,
+) -> AnimationNodeOneShotMixMode {
+  self.get_mix_mode()
+}
+
+///|
+pub fn AnimationNodeOneShot::fadein_time(self : AnimationNodeOneShot) -> Double {
+  self.get_fadein_time()
+}
+
+///|
+pub fn AnimationNodeOneShot::fadein_curve(self : AnimationNodeOneShot) -> Curve {
+  self.get_fadein_curve()
+}
+
+///|
+pub fn AnimationNodeOneShot::fadeout_time(
+  self : AnimationNodeOneShot,
+) -> Double {
+  self.get_fadeout_time()
+}
+
+///|
+pub fn AnimationNodeOneShot::fadeout_curve(
+  self : AnimationNodeOneShot,
+) -> Curve {
+  self.get_fadeout_curve()
+}
+
+///|
+pub fn AnimationNodeOneShot::break_loop_at_end(
+  self : AnimationNodeOneShot,
+) -> Bool {
+  self.is_loop_broken_at_end()
+}
+
+///|
+pub fn AnimationNodeOneShot::abort_on_reset(
+  self : AnimationNodeOneShot,
+) -> Bool {
+  self.is_aborted_on_reset()
+}
+
+///|
+pub fn AnimationNodeOneShot::autorestart(self : AnimationNodeOneShot) -> Bool {
+  self.has_autorestart()
+}
+
+///|
+pub fn AnimationNodeOneShot::autorestart_delay(
+  self : AnimationNodeOneShot,
+) -> Double {
+  self.get_autorestart_delay()
+}
+
+///|
+pub fn AnimationNodeOneShot::autorestart_random_delay(
+  self : AnimationNodeOneShot,
+) -> Double {
+  self.get_autorestart_random_delay()
 }
 
 ///|
@@ -11917,40 +12285,35 @@ pub fn AnimationNodeStateMachine::get_graph_offset(
 ///|
 pub fn AnimationNodeStateMachine::set_state_machine_type(
   self : AnimationNodeStateMachine,
-  state_machine_type : Int64,
+  state_machine_type : AnimationNodeStateMachineStateMachineType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachine", "set_state_machine_type", 2584759088L,
   )
-  let state_machine_type_variant = @core.Variant::from_int(state_machine_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let state_machine_type_storage = @core.encode_int64_storage(
+    state_machine_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [state_machine_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(state_machine_type_storage)],
+    ret_storage,
   )
-  state_machine_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeStateMachine::get_state_machine_type(
   self : AnimationNodeStateMachine,
-) -> Int64 {
+) -> AnimationNodeStateMachineStateMachineType {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachine", "get_state_machine_type", 1140726469L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeStateMachineStateMachineType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -12011,6 +12374,27 @@ pub fn AnimationNodeStateMachine::are_ends_reset(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AnimationNodeStateMachine::state_machine_type(
+  self : AnimationNodeStateMachine,
+) -> AnimationNodeStateMachineStateMachineType {
+  self.get_state_machine_type()
+}
+
+///|
+pub fn AnimationNodeStateMachine::allow_transition_to_self(
+  self : AnimationNodeStateMachine,
+) -> Bool {
+  self.is_allow_transition_to_self()
+}
+
+///|
+pub fn AnimationNodeStateMachine::reset_ends(
+  self : AnimationNodeStateMachine,
+) -> Bool {
+  self.are_ends_reset()
 }
 
 ///|
@@ -12324,79 +12708,65 @@ pub fn AnimationNodeStateMachineTransition::as_resource(
 ///|
 pub fn AnimationNodeStateMachineTransition::set_switch_mode(
   self : AnimationNodeStateMachineTransition,
-  mode : Int64,
+  mode : AnimationNodeStateMachineTransitionSwitchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachineTransition", "set_switch_mode", 2074906633L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeStateMachineTransition::get_switch_mode(
   self : AnimationNodeStateMachineTransition,
-) -> Int64 {
+) -> AnimationNodeStateMachineTransitionSwitchMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachineTransition", "get_switch_mode", 2138562085L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeStateMachineTransitionSwitchMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AnimationNodeStateMachineTransition::set_advance_mode(
   self : AnimationNodeStateMachineTransition,
-  mode : Int64,
+  mode : AnimationNodeStateMachineTransitionAdvanceMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachineTransition", "set_advance_mode", 1210869868L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationNodeStateMachineTransition::get_advance_mode(
   self : AnimationNodeStateMachineTransition,
-) -> Int64 {
+) -> AnimationNodeStateMachineTransitionAdvanceMode {
   let bind = @raw.get_method_bind(
     "AnimationNodeStateMachineTransition", "get_advance_mode", 61101689L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationNodeStateMachineTransitionAdvanceMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -12660,6 +13030,69 @@ pub fn AnimationNodeStateMachineTransition::signal_advance_condition_changed(
 }
 
 ///|
+pub fn AnimationNodeStateMachineTransition::xfade_time(
+  self : AnimationNodeStateMachineTransition,
+) -> Double {
+  self.get_xfade_time()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::xfade_curve(
+  self : AnimationNodeStateMachineTransition,
+) -> Curve {
+  self.get_xfade_curve()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::break_loop_at_end(
+  self : AnimationNodeStateMachineTransition,
+) -> Bool {
+  self.is_loop_broken_at_end()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::reset(
+  self : AnimationNodeStateMachineTransition,
+) -> Bool {
+  self.is_reset()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::priority(
+  self : AnimationNodeStateMachineTransition,
+) -> Int64 {
+  self.get_priority()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::switch_mode(
+  self : AnimationNodeStateMachineTransition,
+) -> AnimationNodeStateMachineTransitionSwitchMode {
+  self.get_switch_mode()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::advance_mode(
+  self : AnimationNodeStateMachineTransition,
+) -> AnimationNodeStateMachineTransitionAdvanceMode {
+  self.get_advance_mode()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::advance_condition(
+  self : AnimationNodeStateMachineTransition,
+) -> @core.StringName {
+  self.get_advance_condition()
+}
+
+///|
+pub fn AnimationNodeStateMachineTransition::advance_expression(
+  self : AnimationNodeStateMachineTransition,
+) -> String {
+  self.get_advance_expression()
+}
+
+///|
 pub struct AnimationNodeSub2 {
   obj : @core.Gd
 }
@@ -12729,6 +13162,11 @@ pub fn AnimationNodeSync::is_using_sync(self : AnimationNodeSync) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AnimationNodeSync::sync(self : AnimationNodeSync) -> Bool {
+  self.is_using_sync()
 }
 
 ///|
@@ -12803,6 +13241,13 @@ pub fn AnimationNodeTimeSeek::is_explicit_elapse(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AnimationNodeTimeSeek::explicit_elapse(
+  self : AnimationNodeTimeSeek,
+) -> Bool {
+  self.is_explicit_elapse()
 }
 
 ///|
@@ -13055,6 +13500,34 @@ pub fn AnimationNodeTransition::is_allow_transition_to_self(
 }
 
 ///|
+pub fn AnimationNodeTransition::xfade_time(
+  self : AnimationNodeTransition,
+) -> Double {
+  self.get_xfade_time()
+}
+
+///|
+pub fn AnimationNodeTransition::xfade_curve(
+  self : AnimationNodeTransition,
+) -> Curve {
+  self.get_xfade_curve()
+}
+
+///|
+pub fn AnimationNodeTransition::allow_transition_to_self(
+  self : AnimationNodeTransition,
+) -> Bool {
+  self.is_allow_transition_to_self()
+}
+
+///|
+pub fn AnimationNodeTransition::input_count(
+  self : AnimationNodeTransition,
+) -> Int64 {
+  self.as_animation_node_sync().as_animation_node().get_input_count()
+}
+
+///|
 pub struct AnimationPlayer {
   obj : @core.Gd
 }
@@ -13264,83 +13737,65 @@ pub fn AnimationPlayer::get_auto_capture_duration(
 ///|
 pub fn AnimationPlayer::set_auto_capture_transition_type(
   self : AnimationPlayer,
-  auto_capture_transition_type : Int64,
+  auto_capture_transition_type : TweenTransitionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "set_auto_capture_transition_type", 1058637742L,
   )
-  let auto_capture_transition_type_variant = @core.Variant::from_int(
-    auto_capture_transition_type,
+  let auto_capture_transition_type_storage = @core.encode_int64_storage(
+    auto_capture_transition_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [auto_capture_transition_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(auto_capture_transition_type_storage)],
+    ret_storage,
   )
-  auto_capture_transition_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationPlayer::get_auto_capture_transition_type(
   self : AnimationPlayer,
-) -> Int64 {
+) -> TweenTransitionType {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "get_auto_capture_transition_type", 3842314528L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TweenTransitionType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn AnimationPlayer::set_auto_capture_ease_type(
   self : AnimationPlayer,
-  auto_capture_ease_type : Int64,
+  auto_capture_ease_type : TweenEaseType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "set_auto_capture_ease_type", 1208105857L,
   )
-  let auto_capture_ease_type_variant = @core.Variant::from_int(
-    auto_capture_ease_type,
+  let auto_capture_ease_type_storage = @core.encode_int64_storage(
+    auto_capture_ease_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [auto_capture_ease_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(auto_capture_ease_type_storage)],
+    ret_storage,
   )
-  auto_capture_ease_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AnimationPlayer::get_auto_capture_ease_type(
   self : AnimationPlayer,
-) -> Int64 {
+) -> TweenEaseType {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "get_auto_capture_ease_type", 631880200L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TweenEaseType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -13524,42 +13979,34 @@ pub fn AnimationPlayer::play_with_capture(
   custom_blend : Double,
   custom_speed : Double,
   from_end : Bool,
-  trans_type : Int64,
-  ease_type : Int64,
+  trans_type : TweenTransitionType,
+  ease_type : TweenEaseType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "play_with_capture", 1572969103L,
   )
-  let name_variant = @core.Variant::from_string_name(name)
-  let duration_variant = @core.Variant::from_double(duration)
-  let custom_blend_variant = @core.Variant::from_double(custom_blend)
-  let custom_speed_variant = @core.Variant::from_double(custom_speed)
-  let from_end_variant = @core.Variant::from_bool(from_end)
-  let trans_type_variant = @core.Variant::from_int(trans_type)
-  let ease_type_variant = @core.Variant::from_int(ease_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage = name.storage()
+  let duration_storage = @core.encode_double_storage(duration)
+  let custom_blend_storage = @core.encode_double_storage(custom_blend)
+  let custom_speed_storage = @core.encode_double_storage(custom_speed)
+  let from_end_storage = @core.encode_bool_storage(from_end)
+  let trans_type_storage = @core.encode_int64_storage(trans_type.to_int64())
+  let ease_type_storage = @core.encode_int64_storage(ease_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      duration_variant.raw_ptr(),
-      custom_blend_variant.raw_ptr(),
-      custom_speed_variant.raw_ptr(),
-      from_end_variant.raw_ptr(),
-      trans_type_variant.raw_ptr(),
-      ease_type_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(duration_storage),
+      @raw.storage_ptr(custom_blend_storage),
+      @raw.storage_ptr(custom_speed_storage),
+      @raw.storage_ptr(from_end_storage),
+      @raw.storage_ptr(trans_type_storage),
+      @raw.storage_ptr(ease_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  name_variant.dispose()
-  duration_variant.dispose()
-  custom_blend_variant.dispose()
-  custom_speed_variant.dispose()
-  from_end_variant.dispose()
-  trans_type_variant.dispose()
-  ease_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13936,75 +14383,65 @@ pub fn AnimationPlayer::seek(
 ///|
 pub fn AnimationPlayer::set_process_callback(
   self : AnimationPlayer,
-  mode : Int64,
+  mode : AnimationPlayerAnimationProcessCallback,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "set_process_callback", 1663839457L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AnimationPlayer::get_process_callback(self : AnimationPlayer) -> Int64 {
+pub fn AnimationPlayer::get_process_callback(
+  self : AnimationPlayer,
+) -> AnimationPlayerAnimationProcessCallback {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "get_process_callback", 4207496604L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationPlayerAnimationProcessCallback::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AnimationPlayer::set_method_call_mode(
   self : AnimationPlayer,
-  mode : Int64,
+  mode : AnimationPlayerAnimationMethodCallMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "set_method_call_mode", 3413514846L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AnimationPlayer::get_method_call_mode(self : AnimationPlayer) -> Int64 {
+pub fn AnimationPlayer::get_method_call_mode(
+  self : AnimationPlayer,
+) -> AnimationPlayerAnimationMethodCallMode {
   let bind = @raw.get_method_bind(
     "AnimationPlayer", "get_method_call_mode", 3583380054L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationPlayerAnimationMethodCallMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -14090,6 +14527,82 @@ pub fn AnimationPlayer::signal_animation_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AnimationPlayer::current_animation(
+  self : AnimationPlayer,
+) -> @core.StringName {
+  self.get_current_animation()
+}
+
+///|
+pub fn AnimationPlayer::assigned_animation(
+  self : AnimationPlayer,
+) -> @core.StringName {
+  self.get_assigned_animation()
+}
+
+///|
+pub fn AnimationPlayer::autoplay(self : AnimationPlayer) -> @core.StringName {
+  self.get_autoplay()
+}
+
+///|
+pub fn AnimationPlayer::current_animation_length(
+  self : AnimationPlayer,
+) -> Double {
+  self.get_current_animation_length()
+}
+
+///|
+pub fn AnimationPlayer::current_animation_position(
+  self : AnimationPlayer,
+) -> Double {
+  self.get_current_animation_position()
+}
+
+///|
+pub fn AnimationPlayer::playback_auto_capture(self : AnimationPlayer) -> Bool {
+  self.is_auto_capture()
+}
+
+///|
+pub fn AnimationPlayer::playback_auto_capture_duration(
+  self : AnimationPlayer,
+) -> Double {
+  self.get_auto_capture_duration()
+}
+
+///|
+pub fn AnimationPlayer::playback_auto_capture_transition_type(
+  self : AnimationPlayer,
+) -> TweenTransitionType {
+  self.get_auto_capture_transition_type()
+}
+
+///|
+pub fn AnimationPlayer::playback_auto_capture_ease_type(
+  self : AnimationPlayer,
+) -> TweenEaseType {
+  self.get_auto_capture_ease_type()
+}
+
+///|
+pub fn AnimationPlayer::playback_default_blend_time(
+  self : AnimationPlayer,
+) -> Double {
+  self.get_default_blend_time()
+}
+
+///|
+pub fn AnimationPlayer::speed_scale(self : AnimationPlayer) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn AnimationPlayer::movie_quit_on_finish(self : AnimationPlayer) -> Bool {
+  self.is_movie_quit_on_finish_enabled()
 }
 
 ///|
@@ -14229,38 +14742,33 @@ pub fn AnimationTree::get_animation_player(
 ///|
 pub fn AnimationTree::set_process_callback(
   self : AnimationTree,
-  mode : Int64,
+  mode : AnimationTreeAnimationProcessCallback,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AnimationTree", "set_process_callback", 1723352826L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AnimationTree::get_process_callback(self : AnimationTree) -> Int64 {
+pub fn AnimationTree::get_process_callback(
+  self : AnimationTree,
+) -> AnimationTreeAnimationProcessCallback {
   let bind = @raw.get_method_bind(
     "AnimationTree", "get_process_callback", 891317132L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AnimationTreeAnimationProcessCallback::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -14293,6 +14801,23 @@ pub fn AnimationTree::signal_animation_player_changed(
 }
 
 ///|
+pub fn AnimationTree::tree_root(self : AnimationTree) -> AnimationRootNode {
+  self.get_tree_root()
+}
+
+///|
+pub fn AnimationTree::advance_expression_base_node(
+  self : AnimationTree,
+) -> @core.NodePath {
+  self.get_advance_expression_base_node()
+}
+
+///|
+pub fn AnimationTree::anim_player(self : AnimationTree) -> @core.NodePath {
+  self.get_animation_player()
+}
+
+///|
 pub struct Area2D {
   obj : @core.Gd
 }
@@ -14315,38 +14840,33 @@ pub fn Area2D::as_collision_object2d(self : Area2D) -> CollisionObject2D {
 ///|
 pub fn Area2D::set_gravity_space_override_mode(
   self : Area2D,
-  space_override_mode : Int64,
+  space_override_mode : Area2DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area2D", "set_gravity_space_override_mode", 2879900038L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area2D::get_gravity_space_override_mode(self : Area2D) -> Int64 {
+pub fn Area2D::get_gravity_space_override_mode(
+  self : Area2D,
+) -> Area2DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area2D", "get_gravity_space_override_mode", 3990256304L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area2DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -14482,75 +15002,65 @@ pub fn Area2D::get_gravity(self : Area2D) -> Double {
 ///|
 pub fn Area2D::set_linear_damp_space_override_mode(
   self : Area2D,
-  space_override_mode : Int64,
+  space_override_mode : Area2DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area2D", "set_linear_damp_space_override_mode", 2879900038L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area2D::get_linear_damp_space_override_mode(self : Area2D) -> Int64 {
+pub fn Area2D::get_linear_damp_space_override_mode(
+  self : Area2D,
+) -> Area2DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area2D", "get_linear_damp_space_override_mode", 3990256304L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area2DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Area2D::set_angular_damp_space_override_mode(
   self : Area2D,
-  space_override_mode : Int64,
+  space_override_mode : Area2DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area2D", "set_angular_damp_space_override_mode", 2879900038L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area2D::get_angular_damp_space_override_mode(self : Area2D) -> Int64 {
+pub fn Area2D::get_angular_damp_space_override_mode(
+  self : Area2D,
+) -> Area2DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area2D", "get_angular_damp_space_override_mode", 3990256304L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area2DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -15005,6 +15515,83 @@ pub fn Area2D::signal_area_exited(self : Area2D) -> @core.Signal {
 }
 
 ///|
+pub fn Area2D::monitoring(self : Area2D) -> Bool {
+  self.is_monitoring()
+}
+
+///|
+pub fn Area2D::monitorable(self : Area2D) -> Bool {
+  self.is_monitorable()
+}
+
+///|
+pub fn Area2D::priority(self : Area2D) -> Int64 {
+  self.get_priority()
+}
+
+///|
+pub fn Area2D::gravity_space_override(self : Area2D) -> Area2DSpaceOverride {
+  self.get_gravity_space_override_mode()
+}
+
+///|
+pub fn Area2D::gravity_point(self : Area2D) -> Bool {
+  self.is_gravity_a_point()
+}
+
+///|
+pub fn Area2D::gravity_point_unit_distance(self : Area2D) -> Double {
+  self.get_gravity_point_unit_distance()
+}
+
+///|
+pub fn Area2D::gravity_point_center(self : Area2D) -> @core.Vector2 {
+  self.get_gravity_point_center()
+}
+
+///|
+pub fn Area2D::gravity_direction(self : Area2D) -> @core.Vector2 {
+  self.get_gravity_direction()
+}
+
+///|
+pub fn Area2D::gravity(self : Area2D) -> Double {
+  self.get_gravity()
+}
+
+///|
+pub fn Area2D::linear_damp_space_override(self : Area2D) -> Area2DSpaceOverride {
+  self.get_linear_damp_space_override_mode()
+}
+
+///|
+pub fn Area2D::linear_damp(self : Area2D) -> Double {
+  self.get_linear_damp()
+}
+
+///|
+pub fn Area2D::angular_damp_space_override(
+  self : Area2D,
+) -> Area2DSpaceOverride {
+  self.get_angular_damp_space_override_mode()
+}
+
+///|
+pub fn Area2D::angular_damp(self : Area2D) -> Double {
+  self.get_angular_damp()
+}
+
+///|
+pub fn Area2D::audio_bus_override(self : Area2D) -> Bool {
+  self.is_overriding_audio_bus()
+}
+
+///|
+pub fn Area2D::audio_bus_name(self : Area2D) -> @core.StringName {
+  self.get_audio_bus_name()
+}
+
+///|
 pub struct Area3D {
   obj : @core.Gd
 }
@@ -15027,38 +15614,33 @@ pub fn Area3D::as_collision_object3d(self : Area3D) -> CollisionObject3D {
 ///|
 pub fn Area3D::set_gravity_space_override_mode(
   self : Area3D,
-  space_override_mode : Int64,
+  space_override_mode : Area3DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area3D", "set_gravity_space_override_mode", 2311433571L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area3D::get_gravity_space_override_mode(self : Area3D) -> Int64 {
+pub fn Area3D::get_gravity_space_override_mode(
+  self : Area3D,
+) -> Area3DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area3D", "get_gravity_space_override_mode", 958191869L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area3DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -15196,75 +15778,65 @@ pub fn Area3D::get_gravity(self : Area3D) -> Double {
 ///|
 pub fn Area3D::set_linear_damp_space_override_mode(
   self : Area3D,
-  space_override_mode : Int64,
+  space_override_mode : Area3DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area3D", "set_linear_damp_space_override_mode", 2311433571L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area3D::get_linear_damp_space_override_mode(self : Area3D) -> Int64 {
+pub fn Area3D::get_linear_damp_space_override_mode(
+  self : Area3D,
+) -> Area3DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area3D", "get_linear_damp_space_override_mode", 958191869L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area3DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Area3D::set_angular_damp_space_override_mode(
   self : Area3D,
-  space_override_mode : Int64,
+  space_override_mode : Area3DSpaceOverride,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Area3D", "set_angular_damp_space_override_mode", 2311433571L,
   )
-  let space_override_mode_variant = @core.Variant::from_int(space_override_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_override_mode_storage = @core.encode_int64_storage(
+    space_override_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_override_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_override_mode_storage)],
+    ret_storage,
   )
-  space_override_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Area3D::get_angular_damp_space_override_mode(self : Area3D) -> Int64 {
+pub fn Area3D::get_angular_damp_space_override_mode(
+  self : Area3D,
+) -> Area3DSpaceOverride {
   let bind = @raw.get_method_bind(
     "Area3D", "get_angular_damp_space_override_mode", 958191869L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Area3DSpaceOverride::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -15898,6 +16470,118 @@ pub fn Area3D::signal_area_exited(self : Area3D) -> @core.Signal {
 }
 
 ///|
+pub fn Area3D::monitoring(self : Area3D) -> Bool {
+  self.is_monitoring()
+}
+
+///|
+pub fn Area3D::monitorable(self : Area3D) -> Bool {
+  self.is_monitorable()
+}
+
+///|
+pub fn Area3D::priority(self : Area3D) -> Int64 {
+  self.get_priority()
+}
+
+///|
+pub fn Area3D::gravity_space_override(self : Area3D) -> Area3DSpaceOverride {
+  self.get_gravity_space_override_mode()
+}
+
+///|
+pub fn Area3D::gravity_point(self : Area3D) -> Bool {
+  self.is_gravity_a_point()
+}
+
+///|
+pub fn Area3D::gravity_point_unit_distance(self : Area3D) -> Double {
+  self.get_gravity_point_unit_distance()
+}
+
+///|
+pub fn Area3D::gravity_point_center(self : Area3D) -> @core.Vector3 {
+  self.get_gravity_point_center()
+}
+
+///|
+pub fn Area3D::gravity_direction(self : Area3D) -> @core.Vector3 {
+  self.get_gravity_direction()
+}
+
+///|
+pub fn Area3D::gravity(self : Area3D) -> Double {
+  self.get_gravity()
+}
+
+///|
+pub fn Area3D::linear_damp_space_override(self : Area3D) -> Area3DSpaceOverride {
+  self.get_linear_damp_space_override_mode()
+}
+
+///|
+pub fn Area3D::linear_damp(self : Area3D) -> Double {
+  self.get_linear_damp()
+}
+
+///|
+pub fn Area3D::angular_damp_space_override(
+  self : Area3D,
+) -> Area3DSpaceOverride {
+  self.get_angular_damp_space_override_mode()
+}
+
+///|
+pub fn Area3D::angular_damp(self : Area3D) -> Double {
+  self.get_angular_damp()
+}
+
+///|
+pub fn Area3D::wind_force_magnitude(self : Area3D) -> Double {
+  self.get_wind_force_magnitude()
+}
+
+///|
+pub fn Area3D::wind_attenuation_factor(self : Area3D) -> Double {
+  self.get_wind_attenuation_factor()
+}
+
+///|
+pub fn Area3D::wind_source_path(self : Area3D) -> @core.NodePath {
+  self.get_wind_source_path()
+}
+
+///|
+pub fn Area3D::audio_bus_override(self : Area3D) -> Bool {
+  self.is_overriding_audio_bus()
+}
+
+///|
+pub fn Area3D::audio_bus_name(self : Area3D) -> @core.StringName {
+  self.get_audio_bus_name()
+}
+
+///|
+pub fn Area3D::reverb_bus_enabled(self : Area3D) -> Bool {
+  self.is_using_reverb_bus()
+}
+
+///|
+pub fn Area3D::reverb_bus_name(self : Area3D) -> @core.StringName {
+  self.get_reverb_bus_name()
+}
+
+///|
+pub fn Area3D::reverb_bus_amount(self : Area3D) -> Double {
+  self.get_reverb_amount()
+}
+
+///|
+pub fn Area3D::reverb_bus_uniformity(self : Area3D) -> Double {
+  self.get_reverb_uniformity()
+}
+
+///|
 pub struct AreaLight3D {
   obj : @core.Gd
 }
@@ -16001,6 +16685,37 @@ pub fn AreaLight3D::is_area_normalizing_energy(self : AreaLight3D) -> Bool {
 }
 
 ///|
+pub fn AreaLight3D::area_range(
+  self : AreaLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn AreaLight3D::area_attenuation(
+  self : AreaLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn AreaLight3D::area_normalize_energy(self : AreaLight3D) -> Bool {
+  self.is_area_normalizing_energy()
+}
+
+///|
+pub fn AreaLight3D::area_size(self : AreaLight3D) -> @core.Vector2 {
+  self.get_area_size()
+}
+
+///|
+pub fn AreaLight3D::area_texture(self : AreaLight3D) -> Texture2D {
+  self.get_area_texture()
+}
+
+///|
 pub struct ArrayMesh {
   obj : @core.Gd
 }
@@ -16098,43 +16813,37 @@ pub fn ArrayMesh::clear_blend_shapes(self : ArrayMesh) -> Unit {
 }
 
 ///|
-pub fn ArrayMesh::set_blend_shape_mode(self : ArrayMesh, mode : Int64) -> Unit {
+pub fn ArrayMesh::set_blend_shape_mode(
+  self : ArrayMesh,
+  mode : MeshBlendShapeMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "ArrayMesh", "set_blend_shape_mode", 227983991L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ArrayMesh::get_blend_shape_mode(self : ArrayMesh) -> Int64 {
+pub fn ArrayMesh::get_blend_shape_mode(self : ArrayMesh) -> MeshBlendShapeMode {
   let bind = @raw.get_method_bind(
     "ArrayMesh", "get_blend_shape_mode", 836485024L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MeshBlendShapeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn ArrayMesh::add_surface_from_arrays(
   self : ArrayMesh,
-  primitive : Int64,
+  primitive : MeshPrimitiveType,
   arrays : @core.GArray,
   blend_shapes : @core.GArray,
   lods : @core.Dictionary,
@@ -16143,7 +16852,7 @@ pub fn ArrayMesh::add_surface_from_arrays(
   let bind = @raw.get_method_bind(
     "ArrayMesh", "add_surface_from_arrays", 1796411378L,
   )
-  let primitive_variant = @core.Variant::from_int(primitive)
+  let primitive_variant = @core.Variant::from_int(primitive.to_int64())
   let arrays_variant = @core.Variant::from_array(arrays)
   let blend_shapes_variant = @core.Variant::from_array(blend_shapes)
   let lods_variant = @core.Variant::from_dictionary(lods)
@@ -16331,22 +17040,19 @@ pub fn ArrayMesh::surface_get_format(
 pub fn ArrayMesh::surface_get_primitive_type(
   self : ArrayMesh,
   surf_idx : Int64,
-) -> Int64 {
+) -> MeshPrimitiveType {
   let bind = @raw.get_method_bind(
     "ArrayMesh", "surface_get_primitive_type", 4141943888L,
   )
-  let surf_idx_variant = @core.Variant::from_int(surf_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let surf_idx_storage = @core.encode_int64_storage(surf_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [surf_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(surf_idx_storage)],
+    ret_storage,
   )
-  surf_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  MeshPrimitiveType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -16507,6 +17213,21 @@ pub fn ArrayMesh::get_shadow_mesh(self : ArrayMesh) -> ArrayMesh {
 }
 
 ///|
+pub fn ArrayMesh::blend_shape_mode(self : ArrayMesh) -> MeshBlendShapeMode {
+  self.get_blend_shape_mode()
+}
+
+///|
+pub fn ArrayMesh::custom_aabb(self : ArrayMesh) -> @core.AABB {
+  self.get_custom_aabb()
+}
+
+///|
+pub fn ArrayMesh::shadow_mesh(self : ArrayMesh) -> ArrayMesh {
+  self.get_shadow_mesh()
+}
+
+///|
 pub struct ArrayOccluder3D {
   obj : @core.Gd
 }
@@ -16577,6 +17298,20 @@ pub fn ArrayOccluder3D::set_indices(
 }
 
 ///|
+pub fn ArrayOccluder3D::vertices(
+  self : ArrayOccluder3D,
+) -> @core.PackedVector3Array {
+  self.as_occluder3d().get_vertices()
+}
+
+///|
+pub fn ArrayOccluder3D::indices(
+  self : ArrayOccluder3D,
+) -> @core.PackedInt32Array {
+  self.as_occluder3d().get_indices()
+}
+
+///|
 pub struct AspectRatioContainer {
   obj : @core.Gd
 }
@@ -16629,120 +17364,127 @@ pub fn AspectRatioContainer::get_ratio(self : AspectRatioContainer) -> Double {
 ///|
 pub fn AspectRatioContainer::set_stretch_mode(
   self : AspectRatioContainer,
-  stretch_mode : Int64,
+  stretch_mode : AspectRatioContainerStretchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "set_stretch_mode", 1876743467L,
   )
-  let stretch_mode_variant = @core.Variant::from_int(stretch_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stretch_mode_storage = @core.encode_int64_storage(stretch_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [stretch_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(stretch_mode_storage)],
+    ret_storage,
   )
-  stretch_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AspectRatioContainer::get_stretch_mode(
   self : AspectRatioContainer,
-) -> Int64 {
+) -> AspectRatioContainerStretchMode {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "get_stretch_mode", 3416449033L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AspectRatioContainerStretchMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AspectRatioContainer::set_alignment_horizontal(
   self : AspectRatioContainer,
-  alignment_horizontal : Int64,
+  alignment_horizontal : AspectRatioContainerAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "set_alignment_horizontal", 2147829016L,
   )
-  let alignment_horizontal_variant = @core.Variant::from_int(
-    alignment_horizontal,
+  let alignment_horizontal_storage = @core.encode_int64_storage(
+    alignment_horizontal.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_horizontal_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_horizontal_storage)],
+    ret_storage,
   )
-  alignment_horizontal_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AspectRatioContainer::get_alignment_horizontal(
   self : AspectRatioContainer,
-) -> Int64 {
+) -> AspectRatioContainerAlignmentMode {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "get_alignment_horizontal", 3838875429L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AspectRatioContainerAlignmentMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AspectRatioContainer::set_alignment_vertical(
   self : AspectRatioContainer,
-  alignment_vertical : Int64,
+  alignment_vertical : AspectRatioContainerAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "set_alignment_vertical", 2147829016L,
   )
-  let alignment_vertical_variant = @core.Variant::from_int(alignment_vertical)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_vertical_storage = @core.encode_int64_storage(
+    alignment_vertical.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_vertical_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_vertical_storage)],
+    ret_storage,
   )
-  alignment_vertical_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AspectRatioContainer::get_alignment_vertical(
   self : AspectRatioContainer,
-) -> Int64 {
+) -> AspectRatioContainerAlignmentMode {
   let bind = @raw.get_method_bind(
     "AspectRatioContainer", "get_alignment_vertical", 3838875429L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AspectRatioContainerAlignmentMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AspectRatioContainer::ratio(self : AspectRatioContainer) -> Double {
+  self.get_ratio()
+}
+
+///|
+pub fn AspectRatioContainer::stretch_mode(
+  self : AspectRatioContainer,
+) -> AspectRatioContainerStretchMode {
+  self.get_stretch_mode()
+}
+
+///|
+pub fn AspectRatioContainer::alignment_horizontal(
+  self : AspectRatioContainer,
+) -> AspectRatioContainerAlignmentMode {
+  self.get_alignment_horizontal()
+}
+
+///|
+pub fn AspectRatioContainer::alignment_vertical(
+  self : AspectRatioContainer,
+) -> AspectRatioContainerAlignmentMode {
+  self.get_alignment_vertical()
 }
 
 ///|
@@ -16864,6 +17606,26 @@ pub fn AtlasTexture::has_filter_clip(self : AtlasTexture) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AtlasTexture::atlas(self : AtlasTexture) -> Texture2D {
+  self.get_atlas()
+}
+
+///|
+pub fn AtlasTexture::region(self : AtlasTexture) -> @core.Rect2 {
+  self.get_region()
+}
+
+///|
+pub fn AtlasTexture::margin(self : AtlasTexture) -> @core.Rect2 {
+  self.get_margin()
+}
+
+///|
+pub fn AtlasTexture::filter_clip(self : AtlasTexture) -> Bool {
+  self.has_filter_clip()
 }
 
 ///|
@@ -16992,6 +17754,16 @@ pub fn AudioEffectAmplify::get_volume_linear(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectAmplify::volume_db(self : AudioEffectAmplify) -> Double {
+  self.get_volume_db()
+}
+
+///|
+pub fn AudioEffectAmplify::volume_linear(self : AudioEffectAmplify) -> Double {
+  self.get_volume_linear()
 }
 
 ///|
@@ -17196,6 +17968,11 @@ pub fn AudioEffectCapture::get_pushed_frames(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectCapture::buffer_length(self : AudioEffectCapture) -> Double {
+  self.get_buffer_length()
 }
 
 ///|
@@ -17531,6 +18308,21 @@ pub fn AudioEffectChorus::get_dry(self : AudioEffectChorus) -> Double {
 }
 
 ///|
+pub fn AudioEffectChorus::voice_count(self : AudioEffectChorus) -> Int64 {
+  self.get_voice_count()
+}
+
+///|
+pub fn AudioEffectChorus::dry(self : AudioEffectChorus) -> Double {
+  self.get_dry()
+}
+
+///|
+pub fn AudioEffectChorus::wet(self : AudioEffectChorus) -> Double {
+  self.get_wet()
+}
+
+///|
 pub struct AudioEffectCompressor {
   obj : @core.Gd
 }
@@ -17757,6 +18549,45 @@ pub fn AudioEffectCompressor::get_sidechain(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.StringName::from_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectCompressor::threshold(self : AudioEffectCompressor) -> Double {
+  self.get_threshold()
+}
+
+///|
+pub fn AudioEffectCompressor::ratio(self : AudioEffectCompressor) -> Double {
+  self.get_ratio()
+}
+
+///|
+pub fn AudioEffectCompressor::gain(self : AudioEffectCompressor) -> Double {
+  self.get_gain()
+}
+
+///|
+pub fn AudioEffectCompressor::attack_us(self : AudioEffectCompressor) -> Double {
+  self.get_attack_us()
+}
+
+///|
+pub fn AudioEffectCompressor::release_ms(
+  self : AudioEffectCompressor,
+) -> Double {
+  self.get_release_ms()
+}
+
+///|
+pub fn AudioEffectCompressor::mix(self : AudioEffectCompressor) -> Double {
+  self.get_mix()
+}
+
+///|
+pub fn AudioEffectCompressor::sidechain(
+  self : AudioEffectCompressor,
+) -> @core.StringName {
+  self.get_sidechain()
 }
 
 ///|
@@ -18148,6 +18979,71 @@ pub fn AudioEffectDelay::get_feedback_lowpass(
 }
 
 ///|
+pub fn AudioEffectDelay::dry(self : AudioEffectDelay) -> Double {
+  self.get_dry()
+}
+
+///|
+pub fn AudioEffectDelay::tap1_active(self : AudioEffectDelay) -> Bool {
+  self.is_tap1_active()
+}
+
+///|
+pub fn AudioEffectDelay::tap1_delay_ms(self : AudioEffectDelay) -> Double {
+  self.get_tap1_delay_ms()
+}
+
+///|
+pub fn AudioEffectDelay::tap1_level_db(self : AudioEffectDelay) -> Double {
+  self.get_tap1_level_db()
+}
+
+///|
+pub fn AudioEffectDelay::tap1_pan(self : AudioEffectDelay) -> Double {
+  self.get_tap1_pan()
+}
+
+///|
+pub fn AudioEffectDelay::tap2_active(self : AudioEffectDelay) -> Bool {
+  self.is_tap2_active()
+}
+
+///|
+pub fn AudioEffectDelay::tap2_delay_ms(self : AudioEffectDelay) -> Double {
+  self.get_tap2_delay_ms()
+}
+
+///|
+pub fn AudioEffectDelay::tap2_level_db(self : AudioEffectDelay) -> Double {
+  self.get_tap2_level_db()
+}
+
+///|
+pub fn AudioEffectDelay::tap2_pan(self : AudioEffectDelay) -> Double {
+  self.get_tap2_pan()
+}
+
+///|
+pub fn AudioEffectDelay::feedback_active(self : AudioEffectDelay) -> Bool {
+  self.is_feedback_active()
+}
+
+///|
+pub fn AudioEffectDelay::feedback_delay_ms(self : AudioEffectDelay) -> Double {
+  self.get_feedback_delay_ms()
+}
+
+///|
+pub fn AudioEffectDelay::feedback_level_db(self : AudioEffectDelay) -> Double {
+  self.get_feedback_level_db()
+}
+
+///|
+pub fn AudioEffectDelay::feedback_lowpass(self : AudioEffectDelay) -> Double {
+  self.get_feedback_lowpass()
+}
+
+///|
 pub struct AudioEffectDistortion {
   obj : @core.Gd
 }
@@ -18172,38 +19068,31 @@ pub fn AudioEffectDistortion::as_audio_effect(
 ///|
 pub fn AudioEffectDistortion::set_mode(
   self : AudioEffectDistortion,
-  mode : Int64,
+  mode : AudioEffectDistortionMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioEffectDistortion", "set_mode", 1314744793L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioEffectDistortion::get_mode(self : AudioEffectDistortion) -> Int64 {
+pub fn AudioEffectDistortion::get_mode(
+  self : AudioEffectDistortion,
+) -> AudioEffectDistortionMode {
   let bind = @raw.get_method_bind(
     "AudioEffectDistortion", "get_mode", 809118343L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioEffectDistortionMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18322,6 +19211,35 @@ pub fn AudioEffectDistortion::get_post_gain(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectDistortion::mode(
+  self : AudioEffectDistortion,
+) -> AudioEffectDistortionMode {
+  self.get_mode()
+}
+
+///|
+pub fn AudioEffectDistortion::pre_gain(self : AudioEffectDistortion) -> Double {
+  self.get_pre_gain()
+}
+
+///|
+pub fn AudioEffectDistortion::keep_hf_hz(
+  self : AudioEffectDistortion,
+) -> Double {
+  self.get_keep_hf_hz()
+}
+
+///|
+pub fn AudioEffectDistortion::drive(self : AudioEffectDistortion) -> Double {
+  self.get_drive()
+}
+
+///|
+pub fn AudioEffectDistortion::post_gain(self : AudioEffectDistortion) -> Double {
+  self.get_post_gain()
 }
 
 ///|
@@ -18562,34 +19480,49 @@ pub fn AudioEffectFilter::get_gain(self : AudioEffectFilter) -> Double {
 ///|
 pub fn AudioEffectFilter::set_db(
   self : AudioEffectFilter,
-  amount : Int64,
+  amount : AudioEffectFilterFilterDB,
 ) -> Unit {
   let bind = @raw.get_method_bind("AudioEffectFilter", "set_db", 771740901L)
-  let amount_variant = @core.Variant::from_int(amount)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let amount_storage = @core.encode_int64_storage(amount.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [amount_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(amount_storage)],
+    ret_storage,
   )
-  amount_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioEffectFilter::get_db(self : AudioEffectFilter) -> Int64 {
+pub fn AudioEffectFilter::get_db(
+  self : AudioEffectFilter,
+) -> AudioEffectFilterFilterDB {
   let bind = @raw.get_method_bind("AudioEffectFilter", "get_db", 3981721890L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioEffectFilterFilterDB::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn AudioEffectFilter::cutoff_hz(self : AudioEffectFilter) -> Double {
+  self.get_cutoff()
+}
+
+///|
+pub fn AudioEffectFilter::resonance(self : AudioEffectFilter) -> Double {
+  self.get_resonance()
+}
+
+///|
+pub fn AudioEffectFilter::gain(self : AudioEffectFilter) -> Double {
+  self.get_gain()
+}
+
+///|
+pub fn AudioEffectFilter::db(
+  self : AudioEffectFilter,
+) -> AudioEffectFilterFilterDB {
+  self.get_db()
 }
 
 ///|
@@ -18702,6 +19635,25 @@ pub fn AudioEffectHardLimiter::get_release(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectHardLimiter::pre_gain_db(
+  self : AudioEffectHardLimiter,
+) -> Double {
+  self.get_pre_gain_db()
+}
+
+///|
+pub fn AudioEffectHardLimiter::ceiling_db(
+  self : AudioEffectHardLimiter,
+) -> Double {
+  self.get_ceiling_db()
+}
+
+///|
+pub fn AudioEffectHardLimiter::release(self : AudioEffectHardLimiter) -> Double {
+  self.get_release()
 }
 
 ///|
@@ -18931,6 +19883,26 @@ pub fn AudioEffectLimiter::get_soft_clip_ratio(
 }
 
 ///|
+pub fn AudioEffectLimiter::ceiling_db(self : AudioEffectLimiter) -> Double {
+  self.get_ceiling_db()
+}
+
+///|
+pub fn AudioEffectLimiter::threshold_db(self : AudioEffectLimiter) -> Double {
+  self.get_threshold_db()
+}
+
+///|
+pub fn AudioEffectLimiter::soft_clip_db(self : AudioEffectLimiter) -> Double {
+  self.get_soft_clip_db()
+}
+
+///|
+pub fn AudioEffectLimiter::soft_clip_ratio(self : AudioEffectLimiter) -> Double {
+  self.get_soft_clip_ratio()
+}
+
+///|
 pub struct AudioEffectLowPassFilter {
   obj : @core.Gd
 }
@@ -19048,6 +20020,11 @@ pub fn AudioEffectPanner::get_pan(self : AudioEffectPanner) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AudioEffectPanner::pan(self : AudioEffectPanner) -> Double {
+  self.get_pan()
 }
 
 ///|
@@ -19209,6 +20186,31 @@ pub fn AudioEffectPhaser::get_depth(self : AudioEffectPhaser) -> Double {
 }
 
 ///|
+pub fn AudioEffectPhaser::range_min_hz(self : AudioEffectPhaser) -> Double {
+  self.get_range_min_hz()
+}
+
+///|
+pub fn AudioEffectPhaser::range_max_hz(self : AudioEffectPhaser) -> Double {
+  self.get_range_max_hz()
+}
+
+///|
+pub fn AudioEffectPhaser::rate_hz(self : AudioEffectPhaser) -> Double {
+  self.get_rate_hz()
+}
+
+///|
+pub fn AudioEffectPhaser::feedback(self : AudioEffectPhaser) -> Double {
+  self.get_feedback()
+}
+
+///|
+pub fn AudioEffectPhaser::depth(self : AudioEffectPhaser) -> Double {
+  self.get_depth()
+}
+
+///|
 pub struct AudioEffectPitchShift {
   obj : @core.Gd
 }
@@ -19293,40 +20295,54 @@ pub fn AudioEffectPitchShift::get_oversampling(
 ///|
 pub fn AudioEffectPitchShift::set_fft_size(
   self : AudioEffectPitchShift,
-  size : Int64,
+  size : AudioEffectPitchShiftFFTSize,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioEffectPitchShift", "set_fft_size", 2323518741L,
   )
-  let size_variant = @core.Variant::from_int(size)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let size_storage = @core.encode_int64_storage(size.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [size_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(size_storage)],
+    ret_storage,
   )
-  size_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioEffectPitchShift::get_fft_size(
   self : AudioEffectPitchShift,
-) -> Int64 {
+) -> AudioEffectPitchShiftFFTSize {
   let bind = @raw.get_method_bind(
     "AudioEffectPitchShift", "get_fft_size", 2361246789L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioEffectPitchShiftFFTSize::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AudioEffectPitchShift::pitch_scale(
+  self : AudioEffectPitchShift,
+) -> Double {
+  self.get_pitch_scale()
+}
+
+///|
+pub fn AudioEffectPitchShift::oversampling(
+  self : AudioEffectPitchShift,
+) -> Int64 {
+  self.get_oversampling()
+}
+
+///|
+pub fn AudioEffectPitchShift::fft_size(
+  self : AudioEffectPitchShift,
+) -> AudioEffectPitchShiftFFTSize {
+  self.get_fft_size()
 }
 
 ///|
@@ -19382,36 +20398,29 @@ pub fn AudioEffectRecord::is_recording_active(self : AudioEffectRecord) -> Bool 
 ///|
 pub fn AudioEffectRecord::set_format(
   self : AudioEffectRecord,
-  format : Int64,
+  format : AudioStreamWAVFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind("AudioEffectRecord", "set_format", 60648488L)
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioEffectRecord::get_format(self : AudioEffectRecord) -> Int64 {
+pub fn AudioEffectRecord::get_format(
+  self : AudioEffectRecord,
+) -> AudioStreamWAVFormat {
   let bind = @raw.get_method_bind(
     "AudioEffectRecord", "get_format", 3151724922L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamWAVFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19424,6 +20433,13 @@ pub fn AudioEffectRecord::get_recording(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   AudioStreamWAV::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn AudioEffectRecord::format(
+  self : AudioEffectRecord,
+) -> AudioStreamWAVFormat {
+  self.get_format()
 }
 
 ///|
@@ -19661,6 +20677,46 @@ pub fn AudioEffectReverb::get_hpf(self : AudioEffectReverb) -> Double {
 }
 
 ///|
+pub fn AudioEffectReverb::predelay_msec(self : AudioEffectReverb) -> Double {
+  self.get_predelay_msec()
+}
+
+///|
+pub fn AudioEffectReverb::predelay_feedback(self : AudioEffectReverb) -> Double {
+  self.get_predelay_feedback()
+}
+
+///|
+pub fn AudioEffectReverb::room_size(self : AudioEffectReverb) -> Double {
+  self.get_room_size()
+}
+
+///|
+pub fn AudioEffectReverb::damping(self : AudioEffectReverb) -> Double {
+  self.get_damping()
+}
+
+///|
+pub fn AudioEffectReverb::spread(self : AudioEffectReverb) -> Double {
+  self.get_spread()
+}
+
+///|
+pub fn AudioEffectReverb::hipass(self : AudioEffectReverb) -> Double {
+  self.get_hpf()
+}
+
+///|
+pub fn AudioEffectReverb::dry(self : AudioEffectReverb) -> Double {
+  self.get_dry()
+}
+
+///|
+pub fn AudioEffectReverb::wet(self : AudioEffectReverb) -> Double {
+  self.get_wet()
+}
+
+///|
 pub struct AudioEffectSpectrumAnalyzer {
   obj : @core.Gd
 }
@@ -19719,40 +20775,47 @@ pub fn AudioEffectSpectrumAnalyzer::get_buffer_length(
 ///|
 pub fn AudioEffectSpectrumAnalyzer::set_fft_size(
   self : AudioEffectSpectrumAnalyzer,
-  size : Int64,
+  size : AudioEffectSpectrumAnalyzerFFTSize,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioEffectSpectrumAnalyzer", "set_fft_size", 1202879215L,
   )
-  let size_variant = @core.Variant::from_int(size)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let size_storage = @core.encode_int64_storage(size.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [size_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(size_storage)],
+    ret_storage,
   )
-  size_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioEffectSpectrumAnalyzer::get_fft_size(
   self : AudioEffectSpectrumAnalyzer,
-) -> Int64 {
+) -> AudioEffectSpectrumAnalyzerFFTSize {
   let bind = @raw.get_method_bind(
     "AudioEffectSpectrumAnalyzer", "get_fft_size", 3925405343L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioEffectSpectrumAnalyzerFFTSize::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AudioEffectSpectrumAnalyzer::buffer_length(
+  self : AudioEffectSpectrumAnalyzer,
+) -> Double {
+  self.get_buffer_length()
+}
+
+///|
+pub fn AudioEffectSpectrumAnalyzer::fft_size(
+  self : AudioEffectSpectrumAnalyzer,
+) -> AudioEffectSpectrumAnalyzerFFTSize {
+  self.get_fft_size()
 }
 
 ///|
@@ -19786,27 +20849,29 @@ pub fn AudioEffectSpectrumAnalyzerInstance::get_magnitude_for_frequency_range(
   self : AudioEffectSpectrumAnalyzerInstance,
   from_hz : Double,
   to_hz : Double,
-  mode : Int64,
+  mode : AudioEffectSpectrumAnalyzerInstanceMagnitudeMode,
 ) -> @core.Vector2 {
   let bind = @raw.get_method_bind(
     "AudioEffectSpectrumAnalyzerInstance", "get_magnitude_for_frequency_range", 797993915L,
   )
-  let from_hz_variant = @core.Variant::from_double(from_hz)
-  let to_hz_variant = @core.Variant::from_double(to_hz)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let from_hz_storage = @core.encode_double_storage(from_hz)
+  let to_hz_storage = @core.encode_double_storage(to_hz)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR2),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [from_hz_variant.raw_ptr(), to_hz_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(from_hz_storage),
+      @raw.storage_ptr(to_hz_storage),
+      @raw.storage_ptr(mode_storage),
+    ],
+    ret_storage,
   )
-  from_hz_variant.dispose()
-  to_hz_variant.dispose()
-  mode_variant.dispose()
-  let result = ret_variant.to_vector2()
-  ret_variant.dispose()
-  result
+  @core.Vector2::from_storage(ret_storage)
 }
 
 ///|
@@ -19926,6 +20991,27 @@ pub fn AudioEffectStereoEnhance::get_surround(
 }
 
 ///|
+pub fn AudioEffectStereoEnhance::pan_pullout(
+  self : AudioEffectStereoEnhance,
+) -> Double {
+  self.get_pan_pullout()
+}
+
+///|
+pub fn AudioEffectStereoEnhance::time_pullout_ms(
+  self : AudioEffectStereoEnhance,
+) -> Double {
+  self.get_time_pullout()
+}
+
+///|
+pub fn AudioEffectStereoEnhance::surround(
+  self : AudioEffectStereoEnhance,
+) -> Double {
+  self.get_surround()
+}
+
+///|
 pub struct AudioListener2D {
   obj : @core.Gd
 }
@@ -20035,38 +21121,40 @@ pub fn AudioListener3D::get_listener_transform(
 ///|
 pub fn AudioListener3D::set_doppler_tracking(
   self : AudioListener3D,
-  mode : Int64,
+  mode : AudioListener3DDopplerTracking,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioListener3D", "set_doppler_tracking", 2365921740L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioListener3D::get_doppler_tracking(self : AudioListener3D) -> Int64 {
+pub fn AudioListener3D::get_doppler_tracking(
+  self : AudioListener3D,
+) -> AudioListener3DDopplerTracking {
   let bind = @raw.get_method_bind(
     "AudioListener3D", "get_doppler_tracking", 550229039L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioListener3DDopplerTracking::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AudioListener3D::doppler_tracking(
+  self : AudioListener3D,
+) -> AudioListener3DDopplerTracking {
+  self.get_doppler_tracking()
 }
 
 ///|
@@ -20773,20 +21861,15 @@ pub fn AudioServer::unlock(self : AudioServer) -> Unit {
 }
 
 ///|
-pub fn AudioServer::get_speaker_mode(self : AudioServer) -> Int64 {
+pub fn AudioServer::get_speaker_mode(
+  self : AudioServer,
+) -> AudioServerSpeakerMode {
   let bind = @raw.get_method_bind(
     "AudioServer", "get_speaker_mode", 2549190337L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioServerSpeakerMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -21170,6 +22253,26 @@ pub fn AudioServer::signal_bus_renamed(self : AudioServer) -> @core.Signal {
 }
 
 ///|
+pub fn AudioServer::bus_count(self : AudioServer) -> Int64 {
+  self.get_bus_count()
+}
+
+///|
+pub fn AudioServer::output_device(self : AudioServer) -> String {
+  self.get_output_device()
+}
+
+///|
+pub fn AudioServer::input_device(self : AudioServer) -> String {
+  self.get_input_device()
+}
+
+///|
+pub fn AudioServer::playback_speed_scale(self : AudioServer) -> Double {
+  self.get_playback_speed_scale()
+}
+
+///|
 pub struct AudioStream {
   obj : @core.Gd
 }
@@ -21429,40 +22532,33 @@ pub fn AudioStreamGenerator::get_mix_rate(
 ///|
 pub fn AudioStreamGenerator::set_mix_rate_mode(
   self : AudioStreamGenerator,
-  mode : Int64,
+  mode : AudioStreamGeneratorAudioStreamGeneratorMixRate,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamGenerator", "set_mix_rate_mode", 3354885803L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamGenerator::get_mix_rate_mode(
   self : AudioStreamGenerator,
-) -> Int64 {
+) -> AudioStreamGeneratorAudioStreamGeneratorMixRate {
   let bind = @raw.get_method_bind(
     "AudioStreamGenerator", "get_mix_rate_mode", 3537132591L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamGeneratorAudioStreamGeneratorMixRate::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -21493,6 +22589,25 @@ pub fn AudioStreamGenerator::get_buffer_length(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn AudioStreamGenerator::mix_rate_mode(
+  self : AudioStreamGenerator,
+) -> AudioStreamGeneratorAudioStreamGeneratorMixRate {
+  self.get_mix_rate_mode()
+}
+
+///|
+pub fn AudioStreamGenerator::mix_rate(self : AudioStreamGenerator) -> Double {
+  self.get_mix_rate()
+}
+
+///|
+pub fn AudioStreamGenerator::buffer_length(
+  self : AudioStreamGenerator,
+) -> Double {
+  self.get_buffer_length()
 }
 
 ///|
@@ -21780,45 +22895,41 @@ pub fn AudioStreamInteractive::get_clip_stream(
 pub fn AudioStreamInteractive::set_clip_auto_advance(
   self : AudioStreamInteractive,
   clip_index : Int64,
-  mode : Int64,
+  mode : AudioStreamInteractiveAutoAdvanceMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "set_clip_auto_advance", 57217598L,
   )
-  let clip_index_variant = @core.Variant::from_int(clip_index)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let clip_index_storage = @core.encode_int64_storage(clip_index)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [clip_index_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(clip_index_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  clip_index_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamInteractive::get_clip_auto_advance(
   self : AudioStreamInteractive,
   clip_index : Int64,
-) -> Int64 {
+) -> AudioStreamInteractiveAutoAdvanceMode {
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "get_clip_auto_advance", 1778634807L,
   )
-  let clip_index_variant = @core.Variant::from_int(clip_index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let clip_index_storage = @core.encode_int64_storage(clip_index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [clip_index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(clip_index_storage)],
+    ret_storage,
   )
-  clip_index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AudioStreamInteractiveAutoAdvanceMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -21870,9 +22981,9 @@ pub fn AudioStreamInteractive::add_transition(
   self : AudioStreamInteractive,
   from_clip : Int64,
   to_clip : Int64,
-  from_time : Int64,
-  to_time : Int64,
-  fade_mode : Int64,
+  from_time : AudioStreamInteractiveTransitionFromTime,
+  to_time : AudioStreamInteractiveTransitionToTime,
+  fade_mode : AudioStreamInteractiveFadeMode,
   fade_beats : Double,
   use_filler_clip : Bool,
   filler_clip : Int64,
@@ -21881,42 +22992,32 @@ pub fn AudioStreamInteractive::add_transition(
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "add_transition", 1630280552L,
   )
-  let from_clip_variant = @core.Variant::from_int(from_clip)
-  let to_clip_variant = @core.Variant::from_int(to_clip)
-  let from_time_variant = @core.Variant::from_int(from_time)
-  let to_time_variant = @core.Variant::from_int(to_time)
-  let fade_mode_variant = @core.Variant::from_int(fade_mode)
-  let fade_beats_variant = @core.Variant::from_double(fade_beats)
-  let use_filler_clip_variant = @core.Variant::from_bool(use_filler_clip)
-  let filler_clip_variant = @core.Variant::from_int(filler_clip)
-  let hold_previous_variant = @core.Variant::from_bool(hold_previous)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let from_clip_storage = @core.encode_int64_storage(from_clip)
+  let to_clip_storage = @core.encode_int64_storage(to_clip)
+  let from_time_storage = @core.encode_int64_storage(from_time.to_int64())
+  let to_time_storage = @core.encode_int64_storage(to_time.to_int64())
+  let fade_mode_storage = @core.encode_int64_storage(fade_mode.to_int64())
+  let fade_beats_storage = @core.encode_double_storage(fade_beats)
+  let use_filler_clip_storage = @core.encode_bool_storage(use_filler_clip)
+  let filler_clip_storage = @core.encode_int64_storage(filler_clip)
+  let hold_previous_storage = @core.encode_bool_storage(hold_previous)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      from_clip_variant.raw_ptr(),
-      to_clip_variant.raw_ptr(),
-      from_time_variant.raw_ptr(),
-      to_time_variant.raw_ptr(),
-      fade_mode_variant.raw_ptr(),
-      fade_beats_variant.raw_ptr(),
-      use_filler_clip_variant.raw_ptr(),
-      filler_clip_variant.raw_ptr(),
-      hold_previous_variant.raw_ptr(),
+      @raw.storage_ptr(from_clip_storage),
+      @raw.storage_ptr(to_clip_storage),
+      @raw.storage_ptr(from_time_storage),
+      @raw.storage_ptr(to_time_storage),
+      @raw.storage_ptr(fade_mode_storage),
+      @raw.storage_ptr(fade_beats_storage),
+      @raw.storage_ptr(use_filler_clip_storage),
+      @raw.storage_ptr(filler_clip_storage),
+      @raw.storage_ptr(hold_previous_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  from_clip_variant.dispose()
-  to_clip_variant.dispose()
-  from_time_variant.dispose()
-  to_time_variant.dispose()
-  fade_mode_variant.dispose()
-  fade_beats_variant.dispose()
-  use_filler_clip_variant.dispose()
-  filler_clip_variant.dispose()
-  hold_previous_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -21980,24 +23081,22 @@ pub fn AudioStreamInteractive::get_transition_from_time(
   self : AudioStreamInteractive,
   from_clip : Int64,
   to_clip : Int64,
-) -> Int64 {
+) -> AudioStreamInteractiveTransitionFromTime {
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "get_transition_from_time", 3453338158L,
   )
-  let from_clip_variant = @core.Variant::from_int(from_clip)
-  let to_clip_variant = @core.Variant::from_int(to_clip)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let from_clip_storage = @core.encode_int64_storage(from_clip)
+  let to_clip_storage = @core.encode_int64_storage(to_clip)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [from_clip_variant.raw_ptr(), to_clip_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(from_clip_storage), @raw.storage_ptr(to_clip_storage)],
+    ret_storage,
   )
-  from_clip_variant.dispose()
-  to_clip_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AudioStreamInteractiveTransitionFromTime::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -22005,24 +23104,22 @@ pub fn AudioStreamInteractive::get_transition_to_time(
   self : AudioStreamInteractive,
   from_clip : Int64,
   to_clip : Int64,
-) -> Int64 {
+) -> AudioStreamInteractiveTransitionToTime {
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "get_transition_to_time", 1369651373L,
   )
-  let from_clip_variant = @core.Variant::from_int(from_clip)
-  let to_clip_variant = @core.Variant::from_int(to_clip)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let from_clip_storage = @core.encode_int64_storage(from_clip)
+  let to_clip_storage = @core.encode_int64_storage(to_clip)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [from_clip_variant.raw_ptr(), to_clip_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(from_clip_storage), @raw.storage_ptr(to_clip_storage)],
+    ret_storage,
   )
-  from_clip_variant.dispose()
-  to_clip_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AudioStreamInteractiveTransitionToTime::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -22030,24 +23127,22 @@ pub fn AudioStreamInteractive::get_transition_fade_mode(
   self : AudioStreamInteractive,
   from_clip : Int64,
   to_clip : Int64,
-) -> Int64 {
+) -> AudioStreamInteractiveFadeMode {
   let bind = @raw.get_method_bind(
     "AudioStreamInteractive", "get_transition_fade_mode", 4065396087L,
   )
-  let from_clip_variant = @core.Variant::from_int(from_clip)
-  let to_clip_variant = @core.Variant::from_int(to_clip)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let from_clip_storage = @core.encode_int64_storage(from_clip)
+  let to_clip_storage = @core.encode_int64_storage(to_clip)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [from_clip_variant.raw_ptr(), to_clip_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(from_clip_storage), @raw.storage_ptr(to_clip_storage)],
+    ret_storage,
   )
-  from_clip_variant.dispose()
-  to_clip_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  AudioStreamInteractiveFadeMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -22132,6 +23227,20 @@ pub fn AudioStreamInteractive::is_transition_holding_previous(
     ret_storage,
   )
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn AudioStreamInteractive::clip_count(
+  self : AudioStreamInteractive,
+) -> Int64 {
+  self.get_clip_count()
+}
+
+///|
+pub fn AudioStreamInteractive::initial_clip(
+  self : AudioStreamInteractive,
+) -> Int64 {
+  self.get_initial_clip()
 }
 
 ///|
@@ -22349,6 +23458,31 @@ pub fn AudioStreamMP3::get_bar_beats(self : AudioStreamMP3) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn AudioStreamMP3::data(self : AudioStreamMP3) -> @core.PackedByteArray {
+  self.get_data()
+}
+
+///|
+pub fn AudioStreamMP3::bpm(self : AudioStreamMP3) -> Double {
+  self.get_bpm()
+}
+
+///|
+pub fn AudioStreamMP3::beat_count(self : AudioStreamMP3) -> Int64 {
+  self.get_beat_count()
+}
+
+///|
+pub fn AudioStreamMP3::bar_beats(self : AudioStreamMP3) -> Int64 {
+  self.get_bar_beats()
+}
+
+///|
+pub fn AudioStreamMP3::loop_offset(self : AudioStreamMP3) -> Double {
+  self.get_loop_offset()
 }
 
 ///|
@@ -22646,6 +23780,40 @@ pub fn AudioStreamOggVorbis::get_tags(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Dictionary::from_storage(ret_storage)
+}
+
+///|
+pub fn AudioStreamOggVorbis::packet_sequence(
+  self : AudioStreamOggVorbis,
+) -> OggPacketSequence {
+  self.get_packet_sequence()
+}
+
+///|
+pub fn AudioStreamOggVorbis::bpm(self : AudioStreamOggVorbis) -> Double {
+  self.get_bpm()
+}
+
+///|
+pub fn AudioStreamOggVorbis::beat_count(self : AudioStreamOggVorbis) -> Int64 {
+  self.get_beat_count()
+}
+
+///|
+pub fn AudioStreamOggVorbis::bar_beats(self : AudioStreamOggVorbis) -> Int64 {
+  self.get_bar_beats()
+}
+
+///|
+pub fn AudioStreamOggVorbis::tags(
+  self : AudioStreamOggVorbis,
+) -> @core.Dictionary {
+  self.get_tags()
+}
+
+///|
+pub fn AudioStreamOggVorbis::loop_offset(self : AudioStreamOggVorbis) -> Double {
+  self.get_loop_offset()
 }
 
 ///|
@@ -23081,41 +24249,35 @@ pub fn AudioStreamPlaybackPolyphonic::play_stream(
   from_offset : Double,
   volume_db : Double,
   pitch_scale : Double,
-  playback_type : Int64,
+  playback_type : AudioServerPlaybackType,
   bus : @core.StringName,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "AudioStreamPlaybackPolyphonic", "play_stream", 1846744803L,
   )
-  let stream_variant = @core.Variant::from_object(stream.gd())
-  let from_offset_variant = @core.Variant::from_double(from_offset)
-  let volume_db_variant = @core.Variant::from_double(volume_db)
-  let pitch_scale_variant = @core.Variant::from_double(pitch_scale)
-  let playback_type_variant = @core.Variant::from_int(playback_type)
-  let bus_variant = @core.Variant::from_string_name(bus)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stream_storage = @core.encode_object_storage(stream.gd())
+  let from_offset_storage = @core.encode_double_storage(from_offset)
+  let volume_db_storage = @core.encode_double_storage(volume_db)
+  let pitch_scale_storage = @core.encode_double_storage(pitch_scale)
+  let playback_type_storage = @core.encode_int64_storage(
+    playback_type.to_int64(),
+  )
+  let bus_storage = bus.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      stream_variant.raw_ptr(),
-      from_offset_variant.raw_ptr(),
-      volume_db_variant.raw_ptr(),
-      pitch_scale_variant.raw_ptr(),
-      playback_type_variant.raw_ptr(),
-      bus_variant.raw_ptr(),
+      @raw.storage_ptr(stream_storage),
+      @raw.storage_ptr(from_offset_storage),
+      @raw.storage_ptr(volume_db_storage),
+      @raw.storage_ptr(pitch_scale_storage),
+      @raw.storage_ptr(playback_type_storage),
+      @raw.storage_ptr(bus_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  stream_variant.dispose()
-  from_offset_variant.dispose()
-  volume_db_variant.dispose()
-  pitch_scale_variant.dispose()
-  playback_type_variant.dispose()
-  bus_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -23517,38 +24679,33 @@ pub fn AudioStreamPlayer::is_autoplay_enabled(self : AudioStreamPlayer) -> Bool 
 ///|
 pub fn AudioStreamPlayer::set_mix_target(
   self : AudioStreamPlayer,
-  mix_target : Int64,
+  mix_target : AudioStreamPlayerMixTarget,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer", "set_mix_target", 2300306138L,
   )
-  let mix_target_variant = @core.Variant::from_int(mix_target)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mix_target_storage = @core.encode_int64_storage(mix_target.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mix_target_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mix_target_storage)],
+    ret_storage,
   )
-  mix_target_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioStreamPlayer::get_mix_target(self : AudioStreamPlayer) -> Int64 {
+pub fn AudioStreamPlayer::get_mix_target(
+  self : AudioStreamPlayer,
+) -> AudioStreamPlayerMixTarget {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer", "get_mix_target", 172807476L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamPlayerMixTarget::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -23650,38 +24807,33 @@ pub fn AudioStreamPlayer::get_stream_playback(
 ///|
 pub fn AudioStreamPlayer::set_playback_type(
   self : AudioStreamPlayer,
-  playback_type : Int64,
+  playback_type : AudioServerPlaybackType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer", "set_playback_type", 725473817L,
   )
-  let playback_type_variant = @core.Variant::from_int(playback_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let playback_type_storage = @core.encode_int64_storage(
+    playback_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [playback_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(playback_type_storage)],
+    ret_storage,
   )
-  playback_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioStreamPlayer::get_playback_type(self : AudioStreamPlayer) -> Int64 {
+pub fn AudioStreamPlayer::get_playback_type(
+  self : AudioStreamPlayer,
+) -> AudioServerPlaybackType {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer", "get_playback_type", 4011264623L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioServerPlaybackType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -23711,6 +24863,65 @@ pub fn AudioStreamPlayer::signal_finished(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AudioStreamPlayer::stream(self : AudioStreamPlayer) -> AudioStream {
+  self.get_stream()
+}
+
+///|
+pub fn AudioStreamPlayer::volume_db(self : AudioStreamPlayer) -> Double {
+  self.get_volume_db()
+}
+
+///|
+pub fn AudioStreamPlayer::volume_linear(self : AudioStreamPlayer) -> Double {
+  self.get_volume_linear()
+}
+
+///|
+pub fn AudioStreamPlayer::pitch_scale(self : AudioStreamPlayer) -> Double {
+  self.get_pitch_scale()
+}
+
+///|
+pub fn AudioStreamPlayer::playing(self : AudioStreamPlayer) -> Bool {
+  self.is_playing()
+}
+
+///|
+pub fn AudioStreamPlayer::autoplay(self : AudioStreamPlayer) -> Bool {
+  self.is_autoplay_enabled()
+}
+
+///|
+pub fn AudioStreamPlayer::stream_paused(self : AudioStreamPlayer) -> Bool {
+  self.get_stream_paused()
+}
+
+///|
+pub fn AudioStreamPlayer::mix_target(
+  self : AudioStreamPlayer,
+) -> AudioStreamPlayerMixTarget {
+  self.get_mix_target()
+}
+
+///|
+pub fn AudioStreamPlayer::max_polyphony(self : AudioStreamPlayer) -> Int64 {
+  self.get_max_polyphony()
+}
+
+///|
+pub fn AudioStreamPlayer::bus(self : AudioStreamPlayer) -> @core.StringName {
+  self.get_bus()
+}
+
+///|
+pub fn AudioStreamPlayer::playback_type(
+  self : AudioStreamPlayer,
+) -> AudioServerPlaybackType {
+  self.get_playback_type()
 }
 
 ///|
@@ -24194,40 +25405,33 @@ pub fn AudioStreamPlayer2D::get_stream_playback(
 ///|
 pub fn AudioStreamPlayer2D::set_playback_type(
   self : AudioStreamPlayer2D,
-  playback_type : Int64,
+  playback_type : AudioServerPlaybackType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer2D", "set_playback_type", 725473817L,
   )
-  let playback_type_variant = @core.Variant::from_int(playback_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let playback_type_storage = @core.encode_int64_storage(
+    playback_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [playback_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(playback_type_storage)],
+    ret_storage,
   )
-  playback_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamPlayer2D::get_playback_type(
   self : AudioStreamPlayer2D,
-) -> Int64 {
+) -> AudioServerPlaybackType {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer2D", "get_playback_type", 4011264623L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioServerPlaybackType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -24257,6 +25461,80 @@ pub fn AudioStreamPlayer2D::signal_finished(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AudioStreamPlayer2D::stream(self : AudioStreamPlayer2D) -> AudioStream {
+  self.get_stream()
+}
+
+///|
+pub fn AudioStreamPlayer2D::volume_db(self : AudioStreamPlayer2D) -> Double {
+  self.get_volume_db()
+}
+
+///|
+pub fn AudioStreamPlayer2D::volume_linear(self : AudioStreamPlayer2D) -> Double {
+  self.get_volume_linear()
+}
+
+///|
+pub fn AudioStreamPlayer2D::pitch_scale(self : AudioStreamPlayer2D) -> Double {
+  self.get_pitch_scale()
+}
+
+///|
+pub fn AudioStreamPlayer2D::playing(self : AudioStreamPlayer2D) -> Bool {
+  self.is_playing()
+}
+
+///|
+pub fn AudioStreamPlayer2D::autoplay(self : AudioStreamPlayer2D) -> Bool {
+  self.is_autoplay_enabled()
+}
+
+///|
+pub fn AudioStreamPlayer2D::stream_paused(self : AudioStreamPlayer2D) -> Bool {
+  self.get_stream_paused()
+}
+
+///|
+pub fn AudioStreamPlayer2D::max_distance(self : AudioStreamPlayer2D) -> Double {
+  self.get_max_distance()
+}
+
+///|
+pub fn AudioStreamPlayer2D::attenuation(self : AudioStreamPlayer2D) -> Double {
+  self.get_attenuation()
+}
+
+///|
+pub fn AudioStreamPlayer2D::max_polyphony(self : AudioStreamPlayer2D) -> Int64 {
+  self.get_max_polyphony()
+}
+
+///|
+pub fn AudioStreamPlayer2D::panning_strength(
+  self : AudioStreamPlayer2D,
+) -> Double {
+  self.get_panning_strength()
+}
+
+///|
+pub fn AudioStreamPlayer2D::bus(self : AudioStreamPlayer2D) -> @core.StringName {
+  self.get_bus()
+}
+
+///|
+pub fn AudioStreamPlayer2D::area_mask(self : AudioStreamPlayer2D) -> Int64 {
+  self.get_area_mask()
+}
+
+///|
+pub fn AudioStreamPlayer2D::playback_type(
+  self : AudioStreamPlayer2D,
+) -> AudioServerPlaybackType {
+  self.get_playback_type()
 }
 
 ///|
@@ -24802,79 +26080,65 @@ pub fn AudioStreamPlayer3D::get_attenuation_filter_db(
 ///|
 pub fn AudioStreamPlayer3D::set_attenuation_model(
   self : AudioStreamPlayer3D,
-  model : Int64,
+  model : AudioStreamPlayer3DAttenuationModel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "set_attenuation_model", 2988086229L,
   )
-  let model_variant = @core.Variant::from_int(model)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let model_storage = @core.encode_int64_storage(model.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [model_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(model_storage)],
+    ret_storage,
   )
-  model_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamPlayer3D::get_attenuation_model(
   self : AudioStreamPlayer3D,
-) -> Int64 {
+) -> AudioStreamPlayer3DAttenuationModel {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "get_attenuation_model", 3035106060L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamPlayer3DAttenuationModel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn AudioStreamPlayer3D::set_doppler_tracking(
   self : AudioStreamPlayer3D,
-  mode : Int64,
+  mode : AudioStreamPlayer3DDopplerTracking,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "set_doppler_tracking", 3968161450L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamPlayer3D::get_doppler_tracking(
   self : AudioStreamPlayer3D,
-) -> Int64 {
+) -> AudioStreamPlayer3DDopplerTracking {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "get_doppler_tracking", 1702418664L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamPlayer3DDopplerTracking::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -24994,40 +26258,33 @@ pub fn AudioStreamPlayer3D::get_stream_playback(
 ///|
 pub fn AudioStreamPlayer3D::set_playback_type(
   self : AudioStreamPlayer3D,
-  playback_type : Int64,
+  playback_type : AudioServerPlaybackType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "set_playback_type", 725473817L,
   )
-  let playback_type_variant = @core.Variant::from_int(playback_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let playback_type_storage = @core.encode_int64_storage(
+    playback_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [playback_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(playback_type_storage)],
+    ret_storage,
   )
-  playback_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamPlayer3D::get_playback_type(
   self : AudioStreamPlayer3D,
-) -> Int64 {
+) -> AudioServerPlaybackType {
   let bind = @raw.get_method_bind(
     "AudioStreamPlayer3D", "get_playback_type", 4011264623L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioServerPlaybackType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -25057,6 +26314,134 @@ pub fn AudioStreamPlayer3D::signal_finished(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn AudioStreamPlayer3D::stream(self : AudioStreamPlayer3D) -> AudioStream {
+  self.get_stream()
+}
+
+///|
+pub fn AudioStreamPlayer3D::attenuation_model(
+  self : AudioStreamPlayer3D,
+) -> AudioStreamPlayer3DAttenuationModel {
+  self.get_attenuation_model()
+}
+
+///|
+pub fn AudioStreamPlayer3D::volume_db(self : AudioStreamPlayer3D) -> Double {
+  self.get_volume_db()
+}
+
+///|
+pub fn AudioStreamPlayer3D::volume_linear(self : AudioStreamPlayer3D) -> Double {
+  self.get_volume_linear()
+}
+
+///|
+pub fn AudioStreamPlayer3D::unit_size(self : AudioStreamPlayer3D) -> Double {
+  self.get_unit_size()
+}
+
+///|
+pub fn AudioStreamPlayer3D::max_db(self : AudioStreamPlayer3D) -> Double {
+  self.get_max_db()
+}
+
+///|
+pub fn AudioStreamPlayer3D::pitch_scale(self : AudioStreamPlayer3D) -> Double {
+  self.get_pitch_scale()
+}
+
+///|
+pub fn AudioStreamPlayer3D::playing(self : AudioStreamPlayer3D) -> Bool {
+  self.is_playing()
+}
+
+///|
+pub fn AudioStreamPlayer3D::autoplay(self : AudioStreamPlayer3D) -> Bool {
+  self.is_autoplay_enabled()
+}
+
+///|
+pub fn AudioStreamPlayer3D::stream_paused(self : AudioStreamPlayer3D) -> Bool {
+  self.get_stream_paused()
+}
+
+///|
+pub fn AudioStreamPlayer3D::max_distance(self : AudioStreamPlayer3D) -> Double {
+  self.get_max_distance()
+}
+
+///|
+pub fn AudioStreamPlayer3D::max_polyphony(self : AudioStreamPlayer3D) -> Int64 {
+  self.get_max_polyphony()
+}
+
+///|
+pub fn AudioStreamPlayer3D::panning_strength(
+  self : AudioStreamPlayer3D,
+) -> Double {
+  self.get_panning_strength()
+}
+
+///|
+pub fn AudioStreamPlayer3D::bus(self : AudioStreamPlayer3D) -> @core.StringName {
+  self.get_bus()
+}
+
+///|
+pub fn AudioStreamPlayer3D::area_mask(self : AudioStreamPlayer3D) -> Int64 {
+  self.get_area_mask()
+}
+
+///|
+pub fn AudioStreamPlayer3D::playback_type(
+  self : AudioStreamPlayer3D,
+) -> AudioServerPlaybackType {
+  self.get_playback_type()
+}
+
+///|
+pub fn AudioStreamPlayer3D::emission_angle_enabled(
+  self : AudioStreamPlayer3D,
+) -> Bool {
+  self.is_emission_angle_enabled()
+}
+
+///|
+pub fn AudioStreamPlayer3D::emission_angle_degrees(
+  self : AudioStreamPlayer3D,
+) -> Double {
+  self.get_emission_angle()
+}
+
+///|
+pub fn AudioStreamPlayer3D::emission_angle_filter_attenuation_db(
+  self : AudioStreamPlayer3D,
+) -> Double {
+  self.get_emission_angle_filter_attenuation_db()
+}
+
+///|
+pub fn AudioStreamPlayer3D::attenuation_filter_cutoff_hz(
+  self : AudioStreamPlayer3D,
+) -> Double {
+  self.get_attenuation_filter_cutoff_hz()
+}
+
+///|
+pub fn AudioStreamPlayer3D::attenuation_filter_db(
+  self : AudioStreamPlayer3D,
+) -> Double {
+  self.get_attenuation_filter_db()
+}
+
+///|
+pub fn AudioStreamPlayer3D::doppler_tracking(
+  self : AudioStreamPlayer3D,
+) -> AudioStreamPlayer3DDopplerTracking {
+  self.get_doppler_tracking()
 }
 
 ///|
@@ -25244,6 +26629,533 @@ pub fn AudioStreamPlaylist::has_loop(self : AudioStreamPlaylist) -> Bool {
 }
 
 ///|
+pub fn AudioStreamPlaylist::shuffle(self : AudioStreamPlaylist) -> Bool {
+  self.get_shuffle()
+}
+
+///|
+pub fn AudioStreamPlaylist::fade_time(self : AudioStreamPlaylist) -> Double {
+  self.get_fade_time()
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_count(self : AudioStreamPlaylist) -> Int64 {
+  self.get_stream_count()
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_0(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_1(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_2(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_3(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_4(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_5(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_6(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_7(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_8(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_9(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_10(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_11(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_12(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_13(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_14(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_15(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_16(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_17(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_18(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_19(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_20(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_21(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_22(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_23(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_24(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_25(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_26(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_27(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_28(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_29(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_30(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_31(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_32(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_33(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_34(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_35(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_36(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_37(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_38(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_39(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_40(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_41(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_42(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_43(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_44(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_45(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_46(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_47(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_48(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_49(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_50(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_51(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_52(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_53(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_54(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_55(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_56(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_57(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_58(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_59(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_60(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_61(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_62(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
+pub fn AudioStreamPlaylist::stream_63(
+  self : AudioStreamPlaylist,
+  stream_index : Int64,
+) -> AudioStream {
+  self.get_list_stream(stream_index)
+}
+
+///|
 pub struct AudioStreamPolyphonic {
   obj : @core.Gd
 }
@@ -25293,6 +27205,11 @@ pub fn AudioStreamPolyphonic::get_polyphony(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn AudioStreamPolyphonic::polyphony(self : AudioStreamPolyphonic) -> Int64 {
+  self.get_polyphony()
 }
 
 ///|
@@ -25582,40 +27499,68 @@ pub fn AudioStreamRandomizer::get_random_volume_offset_db(
 ///|
 pub fn AudioStreamRandomizer::set_playback_mode(
   self : AudioStreamRandomizer,
-  mode : Int64,
+  mode : AudioStreamRandomizerPlaybackMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamRandomizer", "set_playback_mode", 3950967023L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn AudioStreamRandomizer::get_playback_mode(
   self : AudioStreamRandomizer,
-) -> Int64 {
+) -> AudioStreamRandomizerPlaybackMode {
   let bind = @raw.get_method_bind(
     "AudioStreamRandomizer", "get_playback_mode", 3943055077L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamRandomizerPlaybackMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn AudioStreamRandomizer::playback_mode(
+  self : AudioStreamRandomizer,
+) -> AudioStreamRandomizerPlaybackMode {
+  self.get_playback_mode()
+}
+
+///|
+pub fn AudioStreamRandomizer::random_pitch(
+  self : AudioStreamRandomizer,
+) -> Double {
+  self.get_random_pitch()
+}
+
+///|
+pub fn AudioStreamRandomizer::random_pitch_semitones(
+  self : AudioStreamRandomizer,
+) -> Double {
+  self.get_random_pitch_semitones()
+}
+
+///|
+pub fn AudioStreamRandomizer::random_volume_offset_db(
+  self : AudioStreamRandomizer,
+) -> Double {
+  self.get_random_volume_offset_db()
+}
+
+///|
+pub fn AudioStreamRandomizer::streams_count(
+  self : AudioStreamRandomizer,
+) -> Int64 {
+  self.get_streams_count()
 }
 
 ///|
@@ -25757,6 +27702,13 @@ pub fn AudioStreamSynchronized::get_sync_stream_volume(
 }
 
 ///|
+pub fn AudioStreamSynchronized::stream_count(
+  self : AudioStreamSynchronized,
+) -> Int64 {
+  self.get_stream_count()
+}
+
+///|
 pub struct AudioStreamWAV {
   obj : @core.Gd
 }
@@ -25856,69 +27808,55 @@ pub fn AudioStreamWAV::get_data(self : AudioStreamWAV) -> @core.PackedByteArray 
 ///|
 pub fn AudioStreamWAV::set_format(
   self : AudioStreamWAV,
-  format : Int64,
+  format : AudioStreamWAVFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind("AudioStreamWAV", "set_format", 60648488L)
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioStreamWAV::get_format(self : AudioStreamWAV) -> Int64 {
+pub fn AudioStreamWAV::get_format(
+  self : AudioStreamWAV,
+) -> AudioStreamWAVFormat {
   let bind = @raw.get_method_bind("AudioStreamWAV", "get_format", 3151724922L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamWAVFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn AudioStreamWAV::set_loop_mode(
   self : AudioStreamWAV,
-  loop_mode : Int64,
+  loop_mode : AudioStreamWAVLoopMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "AudioStreamWAV", "set_loop_mode", 2444882972L,
   )
-  let loop_mode_variant = @core.Variant::from_int(loop_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let loop_mode_storage = @core.encode_int64_storage(loop_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [loop_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(loop_mode_storage)],
+    ret_storage,
   )
-  loop_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn AudioStreamWAV::get_loop_mode(self : AudioStreamWAV) -> Int64 {
+pub fn AudioStreamWAV::get_loop_mode(
+  self : AudioStreamWAV,
+) -> AudioStreamWAVLoopMode {
   let bind = @raw.get_method_bind("AudioStreamWAV", "get_loop_mode", 393560655L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioStreamWAVLoopMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -26063,6 +28001,48 @@ pub fn AudioStreamWAV::save_to_wav(
   let result = ret_variant.to_int()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn AudioStreamWAV::data(self : AudioStreamWAV) -> @core.PackedByteArray {
+  self.get_data()
+}
+
+///|
+pub fn AudioStreamWAV::format(self : AudioStreamWAV) -> AudioStreamWAVFormat {
+  self.get_format()
+}
+
+///|
+pub fn AudioStreamWAV::loop_mode(
+  self : AudioStreamWAV,
+) -> AudioStreamWAVLoopMode {
+  self.get_loop_mode()
+}
+
+///|
+pub fn AudioStreamWAV::loop_begin(self : AudioStreamWAV) -> Int64 {
+  self.get_loop_begin()
+}
+
+///|
+pub fn AudioStreamWAV::loop_end(self : AudioStreamWAV) -> Int64 {
+  self.get_loop_end()
+}
+
+///|
+pub fn AudioStreamWAV::mix_rate(self : AudioStreamWAV) -> Int64 {
+  self.get_mix_rate()
+}
+
+///|
+pub fn AudioStreamWAV::stereo(self : AudioStreamWAV) -> Bool {
+  self.is_stereo()
+}
+
+///|
+pub fn AudioStreamWAV::tags(self : AudioStreamWAV) -> @core.Dictionary {
+  self.get_tags()
 }
 
 ///|

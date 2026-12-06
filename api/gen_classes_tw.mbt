@@ -234,37 +234,34 @@ pub fn Tween::bind_node(self : Tween, node : Node) -> Tween {
 }
 
 ///|
-pub fn Tween::set_process_mode(self : Tween, mode : Int64) -> Tween {
+pub fn Tween::set_process_mode(
+  self : Tween,
+  mode : TweenTweenProcessMode,
+) -> Tween {
   let bind = @raw.get_method_bind("Tween", "set_process_mode", 855258840L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = Tween::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Tween::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
-pub fn Tween::set_pause_mode(self : Tween, mode : Int64) -> Tween {
+pub fn Tween::set_pause_mode(self : Tween, mode : TweenTweenPauseMode) -> Tween {
   let bind = @raw.get_method_bind("Tween", "set_pause_mode", 3363368837L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = Tween::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Tween::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -332,37 +329,31 @@ pub fn Tween::set_speed_scale(self : Tween, speed : Double) -> Tween {
 }
 
 ///|
-pub fn Tween::set_trans(self : Tween, trans : Int64) -> Tween {
+pub fn Tween::set_trans(self : Tween, trans : TweenTransitionType) -> Tween {
   let bind = @raw.get_method_bind("Tween", "set_trans", 3965963875L)
-  let trans_variant = @core.Variant::from_int(trans)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let trans_storage = @core.encode_int64_storage(trans.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [trans_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(trans_storage)],
+    ret_storage,
   )
-  trans_variant.dispose()
-  let result = Tween::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Tween::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
-pub fn Tween::set_ease(self : Tween, ease : Int64) -> Tween {
+pub fn Tween::set_ease(self : Tween, ease : TweenEaseType) -> Tween {
   let bind = @raw.get_method_bind("Tween", "set_ease", 1208117252L)
-  let ease_variant = @core.Variant::from_int(ease)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ease_storage = @core.encode_int64_storage(ease.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ease_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ease_storage)],
+    ret_storage,
   )
-  ease_variant.dispose()
-  let result = Tween::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Tween::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -387,14 +378,14 @@ pub fn Tween::interpolate_value(
   delta_value : @core.Variant,
   elapsed_time : Double,
   duration : Double,
-  trans_type : Int64,
-  ease_type : Int64,
+  trans_type : TweenTransitionType,
+  ease_type : TweenEaseType,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind("Tween", "interpolate_value", 3452526450L)
   let elapsed_time_variant = @core.Variant::from_double(elapsed_time)
   let duration_variant = @core.Variant::from_double(duration)
-  let trans_type_variant = @core.Variant::from_int(trans_type)
-  let ease_type_variant = @core.Variant::from_int(ease_type)
+  let trans_type_variant = @core.Variant::from_int(trans_type.to_int64())
+  let ease_type_variant = @core.Variant::from_int(ease_type.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -822,45 +813,41 @@ pub fn TwoBoneIK3D::get_middle_bone(self : TwoBoneIK3D, index : Int64) -> Int64 
 pub fn TwoBoneIK3D::set_pole_direction(
   self : TwoBoneIK3D,
   index : Int64,
-  direction : Int64,
+  direction : SkeletonModifier3DSecondaryDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TwoBoneIK3D", "set_pole_direction", 258741388L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TwoBoneIK3D::get_pole_direction(
   self : TwoBoneIK3D,
   index : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DSecondaryDirection {
   let bind = @raw.get_method_bind(
     "TwoBoneIK3D", "get_pole_direction", 377522128L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DSecondaryDirection::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -1076,45 +1063,43 @@ pub fn TwoBoneIK3D::is_end_bone_extended(
 pub fn TwoBoneIK3D::set_end_bone_direction(
   self : TwoBoneIK3D,
   index : Int64,
-  bone_direction : Int64,
+  bone_direction : SkeletonModifier3DBoneDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TwoBoneIK3D", "set_end_bone_direction", 2838484201L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let bone_direction_variant = @core.Variant::from_int(bone_direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let bone_direction_storage = @core.encode_int64_storage(
+    bone_direction.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), bone_direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(bone_direction_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  bone_direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TwoBoneIK3D::get_end_bone_direction(
   self : TwoBoneIK3D,
   index : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DBoneDirection {
   let bind = @raw.get_method_bind(
     "TwoBoneIK3D", "get_end_bone_direction", 1843036459L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DBoneDirection::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -1154,4 +1139,9 @@ pub fn TwoBoneIK3D::get_end_bone_length(
     ret_storage,
   )
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn TwoBoneIK3D::setting_count(self : TwoBoneIK3D) -> Int64 {
+  self.as_ik_modifier3d().get_setting_count()
 }

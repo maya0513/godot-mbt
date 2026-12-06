@@ -205,15 +205,17 @@ class GT:
     """A mapped Godot type.
 
     cat: unit | bool | int | float | string | variant | value | class | enum
-         | pointer | unknown
+         | enumtyped | pointer | unknown
     vt:  VARIANT_TYPE suffix for 'value'/'string' types (storage-based).
     """
 
-    def __init__(self, mb, cat, vt=None, cls=None):
+    def __init__(self, mb, cat, vt=None, cls=None, enum_name=None):
         self.mb = mb
         self.cat = cat
         self.vt = vt
         self.cls = cls
+        # For cat == "enumtyped": the generated MoonBit enum type name.
+        self.enum_name = enum_name
 
     @property
     def snake(self):
@@ -225,7 +227,7 @@ class GT:
         return None
 
 
-def map_godot_type(t, class_names, builtin_names):
+def map_godot_type(t, class_names, builtin_names, enums=None):
     if t == "void":
         return GT("Unit", "unit")
     if t == "bool":
@@ -241,6 +243,15 @@ def map_godot_type(t, class_names, builtin_names):
     if "*" in t:
         return GT("@raw.RawPtr", "pointer")
     if t.startswith("enum::") or t.startswith("bitfield::"):
+        # When a generated MoonBit enum type exists for this Godot enum,
+        # signatures use it (cat "enumtyped") and convert to Int64 at
+        # the ptrcall/Variant boundary. Bitfields and enums that fell
+        # back to constants keep the Int64 representation.
+        if enums is not None:
+            suffix = t.split("::", 1)[1]
+            entry = enums.get(suffix)
+            if entry is not None and entry[1] == "enum":
+                return GT(entry[0], "enumtyped", enum_name=entry[0])
         return GT("Int64", "enum")
     if t.startswith("typedarray::"):
         return GT("@core.GArray", "value", vt="ARRAY")
@@ -262,7 +273,7 @@ def storage_size_expr(info):
         return "0"
     if info.cat == "bool":
         return "1"
-    if info.cat in ("int", "float", "class", "enum"):
+    if info.cat in ("int", "float", "class", "enum", "enumtyped"):
         return "8"
     # string / value types: ask raw for the builtin storage size
     return f"@raw.type_storage_size(@core.VARIANT_TYPE_{info.vt})"
@@ -275,6 +286,10 @@ def ptrcall_arg(info, expr, p):
                 f"@raw.storage_ptr({p}_storage)", [])
     if info.cat in ("int", "enum"):
         return ([f"let {p}_storage = @core.encode_int64_storage({expr})"],
+                f"@raw.storage_ptr({p}_storage)", [])
+    if info.cat == "enumtyped":
+        return ([f"let {p}_storage = @core.encode_int64_storage("
+                 f"{expr}.to_int64())"],
                 f"@raw.storage_ptr({p}_storage)", [])
     if info.cat == "float":
         return ([f"let {p}_storage = @core.encode_double_storage({expr})"],
@@ -308,6 +323,9 @@ def ptrcall_return(info, ret="ret_storage"):
         return [f"@core.decode_bool_storage({ret})"]
     if info.cat in ("int", "enum"):
         return [f"@core.decode_int64_storage({ret})"]
+    if info.cat == "enumtyped":
+        return [f"{info.enum_name}::from_int64("
+                f"@core.decode_int64_storage({ret}))"]
     if info.cat == "float":
         return [f"@core.decode_double_storage({ret})"]
     if info.cat == "string":
@@ -329,6 +347,9 @@ def variant_arg(info, expr, p):
     """(pre_lines, ptr_expr, needs_dispose) encoding `expr` as a Variant."""
     if info.cat == "variant":
         return ([], f"{expr}.raw_ptr()", False)
+    if info.cat == "enumtyped":
+        return ([f"let {p}_variant = @core.Variant::from_int("
+                 f"{expr}.to_int64())"], f"{p}_variant.raw_ptr()", True)
     conv = {
         "bool": "from_bool",
         "int": "from_int",
@@ -354,6 +375,10 @@ def variant_return(info, rv="ret_variant"):
         return [f"{rv}.dispose()"]
     if info.cat == "variant":
         return [rv]
+    if info.cat == "enumtyped":
+        return [f"let result = {info.enum_name}::from_int64({rv}.to_int())",
+                f"{rv}.dispose()",
+                "result"]
     conv = {
         "bool": "to_bool",
         "int": "to_int",
@@ -383,6 +408,31 @@ MBT_HEADER = """///|
 """
 
 
+def note_enum_usage(stats, raw_type, info, kind):
+    """Count how an enum-typed argument/return was represented in the
+    generated signature: typed enum, Int64 fallback (constants), or
+    Int64 bitfield. `kind` is "arguments" or "returns"."""
+    if stats is None:
+        return
+    if info.cat == "enumtyped":
+        stats[f"typed_{kind}"] += 1
+    elif raw_type.startswith("bitfield::"):
+        stats[f"bitfield_{kind}"] += 1
+    elif raw_type.startswith("enum::"):
+        stats[f"fallback_{kind}"] += 1
+
+
+def classify_enum(values, is_bitfield, type_name):
+    """How an enum is represented: "enum" (MoonBit enum type),
+    "bitfield" (Int64 + constants), or "constants" (Int64 fallback).
+    Mirrors the decision handle_enum makes in main()."""
+    if is_bitfield:
+        return "bitfield"
+    if type_name in RESERVED_TYPE_NAMES:
+        return "constants"
+    return "constants" if enum_issues(values) else "enum"
+
+
 def unique_result_name(base, taken):
     """Pick a result variable name that does not collide with any
     argument-derived variable in `taken` (e.g. an argument called `ret`
@@ -393,7 +443,8 @@ def unique_result_name(base, taken):
     return name
 
 
-def gen_method(class_name, m, class_names, builtin_names):
+def gen_method(class_name, m, class_names, builtin_names, enums=None,
+               sig_stats=None):
     """Generate one class method.
 
     Returns (lines, route) where route is 'ptrcall' | 'variant', or
@@ -403,20 +454,26 @@ def gen_method(class_name, m, class_names, builtin_names):
     infos = []
     raw_types = []
     for a in args:
-        infos.append(map_godot_type(a["type"], class_names, builtin_names))
+        infos.append(map_godot_type(a["type"], class_names, builtin_names,
+                                    enums))
         raw_types.append(a["type"])
     if "return_value" in m:
         ret_info = map_godot_type(m["return_value"]["type"],
-                                   class_names, builtin_names)
+                                   class_names, builtin_names, enums)
         raw_types.append(m["return_value"]["type"])
     else:
         ret_info = GT("Unit", "unit")
     for t, info in zip(raw_types, infos + [ret_info]):
         if info.cat == "pointer":
             return None, (f"pointer type '{t}' has no storage/Variant "
-                          f"conversion in the core/raw contract")
+                          f"conversion in the core/raw contract"), None
         if info.cat == "unknown":
-            return None, f"unmappable type '{t}'"
+            return None, f"unmappable type '{t}'", None
+    for a, info in zip(args, infos):
+        note_enum_usage(sig_stats, a["type"], info, "arguments")
+    if "return_value" in m:
+        note_enum_usage(sig_stats, m["return_value"]["type"], ret_info,
+                        "returns")
     is_vararg = bool(m.get("is_vararg"))
     variant_route = (
         is_vararg
@@ -491,11 +548,19 @@ def gen_method(class_name, m, class_names, builtin_names):
         lines += ["  " + x for x in post]
         lines += ["  " + x for x in ptrcall_return(ret_info, rs_name)]
     lines.append("}")
-    return lines, ("variant" if variant_route else "ptrcall")
+    meta = {
+        "fn": m["name"],
+        "params": list(zip(pnames, [i.mb for i in infos])),
+        "ret": ret_info.mb,
+        "static": is_static,
+        "vararg": is_vararg,
+    }
+    return lines, ("variant" if variant_route else "ptrcall"), meta
 
 
 def gen_class(cls, class_names, builtin_names, singleton_names,
-              signal_ctor_index, stats):
+              signal_ctor_index, stats, enums=None, sig_stats=None,
+              method_index=None, parents=None):
     """Generate the wrapper for one class. Returns list of lines."""
     name = cls["name"]
     out = []
@@ -536,6 +601,7 @@ def gen_class(cls, class_names, builtin_names, singleton_names,
         reserved.add(f"as_{snake_case(parent)}")
     for s in cls.get("signals", []):
         reserved.add(f"signal_{s['name']}")
+    method_meta = {}
     for m in cls.get("methods", []):
         stats["methods_total"] += 1
         if m["name"] in reserved:
@@ -543,11 +609,13 @@ def gen_class(cls, class_names, builtin_names, singleton_names,
                 "class": name, "method": m["name"],
                 "reason": "name collides with a generated helper function"})
             continue
-        lines, route = gen_method(name, m, class_names, builtin_names)
+        lines, route, meta = gen_method(name, m, class_names, builtin_names,
+                                        enums, sig_stats)
         if lines is None:
             stats["methods_skipped"].append({
                 "class": name, "method": m["name"], "reason": route})
             continue
+        method_meta[m["name"]] = meta
         if route == "ptrcall":
             stats["methods_ptrcall"] += 1
         else:
@@ -582,16 +650,84 @@ def gen_class(cls, class_names, builtin_names, singleton_names,
         out.append("  @core.Signal::from_storage(out_storage)")
         out.append("}")
         stats["signals_generated"] += 1
+    # ---- property accessors: field-style wrappers around the getter.
+    # Rules (recorded in bindgen/report.json): the getter must be a
+    # generated, non-static, non-variadic method of this class or one
+    # of its ancestors (the call goes through the as_<parent> chain);
+    # the property name must be usable verbatim as a MoonBit function
+    # name and must not collide with any other generated function of
+    # the class. Indexed properties take the getter's arguments as-is.
+    used_names = set(reserved) | {mt["fn"] for mt in method_meta.values()}
+    for prop in cls.get("properties", []):
+        stats["accessors_total"] += 1
+        pname = prop["name"]
+
+        def skip_accessor(reason):
+            stats["accessors_skipped"].append({
+                "class": name, "property": pname, "reason": reason})
+
+        getter = prop.get("getter")
+        if not getter:
+            skip_accessor("property has no getter")
+            continue
+        meta = method_meta.get(getter)
+        owner = name
+        chain = []
+        if meta is None and method_index is not None and parents is not None:
+            anc = parents.get(name)
+            while anc is not None:
+                chain.append(anc)
+                entry = method_index.get(anc, {}).get(getter)
+                if entry is not None:
+                    owner, meta = anc, entry
+                    break
+                anc = parents.get(anc)
+        if meta is None:
+            skip_accessor("getter method was not generated for this "
+                          "class or its ancestors")
+            continue
+        if meta["static"]:
+            skip_accessor("getter is static")
+            continue
+        if meta["vararg"]:
+            skip_accessor("getter is variadic")
+            continue
+        if sanitize_ident(pname, set()) != pname:
+            skip_accessor("property name is not a plain MoonBit "
+                          "identifier")
+            continue
+        if pname in used_names:
+            skip_accessor("name collides with a generated method or "
+                          "helper")
+            continue
+        used_names.add(pname)
+        params = ", ".join([f"self : {name}"] +
+                           [f"{pn} : {pt}" for pn, pt in meta["params"]])
+        call_args = ", ".join(pn for pn, _ in meta["params"])
+        recv = "self"
+        for anc in chain:
+            recv = f"{recv}.as_{snake_case(anc)}()"
+        out.append("")
+        out.append("///|")
+        out.append(f"pub fn {name}::{pname}({params}) -> {meta['ret']} {{")
+        out.append(f"  {recv}.{meta['fn']}({call_args})")
+        out.append("}")
+        stats["accessors_generated"] += 1
     return out
 
 
-def gen_utility(u, class_names, builtin_names, stats):
+def gen_utility(u, class_names, builtin_names, stats, enums=None,
+                sig_stats=None):
     """Generate one utility function. Returns lines or (None, reason)."""
     args = u.get("arguments", [])
-    infos = [map_godot_type(a["type"], class_names, builtin_names)
+    infos = [map_godot_type(a["type"], class_names, builtin_names,
+                            enums)
              for a in args]
     ret_raw = u.get("return_type") or "void"
-    ret_info = map_godot_type(ret_raw, class_names, builtin_names)
+    ret_info = map_godot_type(ret_raw, class_names, builtin_names, enums)
+    for a, info in zip(args, infos):
+        note_enum_usage(sig_stats, a["type"], info, "arguments")
+    note_enum_usage(sig_stats, ret_raw, ret_info, "returns")
     raw_types = [a["type"] for a in args] + [ret_raw]
     for t, info in zip(raw_types, infos + [ret_info]):
         if info.cat == "pointer":
@@ -969,7 +1105,28 @@ def main():
         "methods_skipped": [], "signals_generated": 0,
         "singletons_generated": 0,
         "interface_generated": 0, "interface_skipped": [],
+        "accessors_total": 0, "accessors_generated": 0,
+        "accessors_skipped": [],
     }
+    sig_stats = {
+        "typed_arguments": 0, "typed_returns": 0,
+        "fallback_arguments": 0, "fallback_returns": 0,
+        "bitfield_arguments": 0, "bitfield_returns": 0,
+    }
+    # Enum registry: Godot type suffix ("Node.ProcessMode",
+    # "Variant.Type") -> (MoonBit type name, representation kind).
+    # Built before class generation so method signatures can use the
+    # generated enum types.
+    enum_registry = {}
+    for e in api["global_enums"]:
+        tn = e["name"].replace(".", "")
+        enum_registry[e["name"]] = (
+            tn, classify_enum(e["values"], e["is_bitfield"], tn))
+    for cls in classes:
+        for e in cls.get("enums", []):
+            tn = f"{cls['name']}{e['name'].replace('.', '')}"
+            enum_registry[f"{cls['name']}.{e['name']}"] = (
+                tn, classify_enum(e["values"], e["is_bitfield"], tn))
     report = {
         "generator": "bindgen/bindgen.py",
         "godot_version": api["header"]["version_full_name"],
@@ -990,6 +1147,28 @@ def main():
         # not emitted into raw/gen_interface_stub.c.
         "handwritten_c": stats["interface_handwritten"],
     }
+
+    # Method index for property accessors whose getter is inherited:
+    # class name -> {Godot method name -> signature meta}. Methods are
+    # generated a second time inside gen_class; the index pass only
+    # harvests metas (sig_stats=None, so nothing is double counted).
+    parents = {c["name"]: c.get("inherits") for c in classes}
+    method_index = {}
+    for c in classes:
+        reserved_i = {"from_gd", "gd", "singleton"}
+        if c.get("inherits"):
+            reserved_i.add(f"as_{snake_case(c['inherits'])}")
+        for sg in c.get("signals", []):
+            reserved_i.add(f"signal_{sg['name']}")
+        entry = {}
+        for m in c.get("methods", []):
+            if m["name"] in reserved_i:
+                continue
+            _, _, meta = gen_method(c["name"], m, class_names,
+                                    builtin_names, enum_registry, None)
+            if meta is not None:
+                entry[m["name"]] = meta
+        method_index[c["name"]] = entry
 
     # ---- classes, bucketed by first letter (subdivided when large)
     buckets = {}
@@ -1020,7 +1199,9 @@ def main():
         for cls in members:
             out.append("")
             out += gen_class(cls, class_names, builtin_names,
-                             singleton_names, signal_ctor_index, stats)
+                             singleton_names, signal_ctor_index, stats,
+                             enum_registry, sig_stats, method_index,
+                             parents)
         (api_dir / fname).write_text("\n".join(out) + "\n")
     report["classes"] = {
         "total": len(classes),
@@ -1035,6 +1216,37 @@ def main():
         "skipped": stats["methods_skipped"],
     }
     report["signals"] = {"generated": stats["signals_generated"]}
+    report["enum_signatures"] = {
+        "typed_enum_types": sum(
+            1 for _, kind in enum_registry.values() if kind == "enum"),
+        "fallback_enums": sum(
+            1 for _, kind in enum_registry.values()
+            if kind == "constants"),
+        "bitfield_enums": sum(
+            1 for _, kind in enum_registry.values()
+            if kind == "bitfield"),
+        **sig_stats,
+        "note": "typed_* use the generated MoonBit enum type in "
+                "signatures and convert to Int64 at the ptrcall / "
+                "Variant boundary; fallback_* belong to enums that "
+                "were generated as Int64 constants; bitfield_* are "
+                "Int64 by design (flags compose with bitwise ops) "
+                "with generated constants for each flag.",
+    }
+    report["property_accessors"] = {
+        "total": stats["accessors_total"],
+        "generated": stats["accessors_generated"],
+        "skipped": stats["accessors_skipped"],
+        "rules": "Accessor is generated only when the property has a "
+                 "getter that was generated as a non-static, "
+                 "non-variadic method of the same class or one of its "
+                 "ancestors, the property "
+                 "name is a plain MoonBit identifier, and it does not "
+                 "collide with another generated function of the "
+                 "class. Indexed properties take the getter's "
+                 "arguments. Setters are not wrapped: set_<name> "
+                 "methods are already generated.",
+    }
     report["singletons"] = {
         "total": len(api["singletons"]),
         "generated": stats["singletons_generated"],
@@ -1045,7 +1257,7 @@ def main():
     out = [MBT_HEADER.rstrip("\n")]
     for u in api["utility_functions"]:
         lines, route = gen_utility(u, class_names, builtin_names,
-                                    util_stats)
+                                    util_stats, enum_registry, sig_stats)
         if lines is None:
             util_stats["skipped"].append(
                 {"name": u["name"], "reason": route})
@@ -1100,6 +1312,30 @@ def main():
         enum_lines.append(f"pub enum {type_name} {{")
         for v in values:
             enum_lines.append(f"  {v['name']} = {v['value']}")
+        enum_lines.append("}")
+        # Int64 conversion used at the ptrcall / Variant boundary.
+        # Unknown values map to the first constructor.
+        enum_lines.append("")
+        enum_lines.append("///|")
+        enum_lines.append(
+            f"pub fn {type_name}::to_int64(self : {type_name}) -> Int64 {{")
+        enum_lines.append("  match self {")
+        for v in values:
+            enum_lines.append(
+                f"    {v['name']} => {i64_literal(v['value'])}")
+        enum_lines.append("  }")
+        enum_lines.append("}")
+        enum_lines.append("")
+        enum_lines.append("///|")
+        enum_lines.append(
+            f"pub fn {type_name}::from_int64(value : Int64) "
+            f"-> {type_name} {{")
+        enum_lines.append("  match value {")
+        for v in values:
+            enum_lines.append(
+                f"    {i64_literal(v['value'])} => {v['name']}")
+        enum_lines.append(f"    _ => {values[0]['name']}")
+        enum_lines.append("  }")
         enum_lines.append("}")
 
     for e in api["global_enums"]:

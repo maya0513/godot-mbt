@@ -107,6 +107,26 @@ pub fn TorusMesh::get_ring_segments(self : TorusMesh) -> Int64 {
 }
 
 ///|
+pub fn TorusMesh::inner_radius(self : TorusMesh) -> Double {
+  self.get_inner_radius()
+}
+
+///|
+pub fn TorusMesh::outer_radius(self : TorusMesh) -> Double {
+  self.get_outer_radius()
+}
+
+///|
+pub fn TorusMesh::rings(self : TorusMesh) -> Int64 {
+  self.get_rings()
+}
+
+///|
+pub fn TorusMesh::ring_segments(self : TorusMesh) -> Int64 {
+  self.get_ring_segments()
+}
+
+///|
 pub struct TouchScreenButton {
   obj : @core.Gd
 }
@@ -339,40 +359,33 @@ pub fn TouchScreenButton::get_action(self : TouchScreenButton) -> String {
 ///|
 pub fn TouchScreenButton::set_visibility_mode(
   self : TouchScreenButton,
-  mode : Int64,
+  mode : TouchScreenButtonVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TouchScreenButton", "set_visibility_mode", 3031128463L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TouchScreenButton::get_visibility_mode(
   self : TouchScreenButton,
-) -> Int64 {
+) -> TouchScreenButtonVisibilityMode {
   let bind = @raw.get_method_bind(
     "TouchScreenButton", "get_visibility_mode", 2558996468L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TouchScreenButtonVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -469,4 +482,53 @@ pub fn TouchScreenButton::signal_released(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn TouchScreenButton::texture_normal(self : TouchScreenButton) -> Texture2D {
+  self.get_texture_normal()
+}
+
+///|
+pub fn TouchScreenButton::texture_pressed(
+  self : TouchScreenButton,
+) -> Texture2D {
+  self.get_texture_pressed()
+}
+
+///|
+pub fn TouchScreenButton::bitmask(self : TouchScreenButton) -> BitMap {
+  self.get_bitmask()
+}
+
+///|
+pub fn TouchScreenButton::shape(self : TouchScreenButton) -> Shape2D {
+  self.get_shape()
+}
+
+///|
+pub fn TouchScreenButton::shape_centered(self : TouchScreenButton) -> Bool {
+  self.is_shape_centered()
+}
+
+///|
+pub fn TouchScreenButton::shape_visible(self : TouchScreenButton) -> Bool {
+  self.is_shape_visible()
+}
+
+///|
+pub fn TouchScreenButton::passby_press(self : TouchScreenButton) -> Bool {
+  self.is_passby_press_enabled()
+}
+
+///|
+pub fn TouchScreenButton::action(self : TouchScreenButton) -> String {
+  self.get_action()
+}
+
+///|
+pub fn TouchScreenButton::visibility_mode(
+  self : TouchScreenButton,
+) -> TouchScreenButtonVisibilityMode {
+  self.get_visibility_mode()
 }

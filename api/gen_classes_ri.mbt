@@ -156,34 +156,57 @@ pub fn RibbonTrailMesh::get_curve(self : RibbonTrailMesh) -> Curve {
 ///|
 pub fn RibbonTrailMesh::set_shape(
   self : RibbonTrailMesh,
-  shape : Int64,
+  shape : RibbonTrailMeshShape,
 ) -> Unit {
   let bind = @raw.get_method_bind("RibbonTrailMesh", "set_shape", 1684440262L)
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RibbonTrailMesh::get_shape(self : RibbonTrailMesh) -> Int64 {
+pub fn RibbonTrailMesh::get_shape(
+  self : RibbonTrailMesh,
+) -> RibbonTrailMeshShape {
   let bind = @raw.get_method_bind("RibbonTrailMesh", "get_shape", 1317484155L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RibbonTrailMeshShape::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn RibbonTrailMesh::shape(self : RibbonTrailMesh) -> RibbonTrailMeshShape {
+  self.get_shape()
+}
+
+///|
+pub fn RibbonTrailMesh::size(self : RibbonTrailMesh) -> Double {
+  self.get_size()
+}
+
+///|
+pub fn RibbonTrailMesh::sections(self : RibbonTrailMesh) -> Int64 {
+  self.get_sections()
+}
+
+///|
+pub fn RibbonTrailMesh::section_length(self : RibbonTrailMesh) -> Double {
+  self.get_section_length()
+}
+
+///|
+pub fn RibbonTrailMesh::section_segments(self : RibbonTrailMesh) -> Int64 {
+  self.get_section_segments()
+}
+
+///|
+pub fn RibbonTrailMesh::curve(self : RibbonTrailMesh) -> Curve {
+  self.get_curve()
 }
 
 ///|
@@ -315,38 +338,31 @@ pub fn RichTextLabel::add_hr(
   width : Int64,
   height : Int64,
   color : @core.Color,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width_in_percent : Bool,
   height_in_percent : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("RichTextLabel", "add_hr", 16816895L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let color_variant = @core.Variant::from_color(color)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let width_in_percent_variant = @core.Variant::from_bool(width_in_percent)
-  let height_in_percent_variant = @core.Variant::from_bool(height_in_percent)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let color_storage = color.storage()
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let width_in_percent_storage = @core.encode_bool_storage(width_in_percent)
+  let height_in_percent_storage = @core.encode_bool_storage(height_in_percent)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      color_variant.raw_ptr(),
-      alignment_variant.raw_ptr(),
-      width_in_percent_variant.raw_ptr(),
-      height_in_percent_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(color_storage),
+      @raw.storage_ptr(alignment_storage),
+      @raw.storage_ptr(width_in_percent_storage),
+      @raw.storage_ptr(height_in_percent_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  color_variant.dispose()
-  alignment_variant.dispose()
-  width_in_percent_variant.dispose()
-  height_in_percent_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -361,8 +377,8 @@ pub fn RichTextLabel::add_image(
   key : @core.Variant,
   pad : Bool,
   tooltip : String,
-  width_unit : Int64,
-  height_unit : Int64,
+  width_unit : RichTextLabelImageUnit,
+  height_unit : RichTextLabelImageUnit,
   alt_text : String,
 ) -> Unit {
   let bind = @raw.get_method_bind("RichTextLabel", "add_image", 1980227702L)
@@ -374,8 +390,8 @@ pub fn RichTextLabel::add_image(
   let region_variant = @core.Variant::from_rect2(region)
   let pad_variant = @core.Variant::from_bool(pad)
   let tooltip_variant = @core.Variant::from_string(tooltip)
-  let width_unit_variant = @core.Variant::from_int(width_unit)
-  let height_unit_variant = @core.Variant::from_int(height_unit)
+  let width_unit_variant = @core.Variant::from_int(width_unit.to_int64())
+  let height_unit_variant = @core.Variant::from_int(height_unit.to_int64())
   let alt_text_variant = @core.Variant::from_string(alt_text)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -424,8 +440,8 @@ pub fn RichTextLabel::update_image(
   region : @core.Rect2,
   pad : Bool,
   tooltip : String,
-  width_unit : Int64,
-  height_unit : Int64,
+  width_unit : RichTextLabelImageUnit,
+  height_unit : RichTextLabelImageUnit,
 ) -> Unit {
   let bind = @raw.get_method_bind("RichTextLabel", "update_image", 202998225L)
   let mask_variant = @core.Variant::from_int(mask)
@@ -437,8 +453,8 @@ pub fn RichTextLabel::update_image(
   let region_variant = @core.Variant::from_rect2(region)
   let pad_variant = @core.Variant::from_bool(pad)
   let tooltip_variant = @core.Variant::from_string(tooltip)
-  let width_unit_variant = @core.Variant::from_int(width_unit)
-  let height_unit_variant = @core.Variant::from_int(height_unit)
+  let width_unit_variant = @core.Variant::from_int(width_unit.to_int64())
+  let height_unit_variant = @core.Variant::from_int(height_unit.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -651,20 +667,22 @@ pub fn RichTextLabel::push_outline_color(
 ///|
 pub fn RichTextLabel::push_paragraph(
   self : RichTextLabel,
-  alignment : Int64,
-  base_direction : Int64,
+  alignment : HorizontalAlignment,
+  base_direction : ControlTextDirection,
   language : String,
-  st_parser : Int64,
+  st_parser : TextServerStructuredTextParser,
   justification_flags : Int64,
   tab_stops : @core.PackedFloat32Array,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "push_paragraph", 3089306873L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let base_direction_variant = @core.Variant::from_int(base_direction)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
+  let base_direction_variant = @core.Variant::from_int(
+    base_direction.to_int64(),
+  )
   let language_variant = @core.Variant::from_string(language)
-  let st_parser_variant = @core.Variant::from_int(st_parser)
+  let st_parser_variant = @core.Variant::from_int(st_parser.to_int64())
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
   let tab_stops_variant = @core.Variant::from_packed_float32_array(tab_stops)
   let ret_variant = @core.Variant::nil()
@@ -707,43 +725,50 @@ pub fn RichTextLabel::push_indent(self : RichTextLabel, level : Int64) -> Unit {
 pub fn RichTextLabel::push_list(
   self : RichTextLabel,
   level : Int64,
-  type_ : Int64,
+  type_ : RichTextLabelListType,
   capitalize : Bool,
   bullet : String,
 ) -> Unit {
   let bind = @raw.get_method_bind("RichTextLabel", "push_list", 3017143144L)
-  let level_variant = @core.Variant::from_int(level)
-  let type__variant = @core.Variant::from_int(type_)
-  let capitalize_variant = @core.Variant::from_bool(capitalize)
+  let level_storage = @core.encode_int64_storage(level)
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let capitalize_storage = @core.encode_bool_storage(capitalize)
   let bullet_variant = @core.Variant::from_string(bullet)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bullet_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    bullet_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    bullet_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      level_variant.raw_ptr(),
-      type__variant.raw_ptr(),
-      capitalize_variant.raw_ptr(),
-      bullet_variant.raw_ptr(),
+      @raw.storage_ptr(level_storage),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(capitalize_storage),
+      @raw.storage_ptr(bullet_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  level_variant.dispose()
-  type__variant.dispose()
-  capitalize_variant.dispose()
   bullet_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RichTextLabel::push_meta(
   self : RichTextLabel,
   data : @core.Variant,
-  underline_mode : Int64,
+  underline_mode : RichTextLabelMetaUnderline,
   tooltip : String,
 ) -> Unit {
   let bind = @raw.get_method_bind("RichTextLabel", "push_meta", 3765356747L)
-  let underline_mode_variant = @core.Variant::from_int(underline_mode)
+  let underline_mode_variant = @core.Variant::from_int(
+    underline_mode.to_int64(),
+  )
   let tooltip_variant = @core.Variant::from_string(tooltip)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -1160,40 +1185,33 @@ pub fn RichTextLabel::clear(self : RichTextLabel) -> Unit {
 ///|
 pub fn RichTextLabel::set_structured_text_bidi_override(
   self : RichTextLabel,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_structured_text_bidi_override", 55961453L,
   )
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RichTextLabel::get_structured_text_bidi_override(
   self : RichTextLabel,
-) -> Int64 {
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_structured_text_bidi_override", 3385126229L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1232,38 +1250,31 @@ pub fn RichTextLabel::get_structured_text_bidi_override_options(
 ///|
 pub fn RichTextLabel::set_text_direction(
   self : RichTextLabel,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_text_direction", 119160795L,
   )
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RichTextLabel::get_text_direction(self : RichTextLabel) -> Int64 {
+pub fn RichTextLabel::get_text_direction(
+  self : RichTextLabel,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_text_direction", 797257663L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1311,75 +1322,61 @@ pub fn RichTextLabel::get_language(self : RichTextLabel) -> String {
 ///|
 pub fn RichTextLabel::set_horizontal_alignment(
   self : RichTextLabel,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_horizontal_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RichTextLabel::get_horizontal_alignment(self : RichTextLabel) -> Int64 {
+pub fn RichTextLabel::get_horizontal_alignment(
+  self : RichTextLabel,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_horizontal_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn RichTextLabel::set_vertical_alignment(
   self : RichTextLabel,
-  alignment : Int64,
+  alignment : VerticalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_vertical_alignment", 1796458609L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RichTextLabel::get_vertical_alignment(self : RichTextLabel) -> Int64 {
+pub fn RichTextLabel::get_vertical_alignment(
+  self : RichTextLabel,
+) -> VerticalAlignment {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_vertical_alignment", 3274884059L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VerticalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1451,38 +1448,33 @@ pub fn RichTextLabel::get_tab_stops(
 ///|
 pub fn RichTextLabel::set_autowrap_mode(
   self : RichTextLabel,
-  autowrap_mode : Int64,
+  autowrap_mode : TextServerAutowrapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_autowrap_mode", 3289138044L,
   )
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RichTextLabel::get_autowrap_mode(self : RichTextLabel) -> Int64 {
+pub fn RichTextLabel::get_autowrap_mode(
+  self : RichTextLabel,
+) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_autowrap_mode", 1549071663L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2144,40 +2136,33 @@ pub fn RichTextLabel::get_visible_characters(self : RichTextLabel) -> Int64 {
 ///|
 pub fn RichTextLabel::get_visible_characters_behavior(
   self : RichTextLabel,
-) -> Int64 {
+) -> TextServerVisibleCharactersBehavior {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "get_visible_characters_behavior", 258789322L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerVisibleCharactersBehavior::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RichTextLabel::set_visible_characters_behavior(
   self : RichTextLabel,
-  behavior : Int64,
+  behavior : TextServerVisibleCharactersBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RichTextLabel", "set_visible_characters_behavior", 3383839701L,
   )
-  let behavior_variant = @core.Variant::from_int(behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let behavior_storage = @core.encode_int64_storage(behavior.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(behavior_storage)],
+    ret_storage,
   )
-  behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2673,6 +2658,178 @@ pub fn RichTextLabel::signal_finished(self : RichTextLabel) -> @core.Signal {
 }
 
 ///|
+pub fn RichTextLabel::bbcode_enabled(self : RichTextLabel) -> Bool {
+  self.is_using_bbcode()
+}
+
+///|
+pub fn RichTextLabel::text(self : RichTextLabel) -> String {
+  self.get_text()
+}
+
+///|
+pub fn RichTextLabel::fit_content(self : RichTextLabel) -> Bool {
+  self.is_fit_content_enabled()
+}
+
+///|
+pub fn RichTextLabel::scroll_active(self : RichTextLabel) -> Bool {
+  self.is_scroll_active()
+}
+
+///|
+pub fn RichTextLabel::scroll_following(self : RichTextLabel) -> Bool {
+  self.is_scroll_following()
+}
+
+///|
+pub fn RichTextLabel::scroll_following_visible_characters(
+  self : RichTextLabel,
+) -> Bool {
+  self.is_scroll_following_visible_characters()
+}
+
+///|
+pub fn RichTextLabel::autowrap_mode(
+  self : RichTextLabel,
+) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn RichTextLabel::autowrap_trim_flags(self : RichTextLabel) -> Int64 {
+  self.get_autowrap_trim_flags()
+}
+
+///|
+pub fn RichTextLabel::tab_size(self : RichTextLabel) -> Int64 {
+  self.get_tab_size()
+}
+
+///|
+pub fn RichTextLabel::context_menu_enabled(self : RichTextLabel) -> Bool {
+  self.is_context_menu_enabled()
+}
+
+///|
+pub fn RichTextLabel::shortcut_keys_enabled(self : RichTextLabel) -> Bool {
+  self.is_shortcut_keys_enabled()
+}
+
+///|
+pub fn RichTextLabel::horizontal_alignment(
+  self : RichTextLabel,
+) -> HorizontalAlignment {
+  self.get_horizontal_alignment()
+}
+
+///|
+pub fn RichTextLabel::vertical_alignment(
+  self : RichTextLabel,
+) -> VerticalAlignment {
+  self.get_vertical_alignment()
+}
+
+///|
+pub fn RichTextLabel::justification_flags(self : RichTextLabel) -> Int64 {
+  self.get_justification_flags()
+}
+
+///|
+pub fn RichTextLabel::tab_stops(
+  self : RichTextLabel,
+) -> @core.PackedFloat32Array {
+  self.get_tab_stops()
+}
+
+///|
+pub fn RichTextLabel::custom_effects(self : RichTextLabel) -> @core.GArray {
+  self.get_effects()
+}
+
+///|
+pub fn RichTextLabel::meta_underlined(self : RichTextLabel) -> Bool {
+  self.is_meta_underlined()
+}
+
+///|
+pub fn RichTextLabel::hint_underlined(self : RichTextLabel) -> Bool {
+  self.is_hint_underlined()
+}
+
+///|
+pub fn RichTextLabel::threaded(self : RichTextLabel) -> Bool {
+  self.is_threaded()
+}
+
+///|
+pub fn RichTextLabel::progress_bar_delay(self : RichTextLabel) -> Int64 {
+  self.get_progress_bar_delay()
+}
+
+///|
+pub fn RichTextLabel::selection_enabled(self : RichTextLabel) -> Bool {
+  self.is_selection_enabled()
+}
+
+///|
+pub fn RichTextLabel::deselect_on_focus_loss_enabled(
+  self : RichTextLabel,
+) -> Bool {
+  self.is_deselect_on_focus_loss_enabled()
+}
+
+///|
+pub fn RichTextLabel::drag_and_drop_selection_enabled(
+  self : RichTextLabel,
+) -> Bool {
+  self.is_drag_and_drop_selection_enabled()
+}
+
+///|
+pub fn RichTextLabel::visible_characters(self : RichTextLabel) -> Int64 {
+  self.get_visible_characters()
+}
+
+///|
+pub fn RichTextLabel::visible_characters_behavior(
+  self : RichTextLabel,
+) -> TextServerVisibleCharactersBehavior {
+  self.get_visible_characters_behavior()
+}
+
+///|
+pub fn RichTextLabel::visible_ratio(self : RichTextLabel) -> Double {
+  self.get_visible_ratio()
+}
+
+///|
+pub fn RichTextLabel::text_direction(
+  self : RichTextLabel,
+) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn RichTextLabel::language(self : RichTextLabel) -> String {
+  self.get_language()
+}
+
+///|
+pub fn RichTextLabel::structured_text_bidi_override(
+  self : RichTextLabel,
+) -> TextServerStructuredTextParser {
+  self.get_structured_text_bidi_override()
+}
+
+///|
+pub fn RichTextLabel::structured_text_bidi_override_options(
+  self : RichTextLabel,
+) -> @core.GArray {
+  self.get_structured_text_bidi_override_options()
+}
+
+///|
 pub struct RigidBody2D {
   obj : @core.Gd
 }
@@ -2755,38 +2912,33 @@ pub fn RigidBody2D::set_inertia(self : RigidBody2D, inertia : Double) -> Unit {
 ///|
 pub fn RigidBody2D::set_center_of_mass_mode(
   self : RigidBody2D,
-  mode : Int64,
+  mode : RigidBody2DCenterOfMassMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "set_center_of_mass_mode", 1757235706L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody2D::get_center_of_mass_mode(self : RigidBody2D) -> Int64 {
+pub fn RigidBody2D::get_center_of_mass_mode(
+  self : RigidBody2D,
+) -> RigidBody2DCenterOfMassMode {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "get_center_of_mass_mode", 3277132817L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody2DCenterOfMassMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2883,75 +3035,65 @@ pub fn RigidBody2D::get_gravity_scale(self : RigidBody2D) -> Double {
 ///|
 pub fn RigidBody2D::set_linear_damp_mode(
   self : RigidBody2D,
-  linear_damp_mode : Int64,
+  linear_damp_mode : RigidBody2DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "set_linear_damp_mode", 3406533708L,
   )
-  let linear_damp_mode_variant = @core.Variant::from_int(linear_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let linear_damp_mode_storage = @core.encode_int64_storage(
+    linear_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [linear_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(linear_damp_mode_storage)],
+    ret_storage,
   )
-  linear_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody2D::get_linear_damp_mode(self : RigidBody2D) -> Int64 {
+pub fn RigidBody2D::get_linear_damp_mode(
+  self : RigidBody2D,
+) -> RigidBody2DDampMode {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "get_linear_damp_mode", 2970511462L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody2DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn RigidBody2D::set_angular_damp_mode(
   self : RigidBody2D,
-  angular_damp_mode : Int64,
+  angular_damp_mode : RigidBody2DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "set_angular_damp_mode", 3406533708L,
   )
-  let angular_damp_mode_variant = @core.Variant::from_int(angular_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let angular_damp_mode_storage = @core.encode_int64_storage(
+    angular_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [angular_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(angular_damp_mode_storage)],
+    ret_storage,
   )
-  angular_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody2D::get_angular_damp_mode(self : RigidBody2D) -> Int64 {
+pub fn RigidBody2D::get_angular_damp_mode(
+  self : RigidBody2D,
+) -> RigidBody2DDampMode {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "get_angular_damp_mode", 2970511462L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody2DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3160,40 +3302,31 @@ pub fn RigidBody2D::is_contact_monitor_enabled(self : RigidBody2D) -> Bool {
 ///|
 pub fn RigidBody2D::set_continuous_collision_detection_mode(
   self : RigidBody2D,
-  mode : Int64,
+  mode : RigidBody2DCCDMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "set_continuous_collision_detection_mode", 1000241384L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RigidBody2D::get_continuous_collision_detection_mode(
   self : RigidBody2D,
-) -> Int64 {
+) -> RigidBody2DCCDMode {
   let bind = @raw.get_method_bind(
     "RigidBody2D", "get_continuous_collision_detection_mode", 815214376L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody2DCCDMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3534,34 +3667,27 @@ pub fn RigidBody2D::is_freeze_enabled(self : RigidBody2D) -> Bool {
 ///|
 pub fn RigidBody2D::set_freeze_mode(
   self : RigidBody2D,
-  freeze_mode : Int64,
+  freeze_mode : RigidBody2DFreezeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("RigidBody2D", "set_freeze_mode", 1705112154L)
-  let freeze_mode_variant = @core.Variant::from_int(freeze_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let freeze_mode_storage = @core.encode_int64_storage(freeze_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [freeze_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(freeze_mode_storage)],
+    ret_storage,
   )
-  freeze_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody2D::get_freeze_mode(self : RigidBody2D) -> Int64 {
+pub fn RigidBody2D::get_freeze_mode(
+  self : RigidBody2D,
+) -> RigidBody2DFreezeMode {
   let bind = @raw.get_method_bind("RigidBody2D", "get_freeze_mode", 2016872314L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody2DFreezeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3723,6 +3849,127 @@ pub fn RigidBody2D::signal_sleeping_state_changed(
 }
 
 ///|
+pub fn RigidBody2D::mass(self : RigidBody2D) -> Double {
+  self.get_mass()
+}
+
+///|
+pub fn RigidBody2D::physics_material_override(
+  self : RigidBody2D,
+) -> PhysicsMaterial {
+  self.get_physics_material_override()
+}
+
+///|
+pub fn RigidBody2D::gravity_scale(self : RigidBody2D) -> Double {
+  self.get_gravity_scale()
+}
+
+///|
+pub fn RigidBody2D::center_of_mass_mode(
+  self : RigidBody2D,
+) -> RigidBody2DCenterOfMassMode {
+  self.get_center_of_mass_mode()
+}
+
+///|
+pub fn RigidBody2D::center_of_mass(self : RigidBody2D) -> @core.Vector2 {
+  self.get_center_of_mass()
+}
+
+///|
+pub fn RigidBody2D::inertia(self : RigidBody2D) -> Double {
+  self.get_inertia()
+}
+
+///|
+pub fn RigidBody2D::sleeping(self : RigidBody2D) -> Bool {
+  self.is_sleeping()
+}
+
+///|
+pub fn RigidBody2D::can_sleep(self : RigidBody2D) -> Bool {
+  self.is_able_to_sleep()
+}
+
+///|
+pub fn RigidBody2D::lock_rotation(self : RigidBody2D) -> Bool {
+  self.is_lock_rotation_enabled()
+}
+
+///|
+pub fn RigidBody2D::freeze(self : RigidBody2D) -> Bool {
+  self.is_freeze_enabled()
+}
+
+///|
+pub fn RigidBody2D::freeze_mode(self : RigidBody2D) -> RigidBody2DFreezeMode {
+  self.get_freeze_mode()
+}
+
+///|
+pub fn RigidBody2D::custom_integrator(self : RigidBody2D) -> Bool {
+  self.is_using_custom_integrator()
+}
+
+///|
+pub fn RigidBody2D::continuous_cd(self : RigidBody2D) -> RigidBody2DCCDMode {
+  self.get_continuous_collision_detection_mode()
+}
+
+///|
+pub fn RigidBody2D::contact_monitor(self : RigidBody2D) -> Bool {
+  self.is_contact_monitor_enabled()
+}
+
+///|
+pub fn RigidBody2D::max_contacts_reported(self : RigidBody2D) -> Int64 {
+  self.get_max_contacts_reported()
+}
+
+///|
+pub fn RigidBody2D::linear_velocity(self : RigidBody2D) -> @core.Vector2 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn RigidBody2D::linear_damp_mode(self : RigidBody2D) -> RigidBody2DDampMode {
+  self.get_linear_damp_mode()
+}
+
+///|
+pub fn RigidBody2D::linear_damp(self : RigidBody2D) -> Double {
+  self.get_linear_damp()
+}
+
+///|
+pub fn RigidBody2D::angular_velocity(self : RigidBody2D) -> Double {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn RigidBody2D::angular_damp_mode(
+  self : RigidBody2D,
+) -> RigidBody2DDampMode {
+  self.get_angular_damp_mode()
+}
+
+///|
+pub fn RigidBody2D::angular_damp(self : RigidBody2D) -> Double {
+  self.get_angular_damp()
+}
+
+///|
+pub fn RigidBody2D::constant_force(self : RigidBody2D) -> @core.Vector2 {
+  self.get_constant_force()
+}
+
+///|
+pub fn RigidBody2D::constant_torque(self : RigidBody2D) -> Double {
+  self.get_constant_torque()
+}
+
+///|
 pub struct RigidBody3D {
   obj : @core.Gd
 }
@@ -3811,38 +4058,33 @@ pub fn RigidBody3D::get_inertia(self : RigidBody3D) -> @core.Vector3 {
 ///|
 pub fn RigidBody3D::set_center_of_mass_mode(
   self : RigidBody3D,
-  mode : Int64,
+  mode : RigidBody3DCenterOfMassMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "set_center_of_mass_mode", 3625866032L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody3D::get_center_of_mass_mode(self : RigidBody3D) -> Int64 {
+pub fn RigidBody3D::get_center_of_mass_mode(
+  self : RigidBody3D,
+) -> RigidBody3DCenterOfMassMode {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "get_center_of_mass_mode", 237405040L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody3DCenterOfMassMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4016,75 +4258,65 @@ pub fn RigidBody3D::get_gravity_scale(self : RigidBody3D) -> Double {
 ///|
 pub fn RigidBody3D::set_linear_damp_mode(
   self : RigidBody3D,
-  linear_damp_mode : Int64,
+  linear_damp_mode : RigidBody3DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "set_linear_damp_mode", 1802035050L,
   )
-  let linear_damp_mode_variant = @core.Variant::from_int(linear_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let linear_damp_mode_storage = @core.encode_int64_storage(
+    linear_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [linear_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(linear_damp_mode_storage)],
+    ret_storage,
   )
-  linear_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody3D::get_linear_damp_mode(self : RigidBody3D) -> Int64 {
+pub fn RigidBody3D::get_linear_damp_mode(
+  self : RigidBody3D,
+) -> RigidBody3DDampMode {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "get_linear_damp_mode", 1366206940L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody3DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn RigidBody3D::set_angular_damp_mode(
   self : RigidBody3D,
-  angular_damp_mode : Int64,
+  angular_damp_mode : RigidBody3DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "set_angular_damp_mode", 1802035050L,
   )
-  let angular_damp_mode_variant = @core.Variant::from_int(angular_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let angular_damp_mode_storage = @core.encode_int64_storage(
+    angular_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [angular_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(angular_damp_mode_storage)],
+    ret_storage,
   )
-  angular_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody3D::get_angular_damp_mode(self : RigidBody3D) -> Int64 {
+pub fn RigidBody3D::get_angular_damp_mode(
+  self : RigidBody3D,
+) -> RigidBody3DDampMode {
   let bind = @raw.get_method_bind(
     "RigidBody3D", "get_angular_damp_mode", 1366206940L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody3DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4605,34 +4837,27 @@ pub fn RigidBody3D::is_freeze_enabled(self : RigidBody3D) -> Bool {
 ///|
 pub fn RigidBody3D::set_freeze_mode(
   self : RigidBody3D,
-  freeze_mode : Int64,
+  freeze_mode : RigidBody3DFreezeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("RigidBody3D", "set_freeze_mode", 1319914653L)
-  let freeze_mode_variant = @core.Variant::from_int(freeze_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let freeze_mode_storage = @core.encode_int64_storage(freeze_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [freeze_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(freeze_mode_storage)],
+    ret_storage,
   )
-  freeze_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RigidBody3D::get_freeze_mode(self : RigidBody3D) -> Int64 {
+pub fn RigidBody3D::get_freeze_mode(
+  self : RigidBody3D,
+) -> RigidBody3DFreezeMode {
   let bind = @raw.get_method_bind("RigidBody3D", "get_freeze_mode", 2008423905L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RigidBody3DFreezeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4791,4 +5016,125 @@ pub fn RigidBody3D::signal_sleeping_state_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn RigidBody3D::mass(self : RigidBody3D) -> Double {
+  self.get_mass()
+}
+
+///|
+pub fn RigidBody3D::physics_material_override(
+  self : RigidBody3D,
+) -> PhysicsMaterial {
+  self.get_physics_material_override()
+}
+
+///|
+pub fn RigidBody3D::gravity_scale(self : RigidBody3D) -> Double {
+  self.get_gravity_scale()
+}
+
+///|
+pub fn RigidBody3D::center_of_mass_mode(
+  self : RigidBody3D,
+) -> RigidBody3DCenterOfMassMode {
+  self.get_center_of_mass_mode()
+}
+
+///|
+pub fn RigidBody3D::center_of_mass(self : RigidBody3D) -> @core.Vector3 {
+  self.get_center_of_mass()
+}
+
+///|
+pub fn RigidBody3D::inertia(self : RigidBody3D) -> @core.Vector3 {
+  self.get_inertia()
+}
+
+///|
+pub fn RigidBody3D::sleeping(self : RigidBody3D) -> Bool {
+  self.is_sleeping()
+}
+
+///|
+pub fn RigidBody3D::can_sleep(self : RigidBody3D) -> Bool {
+  self.is_able_to_sleep()
+}
+
+///|
+pub fn RigidBody3D::lock_rotation(self : RigidBody3D) -> Bool {
+  self.is_lock_rotation_enabled()
+}
+
+///|
+pub fn RigidBody3D::freeze(self : RigidBody3D) -> Bool {
+  self.is_freeze_enabled()
+}
+
+///|
+pub fn RigidBody3D::freeze_mode(self : RigidBody3D) -> RigidBody3DFreezeMode {
+  self.get_freeze_mode()
+}
+
+///|
+pub fn RigidBody3D::custom_integrator(self : RigidBody3D) -> Bool {
+  self.is_using_custom_integrator()
+}
+
+///|
+pub fn RigidBody3D::continuous_cd(self : RigidBody3D) -> Bool {
+  self.is_using_continuous_collision_detection()
+}
+
+///|
+pub fn RigidBody3D::contact_monitor(self : RigidBody3D) -> Bool {
+  self.is_contact_monitor_enabled()
+}
+
+///|
+pub fn RigidBody3D::max_contacts_reported(self : RigidBody3D) -> Int64 {
+  self.get_max_contacts_reported()
+}
+
+///|
+pub fn RigidBody3D::linear_velocity(self : RigidBody3D) -> @core.Vector3 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn RigidBody3D::linear_damp_mode(self : RigidBody3D) -> RigidBody3DDampMode {
+  self.get_linear_damp_mode()
+}
+
+///|
+pub fn RigidBody3D::linear_damp(self : RigidBody3D) -> Double {
+  self.get_linear_damp()
+}
+
+///|
+pub fn RigidBody3D::angular_velocity(self : RigidBody3D) -> @core.Vector3 {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn RigidBody3D::angular_damp_mode(
+  self : RigidBody3D,
+) -> RigidBody3DDampMode {
+  self.get_angular_damp_mode()
+}
+
+///|
+pub fn RigidBody3D::angular_damp(self : RigidBody3D) -> Double {
+  self.get_angular_damp()
+}
+
+///|
+pub fn RigidBody3D::constant_force(self : RigidBody3D) -> @core.Vector3 {
+  self.get_constant_force()
+}
+
+///|
+pub fn RigidBody3D::constant_torque(self : RigidBody3D) -> @core.Vector3 {
+  self.get_constant_torque()
 }

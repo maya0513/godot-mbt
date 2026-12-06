@@ -993,13 +993,13 @@ pub fn Theme::has_default_font_size(self : Theme) -> Bool {
 ///|
 pub fn Theme::set_theme_item(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   name : @core.StringName,
   theme_type : @core.StringName,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind("Theme", "set_theme_item", 2492983623L)
-  let data_type_variant = @core.Variant::from_int(data_type)
+  let data_type_variant = @core.Variant::from_int(data_type.to_int64())
   let name_variant = @core.Variant::from_string_name(name)
   let theme_type_variant = @core.Variant::from_string_name(theme_type)
   let ret_variant = @core.Variant::nil()
@@ -1023,12 +1023,12 @@ pub fn Theme::set_theme_item(
 ///|
 pub fn Theme::get_theme_item(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   name : @core.StringName,
   theme_type : @core.StringName,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind("Theme", "get_theme_item", 2191024021L)
-  let data_type_variant = @core.Variant::from_int(data_type)
+  let data_type_variant = @core.Variant::from_int(data_type.to_int64())
   let name_variant = @core.Variant::from_string_name(name)
   let theme_type_variant = @core.Variant::from_string_name(theme_type)
   let ret_variant = @core.Variant::nil()
@@ -1051,136 +1051,131 @@ pub fn Theme::get_theme_item(
 ///|
 pub fn Theme::has_theme_item(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   name : @core.StringName,
   theme_type : @core.StringName,
 ) -> Bool {
   let bind = @raw.get_method_bind("Theme", "has_theme_item", 1739311056L)
-  let data_type_variant = @core.Variant::from_int(data_type)
-  let name_variant = @core.Variant::from_string_name(name)
-  let theme_type_variant = @core.Variant::from_string_name(theme_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let data_type_storage = @core.encode_int64_storage(data_type.to_int64())
+  let name_storage = name.storage()
+  let theme_type_storage = theme_type.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      data_type_variant.raw_ptr(),
-      name_variant.raw_ptr(),
-      theme_type_variant.raw_ptr(),
+      @raw.storage_ptr(data_type_storage),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(theme_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  data_type_variant.dispose()
-  name_variant.dispose()
-  theme_type_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn Theme::rename_theme_item(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   old_name : @core.StringName,
   name : @core.StringName,
   theme_type : @core.StringName,
 ) -> Unit {
   let bind = @raw.get_method_bind("Theme", "rename_theme_item", 3900867553L)
-  let data_type_variant = @core.Variant::from_int(data_type)
-  let old_name_variant = @core.Variant::from_string_name(old_name)
-  let name_variant = @core.Variant::from_string_name(name)
-  let theme_type_variant = @core.Variant::from_string_name(theme_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let data_type_storage = @core.encode_int64_storage(data_type.to_int64())
+  let old_name_storage = old_name.storage()
+  let name_storage = name.storage()
+  let theme_type_storage = theme_type.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      data_type_variant.raw_ptr(),
-      old_name_variant.raw_ptr(),
-      name_variant.raw_ptr(),
-      theme_type_variant.raw_ptr(),
+      @raw.storage_ptr(data_type_storage),
+      @raw.storage_ptr(old_name_storage),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(theme_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  data_type_variant.dispose()
-  old_name_variant.dispose()
-  name_variant.dispose()
-  theme_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Theme::clear_theme_item(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   name : @core.StringName,
   theme_type : @core.StringName,
 ) -> Unit {
   let bind = @raw.get_method_bind("Theme", "clear_theme_item", 2965505587L)
-  let data_type_variant = @core.Variant::from_int(data_type)
-  let name_variant = @core.Variant::from_string_name(name)
-  let theme_type_variant = @core.Variant::from_string_name(theme_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let data_type_storage = @core.encode_int64_storage(data_type.to_int64())
+  let name_storage = name.storage()
+  let theme_type_storage = theme_type.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      data_type_variant.raw_ptr(),
-      name_variant.raw_ptr(),
-      theme_type_variant.raw_ptr(),
+      @raw.storage_ptr(data_type_storage),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(theme_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  data_type_variant.dispose()
-  name_variant.dispose()
-  theme_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Theme::get_theme_item_list(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
   theme_type : String,
 ) -> @core.PackedStringArray {
   let bind = @raw.get_method_bind("Theme", "get_theme_item_list", 3726716710L)
-  let data_type_variant = @core.Variant::from_int(data_type)
+  let data_type_storage = @core.encode_int64_storage(data_type.to_int64())
   let theme_type_variant = @core.Variant::from_string(theme_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let theme_type_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    theme_type_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    theme_type_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_STRING_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [data_type_variant.raw_ptr(), theme_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(data_type_storage), @raw.storage_ptr(theme_type_storage)],
+    ret_storage,
   )
-  data_type_variant.dispose()
   theme_type_variant.dispose()
-  let result = ret_variant.to_packed_string_array()
-  ret_variant.dispose()
-  result
+  @core.PackedStringArray::from_storage(ret_storage)
 }
 
 ///|
 pub fn Theme::get_theme_item_type_list(
   self : Theme,
-  data_type : Int64,
+  data_type : ThemeDataType,
 ) -> @core.PackedStringArray {
   let bind = @raw.get_method_bind(
     "Theme", "get_theme_item_type_list", 1316004935L,
   )
-  let data_type_variant = @core.Variant::from_int(data_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let data_type_storage = @core.encode_int64_storage(data_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_STRING_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [data_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(data_type_storage)],
+    ret_storage,
   )
-  data_type_variant.dispose()
-  let result = ret_variant.to_packed_string_array()
-  ret_variant.dispose()
-  result
+  @core.PackedStringArray::from_storage(ret_storage)
 }
 
 ///|
@@ -1356,6 +1351,21 @@ pub fn Theme::clear(self : Theme) -> Unit {
   let bind = @raw.get_method_bind("Theme", "clear", 3218959716L)
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+}
+
+///|
+pub fn Theme::default_base_scale(self : Theme) -> Double {
+  self.get_default_base_scale()
+}
+
+///|
+pub fn Theme::default_font(self : Theme) -> Font {
+  self.get_default_font()
+}
+
+///|
+pub fn Theme::default_font_size(self : Theme) -> Int64 {
+  self.get_default_font_size()
 }
 
 ///|
@@ -1553,6 +1563,31 @@ pub fn ThemeDB::signal_fallback_changed(self : ThemeDB) -> @core.Signal {
 }
 
 ///|
+pub fn ThemeDB::fallback_base_scale(self : ThemeDB) -> Double {
+  self.get_fallback_base_scale()
+}
+
+///|
+pub fn ThemeDB::fallback_font(self : ThemeDB) -> Font {
+  self.get_fallback_font()
+}
+
+///|
+pub fn ThemeDB::fallback_font_size(self : ThemeDB) -> Int64 {
+  self.get_fallback_font_size()
+}
+
+///|
+pub fn ThemeDB::fallback_icon(self : ThemeDB) -> Texture2D {
+  self.get_fallback_icon()
+}
+
+///|
+pub fn ThemeDB::fallback_stylebox(self : ThemeDB) -> StyleBox {
+  self.get_fallback_stylebox()
+}
+
+///|
 pub struct Thread {
   obj : @core.Gd
 }
@@ -1576,11 +1611,11 @@ pub fn Thread::as_ref_counted(self : Thread) -> RefCounted {
 pub fn Thread::start(
   self : Thread,
   callable : @core.Callable,
-  priority : Int64,
+  priority : ThreadPriority,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Thread", "start", 1327203254L)
   let callable_variant = @core.Variant::from_callable(callable)
-  let priority_variant = @core.Variant::from_int(priority)
+  let priority_variant = @core.Variant::from_int(priority.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,

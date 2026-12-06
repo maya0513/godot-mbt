@@ -132,18 +132,11 @@ pub fn XMLParser::read(self : XMLParser) -> Int64 {
 }
 
 ///|
-pub fn XMLParser::get_node_type(self : XMLParser) -> Int64 {
+pub fn XMLParser::get_node_type(self : XMLParser) -> XMLParserNodeType {
   let bind = @raw.get_method_bind("XMLParser", "get_node_type", 2984359541L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XMLParserNodeType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -554,38 +547,52 @@ pub fn XRBodyModifier3D::get_body_update(self : XRBodyModifier3D) -> Int64 {
 ///|
 pub fn XRBodyModifier3D::set_bone_update(
   self : XRBodyModifier3D,
-  bone_update : Int64,
+  bone_update : XRBodyModifier3DBoneUpdate,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRBodyModifier3D", "set_bone_update", 3356796943L,
   )
-  let bone_update_variant = @core.Variant::from_int(bone_update)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bone_update_storage = @core.encode_int64_storage(bone_update.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [bone_update_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(bone_update_storage)],
+    ret_storage,
   )
-  bone_update_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn XRBodyModifier3D::get_bone_update(self : XRBodyModifier3D) -> Int64 {
+pub fn XRBodyModifier3D::get_bone_update(
+  self : XRBodyModifier3D,
+) -> XRBodyModifier3DBoneUpdate {
   let bind = @raw.get_method_bind(
     "XRBodyModifier3D", "get_bone_update", 1309305964L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRBodyModifier3DBoneUpdate::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn XRBodyModifier3D::body_tracker(
+  self : XRBodyModifier3D,
+) -> @core.StringName {
+  self.get_body_tracker()
+}
+
+///|
+pub fn XRBodyModifier3D::body_update(self : XRBodyModifier3D) -> Int64 {
+  self.get_body_update()
+}
+
+///|
+pub fn XRBodyModifier3D::bone_update(
+  self : XRBodyModifier3D,
+) -> XRBodyModifier3DBoneUpdate {
+  self.get_bone_update()
 }
 
 ///|
@@ -678,13 +685,13 @@ pub fn XRBodyTracker::get_body_flags(self : XRBodyTracker) -> Int64 {
 ///|
 pub fn XRBodyTracker::set_joint_flags(
   self : XRBodyTracker,
-  joint : Int64,
+  joint : XRBodyTrackerJoint,
   flags : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRBodyTracker", "set_joint_flags", 592144999L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
+  let joint_variant = @core.Variant::from_int(joint.to_int64())
   let flags_variant = @core.Variant::from_int(flags)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -701,12 +708,12 @@ pub fn XRBodyTracker::set_joint_flags(
 ///|
 pub fn XRBodyTracker::get_joint_flags(
   self : XRBodyTracker,
-  joint : Int64,
+  joint : XRBodyTrackerJoint,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "XRBodyTracker", "get_joint_flags", 1030162609L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
+  let joint_variant = @core.Variant::from_int(joint.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -723,46 +730,53 @@ pub fn XRBodyTracker::get_joint_flags(
 ///|
 pub fn XRBodyTracker::set_joint_transform(
   self : XRBodyTracker,
-  joint : Int64,
+  joint : XRBodyTrackerJoint,
   transform : @core.Transform3D,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRBodyTracker", "set_joint_transform", 2635424328L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let transform_variant = @core.Variant::from_transform3d(transform)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let transform_storage = transform.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), transform_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(transform_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  transform_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn XRBodyTracker::get_joint_transform(
   self : XRBodyTracker,
-  joint : Int64,
+  joint : XRBodyTrackerJoint,
 ) -> @core.Transform3D {
   let bind = @raw.get_method_bind(
     "XRBodyTracker", "get_joint_transform", 3474811534L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_TRANSFORM3D),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_transform3d()
-  ret_variant.dispose()
-  result
+  @core.Transform3D::from_storage(ret_storage)
+}
+
+///|
+pub fn XRBodyTracker::has_tracking_data(self : XRBodyTracker) -> Bool {
+  self.get_has_tracking_data()
+}
+
+///|
+pub fn XRBodyTracker::body_flags(self : XRBodyTracker) -> Int64 {
+  self.get_body_flags()
 }
 
 ///|
@@ -880,20 +894,17 @@ pub fn XRController3D::get_vector2(
 }
 
 ///|
-pub fn XRController3D::get_tracker_hand(self : XRController3D) -> Int64 {
+pub fn XRController3D::get_tracker_hand(
+  self : XRController3D,
+) -> XRPositionalTrackerTrackerHand {
   let bind = @raw.get_method_bind(
     "XRController3D", "get_tracker_hand", 4181770860L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRPositionalTrackerTrackerHand::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1144,6 +1155,18 @@ pub fn XRFaceModifier3D::get_target(self : XRFaceModifier3D) -> @core.NodePath {
 }
 
 ///|
+pub fn XRFaceModifier3D::face_tracker(
+  self : XRFaceModifier3D,
+) -> @core.StringName {
+  self.get_face_tracker()
+}
+
+///|
+pub fn XRFaceModifier3D::target(self : XRFaceModifier3D) -> @core.NodePath {
+  self.get_target()
+}
+
+///|
 pub struct XRFaceTracker {
   obj : @core.Gd
 }
@@ -1166,46 +1189,40 @@ pub fn XRFaceTracker::as_xr_tracker(self : XRFaceTracker) -> XRTracker {
 ///|
 pub fn XRFaceTracker::get_blend_shape(
   self : XRFaceTracker,
-  blend_shape : Int64,
+  blend_shape : XRFaceTrackerBlendShapeEntry,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "XRFaceTracker", "get_blend_shape", 330010046L,
   )
-  let blend_shape_variant = @core.Variant::from_int(blend_shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_shape_storage = @core.encode_int64_storage(blend_shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [blend_shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(blend_shape_storage)],
+    ret_storage,
   )
-  blend_shape_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn XRFaceTracker::set_blend_shape(
   self : XRFaceTracker,
-  blend_shape : Int64,
+  blend_shape : XRFaceTrackerBlendShapeEntry,
   weight : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRFaceTracker", "set_blend_shape", 2352588791L,
   )
-  let blend_shape_variant = @core.Variant::from_int(blend_shape)
-  let weight_variant = @core.Variant::from_double(weight)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_shape_storage = @core.encode_int64_storage(blend_shape.to_int64())
+  let weight_storage = @core.encode_double_storage(weight)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [blend_shape_variant.raw_ptr(), weight_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(blend_shape_storage), @raw.storage_ptr(weight_storage)],
+    ret_storage,
   )
-  blend_shape_variant.dispose()
-  weight_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1239,6 +1256,13 @@ pub fn XRFaceTracker::set_blend_shapes(
     [@raw.storage_ptr(weights_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn XRFaceTracker::blend_shapes(
+  self : XRFaceTracker,
+) -> @core.PackedFloat32Array {
+  self.get_blend_shapes()
 }
 
 ///|
@@ -1299,38 +1323,47 @@ pub fn XRHandModifier3D::get_hand_tracker(
 ///|
 pub fn XRHandModifier3D::set_bone_update(
   self : XRHandModifier3D,
-  bone_update : Int64,
+  bone_update : XRHandModifier3DBoneUpdate,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandModifier3D", "set_bone_update", 3635701455L,
   )
-  let bone_update_variant = @core.Variant::from_int(bone_update)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let bone_update_storage = @core.encode_int64_storage(bone_update.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [bone_update_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(bone_update_storage)],
+    ret_storage,
   )
-  bone_update_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn XRHandModifier3D::get_bone_update(self : XRHandModifier3D) -> Int64 {
+pub fn XRHandModifier3D::get_bone_update(
+  self : XRHandModifier3D,
+) -> XRHandModifier3DBoneUpdate {
   let bind = @raw.get_method_bind(
     "XRHandModifier3D", "get_bone_update", 2873665691L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRHandModifier3DBoneUpdate::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn XRHandModifier3D::hand_tracker(
+  self : XRHandModifier3D,
+) -> @core.StringName {
+  self.get_hand_tracker()
+}
+
+///|
+pub fn XRHandModifier3D::bone_update(
+  self : XRHandModifier3D,
+) -> XRHandModifier3DBoneUpdate {
+  self.get_bone_update()
 }
 
 ///|
@@ -1386,50 +1419,45 @@ pub fn XRHandTracker::get_has_tracking_data(self : XRHandTracker) -> Bool {
 ///|
 pub fn XRHandTracker::set_hand_tracking_source(
   self : XRHandTracker,
-  source : Int64,
+  source : XRHandTrackerHandTrackingSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_tracking_source", 2958308861L,
   )
-  let source_variant = @core.Variant::from_int(source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let source_storage = @core.encode_int64_storage(source.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [source_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(source_storage)],
+    ret_storage,
   )
-  source_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn XRHandTracker::get_hand_tracking_source(self : XRHandTracker) -> Int64 {
+pub fn XRHandTracker::get_hand_tracking_source(
+  self : XRHandTracker,
+) -> XRHandTrackerHandTrackingSource {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_tracking_source", 2475045250L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRHandTrackerHandTrackingSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn XRHandTracker::set_hand_joint_flags(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
   flags : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_joint_flags", 3028437365L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
+  let joint_variant = @core.Variant::from_int(joint.to_int64())
   let flags_variant = @core.Variant::from_int(flags)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -1446,12 +1474,12 @@ pub fn XRHandTracker::set_hand_joint_flags(
 ///|
 pub fn XRHandTracker::get_hand_joint_flags(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_joint_flags", 1730972401L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
+  let joint_variant = @core.Variant::from_int(joint.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -1468,181 +1496,181 @@ pub fn XRHandTracker::get_hand_joint_flags(
 ///|
 pub fn XRHandTracker::set_hand_joint_transform(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
   transform : @core.Transform3D,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_joint_transform", 2529959613L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let transform_variant = @core.Variant::from_transform3d(transform)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let transform_storage = transform.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), transform_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(transform_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  transform_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn XRHandTracker::get_hand_joint_transform(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
 ) -> @core.Transform3D {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_joint_transform", 1090840196L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_TRANSFORM3D),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_transform3d()
-  ret_variant.dispose()
-  result
+  @core.Transform3D::from_storage(ret_storage)
 }
 
 ///|
 pub fn XRHandTracker::set_hand_joint_radius(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
   radius : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_joint_radius", 2723659615L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let radius_variant = @core.Variant::from_double(radius)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let radius_storage = @core.encode_double_storage(radius)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), radius_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(radius_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  radius_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn XRHandTracker::get_hand_joint_radius(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_joint_radius", 3400025734L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn XRHandTracker::set_hand_joint_linear_velocity(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
   linear_velocity : @core.Vector3,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_joint_linear_velocity", 1978646737L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let linear_velocity_variant = @core.Variant::from_vector3(linear_velocity)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let linear_velocity_storage = linear_velocity.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), linear_velocity_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(linear_velocity_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  linear_velocity_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn XRHandTracker::get_hand_joint_linear_velocity(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
 ) -> @core.Vector3 {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_joint_linear_velocity", 547240792L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR3),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_vector3()
-  ret_variant.dispose()
-  result
+  @core.Vector3::from_storage(ret_storage)
 }
 
 ///|
 pub fn XRHandTracker::set_hand_joint_angular_velocity(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
   angular_velocity : @core.Vector3,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "set_hand_joint_angular_velocity", 1978646737L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let angular_velocity_variant = @core.Variant::from_vector3(angular_velocity)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let angular_velocity_storage = angular_velocity.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), angular_velocity_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(angular_velocity_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  angular_velocity_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn XRHandTracker::get_hand_joint_angular_velocity(
   self : XRHandTracker,
-  joint : Int64,
+  joint : XRHandTrackerHandJoint,
 ) -> @core.Vector3 {
   let bind = @raw.get_method_bind(
     "XRHandTracker", "get_hand_joint_angular_velocity", 547240792L,
   )
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = @core.encode_int64_storage(joint.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR3),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_vector3()
-  ret_variant.dispose()
-  result
+  @core.Vector3::from_storage(ret_storage)
+}
+
+///|
+pub fn XRHandTracker::has_tracking_data(self : XRHandTracker) -> Bool {
+  self.get_has_tracking_data()
+}
+
+///|
+pub fn XRHandTracker::hand_tracking_source(
+  self : XRHandTracker,
+) -> XRHandTrackerHandTrackingSource {
+  self.get_hand_tracking_source()
 }
 
 ///|
@@ -1742,20 +1770,15 @@ pub fn XRInterface::get_system_info(self : XRInterface) -> @core.Dictionary {
 }
 
 ///|
-pub fn XRInterface::get_tracking_status(self : XRInterface) -> Int64 {
+pub fn XRInterface::get_tracking_status(
+  self : XRInterface,
+) -> XRInterfaceTrackingStatus {
   let bind = @raw.get_method_bind(
     "XRInterface", "get_tracking_status", 167423259L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfaceTrackingStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1827,62 +1850,51 @@ pub fn XRInterface::trigger_haptic_pulse(
 ///|
 pub fn XRInterface::supports_play_area_mode(
   self : XRInterface,
-  mode : Int64,
+  mode : XRInterfacePlayAreaMode,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "XRInterface", "supports_play_area_mode", 3429955281L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn XRInterface::get_play_area_mode(self : XRInterface) -> Int64 {
+pub fn XRInterface::get_play_area_mode(
+  self : XRInterface,
+) -> XRInterfacePlayAreaMode {
   let bind = @raw.get_method_bind(
     "XRInterface", "get_play_area_mode", 1615132885L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfacePlayAreaMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn XRInterface::set_play_area_mode(
   self : XRInterface,
-  mode : Int64,
+  mode : XRInterfacePlayAreaMode,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "XRInterface", "set_play_area_mode", 3429955281L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -2050,40 +2062,34 @@ pub fn XRInterface::get_supported_environment_blend_modes(
 ///|
 pub fn XRInterface::set_environment_blend_mode(
   self : XRInterface,
-  mode : Int64,
+  mode : XRInterfaceEnvironmentBlendMode,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "XRInterface", "set_environment_blend_mode", 551152418L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn XRInterface::get_environment_blend_mode(self : XRInterface) -> Int64 {
+pub fn XRInterface::get_environment_blend_mode(
+  self : XRInterface,
+) -> XRInterfaceEnvironmentBlendMode {
   let bind = @raw.get_method_bind(
     "XRInterface", "get_environment_blend_mode", 1984334071L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfaceEnvironmentBlendMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2113,6 +2119,30 @@ pub fn XRInterface::signal_play_area_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn XRInterface::interface_is_primary(self : XRInterface) -> Bool {
+  self.is_primary()
+}
+
+///|
+pub fn XRInterface::xr_play_area_mode(
+  self : XRInterface,
+) -> XRInterfacePlayAreaMode {
+  self.get_play_area_mode()
+}
+
+///|
+pub fn XRInterface::environment_blend_mode(
+  self : XRInterface,
+) -> XRInterfaceEnvironmentBlendMode {
+  self.get_environment_blend_mode()
+}
+
+///|
+pub fn XRInterface::ar_is_anchor_detection_enabled(self : XRInterface) -> Bool {
+  self.get_anchor_detection_is_enabled()
 }
 
 ///|
@@ -2213,64 +2243,51 @@ pub fn XRInterfaceExtension::_get_system_info(
 ///|
 pub fn XRInterfaceExtension::_supports_play_area_mode(
   self : XRInterfaceExtension,
-  mode : Int64,
+  mode : XRInterfacePlayAreaMode,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "XRInterfaceExtension", "_supports_play_area_mode", 2693703033L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn XRInterfaceExtension::_get_play_area_mode(
   self : XRInterfaceExtension,
-) -> Int64 {
+) -> XRInterfacePlayAreaMode {
   let bind = @raw.get_method_bind(
     "XRInterfaceExtension", "_get_play_area_mode", 1615132885L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfacePlayAreaMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn XRInterfaceExtension::_set_play_area_mode(
   self : XRInterfaceExtension,
-  mode : Int64,
+  mode : XRInterfacePlayAreaMode,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "XRInterfaceExtension", "_set_play_area_mode", 2693703033L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -2405,20 +2422,15 @@ pub fn XRInterfaceExtension::_get_vrs_texture(
 ///|
 pub fn XRInterfaceExtension::_get_vrs_texture_format(
   self : XRInterfaceExtension,
-) -> Int64 {
+) -> XRInterfaceVRSTextureFormat {
   let bind = @raw.get_method_bind(
     "XRInterfaceExtension", "_get_vrs_texture_format", 1500923256L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfaceVRSTextureFormat::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2530,20 +2542,13 @@ pub fn XRInterfaceExtension::_get_suggested_pose_names(
 ///|
 pub fn XRInterfaceExtension::_get_tracking_status(
   self : XRInterfaceExtension,
-) -> Int64 {
+) -> XRInterfaceTrackingStatus {
   let bind = @raw.get_method_bind(
     "XRInterfaceExtension", "_get_tracking_status", 167423259L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRInterfaceTrackingStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2992,6 +2997,21 @@ pub fn XRNode3D::signal_tracking_changed(self : XRNode3D) -> @core.Signal {
 }
 
 ///|
+pub fn XRNode3D::tracker(self : XRNode3D) -> @core.StringName {
+  self.get_tracker()
+}
+
+///|
+pub fn XRNode3D::pose(self : XRNode3D) -> @core.StringName {
+  self.get_pose_name()
+}
+
+///|
+pub fn XRNode3D::show_when_tracked(self : XRNode3D) -> Bool {
+  self.get_show_when_tracked()
+}
+
+///|
 pub struct XROrigin3D {
   obj : @core.Gd
 }
@@ -3054,6 +3074,16 @@ pub fn XROrigin3D::is_current(self : XROrigin3D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn XROrigin3D::world_scale(self : XROrigin3D) -> Double {
+  self.get_world_scale()
+}
+
+///|
+pub fn XROrigin3D::current(self : XROrigin3D) -> Bool {
+  self.is_current()
 }
 
 ///|
@@ -3223,38 +3253,63 @@ pub fn XRPose::get_angular_velocity(self : XRPose) -> @core.Vector3 {
 ///|
 pub fn XRPose::set_tracking_confidence(
   self : XRPose,
-  tracking_confidence : Int64,
+  tracking_confidence : XRPoseTrackingConfidence,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRPose", "set_tracking_confidence", 4171656666L,
   )
-  let tracking_confidence_variant = @core.Variant::from_int(tracking_confidence)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tracking_confidence_storage = @core.encode_int64_storage(
+    tracking_confidence.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [tracking_confidence_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(tracking_confidence_storage)],
+    ret_storage,
   )
-  tracking_confidence_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn XRPose::get_tracking_confidence(self : XRPose) -> Int64 {
+pub fn XRPose::get_tracking_confidence(
+  self : XRPose,
+) -> XRPoseTrackingConfidence {
   let bind = @raw.get_method_bind(
     "XRPose", "get_tracking_confidence", 2064923680L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRPoseTrackingConfidence::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn XRPose::has_tracking_data(self : XRPose) -> Bool {
+  self.get_has_tracking_data()
+}
+
+///|
+pub fn XRPose::name(self : XRPose) -> @core.StringName {
+  self.get_name()
+}
+
+///|
+pub fn XRPose::transform(self : XRPose) -> @core.Transform3D {
+  self.get_transform()
+}
+
+///|
+pub fn XRPose::linear_velocity(self : XRPose) -> @core.Vector3 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn XRPose::angular_velocity(self : XRPose) -> @core.Vector3 {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn XRPose::tracking_confidence(self : XRPose) -> XRPoseTrackingConfidence {
+  self.get_tracking_confidence()
 }
 
 ///|
@@ -3330,40 +3385,33 @@ pub fn XRPositionalTracker::set_tracker_profile(
 ///|
 pub fn XRPositionalTracker::get_tracker_hand(
   self : XRPositionalTracker,
-) -> Int64 {
+) -> XRPositionalTrackerTrackerHand {
   let bind = @raw.get_method_bind(
     "XRPositionalTracker", "get_tracker_hand", 4181770860L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRPositionalTrackerTrackerHand::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn XRPositionalTracker::set_tracker_hand(
   self : XRPositionalTracker,
-  hand : Int64,
+  hand : XRPositionalTrackerTrackerHand,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRPositionalTracker", "set_tracker_hand", 3904108980L,
   )
-  let hand_variant = @core.Variant::from_int(hand)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hand_storage = @core.encode_int64_storage(hand.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hand_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hand_storage)],
+    ret_storage,
   )
-  hand_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3429,35 +3477,31 @@ pub fn XRPositionalTracker::set_pose(
   transform : @core.Transform3D,
   linear_velocity : @core.Vector3,
   angular_velocity : @core.Vector3,
-  tracking_confidence : Int64,
+  tracking_confidence : XRPoseTrackingConfidence,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "XRPositionalTracker", "set_pose", 3451230163L,
   )
-  let name_variant = @core.Variant::from_string_name(name)
-  let transform_variant = @core.Variant::from_transform3d(transform)
-  let linear_velocity_variant = @core.Variant::from_vector3(linear_velocity)
-  let angular_velocity_variant = @core.Variant::from_vector3(angular_velocity)
-  let tracking_confidence_variant = @core.Variant::from_int(tracking_confidence)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage = name.storage()
+  let transform_storage = transform.storage()
+  let linear_velocity_storage = linear_velocity.storage()
+  let angular_velocity_storage = angular_velocity.storage()
+  let tracking_confidence_storage = @core.encode_int64_storage(
+    tracking_confidence.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      transform_variant.raw_ptr(),
-      linear_velocity_variant.raw_ptr(),
-      angular_velocity_variant.raw_ptr(),
-      tracking_confidence_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(transform_storage),
+      @raw.storage_ptr(linear_velocity_storage),
+      @raw.storage_ptr(angular_velocity_storage),
+      @raw.storage_ptr(tracking_confidence_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  name_variant.dispose()
-  transform_variant.dispose()
-  linear_velocity_variant.dispose()
-  angular_velocity_variant.dispose()
-  tracking_confidence_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3705,6 +3749,18 @@ pub fn XRPositionalTracker::signal_profile_changed(
 }
 
 ///|
+pub fn XRPositionalTracker::profile(self : XRPositionalTracker) -> String {
+  self.get_tracker_profile()
+}
+
+///|
+pub fn XRPositionalTracker::hand(
+  self : XRPositionalTracker,
+) -> XRPositionalTrackerTrackerHand {
+  self.get_tracker_hand()
+}
+
+///|
 pub struct XRServer {
   obj : @core.Gd
 }
@@ -3804,22 +3860,24 @@ pub fn XRServer::clear_reference_frame(self : XRServer) -> Unit {
 ///|
 pub fn XRServer::center_on_hmd(
   self : XRServer,
-  rotation_mode : Int64,
+  rotation_mode : XRServerRotationMode,
   keep_height : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("XRServer", "center_on_hmd", 1450904707L)
-  let rotation_mode_variant = @core.Variant::from_int(rotation_mode)
-  let keep_height_variant = @core.Variant::from_bool(keep_height)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let rotation_mode_storage = @core.encode_int64_storage(
+    rotation_mode.to_int64(),
+  )
+  let keep_height_storage = @core.encode_bool_storage(keep_height)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [rotation_mode_variant.raw_ptr(), keep_height_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(rotation_mode_storage),
+      @raw.storage_ptr(keep_height_storage),
+    ],
+    ret_storage,
   )
-  rotation_mode_variant.dispose()
-  keep_height_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -4239,6 +4297,26 @@ pub fn XRServer::signal_world_origin_changed(self : XRServer) -> @core.Signal {
 }
 
 ///|
+pub fn XRServer::world_scale(self : XRServer) -> Double {
+  self.get_world_scale()
+}
+
+///|
+pub fn XRServer::world_origin(self : XRServer) -> @core.Transform3D {
+  self.get_world_origin()
+}
+
+///|
+pub fn XRServer::camera_locked_to_origin(self : XRServer) -> Bool {
+  self.is_camera_locked_to_origin()
+}
+
+///|
+pub fn XRServer::primary_interface(self : XRServer) -> XRInterface {
+  self.get_primary_interface()
+}
+
+///|
 pub struct XRTracker {
   obj : @core.Gd
 }
@@ -4259,33 +4337,27 @@ pub fn XRTracker::as_ref_counted(self : XRTracker) -> RefCounted {
 }
 
 ///|
-pub fn XRTracker::get_tracker_type(self : XRTracker) -> Int64 {
+pub fn XRTracker::get_tracker_type(self : XRTracker) -> XRServerTrackerType {
   let bind = @raw.get_method_bind("XRTracker", "get_tracker_type", 2784508102L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  XRServerTrackerType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn XRTracker::set_tracker_type(self : XRTracker, type_ : Int64) -> Unit {
+pub fn XRTracker::set_tracker_type(
+  self : XRTracker,
+  type_ : XRServerTrackerType,
+) -> Unit {
   let bind = @raw.get_method_bind("XRTracker", "set_tracker_type", 3055763575L)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -4355,6 +4427,16 @@ pub fn XRTracker::set_tracker_desc(
     ret_storage,
   )
   description_variant.dispose()
+}
+
+///|
+pub fn XRTracker::name(self : XRTracker) -> @core.StringName {
+  self.get_tracker_name()
+}
+
+///|
+pub fn XRTracker::description(self : XRTracker) -> String {
+  self.get_tracker_desc()
 }
 
 ///|
@@ -4466,4 +4548,19 @@ pub fn XRVRS::make_vrs_texture(
     ret_storage,
   )
   @core.RID::from_storage(ret_storage)
+}
+
+///|
+pub fn XRVRS::vrs_min_radius(self : XRVRS) -> Double {
+  self.get_vrs_min_radius()
+}
+
+///|
+pub fn XRVRS::vrs_strength(self : XRVRS) -> Double {
+  self.get_vrs_strength()
+}
+
+///|
+pub fn XRVRS::vrs_render_region(self : XRVRS) -> @core.Rect2i {
+  self.get_vrs_render_region()
 }

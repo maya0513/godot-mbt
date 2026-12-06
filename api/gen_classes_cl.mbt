@@ -152,20 +152,17 @@ pub fn ClassDB::instantiate(
 pub fn ClassDB::class_get_api_type(
   self : ClassDB,
   class_ : @core.StringName,
-) -> Int64 {
+) -> ClassDBAPIType {
   let bind = @raw.get_method_bind("ClassDB", "class_get_api_type", 2475317043L)
-  let class__variant = @core.Variant::from_string_name(class_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let class__storage = class_.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [class__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(class__storage)],
+    ret_storage,
   )
-  class__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ClassDBAPIType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|

@@ -229,6 +229,11 @@ pub fn JSON::to_native(
 }
 
 ///|
+pub fn JSON::data(self : JSON) -> @core.Variant {
+  self.get_data()
+}
+
+///|
 pub struct JSONRPC {
   obj : @core.Gd
 }
@@ -1105,6 +1110,26 @@ pub fn Joint2D::get_rid(self : Joint2D) -> @core.RID {
 }
 
 ///|
+pub fn Joint2D::node_a(self : Joint2D) -> @core.NodePath {
+  self.get_node_a()
+}
+
+///|
+pub fn Joint2D::node_b(self : Joint2D) -> @core.NodePath {
+  self.get_node_b()
+}
+
+///|
+pub fn Joint2D::bias(self : Joint2D) -> Double {
+  self.get_bias()
+}
+
+///|
+pub fn Joint2D::disable_collision(self : Joint2D) -> Bool {
+  self.get_exclude_nodes_from_collision()
+}
+
+///|
 pub struct Joint3D {
   obj : @core.Gd
 }
@@ -1233,6 +1258,26 @@ pub fn Joint3D::get_rid(self : Joint3D) -> @core.RID {
 }
 
 ///|
+pub fn Joint3D::node_a(self : Joint3D) -> @core.NodePath {
+  self.get_node_a()
+}
+
+///|
+pub fn Joint3D::node_b(self : Joint3D) -> @core.NodePath {
+  self.get_node_b()
+}
+
+///|
+pub fn Joint3D::solver_priority(self : Joint3D) -> Int64 {
+  self.get_solver_priority()
+}
+
+///|
+pub fn Joint3D::exclude_nodes_from_collision(self : Joint3D) -> Bool {
+  self.get_exclude_nodes_from_collision()
+}
+
+///|
 pub struct JointLimitation3D {
   obj : @core.Gd
 }
@@ -1300,4 +1345,9 @@ pub fn JointLimitationCone3D::get_angle(self : JointLimitationCone3D) -> Double 
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn JointLimitationCone3D::angle(self : JointLimitationCone3D) -> Double {
+  self.get_angle()
 }

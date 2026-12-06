@@ -151,3 +151,28 @@ pub fn RootMotionView::get_zero_y(self : RootMotionView) -> Bool {
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
 }
+
+///|
+pub fn RootMotionView::animation_path(self : RootMotionView) -> @core.NodePath {
+  self.get_animation_path()
+}
+
+///|
+pub fn RootMotionView::color(self : RootMotionView) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn RootMotionView::cell_size(self : RootMotionView) -> Double {
+  self.get_cell_size()
+}
+
+///|
+pub fn RootMotionView::radius(self : RootMotionView) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn RootMotionView::zero_y(self : RootMotionView) -> Bool {
+  self.get_zero_y()
+}

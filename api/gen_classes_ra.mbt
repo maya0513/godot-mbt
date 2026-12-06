@@ -186,6 +186,16 @@ pub fn RandomNumberGenerator::randomize(self : RandomNumberGenerator) -> Unit {
 }
 
 ///|
+pub fn RandomNumberGenerator::seed(self : RandomNumberGenerator) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn RandomNumberGenerator::state(self : RandomNumberGenerator) -> Int64 {
+  self.get_state()
+}
+
+///|
 pub struct Range {
   obj : @core.Gd
 }
@@ -515,6 +525,56 @@ pub fn Range::signal_changed(self : Range) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Range::min_value(self : Range) -> Double {
+  self.get_min()
+}
+
+///|
+pub fn Range::max_value(self : Range) -> Double {
+  self.get_max()
+}
+
+///|
+pub fn Range::step(self : Range) -> Double {
+  self.get_step()
+}
+
+///|
+pub fn Range::page(self : Range) -> Double {
+  self.get_page()
+}
+
+///|
+pub fn Range::value(self : Range) -> Double {
+  self.get_value()
+}
+
+///|
+pub fn Range::ratio(self : Range) -> Double {
+  self.get_as_ratio()
+}
+
+///|
+pub fn Range::exp_edit(self : Range) -> Bool {
+  self.is_ratio_exp()
+}
+
+///|
+pub fn Range::rounded(self : Range) -> Bool {
+  self.is_using_rounded_values()
+}
+
+///|
+pub fn Range::allow_greater(self : Range) -> Bool {
+  self.is_greater_allowed()
+}
+
+///|
+pub fn Range::allow_lesser(self : Range) -> Bool {
+  self.is_lesser_allowed()
 }
 
 ///|
@@ -902,6 +962,41 @@ pub fn RayCast2D::is_hit_from_inside_enabled(self : RayCast2D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn RayCast2D::enabled(self : RayCast2D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn RayCast2D::exclude_parent(self : RayCast2D) -> Bool {
+  self.get_exclude_parent_body()
+}
+
+///|
+pub fn RayCast2D::target_position(self : RayCast2D) -> @core.Vector2 {
+  self.get_target_position()
+}
+
+///|
+pub fn RayCast2D::collision_mask(self : RayCast2D) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn RayCast2D::hit_from_inside(self : RayCast2D) -> Bool {
+  self.is_hit_from_inside_enabled()
+}
+
+///|
+pub fn RayCast2D::collide_with_areas(self : RayCast2D) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
+pub fn RayCast2D::collide_with_bodies(self : RayCast2D) -> Bool {
+  self.is_collide_with_bodies_enabled()
 }
 
 ///|
@@ -1385,4 +1480,54 @@ pub fn RayCast3D::get_debug_shape_thickness(self : RayCast3D) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn RayCast3D::enabled(self : RayCast3D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn RayCast3D::exclude_parent(self : RayCast3D) -> Bool {
+  self.get_exclude_parent_body()
+}
+
+///|
+pub fn RayCast3D::target_position(self : RayCast3D) -> @core.Vector3 {
+  self.get_target_position()
+}
+
+///|
+pub fn RayCast3D::collision_mask(self : RayCast3D) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn RayCast3D::hit_from_inside(self : RayCast3D) -> Bool {
+  self.is_hit_from_inside_enabled()
+}
+
+///|
+pub fn RayCast3D::hit_back_faces(self : RayCast3D) -> Bool {
+  self.is_hit_back_faces_enabled()
+}
+
+///|
+pub fn RayCast3D::collide_with_areas(self : RayCast3D) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
+pub fn RayCast3D::collide_with_bodies(self : RayCast3D) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn RayCast3D::debug_shape_custom_color(self : RayCast3D) -> @core.Color {
+  self.get_debug_shape_custom_color()
+}
+
+///|
+pub fn RayCast3D::debug_shape_thickness(self : RayCast3D) -> Int64 {
+  self.get_debug_shape_thickness()
 }

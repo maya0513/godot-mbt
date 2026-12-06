@@ -106,6 +106,26 @@ pub fn PointLight2D::get_texture_scale(self : PointLight2D) -> Double {
 }
 
 ///|
+pub fn PointLight2D::texture(self : PointLight2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn PointLight2D::offset(self : PointLight2D) -> @core.Vector2 {
+  self.get_texture_offset()
+}
+
+///|
+pub fn PointLight2D::texture_scale(self : PointLight2D) -> Double {
+  self.get_texture_scale()
+}
+
+///|
+pub fn PointLight2D::height(self : PointLight2D) -> Double {
+  self.as_light2d().get_height()
+}
+
+///|
 pub struct PointMesh {
   obj : @core.Gd
 }
@@ -654,6 +674,81 @@ pub fn Polygon2D::get_internal_vertex_count(self : Polygon2D) -> Int64 {
 }
 
 ///|
+pub fn Polygon2D::color(self : Polygon2D) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn Polygon2D::offset(self : Polygon2D) -> @core.Vector2 {
+  self.get_offset()
+}
+
+///|
+pub fn Polygon2D::antialiased(self : Polygon2D) -> Bool {
+  self.get_antialiased()
+}
+
+///|
+pub fn Polygon2D::texture(self : Polygon2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn Polygon2D::texture_offset(self : Polygon2D) -> @core.Vector2 {
+  self.get_texture_offset()
+}
+
+///|
+pub fn Polygon2D::texture_scale(self : Polygon2D) -> @core.Vector2 {
+  self.get_texture_scale()
+}
+
+///|
+pub fn Polygon2D::texture_rotation(self : Polygon2D) -> Double {
+  self.get_texture_rotation()
+}
+
+///|
+pub fn Polygon2D::skeleton(self : Polygon2D) -> @core.NodePath {
+  self.get_skeleton()
+}
+
+///|
+pub fn Polygon2D::invert_enabled(self : Polygon2D) -> Bool {
+  self.get_invert_enabled()
+}
+
+///|
+pub fn Polygon2D::invert_border(self : Polygon2D) -> Double {
+  self.get_invert_border()
+}
+
+///|
+pub fn Polygon2D::polygon(self : Polygon2D) -> @core.PackedVector2Array {
+  self.get_polygon()
+}
+
+///|
+pub fn Polygon2D::uv(self : Polygon2D) -> @core.PackedVector2Array {
+  self.get_uv()
+}
+
+///|
+pub fn Polygon2D::vertex_colors(self : Polygon2D) -> @core.PackedColorArray {
+  self.get_vertex_colors()
+}
+
+///|
+pub fn Polygon2D::polygons(self : Polygon2D) -> @core.GArray {
+  self.get_polygons()
+}
+
+///|
+pub fn Polygon2D::internal_vertex_count(self : Polygon2D) -> Int64 {
+  self.get_internal_vertex_count()
+}
+
+///|
 pub struct PolygonOccluder3D {
   obj : @core.Gd
 }
@@ -704,6 +799,13 @@ pub fn PolygonOccluder3D::get_polygon(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.PackedVector2Array::from_storage(ret_storage)
+}
+
+///|
+pub fn PolygonOccluder3D::polygon(
+  self : PolygonOccluder3D,
+) -> @core.PackedVector2Array {
+  self.get_polygon()
 }
 
 ///|
@@ -1012,23 +1114,33 @@ pub fn PopupMenu::add_item(
   self : PopupMenu,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind("PopupMenu", "add_item", 3674230041L)
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [label_variant.raw_ptr(), id_variant.raw_ptr(), accel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
+    ],
+    ret_storage,
   )
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1037,30 +1149,35 @@ pub fn PopupMenu::add_icon_item(
   texture : Texture2D,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind("PopupMenu", "add_icon_item", 1086190128L)
-  let texture_variant = @core.Variant::from_object(texture.gd())
+  let texture_storage = @core.encode_object_storage(texture.gd())
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      texture_variant.raw_ptr(),
-      label_variant.raw_ptr(),
-      id_variant.raw_ptr(),
-      accel_variant.raw_ptr(),
+      @raw.storage_ptr(texture_storage),
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  texture_variant.dispose()
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1068,23 +1185,33 @@ pub fn PopupMenu::add_check_item(
   self : PopupMenu,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind("PopupMenu", "add_check_item", 3674230041L)
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [label_variant.raw_ptr(), id_variant.raw_ptr(), accel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
+    ],
+    ret_storage,
   )
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1093,32 +1220,37 @@ pub fn PopupMenu::add_icon_check_item(
   texture : Texture2D,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "add_icon_check_item", 1086190128L,
   )
-  let texture_variant = @core.Variant::from_object(texture.gd())
+  let texture_storage = @core.encode_object_storage(texture.gd())
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      texture_variant.raw_ptr(),
-      label_variant.raw_ptr(),
-      id_variant.raw_ptr(),
-      accel_variant.raw_ptr(),
+      @raw.storage_ptr(texture_storage),
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  texture_variant.dispose()
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1126,25 +1258,35 @@ pub fn PopupMenu::add_radio_check_item(
   self : PopupMenu,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "add_radio_check_item", 3674230041L,
   )
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [label_variant.raw_ptr(), id_variant.raw_ptr(), accel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
+    ],
+    ret_storage,
   )
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1153,32 +1295,37 @@ pub fn PopupMenu::add_icon_radio_check_item(
   texture : Texture2D,
   label : String,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "add_icon_radio_check_item", 1086190128L,
   )
-  let texture_variant = @core.Variant::from_object(texture.gd())
+  let texture_storage = @core.encode_object_storage(texture.gd())
   let label_variant = @core.Variant::from_string(label)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      texture_variant.raw_ptr(),
-      label_variant.raw_ptr(),
-      id_variant.raw_ptr(),
-      accel_variant.raw_ptr(),
+      @raw.storage_ptr(texture_storage),
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  texture_variant.dispose()
   label_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1188,35 +1335,39 @@ pub fn PopupMenu::add_multistate_item(
   max_states : Int64,
   default_state : Int64,
   id : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "add_multistate_item", 150780458L,
   )
   let label_variant = @core.Variant::from_string(label)
-  let max_states_variant = @core.Variant::from_int(max_states)
-  let default_state_variant = @core.Variant::from_int(default_state)
-  let id_variant = @core.Variant::from_int(id)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let label_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    label_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    label_storage,
+  )
+  let max_states_storage = @core.encode_int64_storage(max_states)
+  let default_state_storage = @core.encode_int64_storage(default_state)
+  let id_storage = @core.encode_int64_storage(id)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      label_variant.raw_ptr(),
-      max_states_variant.raw_ptr(),
-      default_state_variant.raw_ptr(),
-      id_variant.raw_ptr(),
-      accel_variant.raw_ptr(),
+      @raw.storage_ptr(label_storage),
+      @raw.storage_ptr(max_states_storage),
+      @raw.storage_ptr(default_state_storage),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(accel_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   label_variant.dispose()
-  max_states_variant.dispose()
-  default_state_variant.dispose()
-  id_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1498,23 +1649,20 @@ pub fn PopupMenu::set_item_text(
 pub fn PopupMenu::set_item_text_direction(
   self : PopupMenu,
   index : Int64,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "set_item_text_direction", 1707680378L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1549,23 +1697,20 @@ pub fn PopupMenu::set_item_language(
 pub fn PopupMenu::set_item_auto_translate_mode(
   self : PopupMenu,
   index : Int64,
-  mode : Int64,
+  mode : NodeAutoTranslateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "set_item_auto_translate_mode", 287402019L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1666,23 +1811,20 @@ pub fn PopupMenu::set_item_id(
 pub fn PopupMenu::set_item_accelerator(
   self : PopupMenu,
   index : Int64,
-  accel : Int64,
+  accel : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PopupMenu", "set_item_accelerator", 2992817551L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let accel_variant = @core.Variant::from_int(accel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let accel_storage = @core.encode_int64_storage(accel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), accel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(accel_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  accel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2037,22 +2179,19 @@ pub fn PopupMenu::get_item_text(self : PopupMenu, index : Int64) -> String {
 pub fn PopupMenu::get_item_text_direction(
   self : PopupMenu,
   index : Int64,
-) -> Int64 {
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "PopupMenu", "get_item_text_direction", 4235602388L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2081,22 +2220,19 @@ pub fn PopupMenu::get_item_language(self : PopupMenu, index : Int64) -> String {
 pub fn PopupMenu::get_item_auto_translate_mode(
   self : PopupMenu,
   index : Int64,
-) -> Int64 {
+) -> NodeAutoTranslateMode {
   let bind = @raw.get_method_bind(
     "PopupMenu", "get_item_auto_translate_mode", 906302372L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  NodeAutoTranslateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2197,25 +2333,19 @@ pub fn PopupMenu::get_item_index(self : PopupMenu, id : Int64) -> Int64 {
 }
 
 ///|
-pub fn PopupMenu::get_item_accelerator(
-  self : PopupMenu,
-  index : Int64,
-) -> Int64 {
+pub fn PopupMenu::get_item_accelerator(self : PopupMenu, index : Int64) -> Key {
   let bind = @raw.get_method_bind(
     "PopupMenu", "get_item_accelerator", 253789942L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2698,34 +2828,27 @@ pub fn PopupMenu::is_system_menu(self : PopupMenu) -> Bool {
 ///|
 pub fn PopupMenu::set_system_menu(
   self : PopupMenu,
-  system_menu_id : Int64,
+  system_menu_id : NativeMenuSystemMenus,
 ) -> Unit {
   let bind = @raw.get_method_bind("PopupMenu", "set_system_menu", 600639674L)
-  let system_menu_id_variant = @core.Variant::from_int(system_menu_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let system_menu_id_storage = @core.encode_int64_storage(
+    system_menu_id.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [system_menu_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(system_menu_id_storage)],
+    ret_storage,
   )
-  system_menu_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PopupMenu::get_system_menu(self : PopupMenu) -> Int64 {
+pub fn PopupMenu::get_system_menu(self : PopupMenu) -> NativeMenuSystemMenus {
   let bind = @raw.get_method_bind("PopupMenu", "get_system_menu", 1222557358L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NativeMenuSystemMenus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2993,6 +3116,76 @@ pub fn PopupMenu::signal_menu_changed(self : PopupMenu) -> @core.Signal {
 }
 
 ///|
+pub fn PopupMenu::hide_on_item_selection(self : PopupMenu) -> Bool {
+  self.is_hide_on_item_selection()
+}
+
+///|
+pub fn PopupMenu::hide_on_checkable_item_selection(self : PopupMenu) -> Bool {
+  self.is_hide_on_checkable_item_selection()
+}
+
+///|
+pub fn PopupMenu::hide_on_state_item_selection(self : PopupMenu) -> Bool {
+  self.is_hide_on_state_item_selection()
+}
+
+///|
+pub fn PopupMenu::submenu_popup_delay(self : PopupMenu) -> Double {
+  self.get_submenu_popup_delay()
+}
+
+///|
+pub fn PopupMenu::allow_search(self : PopupMenu) -> Bool {
+  self.get_allow_search()
+}
+
+///|
+pub fn PopupMenu::system_menu_id(self : PopupMenu) -> NativeMenuSystemMenus {
+  self.get_system_menu()
+}
+
+///|
+pub fn PopupMenu::prefer_native_menu(self : PopupMenu) -> Bool {
+  self.is_prefer_native_menu()
+}
+
+///|
+pub fn PopupMenu::shrink_height(self : PopupMenu) -> Bool {
+  self.get_shrink_height()
+}
+
+///|
+pub fn PopupMenu::shrink_width(self : PopupMenu) -> Bool {
+  self.get_shrink_width()
+}
+
+///|
+pub fn PopupMenu::search_bar_enabled(self : PopupMenu) -> Bool {
+  self.is_search_bar_enabled()
+}
+
+///|
+pub fn PopupMenu::search_bar_min_item_count(self : PopupMenu) -> Int64 {
+  self.get_search_bar_min_item_count()
+}
+
+///|
+pub fn PopupMenu::search_bar_fuzzy_search_enabled(self : PopupMenu) -> Bool {
+  self.is_search_bar_fuzzy_search_enabled()
+}
+
+///|
+pub fn PopupMenu::search_bar_fuzzy_search_max_misses(self : PopupMenu) -> Int64 {
+  self.get_search_bar_fuzzy_search_max_misses()
+}
+
+///|
+pub fn PopupMenu::item_count(self : PopupMenu) -> Int64 {
+  self.get_item_count()
+}
+
+///|
 pub struct PopupPanel {
   obj : @core.Gd
 }
@@ -3042,53 +3235,45 @@ pub fn PortableCompressedTexture2D::as_texture2d(
 pub fn PortableCompressedTexture2D::create_from_image(
   self : PortableCompressedTexture2D,
   image : Image,
-  compression_mode : Int64,
+  compression_mode : PortableCompressedTexture2DCompressionMode,
   normal_map : Bool,
   lossy_quality : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PortableCompressedTexture2D", "create_from_image", 3679243433L,
   )
-  let image_variant = @core.Variant::from_object(image.gd())
-  let compression_mode_variant = @core.Variant::from_int(compression_mode)
-  let normal_map_variant = @core.Variant::from_bool(normal_map)
-  let lossy_quality_variant = @core.Variant::from_double(lossy_quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let image_storage = @core.encode_object_storage(image.gd())
+  let compression_mode_storage = @core.encode_int64_storage(
+    compression_mode.to_int64(),
+  )
+  let normal_map_storage = @core.encode_bool_storage(normal_map)
+  let lossy_quality_storage = @core.encode_double_storage(lossy_quality)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      image_variant.raw_ptr(),
-      compression_mode_variant.raw_ptr(),
-      normal_map_variant.raw_ptr(),
-      lossy_quality_variant.raw_ptr(),
+      @raw.storage_ptr(image_storage),
+      @raw.storage_ptr(compression_mode_storage),
+      @raw.storage_ptr(normal_map_storage),
+      @raw.storage_ptr(lossy_quality_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  image_variant.dispose()
-  compression_mode_variant.dispose()
-  normal_map_variant.dispose()
-  lossy_quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PortableCompressedTexture2D::get_compression_mode(
   self : PortableCompressedTexture2D,
-) -> Int64 {
+) -> PortableCompressedTexture2DCompressionMode {
   let bind = @raw.get_method_bind(
     "PortableCompressedTexture2D", "get_compression_mode", 3265612739L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PortableCompressedTexture2DCompressionMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3202,4 +3387,18 @@ pub fn PortableCompressedTexture2D::is_keeping_all_compressed_buffers() -> Bool 
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, @raw.RawPtr::null(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn PortableCompressedTexture2D::size_override(
+  self : PortableCompressedTexture2D,
+) -> @core.Vector2 {
+  self.get_size_override()
+}
+
+///|
+pub fn PortableCompressedTexture2D::keep_compressed_buffer(
+  self : PortableCompressedTexture2D,
+) -> Bool {
+  self.is_keeping_compressed_buffer()
 }

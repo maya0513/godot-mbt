@@ -419,38 +419,31 @@ pub fn CPUParticles2D::get_seed(self : CPUParticles2D) -> Int64 {
 ///|
 pub fn CPUParticles2D::set_draw_order(
   self : CPUParticles2D,
-  order : Int64,
+  order : CPUParticles2DDrawOrder,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_draw_order", 4183193490L,
   )
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CPUParticles2D::get_draw_order(self : CPUParticles2D) -> Int64 {
+pub fn CPUParticles2D::get_draw_order(
+  self : CPUParticles2D,
+) -> CPUParticles2DDrawOrder {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_draw_order", 1668655735L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CPUParticles2DDrawOrder::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -546,136 +539,118 @@ pub fn CPUParticles2D::get_spread(self : CPUParticles2D) -> Double {
 ///|
 pub fn CPUParticles2D::set_param_min(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_param_min", 3320615296L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles2D::get_param_min(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_param_min", 2038050600L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles2D::set_param_max(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_param_max", 3320615296L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles2D::get_param_max(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_param_max", 2038050600L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles2D::set_param_curve(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
   curve : Curve,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_param_curve", 2959350143L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let curve_variant = @core.Variant::from_object(curve.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let curve_storage = @core.encode_object_storage(curve.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), curve_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(curve_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  curve_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles2D::get_param_curve(
   self : CPUParticles2D,
-  param : Int64,
+  param : CPUParticles2DParameter,
 ) -> Curve {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_param_curve", 2603158474L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = Curve::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Curve::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -766,83 +741,76 @@ pub fn CPUParticles2D::get_color_initial_ramp(
 ///|
 pub fn CPUParticles2D::set_particle_flag(
   self : CPUParticles2D,
-  particle_flag : Int64,
+  particle_flag : CPUParticles2DParticleFlags,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_particle_flag", 4178137949L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let enable_storage = @core.encode_bool_storage(enable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr(), enable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage), @raw.storage_ptr(enable_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  enable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles2D::get_particle_flag(
   self : CPUParticles2D,
-  particle_flag : Int64,
+  particle_flag : CPUParticles2DParticleFlags,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_particle_flag", 2829976507L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles2D::set_emission_shape(
   self : CPUParticles2D,
-  shape : Int64,
+  shape : CPUParticles2DEmissionShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "set_emission_shape", 393763892L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CPUParticles2D::get_emission_shape(self : CPUParticles2D) -> Int64 {
+pub fn CPUParticles2D::get_emission_shape(
+  self : CPUParticles2D,
+) -> CPUParticles2DEmissionShape {
   let bind = @raw.get_method_bind(
     "CPUParticles2D", "get_emission_shape", 1740246024L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CPUParticles2DEmissionShape::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1224,6 +1192,473 @@ pub fn CPUParticles2D::signal_finished(self : CPUParticles2D) -> @core.Signal {
 }
 
 ///|
+pub fn CPUParticles2D::emitting(self : CPUParticles2D) -> Bool {
+  self.is_emitting()
+}
+
+///|
+pub fn CPUParticles2D::amount(self : CPUParticles2D) -> Int64 {
+  self.get_amount()
+}
+
+///|
+pub fn CPUParticles2D::texture(self : CPUParticles2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn CPUParticles2D::lifetime(self : CPUParticles2D) -> Double {
+  self.get_lifetime()
+}
+
+///|
+pub fn CPUParticles2D::one_shot(self : CPUParticles2D) -> Bool {
+  self.get_one_shot()
+}
+
+///|
+pub fn CPUParticles2D::preprocess(self : CPUParticles2D) -> Double {
+  self.get_pre_process_time()
+}
+
+///|
+pub fn CPUParticles2D::speed_scale(self : CPUParticles2D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn CPUParticles2D::explosiveness(self : CPUParticles2D) -> Double {
+  self.get_explosiveness_ratio()
+}
+
+///|
+pub fn CPUParticles2D::randomness(self : CPUParticles2D) -> Double {
+  self.get_randomness_ratio()
+}
+
+///|
+pub fn CPUParticles2D::use_fixed_seed(self : CPUParticles2D) -> Bool {
+  self.get_use_fixed_seed()
+}
+
+///|
+pub fn CPUParticles2D::seed(self : CPUParticles2D) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn CPUParticles2D::lifetime_randomness(self : CPUParticles2D) -> Double {
+  self.get_lifetime_randomness()
+}
+
+///|
+pub fn CPUParticles2D::fixed_fps(self : CPUParticles2D) -> Int64 {
+  self.get_fixed_fps()
+}
+
+///|
+pub fn CPUParticles2D::fract_delta(self : CPUParticles2D) -> Bool {
+  self.get_fractional_delta()
+}
+
+///|
+pub fn CPUParticles2D::local_coords(self : CPUParticles2D) -> Bool {
+  self.get_use_local_coordinates()
+}
+
+///|
+pub fn CPUParticles2D::draw_order(
+  self : CPUParticles2D,
+) -> CPUParticles2DDrawOrder {
+  self.get_draw_order()
+}
+
+///|
+pub fn CPUParticles2D::emission_shape(
+  self : CPUParticles2D,
+) -> CPUParticles2DEmissionShape {
+  self.get_emission_shape()
+}
+
+///|
+pub fn CPUParticles2D::emission_sphere_radius(self : CPUParticles2D) -> Double {
+  self.get_emission_sphere_radius()
+}
+
+///|
+pub fn CPUParticles2D::emission_rect_extents(
+  self : CPUParticles2D,
+) -> @core.Vector2 {
+  self.get_emission_rect_extents()
+}
+
+///|
+pub fn CPUParticles2D::emission_points(
+  self : CPUParticles2D,
+) -> @core.PackedVector2Array {
+  self.get_emission_points()
+}
+
+///|
+pub fn CPUParticles2D::emission_normals(
+  self : CPUParticles2D,
+) -> @core.PackedVector2Array {
+  self.get_emission_normals()
+}
+
+///|
+pub fn CPUParticles2D::emission_colors(
+  self : CPUParticles2D,
+) -> @core.PackedColorArray {
+  self.get_emission_colors()
+}
+
+///|
+pub fn CPUParticles2D::emission_ring_inner_radius(
+  self : CPUParticles2D,
+) -> Double {
+  self.get_emission_ring_inner_radius()
+}
+
+///|
+pub fn CPUParticles2D::emission_ring_radius(self : CPUParticles2D) -> Double {
+  self.get_emission_ring_radius()
+}
+
+///|
+pub fn CPUParticles2D::particle_flag_align_y(
+  self : CPUParticles2D,
+  particle_flag : CPUParticles2DParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn CPUParticles2D::direction(self : CPUParticles2D) -> @core.Vector2 {
+  self.get_direction()
+}
+
+///|
+pub fn CPUParticles2D::spread(self : CPUParticles2D) -> Double {
+  self.get_spread()
+}
+
+///|
+pub fn CPUParticles2D::gravity(self : CPUParticles2D) -> @core.Vector2 {
+  self.get_gravity()
+}
+
+///|
+pub fn CPUParticles2D::initial_velocity_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::initial_velocity_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::angular_velocity_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::angular_velocity_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::angular_velocity_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::orbit_velocity_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::orbit_velocity_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::orbit_velocity_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::linear_accel_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::linear_accel_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::linear_accel_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::radial_accel_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::radial_accel_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::radial_accel_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::tangential_accel_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::tangential_accel_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::tangential_accel_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::damping_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::damping_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::damping_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::angle_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::angle_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::angle_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::scale_amount_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::scale_amount_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::scale_amount_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::split_scale(self : CPUParticles2D) -> Bool {
+  self.get_split_scale()
+}
+
+///|
+pub fn CPUParticles2D::scale_curve_x(self : CPUParticles2D) -> Curve {
+  self.get_scale_curve_x()
+}
+
+///|
+pub fn CPUParticles2D::scale_curve_y(self : CPUParticles2D) -> Curve {
+  self.get_scale_curve_y()
+}
+
+///|
+pub fn CPUParticles2D::color(self : CPUParticles2D) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn CPUParticles2D::color_ramp(self : CPUParticles2D) -> Gradient {
+  self.get_color_ramp()
+}
+
+///|
+pub fn CPUParticles2D::color_initial_ramp(self : CPUParticles2D) -> Gradient {
+  self.get_color_initial_ramp()
+}
+
+///|
+pub fn CPUParticles2D::hue_variation_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::hue_variation_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::hue_variation_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_speed_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_speed_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_speed_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_offset_min(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_offset_max(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles2D::anim_offset_curve(
+  self : CPUParticles2D,
+  param : CPUParticles2DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
 pub struct CPUParticles3D {
   obj : @core.Gd
 }
@@ -1599,38 +2034,31 @@ pub fn CPUParticles3D::get_speed_scale(self : CPUParticles3D) -> Double {
 ///|
 pub fn CPUParticles3D::set_draw_order(
   self : CPUParticles3D,
-  order : Int64,
+  order : CPUParticles3DDrawOrder,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "set_draw_order", 1427401774L,
   )
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CPUParticles3D::get_draw_order(self : CPUParticles3D) -> Int64 {
+pub fn CPUParticles3D::get_draw_order(
+  self : CPUParticles3D,
+) -> CPUParticles3DDrawOrder {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "get_draw_order", 1321900776L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CPUParticles3DDrawOrder::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1834,128 +2262,110 @@ pub fn CPUParticles3D::get_flatness(self : CPUParticles3D) -> Double {
 ///|
 pub fn CPUParticles3D::set_param_min(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("CPUParticles3D", "set_param_min", 557936109L)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles3D::get_param_min(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
 ) -> Double {
   let bind = @raw.get_method_bind("CPUParticles3D", "get_param_min", 597646162L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles3D::set_param_max(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("CPUParticles3D", "set_param_max", 557936109L)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles3D::get_param_max(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
 ) -> Double {
   let bind = @raw.get_method_bind("CPUParticles3D", "get_param_max", 597646162L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles3D::set_param_curve(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
   curve : Curve,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "set_param_curve", 4044142537L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let curve_variant = @core.Variant::from_object(curve.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let curve_storage = @core.encode_object_storage(curve.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), curve_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(curve_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  curve_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles3D::get_param_curve(
   self : CPUParticles3D,
-  param : Int64,
+  param : CPUParticles3DParameter,
 ) -> Curve {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "get_param_curve", 4132790277L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = Curve::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Curve::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -2046,83 +2456,76 @@ pub fn CPUParticles3D::get_color_initial_ramp(
 ///|
 pub fn CPUParticles3D::set_particle_flag(
   self : CPUParticles3D,
-  particle_flag : Int64,
+  particle_flag : CPUParticles3DParticleFlags,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "set_particle_flag", 3515406498L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let enable_storage = @core.encode_bool_storage(enable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr(), enable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage), @raw.storage_ptr(enable_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  enable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn CPUParticles3D::get_particle_flag(
   self : CPUParticles3D,
-  particle_flag : Int64,
+  particle_flag : CPUParticles3DParticleFlags,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "get_particle_flag", 2845201987L,
   )
-  let particle_flag_variant = @core.Variant::from_int(particle_flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particle_flag_storage = @core.encode_int64_storage(
+    particle_flag.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particle_flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particle_flag_storage)],
+    ret_storage,
   )
-  particle_flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn CPUParticles3D::set_emission_shape(
   self : CPUParticles3D,
-  shape : Int64,
+  shape : CPUParticles3DEmissionShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "set_emission_shape", 491823814L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CPUParticles3D::get_emission_shape(self : CPUParticles3D) -> Int64 {
+pub fn CPUParticles3D::get_emission_shape(
+  self : CPUParticles3D,
+) -> CPUParticles3DEmissionShape {
   let bind = @raw.get_method_bind(
     "CPUParticles3D", "get_emission_shape", 2961454842L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CPUParticles3DEmissionShape::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2622,4 +3025,521 @@ pub fn CPUParticles3D::signal_finished(self : CPUParticles3D) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn CPUParticles3D::emitting(self : CPUParticles3D) -> Bool {
+  self.is_emitting()
+}
+
+///|
+pub fn CPUParticles3D::amount(self : CPUParticles3D) -> Int64 {
+  self.get_amount()
+}
+
+///|
+pub fn CPUParticles3D::lifetime(self : CPUParticles3D) -> Double {
+  self.get_lifetime()
+}
+
+///|
+pub fn CPUParticles3D::one_shot(self : CPUParticles3D) -> Bool {
+  self.get_one_shot()
+}
+
+///|
+pub fn CPUParticles3D::preprocess(self : CPUParticles3D) -> Double {
+  self.get_pre_process_time()
+}
+
+///|
+pub fn CPUParticles3D::speed_scale(self : CPUParticles3D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn CPUParticles3D::explosiveness(self : CPUParticles3D) -> Double {
+  self.get_explosiveness_ratio()
+}
+
+///|
+pub fn CPUParticles3D::randomness(self : CPUParticles3D) -> Double {
+  self.get_randomness_ratio()
+}
+
+///|
+pub fn CPUParticles3D::use_fixed_seed(self : CPUParticles3D) -> Bool {
+  self.get_use_fixed_seed()
+}
+
+///|
+pub fn CPUParticles3D::seed(self : CPUParticles3D) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn CPUParticles3D::lifetime_randomness(self : CPUParticles3D) -> Double {
+  self.get_lifetime_randomness()
+}
+
+///|
+pub fn CPUParticles3D::fixed_fps(self : CPUParticles3D) -> Int64 {
+  self.get_fixed_fps()
+}
+
+///|
+pub fn CPUParticles3D::fract_delta(self : CPUParticles3D) -> Bool {
+  self.get_fractional_delta()
+}
+
+///|
+pub fn CPUParticles3D::visibility_aabb(self : CPUParticles3D) -> @core.AABB {
+  self.get_visibility_aabb()
+}
+
+///|
+pub fn CPUParticles3D::local_coords(self : CPUParticles3D) -> Bool {
+  self.get_use_local_coordinates()
+}
+
+///|
+pub fn CPUParticles3D::draw_order(
+  self : CPUParticles3D,
+) -> CPUParticles3DDrawOrder {
+  self.get_draw_order()
+}
+
+///|
+pub fn CPUParticles3D::mesh(self : CPUParticles3D) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn CPUParticles3D::emission_shape(
+  self : CPUParticles3D,
+) -> CPUParticles3DEmissionShape {
+  self.get_emission_shape()
+}
+
+///|
+pub fn CPUParticles3D::emission_sphere_radius(self : CPUParticles3D) -> Double {
+  self.get_emission_sphere_radius()
+}
+
+///|
+pub fn CPUParticles3D::emission_box_extents(
+  self : CPUParticles3D,
+) -> @core.Vector3 {
+  self.get_emission_box_extents()
+}
+
+///|
+pub fn CPUParticles3D::emission_points(
+  self : CPUParticles3D,
+) -> @core.PackedVector3Array {
+  self.get_emission_points()
+}
+
+///|
+pub fn CPUParticles3D::emission_normals(
+  self : CPUParticles3D,
+) -> @core.PackedVector3Array {
+  self.get_emission_normals()
+}
+
+///|
+pub fn CPUParticles3D::emission_colors(
+  self : CPUParticles3D,
+) -> @core.PackedColorArray {
+  self.get_emission_colors()
+}
+
+///|
+pub fn CPUParticles3D::emission_ring_axis(
+  self : CPUParticles3D,
+) -> @core.Vector3 {
+  self.get_emission_ring_axis()
+}
+
+///|
+pub fn CPUParticles3D::emission_ring_height(self : CPUParticles3D) -> Double {
+  self.get_emission_ring_height()
+}
+
+///|
+pub fn CPUParticles3D::emission_ring_radius(self : CPUParticles3D) -> Double {
+  self.get_emission_ring_radius()
+}
+
+///|
+pub fn CPUParticles3D::emission_ring_inner_radius(
+  self : CPUParticles3D,
+) -> Double {
+  self.get_emission_ring_inner_radius()
+}
+
+///|
+pub fn CPUParticles3D::emission_ring_cone_angle(
+  self : CPUParticles3D,
+) -> Double {
+  self.get_emission_ring_cone_angle()
+}
+
+///|
+pub fn CPUParticles3D::particle_flag_align_y(
+  self : CPUParticles3D,
+  particle_flag : CPUParticles3DParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn CPUParticles3D::particle_flag_rotate_y(
+  self : CPUParticles3D,
+  particle_flag : CPUParticles3DParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn CPUParticles3D::particle_flag_disable_z(
+  self : CPUParticles3D,
+  particle_flag : CPUParticles3DParticleFlags,
+) -> Bool {
+  self.get_particle_flag(particle_flag)
+}
+
+///|
+pub fn CPUParticles3D::direction(self : CPUParticles3D) -> @core.Vector3 {
+  self.get_direction()
+}
+
+///|
+pub fn CPUParticles3D::spread(self : CPUParticles3D) -> Double {
+  self.get_spread()
+}
+
+///|
+pub fn CPUParticles3D::flatness(self : CPUParticles3D) -> Double {
+  self.get_flatness()
+}
+
+///|
+pub fn CPUParticles3D::gravity(self : CPUParticles3D) -> @core.Vector3 {
+  self.get_gravity()
+}
+
+///|
+pub fn CPUParticles3D::initial_velocity_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::initial_velocity_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::angular_velocity_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::angular_velocity_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::angular_velocity_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::orbit_velocity_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::orbit_velocity_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::orbit_velocity_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::linear_accel_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::linear_accel_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::linear_accel_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::radial_accel_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::radial_accel_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::radial_accel_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::tangential_accel_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::tangential_accel_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::tangential_accel_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::damping_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::damping_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::damping_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::angle_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::angle_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::angle_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::scale_amount_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::scale_amount_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::scale_amount_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::split_scale(self : CPUParticles3D) -> Bool {
+  self.get_split_scale()
+}
+
+///|
+pub fn CPUParticles3D::scale_curve_x(self : CPUParticles3D) -> Curve {
+  self.get_scale_curve_x()
+}
+
+///|
+pub fn CPUParticles3D::scale_curve_y(self : CPUParticles3D) -> Curve {
+  self.get_scale_curve_y()
+}
+
+///|
+pub fn CPUParticles3D::scale_curve_z(self : CPUParticles3D) -> Curve {
+  self.get_scale_curve_z()
+}
+
+///|
+pub fn CPUParticles3D::color(self : CPUParticles3D) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn CPUParticles3D::color_ramp(self : CPUParticles3D) -> Gradient {
+  self.get_color_ramp()
+}
+
+///|
+pub fn CPUParticles3D::color_initial_ramp(self : CPUParticles3D) -> Gradient {
+  self.get_color_initial_ramp()
+}
+
+///|
+pub fn CPUParticles3D::hue_variation_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::hue_variation_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::hue_variation_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_speed_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_speed_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_speed_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_offset_min(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_min(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_offset_max(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Double {
+  self.get_param_max(param)
+}
+
+///|
+pub fn CPUParticles3D::anim_offset_curve(
+  self : CPUParticles3D,
+  param : CPUParticles3DParameter,
+) -> Curve {
+  self.get_param_curve(param)
 }

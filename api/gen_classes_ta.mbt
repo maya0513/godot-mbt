@@ -196,42 +196,39 @@ pub fn TabBar::get_tab_tooltip(self : TabBar, tab_idx : Int64) -> String {
 pub fn TabBar::set_tab_text_direction(
   self : TabBar,
   tab_idx : Int64,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TabBar", "set_tab_text_direction", 1707680378L,
   )
-  let tab_idx_variant = @core.Variant::from_int(tab_idx)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tab_idx_storage = @core.encode_int64_storage(tab_idx)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [tab_idx_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(tab_idx_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  tab_idx_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabBar::get_tab_text_direction(self : TabBar, tab_idx : Int64) -> Int64 {
+pub fn TabBar::get_tab_text_direction(
+  self : TabBar,
+  tab_idx : Int64,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "TabBar", "get_tab_text_direction", 4235602388L,
   )
-  let tab_idx_variant = @core.Variant::from_int(tab_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tab_idx_storage = @core.encode_int64_storage(tab_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [tab_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(tab_idx_storage)],
+    ret_storage,
   )
-  tab_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -540,33 +537,27 @@ pub fn TabBar::get_tab_idx_at_point(
 }
 
 ///|
-pub fn TabBar::set_tab_alignment(self : TabBar, alignment : Int64) -> Unit {
+pub fn TabBar::set_tab_alignment(
+  self : TabBar,
+  alignment : TabBarAlignmentMode,
+) -> Unit {
   let bind = @raw.get_method_bind("TabBar", "set_tab_alignment", 2413632353L)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabBar::get_tab_alignment(self : TabBar) -> Int64 {
+pub fn TabBar::get_tab_alignment(self : TabBar) -> TabBarAlignmentMode {
   let bind = @raw.get_method_bind("TabBar", "get_tab_alignment", 2178122193L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TabBarAlignmentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -683,38 +674,33 @@ pub fn TabBar::get_close_with_middle_mouse(self : TabBar) -> Bool {
 ///|
 pub fn TabBar::set_tab_close_display_policy(
   self : TabBar,
-  policy : Int64,
+  policy : TabBarCloseButtonDisplayPolicy,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TabBar", "set_tab_close_display_policy", 2212906737L,
   )
-  let policy_variant = @core.Variant::from_int(policy)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let policy_storage = @core.encode_int64_storage(policy.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [policy_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(policy_storage)],
+    ret_storage,
   )
-  policy_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabBar::get_tab_close_display_policy(self : TabBar) -> Int64 {
+pub fn TabBar::get_tab_close_display_policy(
+  self : TabBar,
+) -> TabBarCloseButtonDisplayPolicy {
   let bind = @raw.get_method_bind(
     "TabBar", "get_tab_close_display_policy", 2956568028L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TabBarCloseButtonDisplayPolicy::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1131,6 +1117,78 @@ pub fn TabBar::signal_active_tab_rearranged(self : TabBar) -> @core.Signal {
 }
 
 ///|
+pub fn TabBar::current_tab(self : TabBar) -> Int64 {
+  self.get_current_tab()
+}
+
+///|
+pub fn TabBar::tab_alignment(self : TabBar) -> TabBarAlignmentMode {
+  self.get_tab_alignment()
+}
+
+///|
+pub fn TabBar::clip_tabs(self : TabBar) -> Bool {
+  self.get_clip_tabs()
+}
+
+///|
+pub fn TabBar::close_with_middle_mouse(self : TabBar) -> Bool {
+  self.get_close_with_middle_mouse()
+}
+
+///|
+pub fn TabBar::tab_close_display_policy(
+  self : TabBar,
+) -> TabBarCloseButtonDisplayPolicy {
+  self.get_tab_close_display_policy()
+}
+
+///|
+pub fn TabBar::max_tab_width(self : TabBar) -> Int64 {
+  self.get_max_tab_width()
+}
+
+///|
+pub fn TabBar::scrolling_enabled(self : TabBar) -> Bool {
+  self.get_scrolling_enabled()
+}
+
+///|
+pub fn TabBar::drag_to_rearrange_enabled(self : TabBar) -> Bool {
+  self.get_drag_to_rearrange_enabled()
+}
+
+///|
+pub fn TabBar::switch_on_drag_hover(self : TabBar) -> Bool {
+  self.get_switch_on_drag_hover()
+}
+
+///|
+pub fn TabBar::tabs_rearrange_group(self : TabBar) -> Int64 {
+  self.get_tabs_rearrange_group()
+}
+
+///|
+pub fn TabBar::scroll_to_selected(self : TabBar) -> Bool {
+  self.get_scroll_to_selected()
+}
+
+///|
+pub fn TabBar::select_with_rmb(self : TabBar) -> Bool {
+  self.get_select_with_rmb()
+}
+
+///|
+pub fn TabBar::deselect_enabled(self : TabBar) -> Bool {
+  self.get_deselect_enabled()
+}
+
+///|
+pub fn TabBar::tab_count(self : TabBar) -> Int64 {
+  self.get_tab_count()
+}
+
+///|
 pub struct TabContainer {
   obj : @core.Gd
 }
@@ -1256,75 +1314,63 @@ pub fn TabContainer::get_tab_control(
 ///|
 pub fn TabContainer::set_tab_alignment(
   self : TabContainer,
-  alignment : Int64,
+  alignment : TabBarAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TabContainer", "set_tab_alignment", 2413632353L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabContainer::get_tab_alignment(self : TabContainer) -> Int64 {
+pub fn TabContainer::get_tab_alignment(
+  self : TabContainer,
+) -> TabBarAlignmentMode {
   let bind = @raw.get_method_bind(
     "TabContainer", "get_tab_alignment", 2178122193L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TabBarAlignmentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TabContainer::set_tabs_position(
   self : TabContainer,
-  tabs_position : Int64,
+  tabs_position : TabContainerTabPosition,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TabContainer", "set_tabs_position", 256673370L,
   )
-  let tabs_position_variant = @core.Variant::from_int(tabs_position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tabs_position_storage = @core.encode_int64_storage(
+    tabs_position.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [tabs_position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(tabs_position_storage)],
+    ret_storage,
   )
-  tabs_position_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabContainer::get_tabs_position(self : TabContainer) -> Int64 {
+pub fn TabContainer::get_tabs_position(
+  self : TabContainer,
+) -> TabContainerTabPosition {
   let bind = @raw.get_method_bind(
     "TabContainer", "get_tabs_position", 919937023L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TabContainerTabPosition::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1915,38 +1961,31 @@ pub fn TabContainer::get_use_hidden_tabs_for_min_size(
 ///|
 pub fn TabContainer::set_tab_focus_mode(
   self : TabContainer,
-  focus_mode : Int64,
+  focus_mode : ControlFocusMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TabContainer", "set_tab_focus_mode", 3232914922L,
   )
-  let focus_mode_variant = @core.Variant::from_int(focus_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let focus_mode_storage = @core.encode_int64_storage(focus_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [focus_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(focus_mode_storage)],
+    ret_storage,
   )
-  focus_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TabContainer::get_tab_focus_mode(self : TabContainer) -> Int64 {
+pub fn TabContainer::get_tab_focus_mode(
+  self : TabContainer,
+) -> ControlFocusMode {
   let bind = @raw.get_method_bind(
     "TabContainer", "get_tab_focus_mode", 2132829277L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlFocusMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2170,4 +2209,66 @@ pub fn TabContainer::signal_pre_popup_pressed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn TabContainer::tab_alignment(self : TabContainer) -> TabBarAlignmentMode {
+  self.get_tab_alignment()
+}
+
+///|
+pub fn TabContainer::current_tab(self : TabContainer) -> Int64 {
+  self.get_current_tab()
+}
+
+///|
+pub fn TabContainer::tabs_position(
+  self : TabContainer,
+) -> TabContainerTabPosition {
+  self.get_tabs_position()
+}
+
+///|
+pub fn TabContainer::clip_tabs(self : TabContainer) -> Bool {
+  self.get_clip_tabs()
+}
+
+///|
+pub fn TabContainer::tabs_visible(self : TabContainer) -> Bool {
+  self.are_tabs_visible()
+}
+
+///|
+pub fn TabContainer::all_tabs_in_front(self : TabContainer) -> Bool {
+  self.is_all_tabs_in_front()
+}
+
+///|
+pub fn TabContainer::switch_on_drag_hover(self : TabContainer) -> Bool {
+  self.get_switch_on_drag_hover()
+}
+
+///|
+pub fn TabContainer::drag_to_rearrange_enabled(self : TabContainer) -> Bool {
+  self.get_drag_to_rearrange_enabled()
+}
+
+///|
+pub fn TabContainer::tabs_rearrange_group(self : TabContainer) -> Int64 {
+  self.get_tabs_rearrange_group()
+}
+
+///|
+pub fn TabContainer::use_hidden_tabs_for_min_size(self : TabContainer) -> Bool {
+  self.get_use_hidden_tabs_for_min_size()
+}
+
+///|
+pub fn TabContainer::tab_focus_mode(self : TabContainer) -> ControlFocusMode {
+  self.get_tab_focus_mode()
+}
+
+///|
+pub fn TabContainer::deselect_enabled(self : TabContainer) -> Bool {
+  self.get_deselect_enabled()
 }

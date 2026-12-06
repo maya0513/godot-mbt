@@ -50,6 +50,11 @@ pub fn RectangleShape2D::get_size(self : RectangleShape2D) -> @core.Vector2 {
 }
 
 ///|
+pub fn RectangleShape2D::size(self : RectangleShape2D) -> @core.Vector2 {
+  self.get_size()
+}
+
+///|
 pub struct RefCounted {
   obj : @core.Gd
 }
@@ -209,6 +214,21 @@ pub fn ReferenceRect::set_editor_only(
 }
 
 ///|
+pub fn ReferenceRect::border_color(self : ReferenceRect) -> @core.Color {
+  self.get_border_color()
+}
+
+///|
+pub fn ReferenceRect::border_width(self : ReferenceRect) -> Double {
+  self.get_border_width()
+}
+
+///|
+pub fn ReferenceRect::editor_only(self : ReferenceRect) -> Bool {
+  self.get_editor_only()
+}
+
+///|
 pub struct ReflectionProbe {
   obj : @core.Gd
 }
@@ -289,38 +309,33 @@ pub fn ReflectionProbe::get_blend_distance(self : ReflectionProbe) -> Double {
 ///|
 pub fn ReflectionProbe::set_ambient_mode(
   self : ReflectionProbe,
-  ambient : Int64,
+  ambient : ReflectionProbeAmbientMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ReflectionProbe", "set_ambient_mode", 1748981278L,
   )
-  let ambient_variant = @core.Variant::from_int(ambient)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ambient_storage = @core.encode_int64_storage(ambient.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ambient_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ambient_storage)],
+    ret_storage,
   )
-  ambient_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ReflectionProbe::get_ambient_mode(self : ReflectionProbe) -> Int64 {
+pub fn ReflectionProbe::get_ambient_mode(
+  self : ReflectionProbe,
+) -> ReflectionProbeAmbientMode {
   let bind = @raw.get_method_bind(
     "ReflectionProbe", "get_ambient_mode", 1014607621L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ReflectionProbeAmbientMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -649,38 +664,110 @@ pub fn ReflectionProbe::get_reflection_mask(self : ReflectionProbe) -> Int64 {
 ///|
 pub fn ReflectionProbe::set_update_mode(
   self : ReflectionProbe,
-  mode : Int64,
+  mode : ReflectionProbeUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ReflectionProbe", "set_update_mode", 4090221187L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ReflectionProbe::get_update_mode(self : ReflectionProbe) -> Int64 {
+pub fn ReflectionProbe::get_update_mode(
+  self : ReflectionProbe,
+) -> ReflectionProbeUpdateMode {
   let bind = @raw.get_method_bind(
     "ReflectionProbe", "get_update_mode", 2367550552L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ReflectionProbeUpdateMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn ReflectionProbe::update_mode(
+  self : ReflectionProbe,
+) -> ReflectionProbeUpdateMode {
+  self.get_update_mode()
+}
+
+///|
+pub fn ReflectionProbe::intensity(self : ReflectionProbe) -> Double {
+  self.get_intensity()
+}
+
+///|
+pub fn ReflectionProbe::blend_distance(self : ReflectionProbe) -> Double {
+  self.get_blend_distance()
+}
+
+///|
+pub fn ReflectionProbe::max_distance(self : ReflectionProbe) -> Double {
+  self.get_max_distance()
+}
+
+///|
+pub fn ReflectionProbe::size(self : ReflectionProbe) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn ReflectionProbe::origin_offset(self : ReflectionProbe) -> @core.Vector3 {
+  self.get_origin_offset()
+}
+
+///|
+pub fn ReflectionProbe::box_projection(self : ReflectionProbe) -> Bool {
+  self.is_box_projection_enabled()
+}
+
+///|
+pub fn ReflectionProbe::interior(self : ReflectionProbe) -> Bool {
+  self.is_set_as_interior()
+}
+
+///|
+pub fn ReflectionProbe::enable_shadows(self : ReflectionProbe) -> Bool {
+  self.are_shadows_enabled()
+}
+
+///|
+pub fn ReflectionProbe::cull_mask(self : ReflectionProbe) -> Int64 {
+  self.get_cull_mask()
+}
+
+///|
+pub fn ReflectionProbe::reflection_mask(self : ReflectionProbe) -> Int64 {
+  self.get_reflection_mask()
+}
+
+///|
+pub fn ReflectionProbe::mesh_lod_threshold(self : ReflectionProbe) -> Double {
+  self.get_mesh_lod_threshold()
+}
+
+///|
+pub fn ReflectionProbe::ambient_mode(
+  self : ReflectionProbe,
+) -> ReflectionProbeAmbientMode {
+  self.get_ambient_mode()
+}
+
+///|
+pub fn ReflectionProbe::ambient_color(self : ReflectionProbe) -> @core.Color {
+  self.get_ambient_color()
+}
+
+///|
+pub fn ReflectionProbe::ambient_color_energy(self : ReflectionProbe) -> Double {
+  self.get_ambient_color_energy()
 }
 
 ///|
@@ -1036,6 +1123,21 @@ pub fn RegExMatch::get_end(self : RegExMatch, name : @core.Variant) -> Int64 {
 }
 
 ///|
+pub fn RegExMatch::subject(self : RegExMatch) -> String {
+  self.get_subject()
+}
+
+///|
+pub fn RegExMatch::names(self : RegExMatch) -> @core.Dictionary {
+  self.get_names()
+}
+
+///|
+pub fn RegExMatch::strings(self : RegExMatch) -> @core.PackedStringArray {
+  self.get_strings()
+}
+
+///|
 pub struct RemoteTransform2D {
   obj : @core.Gd
 }
@@ -1220,6 +1322,35 @@ pub fn RemoteTransform2D::get_update_scale(self : RemoteTransform2D) -> Bool {
 }
 
 ///|
+pub fn RemoteTransform2D::remote_path(
+  self : RemoteTransform2D,
+) -> @core.NodePath {
+  self.get_remote_node()
+}
+
+///|
+pub fn RemoteTransform2D::use_global_coordinates(
+  self : RemoteTransform2D,
+) -> Bool {
+  self.get_use_global_coordinates()
+}
+
+///|
+pub fn RemoteTransform2D::update_position(self : RemoteTransform2D) -> Bool {
+  self.get_update_position()
+}
+
+///|
+pub fn RemoteTransform2D::update_rotation(self : RemoteTransform2D) -> Bool {
+  self.get_update_rotation()
+}
+
+///|
+pub fn RemoteTransform2D::update_scale(self : RemoteTransform2D) -> Bool {
+  self.get_update_scale()
+}
+
+///|
 pub struct RemoteTransform3D {
   obj : @core.Gd
 }
@@ -1401,6 +1532,35 @@ pub fn RemoteTransform3D::get_update_scale(self : RemoteTransform3D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn RemoteTransform3D::remote_path(
+  self : RemoteTransform3D,
+) -> @core.NodePath {
+  self.get_remote_node()
+}
+
+///|
+pub fn RemoteTransform3D::use_global_coordinates(
+  self : RemoteTransform3D,
+) -> Bool {
+  self.get_use_global_coordinates()
+}
+
+///|
+pub fn RemoteTransform3D::update_position(self : RemoteTransform3D) -> Bool {
+  self.get_update_position()
+}
+
+///|
+pub fn RemoteTransform3D::update_rotation(self : RemoteTransform3D) -> Bool {
+  self.get_update_rotation()
+}
+
+///|
+pub fn RemoteTransform3D::update_scale(self : RemoteTransform3D) -> Bool {
+  self.get_update_scale()
 }
 
 ///|
@@ -1763,118 +1923,101 @@ pub fn RenderSceneBuffersConfiguration::set_view_count(
 ///|
 pub fn RenderSceneBuffersConfiguration::get_scaling_3d_mode(
   self : RenderSceneBuffersConfiguration,
-) -> Int64 {
+) -> RenderingServerViewportScaling3DMode {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "get_scaling_3d_mode", 976778074L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportScaling3DMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::set_scaling_3d_mode(
   self : RenderSceneBuffersConfiguration,
-  scaling_3d_mode : Int64,
+  scaling_3d_mode : RenderingServerViewportScaling3DMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "set_scaling_3d_mode", 447477857L,
   )
-  let scaling_3d_mode_variant = @core.Variant::from_int(scaling_3d_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scaling_3d_mode_storage = @core.encode_int64_storage(
+    scaling_3d_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scaling_3d_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scaling_3d_mode_storage)],
+    ret_storage,
   )
-  scaling_3d_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::get_msaa_3d(
   self : RenderSceneBuffersConfiguration,
-) -> Int64 {
+) -> RenderingServerViewportMSAA {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "get_msaa_3d", 3109158617L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportMSAA::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::set_msaa_3d(
   self : RenderSceneBuffersConfiguration,
-  msaa_3d : Int64,
+  msaa_3d : RenderingServerViewportMSAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "set_msaa_3d", 3952630748L,
   )
-  let msaa_3d_variant = @core.Variant::from_int(msaa_3d)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let msaa_3d_storage = @core.encode_int64_storage(msaa_3d.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [msaa_3d_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(msaa_3d_storage)],
+    ret_storage,
   )
-  msaa_3d_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::get_screen_space_aa(
   self : RenderSceneBuffersConfiguration,
-) -> Int64 {
+) -> RenderingServerViewportScreenSpaceAA {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "get_screen_space_aa", 641513172L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportScreenSpaceAA::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::set_screen_space_aa(
   self : RenderSceneBuffersConfiguration,
-  screen_space_aa : Int64,
+  screen_space_aa : RenderingServerViewportScreenSpaceAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "set_screen_space_aa", 139543108L,
   )
-  let screen_space_aa_variant = @core.Variant::from_int(screen_space_aa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let screen_space_aa_storage = @core.encode_int64_storage(
+    screen_space_aa.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [screen_space_aa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(screen_space_aa_storage)],
+    ret_storage,
   )
-  screen_space_aa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1942,42 +2085,105 @@ pub fn RenderSceneBuffersConfiguration::set_texture_mipmap_bias(
 ///|
 pub fn RenderSceneBuffersConfiguration::get_anisotropic_filtering_level(
   self : RenderSceneBuffersConfiguration,
-) -> Int64 {
+) -> RenderingServerViewportAnisotropicFiltering {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "get_anisotropic_filtering_level", 1617414954L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportAnisotropicFiltering::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersConfiguration::set_anisotropic_filtering_level(
   self : RenderSceneBuffersConfiguration,
-  anisotropic_filtering_level : Int64,
+  anisotropic_filtering_level : RenderingServerViewportAnisotropicFiltering,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersConfiguration", "set_anisotropic_filtering_level", 2559658741L,
   )
-  let anisotropic_filtering_level_variant = @core.Variant::from_int(
-    anisotropic_filtering_level,
+  let anisotropic_filtering_level_storage = @core.encode_int64_storage(
+    anisotropic_filtering_level.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [anisotropic_filtering_level_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(anisotropic_filtering_level_storage)],
+    ret_storage,
   )
-  anisotropic_filtering_level_variant.dispose()
-  ret_variant.dispose()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::render_target(
+  self : RenderSceneBuffersConfiguration,
+) -> @core.RID {
+  self.get_render_target()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::internal_size(
+  self : RenderSceneBuffersConfiguration,
+) -> @core.Vector2i {
+  self.get_internal_size()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::target_size(
+  self : RenderSceneBuffersConfiguration,
+) -> @core.Vector2i {
+  self.get_target_size()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::view_count(
+  self : RenderSceneBuffersConfiguration,
+) -> Int64 {
+  self.get_view_count()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::scaling_3d_mode(
+  self : RenderSceneBuffersConfiguration,
+) -> RenderingServerViewportScaling3DMode {
+  self.get_scaling_3d_mode()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::msaa_3d(
+  self : RenderSceneBuffersConfiguration,
+) -> RenderingServerViewportMSAA {
+  self.get_msaa_3d()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::screen_space_aa(
+  self : RenderSceneBuffersConfiguration,
+) -> RenderingServerViewportScreenSpaceAA {
+  self.get_screen_space_aa()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::fsr_sharpness(
+  self : RenderSceneBuffersConfiguration,
+) -> Double {
+  self.get_fsr_sharpness()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::texture_mipmap_bias(
+  self : RenderSceneBuffersConfiguration,
+) -> Double {
+  self.get_texture_mipmap_bias()
+}
+
+///|
+pub fn RenderSceneBuffersConfiguration::anisotropic_filtering_level(
+  self : RenderSceneBuffersConfiguration,
+) -> RenderingServerViewportAnisotropicFiltering {
+  self.get_anisotropic_filtering_level()
 }
 
 ///|
@@ -2148,9 +2354,9 @@ pub fn RenderSceneBuffersRD::create_texture(
   self : RenderSceneBuffersRD,
   context : @core.StringName,
   name : @core.StringName,
-  data_format : Int64,
+  data_format : RenderingDeviceDataFormat,
   usage_bits : Int64,
-  texture_samples : Int64,
+  texture_samples : RenderingDeviceTextureSamples,
   size : @core.Vector2i,
   layers : Int64,
   mipmaps : Int64,
@@ -2160,47 +2366,40 @@ pub fn RenderSceneBuffersRD::create_texture(
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersRD", "create_texture", 2950875024L,
   )
-  let context_variant = @core.Variant::from_string_name(context)
-  let name_variant = @core.Variant::from_string_name(name)
-  let data_format_variant = @core.Variant::from_int(data_format)
-  let usage_bits_variant = @core.Variant::from_int(usage_bits)
-  let texture_samples_variant = @core.Variant::from_int(texture_samples)
-  let size_variant = @core.Variant::from_vector2i(size)
-  let layers_variant = @core.Variant::from_int(layers)
-  let mipmaps_variant = @core.Variant::from_int(mipmaps)
-  let unique_variant = @core.Variant::from_bool(unique)
-  let discardable_variant = @core.Variant::from_bool(discardable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let context_storage = context.storage()
+  let name_storage = name.storage()
+  let data_format_storage = @core.encode_int64_storage(data_format.to_int64())
+  let usage_bits_storage = @core.encode_int64_storage(usage_bits)
+  let texture_samples_storage = @core.encode_int64_storage(
+    texture_samples.to_int64(),
+  )
+  let size_storage = size.storage()
+  let layers_storage = @core.encode_int64_storage(layers)
+  let mipmaps_storage = @core.encode_int64_storage(mipmaps)
+  let unique_storage = @core.encode_bool_storage(unique)
+  let discardable_storage = @core.encode_bool_storage(discardable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      context_variant.raw_ptr(),
-      name_variant.raw_ptr(),
-      data_format_variant.raw_ptr(),
-      usage_bits_variant.raw_ptr(),
-      texture_samples_variant.raw_ptr(),
-      size_variant.raw_ptr(),
-      layers_variant.raw_ptr(),
-      mipmaps_variant.raw_ptr(),
-      unique_variant.raw_ptr(),
-      discardable_variant.raw_ptr(),
+      @raw.storage_ptr(context_storage),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(data_format_storage),
+      @raw.storage_ptr(usage_bits_storage),
+      @raw.storage_ptr(texture_samples_storage),
+      @raw.storage_ptr(size_storage),
+      @raw.storage_ptr(layers_storage),
+      @raw.storage_ptr(mipmaps_storage),
+      @raw.storage_ptr(unique_storage),
+      @raw.storage_ptr(discardable_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  context_variant.dispose()
-  name_variant.dispose()
-  data_format_variant.dispose()
-  usage_bits_variant.dispose()
-  texture_samples_variant.dispose()
-  size_variant.dispose()
-  layers_variant.dispose()
-  mipmaps_variant.dispose()
-  unique_variant.dispose()
-  discardable_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -2644,20 +2843,15 @@ pub fn RenderSceneBuffersRD::get_target_size(
 ///|
 pub fn RenderSceneBuffersRD::get_scaling_3d_mode(
   self : RenderSceneBuffersRD,
-) -> Int64 {
+) -> RenderingServerViewportScaling3DMode {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersRD", "get_scaling_3d_mode", 976778074L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportScaling3DMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2673,58 +2867,45 @@ pub fn RenderSceneBuffersRD::get_fsr_sharpness(
 }
 
 ///|
-pub fn RenderSceneBuffersRD::get_msaa_3d(self : RenderSceneBuffersRD) -> Int64 {
+pub fn RenderSceneBuffersRD::get_msaa_3d(
+  self : RenderSceneBuffersRD,
+) -> RenderingServerViewportMSAA {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersRD", "get_msaa_3d", 3109158617L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportMSAA::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersRD::get_texture_samples(
   self : RenderSceneBuffersRD,
-) -> Int64 {
+) -> RenderingDeviceTextureSamples {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersRD", "get_texture_samples", 407791724L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSamples::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RenderSceneBuffersRD::get_screen_space_aa(
   self : RenderSceneBuffersRD,
-) -> Int64 {
+) -> RenderingServerViewportScreenSpaceAA {
   let bind = @raw.get_method_bind(
     "RenderSceneBuffersRD", "get_screen_space_aa", 641513172L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerViewportScreenSpaceAA::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3095,48 +3276,43 @@ pub fn RenderingDevice::texture_create_shared_from_slice(
   layer : Int64,
   mipmap : Int64,
   mipmaps : Int64,
-  slice_type : Int64,
+  slice_type : RenderingDeviceTextureSliceType,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "texture_create_shared_from_slice", 1808971279L,
   )
-  let view_variant = @core.Variant::from_object(view.gd())
-  let with_texture_variant = @core.Variant::from_rid(with_texture)
-  let layer_variant = @core.Variant::from_int(layer)
-  let mipmap_variant = @core.Variant::from_int(mipmap)
-  let mipmaps_variant = @core.Variant::from_int(mipmaps)
-  let slice_type_variant = @core.Variant::from_int(slice_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let view_storage = @core.encode_object_storage(view.gd())
+  let with_texture_storage = with_texture.storage()
+  let layer_storage = @core.encode_int64_storage(layer)
+  let mipmap_storage = @core.encode_int64_storage(mipmap)
+  let mipmaps_storage = @core.encode_int64_storage(mipmaps)
+  let slice_type_storage = @core.encode_int64_storage(slice_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      view_variant.raw_ptr(),
-      with_texture_variant.raw_ptr(),
-      layer_variant.raw_ptr(),
-      mipmap_variant.raw_ptr(),
-      mipmaps_variant.raw_ptr(),
-      slice_type_variant.raw_ptr(),
+      @raw.storage_ptr(view_storage),
+      @raw.storage_ptr(with_texture_storage),
+      @raw.storage_ptr(layer_storage),
+      @raw.storage_ptr(mipmap_storage),
+      @raw.storage_ptr(mipmaps_storage),
+      @raw.storage_ptr(slice_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  view_variant.dispose()
-  with_texture_variant.dispose()
-  layer_variant.dispose()
-  mipmap_variant.dispose()
-  mipmaps_variant.dispose()
-  slice_type_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
 pub fn RenderingDevice::texture_create_from_extension(
   self : RenderingDevice,
-  type_ : Int64,
-  format : Int64,
-  samples : Int64,
+  type_ : RenderingDeviceTextureType,
+  format : RenderingDeviceDataFormat,
+  samples : RenderingDeviceTextureSamples,
   usage_flags : Int64,
   image : Int64,
   width : Int64,
@@ -3148,9 +3324,9 @@ pub fn RenderingDevice::texture_create_from_extension(
   let bind = @raw.get_method_bind(
     "RenderingDevice", "texture_create_from_extension", 3732868568L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let format_variant = @core.Variant::from_int(format)
-  let samples_variant = @core.Variant::from_int(samples)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
+  let format_variant = @core.Variant::from_int(format.to_int64())
+  let samples_variant = @core.Variant::from_int(samples.to_int64())
   let usage_flags_variant = @core.Variant::from_int(usage_flags)
   let image_variant = @core.Variant::from_int(image)
   let width_variant = @core.Variant::from_int(width)
@@ -3278,13 +3454,13 @@ pub fn RenderingDevice::texture_get_data_async(
 ///|
 pub fn RenderingDevice::texture_is_format_supported_for_usage(
   self : RenderingDevice,
-  format : Int64,
+  format : RenderingDeviceDataFormat,
   usage_flags : Int64,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "texture_is_format_supported_for_usage", 2592520478L,
   )
-  let format_variant = @core.Variant::from_int(format)
+  let format_variant = @core.Variant::from_int(format.to_int64())
   let usage_flags_variant = @core.Variant::from_int(usage_flags)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -3600,23 +3776,20 @@ pub fn RenderingDevice::framebuffer_format_create_multipass(
 ///|
 pub fn RenderingDevice::framebuffer_format_create_empty(
   self : RenderingDevice,
-  samples : Int64,
+  samples : RenderingDeviceTextureSamples,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "framebuffer_format_create_empty", 555930169L,
   )
-  let samples_variant = @core.Variant::from_int(samples)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let samples_storage = @core.encode_int64_storage(samples.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [samples_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(samples_storage)],
+    ret_storage,
   )
-  samples_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -3624,24 +3797,22 @@ pub fn RenderingDevice::framebuffer_format_get_texture_samples(
   self : RenderingDevice,
   format : Int64,
   render_pass : Int64,
-) -> Int64 {
+) -> RenderingDeviceTextureSamples {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "framebuffer_format_get_texture_samples", 4223391010L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let render_pass_variant = @core.Variant::from_int(render_pass)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format)
+  let render_pass_storage = @core.encode_int64_storage(render_pass)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr(), render_pass_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage), @raw.storage_ptr(render_pass_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  render_pass_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  RenderingDeviceTextureSamples::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -3720,34 +3891,32 @@ pub fn RenderingDevice::framebuffer_create_multipass(
 pub fn RenderingDevice::framebuffer_create_empty(
   self : RenderingDevice,
   size : @core.Vector2i,
-  samples : Int64,
+  samples : RenderingDeviceTextureSamples,
   validate_with_format : Int64,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "framebuffer_create_empty", 3058360618L,
   )
-  let size_variant = @core.Variant::from_vector2i(size)
-  let samples_variant = @core.Variant::from_int(samples)
-  let validate_with_format_variant = @core.Variant::from_int(
+  let size_storage = size.storage()
+  let samples_storage = @core.encode_int64_storage(samples.to_int64())
+  let validate_with_format_storage = @core.encode_int64_storage(
     validate_with_format,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      size_variant.raw_ptr(),
-      samples_variant.raw_ptr(),
-      validate_with_format_variant.raw_ptr(),
+      @raw.storage_ptr(size_storage),
+      @raw.storage_ptr(samples_storage),
+      @raw.storage_ptr(validate_with_format_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  size_variant.dispose()
-  samples_variant.dispose()
-  validate_with_format_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -3813,26 +3982,24 @@ pub fn RenderingDevice::sampler_create(
 ///|
 pub fn RenderingDevice::sampler_is_format_supported_for_filter(
   self : RenderingDevice,
-  format : Int64,
-  sampler_filter : Int64,
+  format : RenderingDeviceDataFormat,
+  sampler_filter : RenderingDeviceSamplerFilter,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "sampler_is_format_supported_for_filter", 2247922238L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let sampler_filter_variant = @core.Variant::from_int(sampler_filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let sampler_filter_storage = @core.encode_int64_storage(
+    sampler_filter.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr(), sampler_filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage), @raw.storage_ptr(sampler_filter_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  sampler_filter_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -3931,7 +4098,7 @@ pub fn RenderingDevice::vertex_array_create(
 pub fn RenderingDevice::index_buffer_create(
   self : RenderingDevice,
   size_indices : Int64,
-  format : Int64,
+  format : RenderingDeviceIndexBufferFormat,
   data : @core.PackedByteArray,
   use_restart_indices : Bool,
   creation_bits : Int64,
@@ -3940,7 +4107,7 @@ pub fn RenderingDevice::index_buffer_create(
     "RenderingDevice", "index_buffer_create", 2368684885L,
   )
   let size_indices_variant = @core.Variant::from_int(size_indices)
-  let format_variant = @core.Variant::from_int(format)
+  let format_variant = @core.Variant::from_int(format.to_int64())
   let data_variant = @core.Variant::from_packed_byte_array(data)
   let use_restart_indices_variant = @core.Variant::from_bool(
     use_restart_indices,
@@ -4224,32 +4391,30 @@ pub fn RenderingDevice::storage_buffer_create(
 pub fn RenderingDevice::texture_buffer_create(
   self : RenderingDevice,
   size_bytes : Int64,
-  format : Int64,
+  format : RenderingDeviceDataFormat,
   data : @core.PackedByteArray,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "texture_buffer_create", 1470338698L,
   )
-  let size_bytes_variant = @core.Variant::from_int(size_bytes)
-  let format_variant = @core.Variant::from_int(format)
-  let data_variant = @core.Variant::from_packed_byte_array(data)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let size_bytes_storage = @core.encode_int64_storage(size_bytes)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let data_storage = data.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      size_bytes_variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      data_variant.raw_ptr(),
+      @raw.storage_ptr(size_bytes_storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(data_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  size_bytes_variant.dispose()
-  format_variant.dispose()
-  data_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -4500,7 +4665,7 @@ pub fn RenderingDevice::render_pipeline_create(
   shader : @core.RID,
   framebuffer_format : Int64,
   vertex_format : Int64,
-  primitive : Int64,
+  primitive : RenderingDeviceRenderPrimitive,
   rasterization_state : RDPipelineRasterizationState,
   multisample_state : RDPipelineMultisampleState,
   stencil_state : RDPipelineDepthStencilState,
@@ -4515,7 +4680,7 @@ pub fn RenderingDevice::render_pipeline_create(
   let shader_variant = @core.Variant::from_rid(shader)
   let framebuffer_format_variant = @core.Variant::from_int(framebuffer_format)
   let vertex_format_variant = @core.Variant::from_int(vertex_format)
-  let primitive_variant = @core.Variant::from_int(primitive)
+  let primitive_variant = @core.Variant::from_int(primitive.to_int64())
   let rasterization_state_variant = @core.Variant::from_object(
     rasterization_state.gd(),
   )
@@ -5873,41 +6038,35 @@ pub fn RenderingDevice::get_captured_timestamp_name(
 ///|
 pub fn RenderingDevice::has_feature(
   self : RenderingDevice,
-  feature : Int64,
+  feature : RenderingDeviceFeatures,
 ) -> Bool {
   let bind = @raw.get_method_bind("RenderingDevice", "has_feature", 1772728326L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn RenderingDevice::limit_get(
   self : RenderingDevice,
-  limit : Int64,
+  limit : RenderingDeviceLimit,
 ) -> Int64 {
   let bind = @raw.get_method_bind("RenderingDevice", "limit_get", 1559202131L)
-  let limit_variant = @core.Variant::from_int(limit)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let limit_storage = @core.encode_int64_storage(limit.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [limit_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(limit_storage)],
+    ret_storage,
   )
-  limit_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -6136,23 +6295,20 @@ pub fn RenderingDevice::get_device_pipeline_cache_uuid(
 ///|
 pub fn RenderingDevice::get_memory_usage(
   self : RenderingDevice,
-  type_ : Int64,
+  type_ : RenderingDeviceMemoryType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "RenderingDevice", "get_memory_usage", 251690689L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -6437,13 +6593,13 @@ pub fn RenderingServer::texture_2d_create(
 pub fn RenderingServer::texture_2d_layered_create(
   self : RenderingServer,
   layers : @core.GArray,
-  layered_type : Int64,
+  layered_type : RenderingServerTextureLayeredType,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_2d_layered_create", 913689023L,
   )
   let layers_variant = @core.Variant::from_array(layers)
-  let layered_type_variant = @core.Variant::from_int(layered_type)
+  let layered_type_variant = @core.Variant::from_int(layered_type.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -6461,7 +6617,7 @@ pub fn RenderingServer::texture_2d_layered_create(
 ///|
 pub fn RenderingServer::texture_3d_create(
   self : RenderingServer,
-  format : Int64,
+  format : ImageFormat,
   width : Int64,
   height : Int64,
   depth : Int64,
@@ -6471,7 +6627,7 @@ pub fn RenderingServer::texture_3d_create(
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_3d_create", 4036838706L,
   )
-  let format_variant = @core.Variant::from_int(format)
+  let format_variant = @core.Variant::from_int(format.to_int64())
   let width_variant = @core.Variant::from_int(width)
   let height_variant = @core.Variant::from_int(height)
   let depth_variant = @core.Variant::from_int(depth)
@@ -6527,53 +6683,46 @@ pub fn RenderingServer::texture_proxy_create(
 ///|
 pub fn RenderingServer::texture_create_from_native_handle(
   self : RenderingServer,
-  type_ : Int64,
-  format : Int64,
+  type_ : RenderingServerTextureType,
+  format : ImageFormat,
   native_handle : Int64,
   width : Int64,
   height : Int64,
   depth : Int64,
   layers : Int64,
-  layered_type : Int64,
+  layered_type : RenderingServerTextureLayeredType,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_create_from_native_handle", 1682977582L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let format_variant = @core.Variant::from_int(format)
-  let native_handle_variant = @core.Variant::from_int(native_handle)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let depth_variant = @core.Variant::from_int(depth)
-  let layers_variant = @core.Variant::from_int(layers)
-  let layered_type_variant = @core.Variant::from_int(layered_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let native_handle_storage = @core.encode_int64_storage(native_handle)
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let depth_storage = @core.encode_int64_storage(depth)
+  let layers_storage = @core.encode_int64_storage(layers)
+  let layered_type_storage = @core.encode_int64_storage(layered_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      native_handle_variant.raw_ptr(),
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      depth_variant.raw_ptr(),
-      layers_variant.raw_ptr(),
-      layered_type_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(native_handle_storage),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(depth_storage),
+      @raw.storage_ptr(layers_storage),
+      @raw.storage_ptr(layered_type_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
-  format_variant.dispose()
-  native_handle_variant.dispose()
-  width_variant.dispose()
-  height_variant.dispose()
-  depth_variant.dispose()
-  layers_variant.dispose()
-  layered_type_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -6581,39 +6730,35 @@ pub fn RenderingServer::texture_drawable_create(
   self : RenderingServer,
   width : Int64,
   height : Int64,
-  format : Int64,
+  format : RenderingServerTextureDrawableFormat,
   color : @core.Color,
   with_mipmaps : Bool,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_drawable_create", 1993613667L,
   )
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let format_variant = @core.Variant::from_int(format)
-  let color_variant = @core.Variant::from_color(color)
-  let with_mipmaps_variant = @core.Variant::from_bool(with_mipmaps)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let color_storage = color.storage()
+  let with_mipmaps_storage = @core.encode_bool_storage(with_mipmaps)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      color_variant.raw_ptr(),
-      with_mipmaps_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(color_storage),
+      @raw.storage_ptr(with_mipmaps_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  format_variant.dispose()
-  color_variant.dispose()
-  with_mipmaps_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -6745,23 +6890,23 @@ pub fn RenderingServer::texture_2d_placeholder_create(
 ///|
 pub fn RenderingServer::texture_2d_layered_placeholder_create(
   self : RenderingServer,
-  layered_type : Int64,
+  layered_type : RenderingServerTextureLayeredType,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_2d_layered_placeholder_create", 1394585590L,
   )
-  let layered_type_variant = @core.Variant::from_int(layered_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let layered_type_storage = @core.encode_int64_storage(layered_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [layered_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(layered_type_storage)],
+    ret_storage,
   )
-  layered_type_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -6981,22 +7126,19 @@ pub fn RenderingServer::texture_get_path(
 pub fn RenderingServer::texture_get_format(
   self : RenderingServer,
   texture : @core.RID,
-) -> Int64 {
+) -> ImageFormat {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_get_format", 1932918979L,
   )
-  let texture_variant = @core.Variant::from_rid(texture)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let texture_storage = texture.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [texture_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(texture_storage)],
+    ret_storage,
   )
-  texture_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7023,25 +7165,24 @@ pub fn RenderingServer::texture_set_force_redraw_if_visible(
 pub fn RenderingServer::texture_rd_create(
   self : RenderingServer,
   rd_texture : @core.RID,
-  layer_type : Int64,
+  layer_type : RenderingServerTextureLayeredType,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "RenderingServer", "texture_rd_create", 1434128712L,
   )
-  let rd_texture_variant = @core.Variant::from_rid(rd_texture)
-  let layer_type_variant = @core.Variant::from_int(layer_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let rd_texture_storage = rd_texture.storage()
+  let layer_type_storage = @core.encode_int64_storage(layer_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [rd_texture_variant.raw_ptr(), layer_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(rd_texture_storage), @raw.storage_ptr(layer_type_storage)],
+    ret_storage,
   )
-  rd_texture_variant.dispose()
-  layer_type_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -7654,7 +7795,7 @@ pub fn RenderingServer::mesh_add_surface(
 pub fn RenderingServer::mesh_add_surface_from_arrays(
   self : RenderingServer,
   mesh : @core.RID,
-  primitive : Int64,
+  primitive : RenderingServerPrimitiveType,
   arrays : @core.GArray,
   blend_shapes : @core.GArray,
   lods : @core.Dictionary,
@@ -7664,7 +7805,7 @@ pub fn RenderingServer::mesh_add_surface_from_arrays(
     "RenderingServer", "mesh_add_surface_from_arrays", 2342446560L,
   )
   let mesh_variant = @core.Variant::from_rid(mesh)
-  let primitive_variant = @core.Variant::from_int(primitive)
+  let primitive_variant = @core.Variant::from_int(primitive.to_int64())
   let arrays_variant = @core.Variant::from_array(arrays)
   let blend_shapes_variant = @core.Variant::from_array(blend_shapes)
   let lods_variant = @core.Variant::from_dictionary(lods)
@@ -7715,45 +7856,41 @@ pub fn RenderingServer::mesh_get_blend_shape_count(
 pub fn RenderingServer::mesh_set_blend_shape_mode(
   self : RenderingServer,
   mesh : @core.RID,
-  mode : Int64,
+  mode : RenderingServerBlendShapeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "mesh_set_blend_shape_mode", 1294662092L,
   )
-  let mesh_variant = @core.Variant::from_rid(mesh)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mesh_storage = mesh.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mesh_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mesh_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mesh_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::mesh_get_blend_shape_mode(
   self : RenderingServer,
   mesh : @core.RID,
-) -> Int64 {
+) -> RenderingServerBlendShapeMode {
   let bind = @raw.get_method_bind(
     "RenderingServer", "mesh_get_blend_shape_mode", 4282291819L,
   )
-  let mesh_variant = @core.Variant::from_rid(mesh)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mesh_storage = mesh.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mesh_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mesh_storage)],
+    ret_storage,
   )
-  mesh_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  RenderingServerBlendShapeMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -8130,7 +8267,7 @@ pub fn RenderingServer::multimesh_allocate_data(
   self : RenderingServer,
   multimesh : @core.RID,
   instances : Int64,
-  transform_format : Int64,
+  transform_format : RenderingServerMultimeshTransformFormat,
   color_format : Bool,
   custom_data_format : Bool,
   use_indirect : Bool,
@@ -8138,33 +8275,28 @@ pub fn RenderingServer::multimesh_allocate_data(
   let bind = @raw.get_method_bind(
     "RenderingServer", "multimesh_allocate_data", 557240154L,
   )
-  let multimesh_variant = @core.Variant::from_rid(multimesh)
-  let instances_variant = @core.Variant::from_int(instances)
-  let transform_format_variant = @core.Variant::from_int(transform_format)
-  let color_format_variant = @core.Variant::from_bool(color_format)
-  let custom_data_format_variant = @core.Variant::from_bool(custom_data_format)
-  let use_indirect_variant = @core.Variant::from_bool(use_indirect)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let multimesh_storage = multimesh.storage()
+  let instances_storage = @core.encode_int64_storage(instances)
+  let transform_format_storage = @core.encode_int64_storage(
+    transform_format.to_int64(),
+  )
+  let color_format_storage = @core.encode_bool_storage(color_format)
+  let custom_data_format_storage = @core.encode_bool_storage(custom_data_format)
+  let use_indirect_storage = @core.encode_bool_storage(use_indirect)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      multimesh_variant.raw_ptr(),
-      instances_variant.raw_ptr(),
-      transform_format_variant.raw_ptr(),
-      color_format_variant.raw_ptr(),
-      custom_data_format_variant.raw_ptr(),
-      use_indirect_variant.raw_ptr(),
+      @raw.storage_ptr(multimesh_storage),
+      @raw.storage_ptr(instances_storage),
+      @raw.storage_ptr(transform_format_storage),
+      @raw.storage_ptr(color_format_storage),
+      @raw.storage_ptr(custom_data_format_storage),
+      @raw.storage_ptr(use_indirect_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  multimesh_variant.dispose()
-  instances_variant.dispose()
-  transform_format_variant.dispose()
-  color_format_variant.dispose()
-  custom_data_format_variant.dispose()
-  use_indirect_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8670,23 +8802,20 @@ pub fn RenderingServer::multimesh_set_physics_interpolated(
 pub fn RenderingServer::multimesh_set_physics_interpolation_quality(
   self : RenderingServer,
   multimesh : @core.RID,
-  quality : Int64,
+  quality : RenderingServerMultimeshPhysicsInterpolationQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "multimesh_set_physics_interpolation_quality", 3934808223L,
   )
-  let multimesh_variant = @core.Variant::from_rid(multimesh)
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let multimesh_storage = multimesh.storage()
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [multimesh_variant.raw_ptr(), quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(multimesh_storage), @raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  multimesh_variant.dispose()
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8986,26 +9115,26 @@ pub fn RenderingServer::light_set_color(
 pub fn RenderingServer::light_set_param(
   self : RenderingServer,
   light : @core.RID,
-  param : Int64,
+  param : RenderingServerLightParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_set_param", 501936875L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(light_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  light_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9164,23 +9293,20 @@ pub fn RenderingServer::light_set_shadow_caster_mask(
 pub fn RenderingServer::light_set_bake_mode(
   self : RenderingServer,
   light : @core.RID,
-  bake_mode : Int64,
+  bake_mode : RenderingServerLightBakeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_set_bake_mode", 1048525260L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let bake_mode_variant = @core.Variant::from_int(bake_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let bake_mode_storage = @core.encode_int64_storage(bake_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), bake_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(bake_mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  bake_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9207,46 +9333,40 @@ pub fn RenderingServer::light_set_max_sdfgi_cascade(
 pub fn RenderingServer::light_omni_set_shadow_mode(
   self : RenderingServer,
   light : @core.RID,
-  mode : Int64,
+  mode : RenderingServerLightOmniShadowMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_omni_set_shadow_mode", 2552677200L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::light_directional_set_shadow_mode(
   self : RenderingServer,
   light : @core.RID,
-  mode : Int64,
+  mode : RenderingServerLightDirectionalShadowMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_directional_set_shadow_mode", 380462970L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9273,23 +9393,20 @@ pub fn RenderingServer::light_directional_set_blend_splits(
 pub fn RenderingServer::light_directional_set_sky_mode(
   self : RenderingServer,
   light : @core.RID,
-  mode : Int64,
+  mode : RenderingServerLightDirectionalSkyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_directional_set_sky_mode", 2559740754L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9335,21 +9452,19 @@ pub fn RenderingServer::light_area_set_normalize_energy(
 ///|
 pub fn RenderingServer::light_projectors_set_filter(
   self : RenderingServer,
-  filter : Int64,
+  filter : RenderingServerLightProjectorFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "light_projectors_set_filter", 43944325L,
   )
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9373,41 +9488,37 @@ pub fn RenderingServer::lightmaps_set_bicubic_filter(
 ///|
 pub fn RenderingServer::positional_soft_shadow_filter_set_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerShadowQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "positional_soft_shadow_filter_set_quality", 3613045266L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::directional_soft_shadow_filter_set_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerShadowQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "directional_soft_shadow_filter_set_quality", 3613045266L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9449,23 +9560,20 @@ pub fn RenderingServer::reflection_probe_create(
 pub fn RenderingServer::reflection_probe_set_update_mode(
   self : RenderingServer,
   probe : @core.RID,
-  mode : Int64,
+  mode : RenderingServerReflectionProbeUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "reflection_probe_set_update_mode", 3853670147L,
   )
-  let probe_variant = @core.Variant::from_rid(probe)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let probe_storage = probe.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [probe_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(probe_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  probe_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9512,23 +9620,20 @@ pub fn RenderingServer::reflection_probe_set_blend_distance(
 pub fn RenderingServer::reflection_probe_set_ambient_mode(
   self : RenderingServer,
   probe : @core.RID,
-  mode : Int64,
+  mode : RenderingServerReflectionProbeAmbientMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "reflection_probe_set_ambient_mode", 184163074L,
   )
-  let probe_variant = @core.Variant::from_rid(probe)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let probe_storage = probe.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [probe_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(probe_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  probe_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9806,30 +9911,26 @@ pub fn RenderingServer::decal_set_size(
 pub fn RenderingServer::decal_set_texture(
   self : RenderingServer,
   decal : @core.RID,
-  type_ : Int64,
+  type_ : RenderingServerDecalTexture,
   texture : @core.RID,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "decal_set_texture", 3953344054L,
   )
-  let decal_variant = @core.Variant::from_rid(decal)
-  let type__variant = @core.Variant::from_int(type_)
-  let texture_variant = @core.Variant::from_rid(texture)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let decal_storage = decal.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let texture_storage = texture.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      decal_variant.raw_ptr(),
-      type__variant.raw_ptr(),
-      texture_variant.raw_ptr(),
+      @raw.storage_ptr(decal_storage),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(texture_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  decal_variant.dispose()
-  type__variant.dispose()
-  texture_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9990,21 +10091,19 @@ pub fn RenderingServer::decal_set_normal_fade(
 ///|
 pub fn RenderingServer::decals_set_filter(
   self : RenderingServer,
-  filter : Int64,
+  filter : RenderingServerDecalFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "decals_set_filter", 3519875702L,
   )
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -10377,21 +10476,19 @@ pub fn RenderingServer::voxel_gi_set_use_two_bounces(
 ///|
 pub fn RenderingServer::voxel_gi_set_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerVoxelGIQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "voxel_gi_set_quality", 1538689978L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -10651,23 +10748,20 @@ pub fn RenderingServer::particles_create(self : RenderingServer) -> @core.RID {
 pub fn RenderingServer::particles_set_mode(
   self : RenderingServer,
   particles : @core.RID,
-  mode : Int64,
+  mode : RenderingServerParticlesMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_set_mode", 3492270028L,
   )
-  let particles_variant = @core.Variant::from_rid(particles)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_storage = particles.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particles_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  particles_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11081,69 +11175,70 @@ pub fn RenderingServer::particles_set_collision_base_size(
 pub fn RenderingServer::particles_set_transform_align(
   self : RenderingServer,
   particles : @core.RID,
-  align : Int64,
+  align : RenderingServerParticlesTransformAlign,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_set_transform_align", 3264971368L,
   )
-  let particles_variant = @core.Variant::from_rid(particles)
-  let align_variant = @core.Variant::from_int(align)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_storage = particles.storage()
+  let align_storage = @core.encode_int64_storage(align.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_variant.raw_ptr(), align_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particles_storage), @raw.storage_ptr(align_storage)],
+    ret_storage,
   )
-  particles_variant.dispose()
-  align_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::particles_set_transform_align_channel_filter(
   self : RenderingServer,
   particles : @core.RID,
-  channel_filter : Int64,
+  channel_filter : RenderingServerParticlesTransformAlignCustomSrc,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_set_transform_align_channel_filter", 1303285813L,
   )
-  let particles_variant = @core.Variant::from_rid(particles)
-  let channel_filter_variant = @core.Variant::from_int(channel_filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_storage = particles.storage()
+  let channel_filter_storage = @core.encode_int64_storage(
+    channel_filter.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_variant.raw_ptr(), channel_filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(particles_storage),
+      @raw.storage_ptr(channel_filter_storage),
+    ],
+    ret_storage,
   )
-  particles_variant.dispose()
-  channel_filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::particles_set_transform_align_axis(
   self : RenderingServer,
   particles : @core.RID,
-  rotation_axis : Int64,
+  rotation_axis : RenderingServerParticlesTransformAlignAxis,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_set_transform_align_axis", 3065310065L,
   )
-  let particles_variant = @core.Variant::from_rid(particles)
-  let rotation_axis_variant = @core.Variant::from_int(rotation_axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_storage = particles.storage()
+  let rotation_axis_storage = @core.encode_int64_storage(
+    rotation_axis.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_variant.raw_ptr(), rotation_axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(particles_storage),
+      @raw.storage_ptr(rotation_axis_storage),
+    ],
+    ret_storage,
   )
-  particles_variant.dispose()
-  rotation_axis_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11312,23 +11407,20 @@ pub fn RenderingServer::particles_emit(
 pub fn RenderingServer::particles_set_draw_order(
   self : RenderingServer,
   particles : @core.RID,
-  order : Int64,
+  order : RenderingServerParticlesDrawOrder,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_set_draw_order", 935028487L,
   )
-  let particles_variant = @core.Variant::from_rid(particles)
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_storage = particles.storage()
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_variant.raw_ptr(), order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(particles_storage), @raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  particles_variant.dispose()
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11438,23 +11530,23 @@ pub fn RenderingServer::particles_collision_create(
 pub fn RenderingServer::particles_collision_set_collision_type(
   self : RenderingServer,
   particles_collision : @core.RID,
-  type_ : Int64,
+  type_ : RenderingServerParticlesCollisionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_collision_set_collision_type", 1497044930L,
   )
-  let particles_collision_variant = @core.Variant::from_rid(particles_collision)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_collision_storage = particles_collision.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_collision_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(particles_collision_storage),
+      @raw.storage_ptr(type__storage),
+    ],
+    ret_storage,
   )
-  particles_collision_variant.dispose()
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11640,23 +11732,23 @@ pub fn RenderingServer::particles_collision_height_field_update(
 pub fn RenderingServer::particles_collision_set_height_field_resolution(
   self : RenderingServer,
   particles_collision : @core.RID,
-  resolution : Int64,
+  resolution : RenderingServerParticlesCollisionHeightfieldResolution,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "particles_collision_set_height_field_resolution", 962977297L,
   )
-  let particles_collision_variant = @core.Variant::from_rid(particles_collision)
-  let resolution_variant = @core.Variant::from_int(resolution)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let particles_collision_storage = particles_collision.storage()
+  let resolution_storage = @core.encode_int64_storage(resolution.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [particles_collision_variant.raw_ptr(), resolution_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(particles_collision_storage),
+      @raw.storage_ptr(resolution_storage),
+    ],
+    ret_storage,
   )
-  particles_collision_variant.dispose()
-  resolution_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11699,23 +11791,20 @@ pub fn RenderingServer::fog_volume_create(self : RenderingServer) -> @core.RID {
 pub fn RenderingServer::fog_volume_set_shape(
   self : RenderingServer,
   fog_volume : @core.RID,
-  shape : Int64,
+  shape : RenderingServerFogVolumeShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "fog_volume_set_shape", 3818703106L,
   )
-  let fog_volume_variant = @core.Variant::from_rid(fog_volume)
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let fog_volume_storage = fog_volume.storage()
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [fog_volume_variant.raw_ptr(), shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(fog_volume_storage), @raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  fog_volume_variant.dispose()
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12259,23 +12348,25 @@ pub fn RenderingServer::viewport_set_canvas_cull_mask(
 pub fn RenderingServer::viewport_set_scaling_3d_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  scaling_3d_mode : Int64,
+  scaling_3d_mode : RenderingServerViewportScaling3DMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_scaling_3d_mode", 2386524376L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let scaling_3d_mode_variant = @core.Variant::from_int(scaling_3d_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let scaling_3d_mode_storage = @core.encode_int64_storage(
+    scaling_3d_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), scaling_3d_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(viewport_storage),
+      @raw.storage_ptr(scaling_3d_mode_storage),
+    ],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  scaling_3d_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12342,93 +12433,86 @@ pub fn RenderingServer::viewport_set_texture_mipmap_bias(
 pub fn RenderingServer::viewport_set_anisotropic_filtering_level(
   self : RenderingServer,
   viewport : @core.RID,
-  anisotropic_filtering_level : Int64,
+  anisotropic_filtering_level : RenderingServerViewportAnisotropicFiltering,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_anisotropic_filtering_level", 3953214029L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let anisotropic_filtering_level_variant = @core.Variant::from_int(
-    anisotropic_filtering_level,
+  let viewport_storage = viewport.storage()
+  let anisotropic_filtering_level_storage = @core.encode_int64_storage(
+    anisotropic_filtering_level.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), anisotropic_filtering_level_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(viewport_storage),
+      @raw.storage_ptr(anisotropic_filtering_level_storage),
+    ],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  anisotropic_filtering_level_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_set_update_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  update_mode : Int64,
+  update_mode : RenderingServerViewportUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_update_mode", 3161116010L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let update_mode_variant = @core.Variant::from_int(update_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let update_mode_storage = @core.encode_int64_storage(update_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), update_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(update_mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  update_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_get_update_mode(
   self : RenderingServer,
   viewport : @core.RID,
-) -> Int64 {
+) -> RenderingServerViewportUpdateMode {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_get_update_mode", 3803901472L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  RenderingServerViewportUpdateMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
 pub fn RenderingServer::viewport_set_clear_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  clear_mode : Int64,
+  clear_mode : RenderingServerViewportClearMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_clear_mode", 3628367896L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let clear_mode_variant = @core.Variant::from_int(clear_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let clear_mode_storage = @core.encode_int64_storage(clear_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), clear_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(clear_mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  clear_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12519,23 +12603,20 @@ pub fn RenderingServer::viewport_set_disable_2d(
 pub fn RenderingServer::viewport_set_environment_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  mode : Int64,
+  mode : RenderingServerViewportEnvironmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_environment_mode", 2196892182L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12662,46 +12743,40 @@ pub fn RenderingServer::viewport_set_snap_2d_vertices_to_pixel(
 pub fn RenderingServer::viewport_set_default_canvas_item_texture_filter(
   self : RenderingServer,
   viewport : @core.RID,
-  filter : Int64,
+  filter : RenderingServerCanvasItemTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_default_canvas_item_texture_filter", 1155129294L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_set_default_canvas_item_texture_repeat(
   self : RenderingServer,
   viewport : @core.RID,
-  repeat : Int64,
+  repeat : RenderingServerCanvasItemTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_default_canvas_item_texture_repeat", 1652956681L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12803,30 +12878,26 @@ pub fn RenderingServer::viewport_set_global_canvas_transform(
 pub fn RenderingServer::viewport_set_sdf_oversize_and_scale(
   self : RenderingServer,
   viewport : @core.RID,
-  oversize : Int64,
-  scale : Int64,
+  oversize : RenderingServerViewportSDFOversize,
+  scale : RenderingServerViewportSDFScale,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_sdf_oversize_and_scale", 1329198632L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let oversize_variant = @core.Variant::from_int(oversize)
-  let scale_variant = @core.Variant::from_int(scale)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let oversize_storage = @core.encode_int64_storage(oversize.to_int64())
+  let scale_storage = @core.encode_int64_storage(scale.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      viewport_variant.raw_ptr(),
-      oversize_variant.raw_ptr(),
-      scale_variant.raw_ptr(),
+      @raw.storage_ptr(viewport_storage),
+      @raw.storage_ptr(oversize_storage),
+      @raw.storage_ptr(scale_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  viewport_variant.dispose()
-  oversize_variant.dispose()
-  scale_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12886,46 +12957,40 @@ pub fn RenderingServer::viewport_set_positional_shadow_atlas_quadrant_subdivisio
 pub fn RenderingServer::viewport_set_msaa_3d(
   self : RenderingServer,
   viewport : @core.RID,
-  msaa : Int64,
+  msaa : RenderingServerViewportMSAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_msaa_3d", 3764433340L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let msaa_variant = @core.Variant::from_int(msaa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let msaa_storage = @core.encode_int64_storage(msaa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), msaa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(msaa_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  msaa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_set_msaa_2d(
   self : RenderingServer,
   viewport : @core.RID,
-  msaa : Int64,
+  msaa : RenderingServerViewportMSAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_msaa_2d", 3764433340L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let msaa_variant = @core.Variant::from_int(msaa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let msaa_storage = @core.encode_int64_storage(msaa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), msaa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(msaa_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  msaa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -12952,23 +13017,20 @@ pub fn RenderingServer::viewport_set_use_hdr_2d(
 pub fn RenderingServer::viewport_set_screen_space_aa(
   self : RenderingServer,
   viewport : @core.RID,
-  mode : Int64,
+  mode : RenderingServerViewportScreenSpaceAA,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_screen_space_aa", 1447279591L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13052,76 +13114,66 @@ pub fn RenderingServer::viewport_set_occlusion_rays_per_thread(
 ///|
 pub fn RenderingServer::viewport_set_occlusion_culling_build_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerViewportOcclusionCullingBuildQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_occlusion_culling_build_quality", 2069725696L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_get_render_info(
   self : RenderingServer,
   viewport : @core.RID,
-  type_ : Int64,
-  info : Int64,
+  type_ : RenderingServerViewportRenderInfoType,
+  info : RenderingServerViewportRenderInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_get_render_info", 2041262392L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let type__variant = @core.Variant::from_int(type_)
-  let info_variant = @core.Variant::from_int(info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let info_storage = @core.encode_int64_storage(info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      viewport_variant.raw_ptr(),
-      type__variant.raw_ptr(),
-      info_variant.raw_ptr(),
+      @raw.storage_ptr(viewport_storage),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(info_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  viewport_variant.dispose()
-  type__variant.dispose()
-  info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
 pub fn RenderingServer::viewport_set_debug_draw(
   self : RenderingServer,
   viewport : @core.RID,
-  draw : Int64,
+  draw : RenderingServerViewportDebugDraw,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_debug_draw", 2089420930L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let draw_variant = @core.Variant::from_int(draw)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let draw_storage = @core.encode_int64_storage(draw.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), draw_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(draw_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  draw_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13186,46 +13238,40 @@ pub fn RenderingServer::viewport_get_measured_render_time_gpu(
 pub fn RenderingServer::viewport_set_vrs_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  mode : Int64,
+  mode : RenderingServerViewportVRSMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_vrs_mode", 398809874L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::viewport_set_vrs_update_mode(
   self : RenderingServer,
   viewport : @core.RID,
-  mode : Int64,
+  mode : RenderingServerViewportVRSUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "viewport_set_vrs_update_mode", 2696154815L,
   )
-  let viewport_variant = @core.Variant::from_rid(viewport)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let viewport_storage = viewport.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [viewport_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(viewport_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  viewport_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13283,23 +13329,20 @@ pub fn RenderingServer::sky_set_radiance_size(
 pub fn RenderingServer::sky_set_mode(
   self : RenderingServer,
   sky : @core.RID,
-  mode : Int64,
+  mode : RenderingServerSkyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "sky_set_mode", 3279019937L,
   )
-  let sky_variant = @core.Variant::from_rid(sky)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let sky_storage = sky.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sky_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sky_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  sky_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13421,26 +13464,26 @@ pub fn RenderingServer::compositor_effect_set_callback(
 pub fn RenderingServer::compositor_effect_set_flag(
   self : RenderingServer,
   effect : @core.RID,
-  flag : Int64,
+  flag : RenderingServerCompositorEffectFlags,
   set_ : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "compositor_effect_set_flag", 3659527075L,
   )
-  let effect_variant = @core.Variant::from_rid(effect)
-  let flag_variant = @core.Variant::from_int(flag)
-  let set__variant = @core.Variant::from_bool(set_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let effect_storage = effect.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let set__storage = @core.encode_bool_storage(set_)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [effect_variant.raw_ptr(), flag_variant.raw_ptr(), set__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(effect_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(set__storage),
+    ],
+    ret_storage,
   )
-  effect_variant.dispose()
-  flag_variant.dispose()
-  set__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13496,23 +13539,20 @@ pub fn RenderingServer::environment_create(self : RenderingServer) -> @core.RID 
 pub fn RenderingServer::environment_set_background(
   self : RenderingServer,
   env : @core.RID,
-  bg : Int64,
+  bg : RenderingServerEnvironmentBG,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_background", 3937328877L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let bg_variant = @core.Variant::from_int(bg)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let env_storage = env.storage()
+  let bg_storage = @core.encode_int64_storage(bg.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [env_variant.raw_ptr(), bg_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(env_storage), @raw.storage_ptr(bg_storage)],
+    ret_storage,
   )
-  env_variant.dispose()
-  bg_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13666,41 +13706,36 @@ pub fn RenderingServer::environment_set_ambient_light(
   self : RenderingServer,
   env : @core.RID,
   color : @core.Color,
-  ambient : Int64,
+  ambient : RenderingServerEnvironmentAmbientSource,
   energy : Double,
   sky_contribution : Double,
-  reflection_source : Int64,
+  reflection_source : RenderingServerEnvironmentReflectionSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_ambient_light", 1214961493L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let color_variant = @core.Variant::from_color(color)
-  let ambient_variant = @core.Variant::from_int(ambient)
-  let energy_variant = @core.Variant::from_double(energy)
-  let sky_contribution_variant = @core.Variant::from_double(sky_contribution)
-  let reflection_source_variant = @core.Variant::from_int(reflection_source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let env_storage = env.storage()
+  let color_storage = color.storage()
+  let ambient_storage = @core.encode_int64_storage(ambient.to_int64())
+  let energy_storage = @core.encode_double_storage(energy)
+  let sky_contribution_storage = @core.encode_double_storage(sky_contribution)
+  let reflection_source_storage = @core.encode_int64_storage(
+    reflection_source.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      env_variant.raw_ptr(),
-      color_variant.raw_ptr(),
-      ambient_variant.raw_ptr(),
-      energy_variant.raw_ptr(),
-      sky_contribution_variant.raw_ptr(),
-      reflection_source_variant.raw_ptr(),
+      @raw.storage_ptr(env_storage),
+      @raw.storage_ptr(color_storage),
+      @raw.storage_ptr(ambient_storage),
+      @raw.storage_ptr(energy_storage),
+      @raw.storage_ptr(sky_contribution_storage),
+      @raw.storage_ptr(reflection_source_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  env_variant.dispose()
-  color_variant.dispose()
-  ambient_variant.dispose()
-  energy_variant.dispose()
-  sky_contribution_variant.dispose()
-  reflection_source_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13713,7 +13748,7 @@ pub fn RenderingServer::environment_set_glow(
   strength : Double,
   mix : Double,
   bloom_threshold : Double,
-  blend_mode : Int64,
+  blend_mode : RenderingServerEnvironmentGlowBlendMode,
   hdr_bleed_threshold : Double,
   hdr_bleed_scale : Double,
   hdr_luminance_cap : Double,
@@ -13723,90 +13758,71 @@ pub fn RenderingServer::environment_set_glow(
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_glow", 2421724940L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let levels_variant = @core.Variant::from_packed_float32_array(levels)
-  let intensity_variant = @core.Variant::from_double(intensity)
-  let strength_variant = @core.Variant::from_double(strength)
-  let mix_variant = @core.Variant::from_double(mix)
-  let bloom_threshold_variant = @core.Variant::from_double(bloom_threshold)
-  let blend_mode_variant = @core.Variant::from_int(blend_mode)
-  let hdr_bleed_threshold_variant = @core.Variant::from_double(
+  let env_storage = env.storage()
+  let enable_storage = @core.encode_bool_storage(enable)
+  let levels_storage = levels.storage()
+  let intensity_storage = @core.encode_double_storage(intensity)
+  let strength_storage = @core.encode_double_storage(strength)
+  let mix_storage = @core.encode_double_storage(mix)
+  let bloom_threshold_storage = @core.encode_double_storage(bloom_threshold)
+  let blend_mode_storage = @core.encode_int64_storage(blend_mode.to_int64())
+  let hdr_bleed_threshold_storage = @core.encode_double_storage(
     hdr_bleed_threshold,
   )
-  let hdr_bleed_scale_variant = @core.Variant::from_double(hdr_bleed_scale)
-  let hdr_luminance_cap_variant = @core.Variant::from_double(hdr_luminance_cap)
-  let glow_map_strength_variant = @core.Variant::from_double(glow_map_strength)
-  let glow_map_variant = @core.Variant::from_rid(glow_map)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hdr_bleed_scale_storage = @core.encode_double_storage(hdr_bleed_scale)
+  let hdr_luminance_cap_storage = @core.encode_double_storage(hdr_luminance_cap)
+  let glow_map_strength_storage = @core.encode_double_storage(glow_map_strength)
+  let glow_map_storage = glow_map.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      env_variant.raw_ptr(),
-      enable_variant.raw_ptr(),
-      levels_variant.raw_ptr(),
-      intensity_variant.raw_ptr(),
-      strength_variant.raw_ptr(),
-      mix_variant.raw_ptr(),
-      bloom_threshold_variant.raw_ptr(),
-      blend_mode_variant.raw_ptr(),
-      hdr_bleed_threshold_variant.raw_ptr(),
-      hdr_bleed_scale_variant.raw_ptr(),
-      hdr_luminance_cap_variant.raw_ptr(),
-      glow_map_strength_variant.raw_ptr(),
-      glow_map_variant.raw_ptr(),
+      @raw.storage_ptr(env_storage),
+      @raw.storage_ptr(enable_storage),
+      @raw.storage_ptr(levels_storage),
+      @raw.storage_ptr(intensity_storage),
+      @raw.storage_ptr(strength_storage),
+      @raw.storage_ptr(mix_storage),
+      @raw.storage_ptr(bloom_threshold_storage),
+      @raw.storage_ptr(blend_mode_storage),
+      @raw.storage_ptr(hdr_bleed_threshold_storage),
+      @raw.storage_ptr(hdr_bleed_scale_storage),
+      @raw.storage_ptr(hdr_luminance_cap_storage),
+      @raw.storage_ptr(glow_map_strength_storage),
+      @raw.storage_ptr(glow_map_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  env_variant.dispose()
-  enable_variant.dispose()
-  levels_variant.dispose()
-  intensity_variant.dispose()
-  strength_variant.dispose()
-  mix_variant.dispose()
-  bloom_threshold_variant.dispose()
-  blend_mode_variant.dispose()
-  hdr_bleed_threshold_variant.dispose()
-  hdr_bleed_scale_variant.dispose()
-  hdr_luminance_cap_variant.dispose()
-  glow_map_strength_variant.dispose()
-  glow_map_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_tonemap(
   self : RenderingServer,
   env : @core.RID,
-  tone_mapper : Int64,
+  tone_mapper : RenderingServerEnvironmentToneMapper,
   exposure : Double,
   white : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_tonemap", 2914312638L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let tone_mapper_variant = @core.Variant::from_int(tone_mapper)
-  let exposure_variant = @core.Variant::from_double(exposure)
-  let white_variant = @core.Variant::from_double(white)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let env_storage = env.storage()
+  let tone_mapper_storage = @core.encode_int64_storage(tone_mapper.to_int64())
+  let exposure_storage = @core.encode_double_storage(exposure)
+  let white_storage = @core.encode_double_storage(white)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      env_variant.raw_ptr(),
-      tone_mapper_variant.raw_ptr(),
-      exposure_variant.raw_ptr(),
-      white_variant.raw_ptr(),
+      @raw.storage_ptr(env_storage),
+      @raw.storage_ptr(tone_mapper_storage),
+      @raw.storage_ptr(exposure_storage),
+      @raw.storage_ptr(white_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  env_variant.dispose()
-  tone_mapper_variant.dispose()
-  exposure_variant.dispose()
-  white_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13964,55 +13980,43 @@ pub fn RenderingServer::environment_set_fog(
   height_density : Double,
   aerial_perspective : Double,
   sky_affect : Double,
-  fog_mode : Int64,
+  fog_mode : RenderingServerEnvironmentFogMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_fog", 105051629L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let light_color_variant = @core.Variant::from_color(light_color)
-  let light_energy_variant = @core.Variant::from_double(light_energy)
-  let sun_scatter_variant = @core.Variant::from_double(sun_scatter)
-  let density_variant = @core.Variant::from_double(density)
-  let height_variant = @core.Variant::from_double(height)
-  let height_density_variant = @core.Variant::from_double(height_density)
-  let aerial_perspective_variant = @core.Variant::from_double(
+  let env_storage = env.storage()
+  let enable_storage = @core.encode_bool_storage(enable)
+  let light_color_storage = light_color.storage()
+  let light_energy_storage = @core.encode_double_storage(light_energy)
+  let sun_scatter_storage = @core.encode_double_storage(sun_scatter)
+  let density_storage = @core.encode_double_storage(density)
+  let height_storage = @core.encode_double_storage(height)
+  let height_density_storage = @core.encode_double_storage(height_density)
+  let aerial_perspective_storage = @core.encode_double_storage(
     aerial_perspective,
   )
-  let sky_affect_variant = @core.Variant::from_double(sky_affect)
-  let fog_mode_variant = @core.Variant::from_int(fog_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let sky_affect_storage = @core.encode_double_storage(sky_affect)
+  let fog_mode_storage = @core.encode_int64_storage(fog_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      env_variant.raw_ptr(),
-      enable_variant.raw_ptr(),
-      light_color_variant.raw_ptr(),
-      light_energy_variant.raw_ptr(),
-      sun_scatter_variant.raw_ptr(),
-      density_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      height_density_variant.raw_ptr(),
-      aerial_perspective_variant.raw_ptr(),
-      sky_affect_variant.raw_ptr(),
-      fog_mode_variant.raw_ptr(),
+      @raw.storage_ptr(env_storage),
+      @raw.storage_ptr(enable_storage),
+      @raw.storage_ptr(light_color_storage),
+      @raw.storage_ptr(light_energy_storage),
+      @raw.storage_ptr(sun_scatter_storage),
+      @raw.storage_ptr(density_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(height_density_storage),
+      @raw.storage_ptr(aerial_perspective_storage),
+      @raw.storage_ptr(sky_affect_storage),
+      @raw.storage_ptr(fog_mode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  env_variant.dispose()
-  enable_variant.dispose()
-  light_color_variant.dispose()
-  light_energy_variant.dispose()
-  sun_scatter_variant.dispose()
-  density_variant.dispose()
-  height_variant.dispose()
-  height_density_variant.dispose()
-  aerial_perspective_variant.dispose()
-  sky_affect_variant.dispose()
-  fog_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -14051,7 +14055,7 @@ pub fn RenderingServer::environment_set_sdfgi(
   enable : Bool,
   cascades : Int64,
   min_cell_size : Double,
-  y_scale : Int64,
+  y_scale : RenderingServerEnvironmentSDFGIYScale,
   use_occlusion : Bool,
   bounce_feedback : Double,
   read_sky : Bool,
@@ -14062,48 +14066,36 @@ pub fn RenderingServer::environment_set_sdfgi(
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_sdfgi", 3519144388L,
   )
-  let env_variant = @core.Variant::from_rid(env)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let cascades_variant = @core.Variant::from_int(cascades)
-  let min_cell_size_variant = @core.Variant::from_double(min_cell_size)
-  let y_scale_variant = @core.Variant::from_int(y_scale)
-  let use_occlusion_variant = @core.Variant::from_bool(use_occlusion)
-  let bounce_feedback_variant = @core.Variant::from_double(bounce_feedback)
-  let read_sky_variant = @core.Variant::from_bool(read_sky)
-  let energy_variant = @core.Variant::from_double(energy)
-  let normal_bias_variant = @core.Variant::from_double(normal_bias)
-  let probe_bias_variant = @core.Variant::from_double(probe_bias)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let env_storage = env.storage()
+  let enable_storage = @core.encode_bool_storage(enable)
+  let cascades_storage = @core.encode_int64_storage(cascades)
+  let min_cell_size_storage = @core.encode_double_storage(min_cell_size)
+  let y_scale_storage = @core.encode_int64_storage(y_scale.to_int64())
+  let use_occlusion_storage = @core.encode_bool_storage(use_occlusion)
+  let bounce_feedback_storage = @core.encode_double_storage(bounce_feedback)
+  let read_sky_storage = @core.encode_bool_storage(read_sky)
+  let energy_storage = @core.encode_double_storage(energy)
+  let normal_bias_storage = @core.encode_double_storage(normal_bias)
+  let probe_bias_storage = @core.encode_double_storage(probe_bias)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      env_variant.raw_ptr(),
-      enable_variant.raw_ptr(),
-      cascades_variant.raw_ptr(),
-      min_cell_size_variant.raw_ptr(),
-      y_scale_variant.raw_ptr(),
-      use_occlusion_variant.raw_ptr(),
-      bounce_feedback_variant.raw_ptr(),
-      read_sky_variant.raw_ptr(),
-      energy_variant.raw_ptr(),
-      normal_bias_variant.raw_ptr(),
-      probe_bias_variant.raw_ptr(),
+      @raw.storage_ptr(env_storage),
+      @raw.storage_ptr(enable_storage),
+      @raw.storage_ptr(cascades_storage),
+      @raw.storage_ptr(min_cell_size_storage),
+      @raw.storage_ptr(y_scale_storage),
+      @raw.storage_ptr(use_occlusion_storage),
+      @raw.storage_ptr(bounce_feedback_storage),
+      @raw.storage_ptr(read_sky_storage),
+      @raw.storage_ptr(energy_storage),
+      @raw.storage_ptr(normal_bias_storage),
+      @raw.storage_ptr(probe_bias_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  env_variant.dispose()
-  enable_variant.dispose()
-  cascades_variant.dispose()
-  min_cell_size_variant.dispose()
-  y_scale_variant.dispose()
-  use_occlusion_variant.dispose()
-  bounce_feedback_variant.dispose()
-  read_sky_variant.dispose()
-  energy_variant.dispose()
-  normal_bias_variant.dispose()
-  probe_bias_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -14208,27 +14200,25 @@ pub fn RenderingServer::environment_set_ssr_half_size(
 ///|
 pub fn RenderingServer::environment_set_ssr_roughness_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerEnvironmentSSRRoughnessQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_ssr_roughness_quality", 1190026788L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_ssao_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerEnvironmentSSAOQuality,
   half_size : Bool,
   adaptive_target : Double,
   blur_passes : Int64,
@@ -14238,39 +14228,32 @@ pub fn RenderingServer::environment_set_ssao_quality(
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_ssao_quality", 189753569L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let half_size_variant = @core.Variant::from_bool(half_size)
-  let adaptive_target_variant = @core.Variant::from_double(adaptive_target)
-  let blur_passes_variant = @core.Variant::from_int(blur_passes)
-  let fadeout_from_variant = @core.Variant::from_double(fadeout_from)
-  let fadeout_to_variant = @core.Variant::from_double(fadeout_to)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let half_size_storage = @core.encode_bool_storage(half_size)
+  let adaptive_target_storage = @core.encode_double_storage(adaptive_target)
+  let blur_passes_storage = @core.encode_int64_storage(blur_passes)
+  let fadeout_from_storage = @core.encode_double_storage(fadeout_from)
+  let fadeout_to_storage = @core.encode_double_storage(fadeout_to)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      quality_variant.raw_ptr(),
-      half_size_variant.raw_ptr(),
-      adaptive_target_variant.raw_ptr(),
-      blur_passes_variant.raw_ptr(),
-      fadeout_from_variant.raw_ptr(),
-      fadeout_to_variant.raw_ptr(),
+      @raw.storage_ptr(quality_storage),
+      @raw.storage_ptr(half_size_storage),
+      @raw.storage_ptr(adaptive_target_storage),
+      @raw.storage_ptr(blur_passes_storage),
+      @raw.storage_ptr(fadeout_from_storage),
+      @raw.storage_ptr(fadeout_to_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  quality_variant.dispose()
-  half_size_variant.dispose()
-  adaptive_target_variant.dispose()
-  blur_passes_variant.dispose()
-  fadeout_from_variant.dispose()
-  fadeout_to_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_ssil_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerEnvironmentSSILQuality,
   half_size : Bool,
   adaptive_target : Double,
   blur_passes : Int64,
@@ -14280,93 +14263,80 @@ pub fn RenderingServer::environment_set_ssil_quality(
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_ssil_quality", 1713836683L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let half_size_variant = @core.Variant::from_bool(half_size)
-  let adaptive_target_variant = @core.Variant::from_double(adaptive_target)
-  let blur_passes_variant = @core.Variant::from_int(blur_passes)
-  let fadeout_from_variant = @core.Variant::from_double(fadeout_from)
-  let fadeout_to_variant = @core.Variant::from_double(fadeout_to)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let half_size_storage = @core.encode_bool_storage(half_size)
+  let adaptive_target_storage = @core.encode_double_storage(adaptive_target)
+  let blur_passes_storage = @core.encode_int64_storage(blur_passes)
+  let fadeout_from_storage = @core.encode_double_storage(fadeout_from)
+  let fadeout_to_storage = @core.encode_double_storage(fadeout_to)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      quality_variant.raw_ptr(),
-      half_size_variant.raw_ptr(),
-      adaptive_target_variant.raw_ptr(),
-      blur_passes_variant.raw_ptr(),
-      fadeout_from_variant.raw_ptr(),
-      fadeout_to_variant.raw_ptr(),
+      @raw.storage_ptr(quality_storage),
+      @raw.storage_ptr(half_size_storage),
+      @raw.storage_ptr(adaptive_target_storage),
+      @raw.storage_ptr(blur_passes_storage),
+      @raw.storage_ptr(fadeout_from_storage),
+      @raw.storage_ptr(fadeout_to_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  quality_variant.dispose()
-  half_size_variant.dispose()
-  adaptive_target_variant.dispose()
-  blur_passes_variant.dispose()
-  fadeout_from_variant.dispose()
-  fadeout_to_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_sdfgi_ray_count(
   self : RenderingServer,
-  ray_count : Int64,
+  ray_count : RenderingServerEnvironmentSDFGIRayCount,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_sdfgi_ray_count", 340137951L,
   )
-  let ray_count_variant = @core.Variant::from_int(ray_count)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ray_count_storage = @core.encode_int64_storage(ray_count.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ray_count_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ray_count_storage)],
+    ret_storage,
   )
-  ray_count_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_sdfgi_frames_to_converge(
   self : RenderingServer,
-  frames : Int64,
+  frames : RenderingServerEnvironmentSDFGIFramesToConverge,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_sdfgi_frames_to_converge", 2182444374L,
   )
-  let frames_variant = @core.Variant::from_int(frames)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let frames_storage = @core.encode_int64_storage(frames.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [frames_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(frames_storage)],
+    ret_storage,
   )
-  frames_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::environment_set_sdfgi_frames_to_update_light(
   self : RenderingServer,
-  frames : Int64,
+  frames : RenderingServerEnvironmentSDFGIFramesToUpdateLight,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "environment_set_sdfgi_frames_to_update_light", 1251144068L,
   )
-  let frames_variant = @core.Variant::from_int(frames)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let frames_storage = @core.encode_int64_storage(frames.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [frames_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(frames_storage)],
+    ret_storage,
   )
-  frames_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -14463,21 +14433,19 @@ pub fn RenderingServer::screen_space_roughness_limiter_set_active(
 ///|
 pub fn RenderingServer::sub_surface_scattering_set_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerSubSurfaceScatteringQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "sub_surface_scattering_set_quality", 64571803L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -14518,44 +14486,39 @@ pub fn RenderingServer::camera_attributes_create(
 ///|
 pub fn RenderingServer::camera_attributes_set_dof_blur_quality(
   self : RenderingServer,
-  quality : Int64,
+  quality : RenderingServerDOFBlurQuality,
   use_jitter : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "camera_attributes_set_dof_blur_quality", 2220136795L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let use_jitter_variant = @core.Variant::from_bool(use_jitter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let use_jitter_storage = @core.encode_bool_storage(use_jitter)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr(), use_jitter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage), @raw.storage_ptr(use_jitter_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  use_jitter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::camera_attributes_set_dof_blur_bokeh_shape(
   self : RenderingServer,
-  shape : Int64,
+  shape : RenderingServerDOFBokehShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "camera_attributes_set_dof_blur_bokeh_shape", 1205058394L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15130,55 +15093,51 @@ pub fn RenderingServer::instance_set_ignore_culling(
 pub fn RenderingServer::instance_geometry_set_flag(
   self : RenderingServer,
   instance : @core.RID,
-  flag : Int64,
+  flag : RenderingServerInstanceFlags,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "instance_geometry_set_flag", 1014989537L,
   )
-  let instance_variant = @core.Variant::from_rid(instance)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let instance_storage = instance.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      instance_variant.raw_ptr(),
-      flag_variant.raw_ptr(),
-      enabled_variant.raw_ptr(),
+      @raw.storage_ptr(instance_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  instance_variant.dispose()
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::instance_geometry_set_cast_shadows_setting(
   self : RenderingServer,
   instance : @core.RID,
-  shadow_casting_setting : Int64,
+  shadow_casting_setting : RenderingServerShadowCastingSetting,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "instance_geometry_set_cast_shadows_setting", 3768836020L,
   )
-  let instance_variant = @core.Variant::from_rid(instance)
-  let shadow_casting_setting_variant = @core.Variant::from_int(
-    shadow_casting_setting,
+  let instance_storage = instance.storage()
+  let shadow_casting_setting_storage = @core.encode_int64_storage(
+    shadow_casting_setting.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [instance_variant.raw_ptr(), shadow_casting_setting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(instance_storage),
+      @raw.storage_ptr(shadow_casting_setting_storage),
+    ],
+    ret_storage,
   )
-  instance_variant.dispose()
-  shadow_casting_setting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15229,38 +15188,31 @@ pub fn RenderingServer::instance_geometry_set_visibility_range(
   max : Double,
   min_margin : Double,
   max_margin : Double,
-  fade_mode : Int64,
+  fade_mode : RenderingServerVisibilityRangeFadeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "instance_geometry_set_visibility_range", 4263925858L,
   )
-  let instance_variant = @core.Variant::from_rid(instance)
-  let min_variant = @core.Variant::from_double(min)
-  let max_variant = @core.Variant::from_double(max)
-  let min_margin_variant = @core.Variant::from_double(min_margin)
-  let max_margin_variant = @core.Variant::from_double(max_margin)
-  let fade_mode_variant = @core.Variant::from_int(fade_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let instance_storage = instance.storage()
+  let min_storage = @core.encode_double_storage(min)
+  let max_storage = @core.encode_double_storage(max)
+  let min_margin_storage = @core.encode_double_storage(min_margin)
+  let max_margin_storage = @core.encode_double_storage(max_margin)
+  let fade_mode_storage = @core.encode_int64_storage(fade_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      instance_variant.raw_ptr(),
-      min_variant.raw_ptr(),
-      max_variant.raw_ptr(),
-      min_margin_variant.raw_ptr(),
-      max_margin_variant.raw_ptr(),
-      fade_mode_variant.raw_ptr(),
+      @raw.storage_ptr(instance_storage),
+      @raw.storage_ptr(min_storage),
+      @raw.storage_ptr(max_storage),
+      @raw.storage_ptr(min_margin_storage),
+      @raw.storage_ptr(max_margin_storage),
+      @raw.storage_ptr(fade_mode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  instance_variant.dispose()
-  min_variant.dispose()
-  max_variant.dispose()
-  min_margin_variant.dispose()
-  max_margin_variant.dispose()
-  fade_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15637,30 +15589,26 @@ pub fn RenderingServer::canvas_texture_create(
 pub fn RenderingServer::canvas_texture_set_channel(
   self : RenderingServer,
   canvas_texture : @core.RID,
-  channel : Int64,
+  channel : RenderingServerCanvasTextureChannel,
   texture : @core.RID,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_texture_set_channel", 3822119138L,
   )
-  let canvas_texture_variant = @core.Variant::from_rid(canvas_texture)
-  let channel_variant = @core.Variant::from_int(channel)
-  let texture_variant = @core.Variant::from_rid(texture)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let canvas_texture_storage = canvas_texture.storage()
+  let channel_storage = @core.encode_int64_storage(channel.to_int64())
+  let texture_storage = texture.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      canvas_texture_variant.raw_ptr(),
-      channel_variant.raw_ptr(),
-      texture_variant.raw_ptr(),
+      @raw.storage_ptr(canvas_texture_storage),
+      @raw.storage_ptr(channel_storage),
+      @raw.storage_ptr(texture_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  canvas_texture_variant.dispose()
-  channel_variant.dispose()
-  texture_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15693,46 +15641,40 @@ pub fn RenderingServer::canvas_texture_set_shading_parameters(
 pub fn RenderingServer::canvas_texture_set_texture_filter(
   self : RenderingServer,
   canvas_texture : @core.RID,
-  filter : Int64,
+  filter : RenderingServerCanvasItemTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_texture_set_texture_filter", 1155129294L,
   )
-  let canvas_texture_variant = @core.Variant::from_rid(canvas_texture)
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let canvas_texture_storage = canvas_texture.storage()
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [canvas_texture_variant.raw_ptr(), filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(canvas_texture_storage), @raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  canvas_texture_variant.dispose()
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::canvas_texture_set_texture_repeat(
   self : RenderingServer,
   canvas_texture : @core.RID,
-  repeat : Int64,
+  repeat : RenderingServerCanvasItemTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_texture_set_texture_repeat", 1652956681L,
   )
-  let canvas_texture_variant = @core.Variant::from_rid(canvas_texture)
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let canvas_texture_storage = canvas_texture.storage()
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [canvas_texture_variant.raw_ptr(), repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(canvas_texture_storage), @raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  canvas_texture_variant.dispose()
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15772,46 +15714,40 @@ pub fn RenderingServer::canvas_item_set_parent(
 pub fn RenderingServer::canvas_item_set_default_texture_filter(
   self : RenderingServer,
   item : @core.RID,
-  filter : Int64,
+  filter : RenderingServerCanvasItemTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_item_set_default_texture_filter", 1155129294L,
   )
-  let item_variant = @core.Variant::from_rid(item)
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let item_storage = item.storage()
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [item_variant.raw_ptr(), filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(item_storage), @raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  item_variant.dispose()
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RenderingServer::canvas_item_set_default_texture_repeat(
   self : RenderingServer,
   item : @core.RID,
-  repeat : Int64,
+  repeat : RenderingServerCanvasItemTextureRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_item_set_default_texture_repeat", 1652956681L,
   )
-  let item_variant = @core.Variant::from_rid(item)
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let item_storage = item.storage()
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [item_variant.raw_ptr(), repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(item_storage), @raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  item_variant.dispose()
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -16428,53 +16364,42 @@ pub fn RenderingServer::canvas_item_add_nine_patch(
   texture : @core.RID,
   topleft : @core.Vector2,
   bottomright : @core.Vector2,
-  x_axis_mode : Int64,
-  y_axis_mode : Int64,
+  x_axis_mode : RenderingServerNinePatchAxisMode,
+  y_axis_mode : RenderingServerNinePatchAxisMode,
   draw_center : Bool,
   modulate : @core.Color,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_item_add_nine_patch", 389957886L,
   )
-  let item_variant = @core.Variant::from_rid(item)
-  let rect_variant = @core.Variant::from_rect2(rect)
-  let source_variant = @core.Variant::from_rect2(source)
-  let texture_variant = @core.Variant::from_rid(texture)
-  let topleft_variant = @core.Variant::from_vector2(topleft)
-  let bottomright_variant = @core.Variant::from_vector2(bottomright)
-  let x_axis_mode_variant = @core.Variant::from_int(x_axis_mode)
-  let y_axis_mode_variant = @core.Variant::from_int(y_axis_mode)
-  let draw_center_variant = @core.Variant::from_bool(draw_center)
-  let modulate_variant = @core.Variant::from_color(modulate)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let item_storage = item.storage()
+  let rect_storage = rect.storage()
+  let source_storage = source.storage()
+  let texture_storage = texture.storage()
+  let topleft_storage = topleft.storage()
+  let bottomright_storage = bottomright.storage()
+  let x_axis_mode_storage = @core.encode_int64_storage(x_axis_mode.to_int64())
+  let y_axis_mode_storage = @core.encode_int64_storage(y_axis_mode.to_int64())
+  let draw_center_storage = @core.encode_bool_storage(draw_center)
+  let modulate_storage = modulate.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      item_variant.raw_ptr(),
-      rect_variant.raw_ptr(),
-      source_variant.raw_ptr(),
-      texture_variant.raw_ptr(),
-      topleft_variant.raw_ptr(),
-      bottomright_variant.raw_ptr(),
-      x_axis_mode_variant.raw_ptr(),
-      y_axis_mode_variant.raw_ptr(),
-      draw_center_variant.raw_ptr(),
-      modulate_variant.raw_ptr(),
+      @raw.storage_ptr(item_storage),
+      @raw.storage_ptr(rect_storage),
+      @raw.storage_ptr(source_storage),
+      @raw.storage_ptr(texture_storage),
+      @raw.storage_ptr(topleft_storage),
+      @raw.storage_ptr(bottomright_storage),
+      @raw.storage_ptr(x_axis_mode_storage),
+      @raw.storage_ptr(y_axis_mode_storage),
+      @raw.storage_ptr(draw_center_storage),
+      @raw.storage_ptr(modulate_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  item_variant.dispose()
-  rect_variant.dispose()
-  source_variant.dispose()
-  texture_variant.dispose()
-  topleft_variant.dispose()
-  bottomright_variant.dispose()
-  x_axis_mode_variant.dispose()
-  y_axis_mode_variant.dispose()
-  draw_center_variant.dispose()
-  modulate_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17054,7 +16979,7 @@ pub fn RenderingServer::canvas_item_set_visibility_notifier(
 pub fn RenderingServer::canvas_item_set_canvas_group_mode(
   self : RenderingServer,
   item : @core.RID,
-  mode : Int64,
+  mode : RenderingServerCanvasGroupMode,
   clear_margin : Double,
   fit_empty : Bool,
   fit_margin : Double,
@@ -17063,33 +16988,26 @@ pub fn RenderingServer::canvas_item_set_canvas_group_mode(
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_item_set_canvas_group_mode", 3973586316L,
   )
-  let item_variant = @core.Variant::from_rid(item)
-  let mode_variant = @core.Variant::from_int(mode)
-  let clear_margin_variant = @core.Variant::from_double(clear_margin)
-  let fit_empty_variant = @core.Variant::from_bool(fit_empty)
-  let fit_margin_variant = @core.Variant::from_double(fit_margin)
-  let blur_mipmaps_variant = @core.Variant::from_bool(blur_mipmaps)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let item_storage = item.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let clear_margin_storage = @core.encode_double_storage(clear_margin)
+  let fit_empty_storage = @core.encode_bool_storage(fit_empty)
+  let fit_margin_storage = @core.encode_double_storage(fit_margin)
+  let blur_mipmaps_storage = @core.encode_bool_storage(blur_mipmaps)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      item_variant.raw_ptr(),
-      mode_variant.raw_ptr(),
-      clear_margin_variant.raw_ptr(),
-      fit_empty_variant.raw_ptr(),
-      fit_margin_variant.raw_ptr(),
-      blur_mipmaps_variant.raw_ptr(),
+      @raw.storage_ptr(item_storage),
+      @raw.storage_ptr(mode_storage),
+      @raw.storage_ptr(clear_margin_storage),
+      @raw.storage_ptr(fit_empty_storage),
+      @raw.storage_ptr(fit_margin_storage),
+      @raw.storage_ptr(blur_mipmaps_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  item_variant.dispose()
-  mode_variant.dispose()
-  clear_margin_variant.dispose()
-  fit_empty_variant.dispose()
-  fit_margin_variant.dispose()
-  blur_mipmaps_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17405,23 +17323,20 @@ pub fn RenderingServer::canvas_light_set_item_shadow_cull_mask(
 pub fn RenderingServer::canvas_light_set_mode(
   self : RenderingServer,
   light : @core.RID,
-  mode : Int64,
+  mode : RenderingServerCanvasLightMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_light_set_mode", 2957564891L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17448,23 +17363,20 @@ pub fn RenderingServer::canvas_light_set_shadow_enabled(
 pub fn RenderingServer::canvas_light_set_shadow_filter(
   self : RenderingServer,
   light : @core.RID,
-  filter : Int64,
+  filter : RenderingServerCanvasLightShadowFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_light_set_shadow_filter", 393119659L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let filter_variant = @core.Variant::from_int(filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let filter_storage = @core.encode_int64_storage(filter.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(filter_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17511,23 +17423,20 @@ pub fn RenderingServer::canvas_light_set_shadow_smooth(
 pub fn RenderingServer::canvas_light_set_blend_mode(
   self : RenderingServer,
   light : @core.RID,
-  mode : Int64,
+  mode : RenderingServerCanvasLightBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_light_set_blend_mode", 804895945L,
   )
-  let light_variant = @core.Variant::from_rid(light)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let light_storage = light.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [light_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(light_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  light_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17826,23 +17735,20 @@ pub fn RenderingServer::canvas_occluder_polygon_set_shape(
 pub fn RenderingServer::canvas_occluder_polygon_set_cull_mode(
   self : RenderingServer,
   occluder_polygon : @core.RID,
-  mode : Int64,
+  mode : RenderingServerCanvasOccluderPolygonCullMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "canvas_occluder_polygon_set_cull_mode", 1839404663L,
   )
-  let occluder_polygon_variant = @core.Variant::from_rid(occluder_polygon)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let occluder_polygon_storage = occluder_polygon.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [occluder_polygon_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(occluder_polygon_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  occluder_polygon_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17867,14 +17773,14 @@ pub fn RenderingServer::canvas_set_shadow_texture_size(
 pub fn RenderingServer::global_shader_parameter_add(
   self : RenderingServer,
   name : @core.StringName,
-  type_ : Int64,
+  type_ : RenderingServerGlobalShaderParameterType,
   default_value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "global_shader_parameter_add", 463390080L,
   )
   let name_variant = @core.Variant::from_string_name(name)
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -17990,22 +17896,21 @@ pub fn RenderingServer::global_shader_parameter_get(
 pub fn RenderingServer::global_shader_parameter_get_type(
   self : RenderingServer,
   name : @core.StringName,
-) -> Int64 {
+) -> RenderingServerGlobalShaderParameterType {
   let bind = @raw.get_method_bind(
     "RenderingServer", "global_shader_parameter_get_type", 1601414142L,
   )
-  let name_variant = @core.Variant::from_string_name(name)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage = name.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [name_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(name_storage)],
+    ret_storage,
   )
-  name_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  RenderingServerGlobalShaderParameterType::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -18053,23 +17958,20 @@ pub fn RenderingServer::has_changed(self : RenderingServer) -> Bool {
 ///|
 pub fn RenderingServer::get_rendering_info(
   self : RenderingServer,
-  info : Int64,
+  info : RenderingServerRenderingInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "RenderingServer", "get_rendering_info", 3763192241L,
   )
-  let info_variant = @core.Variant::from_int(info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let info_storage = @core.encode_int64_storage(info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(info_storage)],
+    ret_storage,
   )
-  info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -18113,20 +18015,15 @@ pub fn RenderingServer::get_video_adapter_vendor(
 }
 
 ///|
-pub fn RenderingServer::get_video_adapter_type(self : RenderingServer) -> Int64 {
+pub fn RenderingServer::get_video_adapter_type(
+  self : RenderingServer,
+) -> RenderingDeviceDeviceType {
   let bind = @raw.get_method_bind(
     "RenderingServer", "get_video_adapter_type", 3099547011L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDeviceType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18263,33 +18160,28 @@ pub fn RenderingServer::set_boot_image_with_stretch(
   self : RenderingServer,
   image : Image,
   color : @core.Color,
-  stretch_mode : Int64,
+  stretch_mode : RenderingServerSplashStretchMode,
   use_filter : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RenderingServer", "set_boot_image_with_stretch", 1104470771L,
   )
-  let image_variant = @core.Variant::from_object(image.gd())
-  let color_variant = @core.Variant::from_color(color)
-  let stretch_mode_variant = @core.Variant::from_int(stretch_mode)
-  let use_filter_variant = @core.Variant::from_bool(use_filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let image_storage = @core.encode_object_storage(image.gd())
+  let color_storage = color.storage()
+  let stretch_mode_storage = @core.encode_int64_storage(stretch_mode.to_int64())
+  let use_filter_storage = @core.encode_bool_storage(use_filter)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      image_variant.raw_ptr(),
-      color_variant.raw_ptr(),
-      stretch_mode_variant.raw_ptr(),
-      use_filter_variant.raw_ptr(),
+      @raw.storage_ptr(image_storage),
+      @raw.storage_ptr(color_storage),
+      @raw.storage_ptr(stretch_mode_storage),
+      @raw.storage_ptr(use_filter_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  image_variant.dispose()
-  color_variant.dispose()
-  stretch_mode_variant.dispose()
-  use_filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -18524,21 +18416,18 @@ pub fn RenderingServer::call_on_render_thread(
 ///|
 pub fn RenderingServer::has_feature(
   self : RenderingServer,
-  feature : Int64,
+  feature : RenderingServerFeatures,
 ) -> Bool {
   let bind = @raw.get_method_bind("RenderingServer", "has_feature", 598462696L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -18597,6 +18486,11 @@ pub fn RenderingServer::signal_frame_post_draw(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn RenderingServer::render_loop_enabled(self : RenderingServer) -> Bool {
+  self.is_render_loop_enabled()
 }
 
 ///|
@@ -19008,23 +18902,20 @@ pub fn Resource::duplicate(self : Resource, deep : Bool) -> Resource {
 ///|
 pub fn Resource::duplicate_deep(
   self : Resource,
-  deep_subresources_mode : Int64,
+  deep_subresources_mode : ResourceDeepDuplicateMode,
 ) -> Resource {
   let bind = @raw.get_method_bind("Resource", "duplicate_deep", 905779109L)
-  let deep_subresources_mode_variant = @core.Variant::from_int(
-    deep_subresources_mode,
+  let deep_subresources_mode_storage = @core.encode_int64_storage(
+    deep_subresources_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [deep_subresources_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(deep_subresources_mode_storage)],
+    ret_storage,
   )
-  deep_subresources_mode_variant.dispose()
-  let result = Resource::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Resource::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -19103,6 +18994,26 @@ pub fn Resource::signal_setup_local_to_scene_requested(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Resource::resource_local_to_scene(self : Resource) -> Bool {
+  self.is_local_to_scene()
+}
+
+///|
+pub fn Resource::resource_path(self : Resource) -> String {
+  self.get_path()
+}
+
+///|
+pub fn Resource::resource_name(self : Resource) -> String {
+  self.get_name()
+}
+
+///|
+pub fn Resource::resource_scene_unique_id(self : Resource) -> String {
+  self.get_scene_unique_id()
 }
 
 ///|
@@ -20107,7 +20018,7 @@ pub fn ResourceLoader::load_threaded_request(
   path : String,
   type_hint : String,
   use_sub_threads : Bool,
-  cache_mode : Int64,
+  cache_mode : ResourceLoaderCacheMode,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "ResourceLoader", "load_threaded_request", 3614384323L,
@@ -20115,7 +20026,7 @@ pub fn ResourceLoader::load_threaded_request(
   let path_variant = @core.Variant::from_string(path)
   let type_hint_variant = @core.Variant::from_string(type_hint)
   let use_sub_threads_variant = @core.Variant::from_bool(use_sub_threads)
-  let cache_mode_variant = @core.Variant::from_int(cache_mode)
+  let cache_mode_variant = @core.Variant::from_int(cache_mode.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -20142,24 +20053,32 @@ pub fn ResourceLoader::load_threaded_get_status(
   self : ResourceLoader,
   path : String,
   progress : @core.GArray,
-) -> Int64 {
+) -> ResourceLoaderThreadLoadStatus {
   let bind = @raw.get_method_bind(
     "ResourceLoader", "load_threaded_get_status", 4137685479L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let progress_variant = @core.Variant::from_array(progress)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let progress_storage = progress.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr(), progress_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage), @raw.storage_ptr(progress_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  progress_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ResourceLoaderThreadLoadStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -20196,29 +20115,44 @@ pub fn ResourceLoader::load(
   self : ResourceLoader,
   path : String,
   type_hint : String,
-  cache_mode : Int64,
+  cache_mode : ResourceLoaderCacheMode,
 ) -> Resource {
   let bind = @raw.get_method_bind("ResourceLoader", "load", 3358495409L)
   let path_variant = @core.Variant::from_string(path)
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
   let type_hint_variant = @core.Variant::from_string(type_hint)
-  let cache_mode_variant = @core.Variant::from_int(cache_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type_hint_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    type_hint_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    type_hint_storage,
+  )
+  let cache_mode_storage = @core.encode_int64_storage(cache_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      path_variant.raw_ptr(),
-      type_hint_variant.raw_ptr(),
-      cache_mode_variant.raw_ptr(),
+      @raw.storage_ptr(path_storage),
+      @raw.storage_ptr(type_hint_storage),
+      @raw.storage_ptr(cache_mode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   path_variant.dispose()
   type_hint_variant.dispose()
-  cache_mode_variant.dispose()
-  let result = Resource::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Resource::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -21315,4 +21249,21 @@ pub fn RetargetModifier3D::is_scale_enabled(self : RetargetModifier3D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn RetargetModifier3D::profile(
+  self : RetargetModifier3D,
+) -> SkeletonProfile {
+  self.get_profile()
+}
+
+///|
+pub fn RetargetModifier3D::use_global_pose(self : RetargetModifier3D) -> Bool {
+  self.is_using_global_pose()
+}
+
+///|
+pub fn RetargetModifier3D::enable(self : RetargetModifier3D) -> Int64 {
+  self.get_enable_flags()
 }

@@ -30,76 +30,81 @@ pub fn NativeMenu::singleton() -> NativeMenu {
 }
 
 ///|
-pub fn NativeMenu::has_feature(self : NativeMenu, feature : Int64) -> Bool {
+pub fn NativeMenu::has_feature(
+  self : NativeMenu,
+  feature : NativeMenuFeature,
+) -> Bool {
   let bind = @raw.get_method_bind("NativeMenu", "has_feature", 1708975490L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn NativeMenu::has_system_menu(self : NativeMenu, menu_id : Int64) -> Bool {
+pub fn NativeMenu::has_system_menu(
+  self : NativeMenu,
+  menu_id : NativeMenuSystemMenus,
+) -> Bool {
   let bind = @raw.get_method_bind("NativeMenu", "has_system_menu", 718213027L)
-  let menu_id_variant = @core.Variant::from_int(menu_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_id_storage = @core.encode_int64_storage(menu_id.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_id_storage)],
+    ret_storage,
   )
-  menu_id_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn NativeMenu::get_system_menu(
   self : NativeMenu,
-  menu_id : Int64,
+  menu_id : NativeMenuSystemMenus,
 ) -> @core.RID {
   let bind = @raw.get_method_bind("NativeMenu", "get_system_menu", 469707506L)
-  let menu_id_variant = @core.Variant::from_int(menu_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_id_storage = @core.encode_int64_storage(menu_id.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_id_storage)],
+    ret_storage,
   )
-  menu_id_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
 pub fn NativeMenu::get_system_menu_name(
   self : NativeMenu,
-  menu_id : Int64,
+  menu_id : NativeMenuSystemMenus,
 ) -> String {
   let bind = @raw.get_method_bind(
     "NativeMenu", "get_system_menu_name", 1281499290L,
   )
-  let menu_id_variant = @core.Variant::from_int(menu_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_id_storage = @core.encode_int64_storage(menu_id.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_id_storage)],
+    ret_storage,
   )
-  menu_id_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -108,20 +113,25 @@ pub fn NativeMenu::get_system_menu_name(
 ///|
 pub fn NativeMenu::get_system_menu_text(
   self : NativeMenu,
-  menu_id : Int64,
+  menu_id : NativeMenuSystemMenus,
 ) -> String {
   let bind = @raw.get_method_bind(
     "NativeMenu", "get_system_menu_text", 1281499290L,
   )
-  let menu_id_variant = @core.Variant::from_int(menu_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_id_storage = @core.encode_int64_storage(menu_id.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_id_storage)],
+    ret_storage,
   )
-  menu_id_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -130,24 +140,31 @@ pub fn NativeMenu::get_system_menu_text(
 ///|
 pub fn NativeMenu::set_system_menu_text(
   self : NativeMenu,
-  menu_id : Int64,
+  menu_id : NativeMenuSystemMenus,
   name : String,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NativeMenu", "set_system_menu_text", 3925225603L,
   )
-  let menu_id_variant = @core.Variant::from_int(menu_id)
+  let menu_id_storage = @core.encode_int64_storage(menu_id.to_int64())
   let name_variant = @core.Variant::from_string(name)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    name_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    name_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_id_variant.raw_ptr(), name_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_id_storage), @raw.storage_ptr(name_storage)],
+    ret_storage,
   )
-  menu_id_variant.dispose()
   name_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -425,7 +442,7 @@ pub fn NativeMenu::add_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind("NativeMenu", "add_item", 980552939L)
@@ -433,7 +450,7 @@ pub fn NativeMenu::add_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -469,7 +486,7 @@ pub fn NativeMenu::add_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind("NativeMenu", "add_check_item", 980552939L)
@@ -477,7 +494,7 @@ pub fn NativeMenu::add_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -514,7 +531,7 @@ pub fn NativeMenu::add_icon_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind("NativeMenu", "add_icon_item", 1372188274L)
@@ -523,7 +540,7 @@ pub fn NativeMenu::add_icon_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -562,7 +579,7 @@ pub fn NativeMenu::add_icon_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -573,7 +590,7 @@ pub fn NativeMenu::add_icon_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -611,7 +628,7 @@ pub fn NativeMenu::add_radio_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -621,7 +638,7 @@ pub fn NativeMenu::add_radio_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -658,7 +675,7 @@ pub fn NativeMenu::add_icon_radio_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -669,7 +686,7 @@ pub fn NativeMenu::add_icon_radio_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -709,7 +726,7 @@ pub fn NativeMenu::add_multistate_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -721,7 +738,7 @@ pub fn NativeMenu::add_multistate_item(
   let default_state_variant = @core.Variant::from_int(default_state)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -1031,24 +1048,20 @@ pub fn NativeMenu::get_item_accelerator(
   self : NativeMenu,
   rid : @core.RID,
   idx : Int64,
-) -> Int64 {
+) -> Key {
   let bind = @raw.get_method_bind(
     "NativeMenu", "get_item_accelerator", 316800700L,
   )
-  let rid_variant = @core.Variant::from_rid(rid)
-  let idx_variant = @core.Variant::from_int(idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let rid_storage = rid.storage()
+  let idx_storage = @core.encode_int64_storage(idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [rid_variant.raw_ptr(), idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(rid_storage), @raw.storage_ptr(idx_storage)],
+    ret_storage,
   )
-  rid_variant.dispose()
-  idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1435,25 +1448,25 @@ pub fn NativeMenu::set_item_accelerator(
   self : NativeMenu,
   rid : @core.RID,
   idx : Int64,
-  keycode : Int64,
+  keycode : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NativeMenu", "set_item_accelerator", 786300043L,
   )
-  let rid_variant = @core.Variant::from_rid(rid)
-  let idx_variant = @core.Variant::from_int(idx)
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let rid_storage = rid.storage()
+  let idx_storage = @core.encode_int64_storage(idx)
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [rid_variant.raw_ptr(), idx_variant.raw_ptr(), keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(rid_storage),
+      @raw.storage_ptr(idx_storage),
+      @raw.storage_ptr(keycode_storage),
+    ],
+    ret_storage,
   )
-  rid_variant.dispose()
-  idx_variant.dispose()
-  keycode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2119,81 +2132,69 @@ pub fn NavigationAgent2D::get_navigation_layer_value(
 ///|
 pub fn NavigationAgent2D::set_pathfinding_algorithm(
   self : NavigationAgent2D,
-  pathfinding_algorithm : Int64,
+  pathfinding_algorithm : NavigationPathQueryParameters2DPathfindingAlgorithm,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationAgent2D", "set_pathfinding_algorithm", 2783519915L,
   )
-  let pathfinding_algorithm_variant = @core.Variant::from_int(
-    pathfinding_algorithm,
+  let pathfinding_algorithm_storage = @core.encode_int64_storage(
+    pathfinding_algorithm.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [pathfinding_algorithm_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(pathfinding_algorithm_storage)],
+    ret_storage,
   )
-  pathfinding_algorithm_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationAgent2D::get_pathfinding_algorithm(
   self : NavigationAgent2D,
-) -> Int64 {
+) -> NavigationPathQueryParameters2DPathfindingAlgorithm {
   let bind = @raw.get_method_bind(
     "NavigationAgent2D", "get_pathfinding_algorithm", 3000421146L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters2DPathfindingAlgorithm::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationAgent2D::set_path_postprocessing(
   self : NavigationAgent2D,
-  path_postprocessing : Int64,
+  path_postprocessing : NavigationPathQueryParameters2DPathPostProcessing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationAgent2D", "set_path_postprocessing", 2864409082L,
   )
-  let path_postprocessing_variant = @core.Variant::from_int(path_postprocessing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_postprocessing_storage = @core.encode_int64_storage(
+    path_postprocessing.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_postprocessing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_postprocessing_storage)],
+    ret_storage,
   )
-  path_postprocessing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationAgent2D::get_path_postprocessing(
   self : NavigationAgent2D,
-) -> Int64 {
+) -> NavigationPathQueryParameters2DPathPostProcessing {
   let bind = @raw.get_method_bind(
     "NavigationAgent2D", "get_path_postprocessing", 3798118993L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters2DPathPostProcessing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3145,6 +3146,188 @@ pub fn NavigationAgent2D::signal_velocity_computed(
 }
 
 ///|
+pub fn NavigationAgent2D::target_position(
+  self : NavigationAgent2D,
+) -> @core.Vector2 {
+  self.get_target_position()
+}
+
+///|
+pub fn NavigationAgent2D::path_desired_distance(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_path_desired_distance()
+}
+
+///|
+pub fn NavigationAgent2D::target_desired_distance(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_target_desired_distance()
+}
+
+///|
+pub fn NavigationAgent2D::path_max_distance(self : NavigationAgent2D) -> Double {
+  self.get_path_max_distance()
+}
+
+///|
+pub fn NavigationAgent2D::navigation_layers(self : NavigationAgent2D) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationAgent2D::pathfinding_algorithm(
+  self : NavigationAgent2D,
+) -> NavigationPathQueryParameters2DPathfindingAlgorithm {
+  self.get_pathfinding_algorithm()
+}
+
+///|
+pub fn NavigationAgent2D::path_postprocessing(
+  self : NavigationAgent2D,
+) -> NavigationPathQueryParameters2DPathPostProcessing {
+  self.get_path_postprocessing()
+}
+
+///|
+pub fn NavigationAgent2D::path_metadata_flags(
+  self : NavigationAgent2D,
+) -> Int64 {
+  self.get_path_metadata_flags()
+}
+
+///|
+pub fn NavigationAgent2D::simplify_path(self : NavigationAgent2D) -> Bool {
+  self.get_simplify_path()
+}
+
+///|
+pub fn NavigationAgent2D::simplify_epsilon(self : NavigationAgent2D) -> Double {
+  self.get_simplify_epsilon()
+}
+
+///|
+pub fn NavigationAgent2D::path_return_max_length(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_path_return_max_length()
+}
+
+///|
+pub fn NavigationAgent2D::path_return_max_radius(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_path_return_max_radius()
+}
+
+///|
+pub fn NavigationAgent2D::path_search_max_polygons(
+  self : NavigationAgent2D,
+) -> Int64 {
+  self.get_path_search_max_polygons()
+}
+
+///|
+pub fn NavigationAgent2D::path_search_max_distance(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_path_search_max_distance()
+}
+
+///|
+pub fn NavigationAgent2D::avoidance_enabled(self : NavigationAgent2D) -> Bool {
+  self.get_avoidance_enabled()
+}
+
+///|
+pub fn NavigationAgent2D::velocity(self : NavigationAgent2D) -> @core.Vector2 {
+  self.get_velocity()
+}
+
+///|
+pub fn NavigationAgent2D::radius(self : NavigationAgent2D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn NavigationAgent2D::neighbor_distance(self : NavigationAgent2D) -> Double {
+  self.get_neighbor_distance()
+}
+
+///|
+pub fn NavigationAgent2D::max_neighbors(self : NavigationAgent2D) -> Int64 {
+  self.get_max_neighbors()
+}
+
+///|
+pub fn NavigationAgent2D::time_horizon_agents(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_time_horizon_agents()
+}
+
+///|
+pub fn NavigationAgent2D::time_horizon_obstacles(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_time_horizon_obstacles()
+}
+
+///|
+pub fn NavigationAgent2D::max_speed(self : NavigationAgent2D) -> Double {
+  self.get_max_speed()
+}
+
+///|
+pub fn NavigationAgent2D::avoidance_layers(self : NavigationAgent2D) -> Int64 {
+  self.get_avoidance_layers()
+}
+
+///|
+pub fn NavigationAgent2D::avoidance_mask(self : NavigationAgent2D) -> Int64 {
+  self.get_avoidance_mask()
+}
+
+///|
+pub fn NavigationAgent2D::avoidance_priority(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_avoidance_priority()
+}
+
+///|
+pub fn NavigationAgent2D::debug_enabled(self : NavigationAgent2D) -> Bool {
+  self.get_debug_enabled()
+}
+
+///|
+pub fn NavigationAgent2D::debug_use_custom(self : NavigationAgent2D) -> Bool {
+  self.get_debug_use_custom()
+}
+
+///|
+pub fn NavigationAgent2D::debug_path_custom_color(
+  self : NavigationAgent2D,
+) -> @core.Color {
+  self.get_debug_path_custom_color()
+}
+
+///|
+pub fn NavigationAgent2D::debug_path_custom_point_size(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_debug_path_custom_point_size()
+}
+
+///|
+pub fn NavigationAgent2D::debug_path_custom_line_width(
+  self : NavigationAgent2D,
+) -> Double {
+  self.get_debug_path_custom_line_width()
+}
+
+///|
 pub struct NavigationAgent3D {
   obj : @core.Gd
 }
@@ -3655,81 +3838,69 @@ pub fn NavigationAgent3D::get_navigation_layer_value(
 ///|
 pub fn NavigationAgent3D::set_pathfinding_algorithm(
   self : NavigationAgent3D,
-  pathfinding_algorithm : Int64,
+  pathfinding_algorithm : NavigationPathQueryParameters3DPathfindingAlgorithm,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationAgent3D", "set_pathfinding_algorithm", 394560454L,
   )
-  let pathfinding_algorithm_variant = @core.Variant::from_int(
-    pathfinding_algorithm,
+  let pathfinding_algorithm_storage = @core.encode_int64_storage(
+    pathfinding_algorithm.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [pathfinding_algorithm_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(pathfinding_algorithm_storage)],
+    ret_storage,
   )
-  pathfinding_algorithm_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationAgent3D::get_pathfinding_algorithm(
   self : NavigationAgent3D,
-) -> Int64 {
+) -> NavigationPathQueryParameters3DPathfindingAlgorithm {
   let bind = @raw.get_method_bind(
     "NavigationAgent3D", "get_pathfinding_algorithm", 3398491350L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters3DPathfindingAlgorithm::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationAgent3D::set_path_postprocessing(
   self : NavigationAgent3D,
-  path_postprocessing : Int64,
+  path_postprocessing : NavigationPathQueryParameters3DPathPostProcessing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationAgent3D", "set_path_postprocessing", 2267362344L,
   )
-  let path_postprocessing_variant = @core.Variant::from_int(path_postprocessing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_postprocessing_storage = @core.encode_int64_storage(
+    path_postprocessing.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_postprocessing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_postprocessing_storage)],
+    ret_storage,
   )
-  path_postprocessing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationAgent3D::get_path_postprocessing(
   self : NavigationAgent3D,
-) -> Int64 {
+) -> NavigationPathQueryParameters3DPathPostProcessing {
   let bind = @raw.get_method_bind(
     "NavigationAgent3D", "get_path_postprocessing", 3883858360L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters3DPathPostProcessing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4651,6 +4822,203 @@ pub fn NavigationAgent3D::signal_velocity_computed(
 }
 
 ///|
+pub fn NavigationAgent3D::target_position(
+  self : NavigationAgent3D,
+) -> @core.Vector3 {
+  self.get_target_position()
+}
+
+///|
+pub fn NavigationAgent3D::path_desired_distance(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_path_desired_distance()
+}
+
+///|
+pub fn NavigationAgent3D::target_desired_distance(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_target_desired_distance()
+}
+
+///|
+pub fn NavigationAgent3D::path_height_offset(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_path_height_offset()
+}
+
+///|
+pub fn NavigationAgent3D::path_max_distance(self : NavigationAgent3D) -> Double {
+  self.get_path_max_distance()
+}
+
+///|
+pub fn NavigationAgent3D::navigation_layers(self : NavigationAgent3D) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationAgent3D::pathfinding_algorithm(
+  self : NavigationAgent3D,
+) -> NavigationPathQueryParameters3DPathfindingAlgorithm {
+  self.get_pathfinding_algorithm()
+}
+
+///|
+pub fn NavigationAgent3D::path_postprocessing(
+  self : NavigationAgent3D,
+) -> NavigationPathQueryParameters3DPathPostProcessing {
+  self.get_path_postprocessing()
+}
+
+///|
+pub fn NavigationAgent3D::path_metadata_flags(
+  self : NavigationAgent3D,
+) -> Int64 {
+  self.get_path_metadata_flags()
+}
+
+///|
+pub fn NavigationAgent3D::simplify_path(self : NavigationAgent3D) -> Bool {
+  self.get_simplify_path()
+}
+
+///|
+pub fn NavigationAgent3D::simplify_epsilon(self : NavigationAgent3D) -> Double {
+  self.get_simplify_epsilon()
+}
+
+///|
+pub fn NavigationAgent3D::path_return_max_length(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_path_return_max_length()
+}
+
+///|
+pub fn NavigationAgent3D::path_return_max_radius(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_path_return_max_radius()
+}
+
+///|
+pub fn NavigationAgent3D::path_search_max_polygons(
+  self : NavigationAgent3D,
+) -> Int64 {
+  self.get_path_search_max_polygons()
+}
+
+///|
+pub fn NavigationAgent3D::path_search_max_distance(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_path_search_max_distance()
+}
+
+///|
+pub fn NavigationAgent3D::avoidance_enabled(self : NavigationAgent3D) -> Bool {
+  self.get_avoidance_enabled()
+}
+
+///|
+pub fn NavigationAgent3D::velocity(self : NavigationAgent3D) -> @core.Vector3 {
+  self.get_velocity()
+}
+
+///|
+pub fn NavigationAgent3D::height(self : NavigationAgent3D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn NavigationAgent3D::radius(self : NavigationAgent3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn NavigationAgent3D::neighbor_distance(self : NavigationAgent3D) -> Double {
+  self.get_neighbor_distance()
+}
+
+///|
+pub fn NavigationAgent3D::max_neighbors(self : NavigationAgent3D) -> Int64 {
+  self.get_max_neighbors()
+}
+
+///|
+pub fn NavigationAgent3D::time_horizon_agents(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_time_horizon_agents()
+}
+
+///|
+pub fn NavigationAgent3D::time_horizon_obstacles(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_time_horizon_obstacles()
+}
+
+///|
+pub fn NavigationAgent3D::max_speed(self : NavigationAgent3D) -> Double {
+  self.get_max_speed()
+}
+
+///|
+pub fn NavigationAgent3D::use_3d_avoidance(self : NavigationAgent3D) -> Bool {
+  self.get_use_3d_avoidance()
+}
+
+///|
+pub fn NavigationAgent3D::keep_y_velocity(self : NavigationAgent3D) -> Bool {
+  self.get_keep_y_velocity()
+}
+
+///|
+pub fn NavigationAgent3D::avoidance_layers(self : NavigationAgent3D) -> Int64 {
+  self.get_avoidance_layers()
+}
+
+///|
+pub fn NavigationAgent3D::avoidance_mask(self : NavigationAgent3D) -> Int64 {
+  self.get_avoidance_mask()
+}
+
+///|
+pub fn NavigationAgent3D::avoidance_priority(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_avoidance_priority()
+}
+
+///|
+pub fn NavigationAgent3D::debug_enabled(self : NavigationAgent3D) -> Bool {
+  self.get_debug_enabled()
+}
+
+///|
+pub fn NavigationAgent3D::debug_use_custom(self : NavigationAgent3D) -> Bool {
+  self.get_debug_use_custom()
+}
+
+///|
+pub fn NavigationAgent3D::debug_path_custom_color(
+  self : NavigationAgent3D,
+) -> @core.Color {
+  self.get_debug_path_custom_color()
+}
+
+///|
+pub fn NavigationAgent3D::debug_path_custom_point_size(
+  self : NavigationAgent3D,
+) -> Double {
+  self.get_debug_path_custom_point_size()
+}
+
+///|
 pub struct NavigationLink2D {
   obj : @core.Gd
 }
@@ -5023,6 +5391,43 @@ pub fn NavigationLink2D::get_travel_cost(self : NavigationLink2D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn NavigationLink2D::enabled(self : NavigationLink2D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn NavigationLink2D::bidirectional(self : NavigationLink2D) -> Bool {
+  self.is_bidirectional()
+}
+
+///|
+pub fn NavigationLink2D::navigation_layers(self : NavigationLink2D) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationLink2D::start_position(
+  self : NavigationLink2D,
+) -> @core.Vector2 {
+  self.get_start_position()
+}
+
+///|
+pub fn NavigationLink2D::end_position(self : NavigationLink2D) -> @core.Vector2 {
+  self.get_end_position()
+}
+
+///|
+pub fn NavigationLink2D::enter_cost(self : NavigationLink2D) -> Double {
+  self.get_enter_cost()
+}
+
+///|
+pub fn NavigationLink2D::travel_cost(self : NavigationLink2D) -> Double {
+  self.get_travel_cost()
 }
 
 ///|
@@ -5401,6 +5806,43 @@ pub fn NavigationLink3D::get_travel_cost(self : NavigationLink3D) -> Double {
 }
 
 ///|
+pub fn NavigationLink3D::enabled(self : NavigationLink3D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn NavigationLink3D::bidirectional(self : NavigationLink3D) -> Bool {
+  self.is_bidirectional()
+}
+
+///|
+pub fn NavigationLink3D::navigation_layers(self : NavigationLink3D) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationLink3D::start_position(
+  self : NavigationLink3D,
+) -> @core.Vector3 {
+  self.get_start_position()
+}
+
+///|
+pub fn NavigationLink3D::end_position(self : NavigationLink3D) -> @core.Vector3 {
+  self.get_end_position()
+}
+
+///|
+pub fn NavigationLink3D::enter_cost(self : NavigationLink3D) -> Double {
+  self.get_enter_cost()
+}
+
+///|
+pub fn NavigationLink3D::travel_cost(self : NavigationLink3D) -> Double {
+  self.get_travel_cost()
+}
+
+///|
 pub struct NavigationMesh {
   obj : @core.Gd
 }
@@ -5423,79 +5865,69 @@ pub fn NavigationMesh::as_resource(self : NavigationMesh) -> Resource {
 ///|
 pub fn NavigationMesh::set_sample_partition_type(
   self : NavigationMesh,
-  sample_partition_type : Int64,
+  sample_partition_type : NavigationMeshSamplePartitionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "set_sample_partition_type", 2472437533L,
   )
-  let sample_partition_type_variant = @core.Variant::from_int(
-    sample_partition_type,
+  let sample_partition_type_storage = @core.encode_int64_storage(
+    sample_partition_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sample_partition_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sample_partition_type_storage)],
+    ret_storage,
   )
-  sample_partition_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationMesh::get_sample_partition_type(
   self : NavigationMesh,
-) -> Int64 {
+) -> NavigationMeshSamplePartitionType {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "get_sample_partition_type", 833513918L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationMeshSamplePartitionType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationMesh::set_parsed_geometry_type(
   self : NavigationMesh,
-  geometry_type : Int64,
+  geometry_type : NavigationMeshParsedGeometryType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "set_parsed_geometry_type", 3064713163L,
   )
-  let geometry_type_variant = @core.Variant::from_int(geometry_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let geometry_type_storage = @core.encode_int64_storage(
+    geometry_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [geometry_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(geometry_type_storage)],
+    ret_storage,
   )
-  geometry_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn NavigationMesh::get_parsed_geometry_type(self : NavigationMesh) -> Int64 {
+pub fn NavigationMesh::get_parsed_geometry_type(
+  self : NavigationMesh,
+) -> NavigationMeshParsedGeometryType {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "get_parsed_geometry_type", 3928011953L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationMeshParsedGeometryType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5568,38 +6000,33 @@ pub fn NavigationMesh::get_collision_mask_value(
 ///|
 pub fn NavigationMesh::set_source_geometry_mode(
   self : NavigationMesh,
-  mask : Int64,
+  mask : NavigationMeshSourceGeometryMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "set_source_geometry_mode", 2700825194L,
   )
-  let mask_variant = @core.Variant::from_int(mask)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mask_storage = @core.encode_int64_storage(mask.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mask_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mask_storage)],
+    ret_storage,
   )
-  mask_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn NavigationMesh::get_source_geometry_mode(self : NavigationMesh) -> Int64 {
+pub fn NavigationMesh::get_source_geometry_mode(
+  self : NavigationMesh,
+) -> NavigationMeshSourceGeometryMode {
   let bind = @raw.get_method_bind(
     "NavigationMesh", "get_source_geometry_mode", 2770484141L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationMeshSourceGeometryMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6305,6 +6732,147 @@ pub fn NavigationMesh::clear(self : NavigationMesh) -> Unit {
 }
 
 ///|
+pub fn NavigationMesh::vertices(
+  self : NavigationMesh,
+) -> @core.PackedVector3Array {
+  self.get_vertices()
+}
+
+///|
+pub fn NavigationMesh::sample_partition_type(
+  self : NavigationMesh,
+) -> NavigationMeshSamplePartitionType {
+  self.get_sample_partition_type()
+}
+
+///|
+pub fn NavigationMesh::geometry_parsed_geometry_type(
+  self : NavigationMesh,
+) -> NavigationMeshParsedGeometryType {
+  self.get_parsed_geometry_type()
+}
+
+///|
+pub fn NavigationMesh::geometry_collision_mask(self : NavigationMesh) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn NavigationMesh::geometry_source_geometry_mode(
+  self : NavigationMesh,
+) -> NavigationMeshSourceGeometryMode {
+  self.get_source_geometry_mode()
+}
+
+///|
+pub fn NavigationMesh::geometry_source_group_name(
+  self : NavigationMesh,
+) -> @core.StringName {
+  self.get_source_group_name()
+}
+
+///|
+pub fn NavigationMesh::cell_size(self : NavigationMesh) -> Double {
+  self.get_cell_size()
+}
+
+///|
+pub fn NavigationMesh::cell_height(self : NavigationMesh) -> Double {
+  self.get_cell_height()
+}
+
+///|
+pub fn NavigationMesh::border_size(self : NavigationMesh) -> Double {
+  self.get_border_size()
+}
+
+///|
+pub fn NavigationMesh::agent_height(self : NavigationMesh) -> Double {
+  self.get_agent_height()
+}
+
+///|
+pub fn NavigationMesh::agent_radius(self : NavigationMesh) -> Double {
+  self.get_agent_radius()
+}
+
+///|
+pub fn NavigationMesh::agent_max_climb(self : NavigationMesh) -> Double {
+  self.get_agent_max_climb()
+}
+
+///|
+pub fn NavigationMesh::agent_max_slope(self : NavigationMesh) -> Double {
+  self.get_agent_max_slope()
+}
+
+///|
+pub fn NavigationMesh::region_min_size(self : NavigationMesh) -> Double {
+  self.get_region_min_size()
+}
+
+///|
+pub fn NavigationMesh::region_merge_size(self : NavigationMesh) -> Double {
+  self.get_region_merge_size()
+}
+
+///|
+pub fn NavigationMesh::edge_max_length(self : NavigationMesh) -> Double {
+  self.get_edge_max_length()
+}
+
+///|
+pub fn NavigationMesh::edge_max_error(self : NavigationMesh) -> Double {
+  self.get_edge_max_error()
+}
+
+///|
+pub fn NavigationMesh::vertices_per_polygon(self : NavigationMesh) -> Double {
+  self.get_vertices_per_polygon()
+}
+
+///|
+pub fn NavigationMesh::detail_sample_distance(self : NavigationMesh) -> Double {
+  self.get_detail_sample_distance()
+}
+
+///|
+pub fn NavigationMesh::detail_sample_max_error(self : NavigationMesh) -> Double {
+  self.get_detail_sample_max_error()
+}
+
+///|
+pub fn NavigationMesh::filter_low_hanging_obstacles(
+  self : NavigationMesh,
+) -> Bool {
+  self.get_filter_low_hanging_obstacles()
+}
+
+///|
+pub fn NavigationMesh::filter_ledge_spans(self : NavigationMesh) -> Bool {
+  self.get_filter_ledge_spans()
+}
+
+///|
+pub fn NavigationMesh::filter_walkable_low_height_spans(
+  self : NavigationMesh,
+) -> Bool {
+  self.get_filter_walkable_low_height_spans()
+}
+
+///|
+pub fn NavigationMesh::filter_baking_aabb(self : NavigationMesh) -> @core.AABB {
+  self.get_filter_baking_aabb()
+}
+
+///|
+pub fn NavigationMesh::filter_baking_aabb_offset(
+  self : NavigationMesh,
+) -> @core.Vector3 {
+  self.get_filter_baking_aabb_offset()
+}
+
+///|
 pub struct NavigationMeshGenerator {
   obj : @core.Gd
 }
@@ -6752,6 +7320,27 @@ pub fn NavigationMeshSourceGeometryData2D::get_bounds(
 }
 
 ///|
+pub fn NavigationMeshSourceGeometryData2D::traversable_outlines(
+  self : NavigationMeshSourceGeometryData2D,
+) -> @core.GArray {
+  self.get_traversable_outlines()
+}
+
+///|
+pub fn NavigationMeshSourceGeometryData2D::obstruction_outlines(
+  self : NavigationMeshSourceGeometryData2D,
+) -> @core.GArray {
+  self.get_obstruction_outlines()
+}
+
+///|
+pub fn NavigationMeshSourceGeometryData2D::projected_obstructions(
+  self : NavigationMeshSourceGeometryData2D,
+) -> @core.GArray {
+  self.get_projected_obstructions()
+}
+
+///|
 pub struct NavigationMeshSourceGeometryData3D {
   obj : @core.Gd
 }
@@ -7050,6 +7639,27 @@ pub fn NavigationMeshSourceGeometryData3D::get_bounds(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.AABB::from_storage(ret_storage)
+}
+
+///|
+pub fn NavigationMeshSourceGeometryData3D::vertices(
+  self : NavigationMeshSourceGeometryData3D,
+) -> @core.PackedFloat32Array {
+  self.get_vertices()
+}
+
+///|
+pub fn NavigationMeshSourceGeometryData3D::indices(
+  self : NavigationMeshSourceGeometryData3D,
+) -> @core.PackedInt32Array {
+  self.get_indices()
+}
+
+///|
+pub fn NavigationMeshSourceGeometryData3D::projected_obstructions(
+  self : NavigationMeshSourceGeometryData3D,
+) -> @core.GArray {
+  self.get_projected_obstructions()
 }
 
 ///|
@@ -7369,6 +7979,53 @@ pub fn NavigationObstacle2D::get_carve_navigation_mesh(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn NavigationObstacle2D::radius(self : NavigationObstacle2D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn NavigationObstacle2D::vertices(
+  self : NavigationObstacle2D,
+) -> @core.PackedVector2Array {
+  self.get_vertices()
+}
+
+///|
+pub fn NavigationObstacle2D::affect_navigation_mesh(
+  self : NavigationObstacle2D,
+) -> Bool {
+  self.get_affect_navigation_mesh()
+}
+
+///|
+pub fn NavigationObstacle2D::carve_navigation_mesh(
+  self : NavigationObstacle2D,
+) -> Bool {
+  self.get_carve_navigation_mesh()
+}
+
+///|
+pub fn NavigationObstacle2D::avoidance_enabled(
+  self : NavigationObstacle2D,
+) -> Bool {
+  self.get_avoidance_enabled()
+}
+
+///|
+pub fn NavigationObstacle2D::velocity(
+  self : NavigationObstacle2D,
+) -> @core.Vector2 {
+  self.get_velocity()
+}
+
+///|
+pub fn NavigationObstacle2D::avoidance_layers(
+  self : NavigationObstacle2D,
+) -> Int64 {
+  self.get_avoidance_layers()
 }
 
 ///|
@@ -7749,6 +8406,65 @@ pub fn NavigationObstacle3D::get_carve_navigation_mesh(
 }
 
 ///|
+pub fn NavigationObstacle3D::radius(self : NavigationObstacle3D) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn NavigationObstacle3D::height(self : NavigationObstacle3D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn NavigationObstacle3D::vertices(
+  self : NavigationObstacle3D,
+) -> @core.PackedVector3Array {
+  self.get_vertices()
+}
+
+///|
+pub fn NavigationObstacle3D::affect_navigation_mesh(
+  self : NavigationObstacle3D,
+) -> Bool {
+  self.get_affect_navigation_mesh()
+}
+
+///|
+pub fn NavigationObstacle3D::carve_navigation_mesh(
+  self : NavigationObstacle3D,
+) -> Bool {
+  self.get_carve_navigation_mesh()
+}
+
+///|
+pub fn NavigationObstacle3D::avoidance_enabled(
+  self : NavigationObstacle3D,
+) -> Bool {
+  self.get_avoidance_enabled()
+}
+
+///|
+pub fn NavigationObstacle3D::velocity(
+  self : NavigationObstacle3D,
+) -> @core.Vector3 {
+  self.get_velocity()
+}
+
+///|
+pub fn NavigationObstacle3D::avoidance_layers(
+  self : NavigationObstacle3D,
+) -> Int64 {
+  self.get_avoidance_layers()
+}
+
+///|
+pub fn NavigationObstacle3D::use_3d_avoidance(
+  self : NavigationObstacle3D,
+) -> Bool {
+  self.get_use_3d_avoidance()
+}
+
+///|
 pub struct NavigationPathQueryParameters2D {
   obj : @core.Gd
 }
@@ -7777,81 +8493,69 @@ pub fn NavigationPathQueryParameters2D::as_ref_counted(
 ///|
 pub fn NavigationPathQueryParameters2D::set_pathfinding_algorithm(
   self : NavigationPathQueryParameters2D,
-  pathfinding_algorithm : Int64,
+  pathfinding_algorithm : NavigationPathQueryParameters2DPathfindingAlgorithm,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters2D", "set_pathfinding_algorithm", 2783519915L,
   )
-  let pathfinding_algorithm_variant = @core.Variant::from_int(
-    pathfinding_algorithm,
+  let pathfinding_algorithm_storage = @core.encode_int64_storage(
+    pathfinding_algorithm.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [pathfinding_algorithm_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(pathfinding_algorithm_storage)],
+    ret_storage,
   )
-  pathfinding_algorithm_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPathQueryParameters2D::get_pathfinding_algorithm(
   self : NavigationPathQueryParameters2D,
-) -> Int64 {
+) -> NavigationPathQueryParameters2DPathfindingAlgorithm {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters2D", "get_pathfinding_algorithm", 3000421146L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters2DPathfindingAlgorithm::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationPathQueryParameters2D::set_path_postprocessing(
   self : NavigationPathQueryParameters2D,
-  path_postprocessing : Int64,
+  path_postprocessing : NavigationPathQueryParameters2DPathPostProcessing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters2D", "set_path_postprocessing", 2864409082L,
   )
-  let path_postprocessing_variant = @core.Variant::from_int(path_postprocessing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_postprocessing_storage = @core.encode_int64_storage(
+    path_postprocessing.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_postprocessing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_postprocessing_storage)],
+    ret_storage,
   )
-  path_postprocessing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPathQueryParameters2D::get_path_postprocessing(
   self : NavigationPathQueryParameters2D,
-) -> Int64 {
+) -> NavigationPathQueryParameters2DPathPostProcessing {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters2D", "get_path_postprocessing", 3798118993L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters2DPathPostProcessing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -8281,6 +8985,111 @@ pub fn NavigationPathQueryParameters2D::get_path_search_max_distance(
 }
 
 ///|
+pub fn NavigationPathQueryParameters2D::map(
+  self : NavigationPathQueryParameters2D,
+) -> @core.RID {
+  self.get_map()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::start_position(
+  self : NavigationPathQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_start_position()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::target_position(
+  self : NavigationPathQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_target_position()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::navigation_layers(
+  self : NavigationPathQueryParameters2D,
+) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::pathfinding_algorithm(
+  self : NavigationPathQueryParameters2D,
+) -> NavigationPathQueryParameters2DPathfindingAlgorithm {
+  self.get_pathfinding_algorithm()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::path_postprocessing(
+  self : NavigationPathQueryParameters2D,
+) -> NavigationPathQueryParameters2DPathPostProcessing {
+  self.get_path_postprocessing()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::metadata_flags(
+  self : NavigationPathQueryParameters2D,
+) -> Int64 {
+  self.get_metadata_flags()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::simplify_path(
+  self : NavigationPathQueryParameters2D,
+) -> Bool {
+  self.get_simplify_path()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::simplify_epsilon(
+  self : NavigationPathQueryParameters2D,
+) -> Double {
+  self.get_simplify_epsilon()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::excluded_regions(
+  self : NavigationPathQueryParameters2D,
+) -> @core.GArray {
+  self.get_excluded_regions()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::included_regions(
+  self : NavigationPathQueryParameters2D,
+) -> @core.GArray {
+  self.get_included_regions()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::path_return_max_length(
+  self : NavigationPathQueryParameters2D,
+) -> Double {
+  self.get_path_return_max_length()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::path_return_max_radius(
+  self : NavigationPathQueryParameters2D,
+) -> Double {
+  self.get_path_return_max_radius()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::path_search_max_polygons(
+  self : NavigationPathQueryParameters2D,
+) -> Int64 {
+  self.get_path_search_max_polygons()
+}
+
+///|
+pub fn NavigationPathQueryParameters2D::path_search_max_distance(
+  self : NavigationPathQueryParameters2D,
+) -> Double {
+  self.get_path_search_max_distance()
+}
+
+///|
 pub struct NavigationPathQueryParameters3D {
   obj : @core.Gd
 }
@@ -8309,81 +9118,69 @@ pub fn NavigationPathQueryParameters3D::as_ref_counted(
 ///|
 pub fn NavigationPathQueryParameters3D::set_pathfinding_algorithm(
   self : NavigationPathQueryParameters3D,
-  pathfinding_algorithm : Int64,
+  pathfinding_algorithm : NavigationPathQueryParameters3DPathfindingAlgorithm,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters3D", "set_pathfinding_algorithm", 394560454L,
   )
-  let pathfinding_algorithm_variant = @core.Variant::from_int(
-    pathfinding_algorithm,
+  let pathfinding_algorithm_storage = @core.encode_int64_storage(
+    pathfinding_algorithm.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [pathfinding_algorithm_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(pathfinding_algorithm_storage)],
+    ret_storage,
   )
-  pathfinding_algorithm_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPathQueryParameters3D::get_pathfinding_algorithm(
   self : NavigationPathQueryParameters3D,
-) -> Int64 {
+) -> NavigationPathQueryParameters3DPathfindingAlgorithm {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters3D", "get_pathfinding_algorithm", 3398491350L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters3DPathfindingAlgorithm::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationPathQueryParameters3D::set_path_postprocessing(
   self : NavigationPathQueryParameters3D,
-  path_postprocessing : Int64,
+  path_postprocessing : NavigationPathQueryParameters3DPathPostProcessing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters3D", "set_path_postprocessing", 2267362344L,
   )
-  let path_postprocessing_variant = @core.Variant::from_int(path_postprocessing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_postprocessing_storage = @core.encode_int64_storage(
+    path_postprocessing.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_postprocessing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_postprocessing_storage)],
+    ret_storage,
   )
-  path_postprocessing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPathQueryParameters3D::get_path_postprocessing(
   self : NavigationPathQueryParameters3D,
-) -> Int64 {
+) -> NavigationPathQueryParameters3DPathPostProcessing {
   let bind = @raw.get_method_bind(
     "NavigationPathQueryParameters3D", "get_path_postprocessing", 3883858360L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPathQueryParameters3DPathPostProcessing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -8813,6 +9610,111 @@ pub fn NavigationPathQueryParameters3D::get_path_search_max_distance(
 }
 
 ///|
+pub fn NavigationPathQueryParameters3D::map(
+  self : NavigationPathQueryParameters3D,
+) -> @core.RID {
+  self.get_map()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::start_position(
+  self : NavigationPathQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_start_position()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::target_position(
+  self : NavigationPathQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_target_position()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::navigation_layers(
+  self : NavigationPathQueryParameters3D,
+) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::pathfinding_algorithm(
+  self : NavigationPathQueryParameters3D,
+) -> NavigationPathQueryParameters3DPathfindingAlgorithm {
+  self.get_pathfinding_algorithm()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::path_postprocessing(
+  self : NavigationPathQueryParameters3D,
+) -> NavigationPathQueryParameters3DPathPostProcessing {
+  self.get_path_postprocessing()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::metadata_flags(
+  self : NavigationPathQueryParameters3D,
+) -> Int64 {
+  self.get_metadata_flags()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::simplify_path(
+  self : NavigationPathQueryParameters3D,
+) -> Bool {
+  self.get_simplify_path()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::simplify_epsilon(
+  self : NavigationPathQueryParameters3D,
+) -> Double {
+  self.get_simplify_epsilon()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::excluded_regions(
+  self : NavigationPathQueryParameters3D,
+) -> @core.GArray {
+  self.get_excluded_regions()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::included_regions(
+  self : NavigationPathQueryParameters3D,
+) -> @core.GArray {
+  self.get_included_regions()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::path_return_max_length(
+  self : NavigationPathQueryParameters3D,
+) -> Double {
+  self.get_path_return_max_length()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::path_return_max_radius(
+  self : NavigationPathQueryParameters3D,
+) -> Double {
+  self.get_path_return_max_radius()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::path_search_max_polygons(
+  self : NavigationPathQueryParameters3D,
+) -> Int64 {
+  self.get_path_search_max_polygons()
+}
+
+///|
+pub fn NavigationPathQueryParameters3D::path_search_max_distance(
+  self : NavigationPathQueryParameters3D,
+) -> Double {
+  self.get_path_search_max_distance()
+}
+
+///|
 pub struct NavigationPathQueryResult2D {
   obj : @core.Gd
 }
@@ -9018,6 +9920,41 @@ pub fn NavigationPathQueryResult2D::reset(
 }
 
 ///|
+pub fn NavigationPathQueryResult2D::path(
+  self : NavigationPathQueryResult2D,
+) -> @core.PackedVector2Array {
+  self.get_path()
+}
+
+///|
+pub fn NavigationPathQueryResult2D::path_types(
+  self : NavigationPathQueryResult2D,
+) -> @core.PackedInt32Array {
+  self.get_path_types()
+}
+
+///|
+pub fn NavigationPathQueryResult2D::path_rids(
+  self : NavigationPathQueryResult2D,
+) -> @core.GArray {
+  self.get_path_rids()
+}
+
+///|
+pub fn NavigationPathQueryResult2D::path_owner_ids(
+  self : NavigationPathQueryResult2D,
+) -> @core.PackedInt64Array {
+  self.get_path_owner_ids()
+}
+
+///|
+pub fn NavigationPathQueryResult2D::path_length(
+  self : NavigationPathQueryResult2D,
+) -> Double {
+  self.get_path_length()
+}
+
+///|
 pub struct NavigationPathQueryResult3D {
   obj : @core.Gd
 }
@@ -9220,6 +10157,41 @@ pub fn NavigationPathQueryResult3D::reset(
   )
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+}
+
+///|
+pub fn NavigationPathQueryResult3D::path(
+  self : NavigationPathQueryResult3D,
+) -> @core.PackedVector3Array {
+  self.get_path()
+}
+
+///|
+pub fn NavigationPathQueryResult3D::path_types(
+  self : NavigationPathQueryResult3D,
+) -> @core.PackedInt32Array {
+  self.get_path_types()
+}
+
+///|
+pub fn NavigationPathQueryResult3D::path_rids(
+  self : NavigationPathQueryResult3D,
+) -> @core.GArray {
+  self.get_path_rids()
+}
+
+///|
+pub fn NavigationPathQueryResult3D::path_owner_ids(
+  self : NavigationPathQueryResult3D,
+) -> @core.PackedInt64Array {
+  self.get_path_owner_ids()
+}
+
+///|
+pub fn NavigationPathQueryResult3D::path_length(
+  self : NavigationPathQueryResult3D,
+) -> Double {
+  self.get_path_length()
 }
 
 ///|
@@ -9533,81 +10505,69 @@ pub fn NavigationPolygon::get_border_size(self : NavigationPolygon) -> Double {
 ///|
 pub fn NavigationPolygon::set_sample_partition_type(
   self : NavigationPolygon,
-  sample_partition_type : Int64,
+  sample_partition_type : NavigationPolygonSamplePartitionType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "set_sample_partition_type", 2441478482L,
   )
-  let sample_partition_type_variant = @core.Variant::from_int(
-    sample_partition_type,
+  let sample_partition_type_storage = @core.encode_int64_storage(
+    sample_partition_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sample_partition_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sample_partition_type_storage)],
+    ret_storage,
   )
-  sample_partition_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPolygon::get_sample_partition_type(
   self : NavigationPolygon,
-) -> Int64 {
+) -> NavigationPolygonSamplePartitionType {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "get_sample_partition_type", 3887422851L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPolygonSamplePartitionType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NavigationPolygon::set_parsed_geometry_type(
   self : NavigationPolygon,
-  geometry_type : Int64,
+  geometry_type : NavigationPolygonParsedGeometryType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "set_parsed_geometry_type", 2507971764L,
   )
-  let geometry_type_variant = @core.Variant::from_int(geometry_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let geometry_type_storage = @core.encode_int64_storage(
+    geometry_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [geometry_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(geometry_type_storage)],
+    ret_storage,
   )
-  geometry_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPolygon::get_parsed_geometry_type(
   self : NavigationPolygon,
-) -> Int64 {
+) -> NavigationPolygonParsedGeometryType {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "get_parsed_geometry_type", 1073219508L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPolygonParsedGeometryType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9682,40 +10642,35 @@ pub fn NavigationPolygon::get_parsed_collision_mask_value(
 ///|
 pub fn NavigationPolygon::set_source_geometry_mode(
   self : NavigationPolygon,
-  geometry_mode : Int64,
+  geometry_mode : NavigationPolygonSourceGeometryMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "set_source_geometry_mode", 4002316705L,
   )
-  let geometry_mode_variant = @core.Variant::from_int(geometry_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let geometry_mode_storage = @core.encode_int64_storage(
+    geometry_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [geometry_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(geometry_mode_storage)],
+    ret_storage,
   )
-  geometry_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NavigationPolygon::get_source_geometry_mode(
   self : NavigationPolygon,
-) -> Int64 {
+) -> NavigationPolygonSourceGeometryMode {
   let bind = @raw.get_method_bind(
     "NavigationPolygon", "get_source_geometry_mode", 459686762L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NavigationPolygonSourceGeometryMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9850,6 +10805,75 @@ pub fn NavigationPolygon::clear(self : NavigationPolygon) -> Unit {
   let bind = @raw.get_method_bind("NavigationPolygon", "clear", 3218959716L)
   let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+}
+
+///|
+pub fn NavigationPolygon::vertices(
+  self : NavigationPolygon,
+) -> @core.PackedVector2Array {
+  self.get_vertices()
+}
+
+///|
+pub fn NavigationPolygon::sample_partition_type(
+  self : NavigationPolygon,
+) -> NavigationPolygonSamplePartitionType {
+  self.get_sample_partition_type()
+}
+
+///|
+pub fn NavigationPolygon::parsed_geometry_type(
+  self : NavigationPolygon,
+) -> NavigationPolygonParsedGeometryType {
+  self.get_parsed_geometry_type()
+}
+
+///|
+pub fn NavigationPolygon::parsed_collision_mask(
+  self : NavigationPolygon,
+) -> Int64 {
+  self.get_parsed_collision_mask()
+}
+
+///|
+pub fn NavigationPolygon::source_geometry_mode(
+  self : NavigationPolygon,
+) -> NavigationPolygonSourceGeometryMode {
+  self.get_source_geometry_mode()
+}
+
+///|
+pub fn NavigationPolygon::source_geometry_group_name(
+  self : NavigationPolygon,
+) -> @core.StringName {
+  self.get_source_geometry_group_name()
+}
+
+///|
+pub fn NavigationPolygon::cell_size(self : NavigationPolygon) -> Double {
+  self.get_cell_size()
+}
+
+///|
+pub fn NavigationPolygon::border_size(self : NavigationPolygon) -> Double {
+  self.get_border_size()
+}
+
+///|
+pub fn NavigationPolygon::agent_radius(self : NavigationPolygon) -> Double {
+  self.get_agent_radius()
+}
+
+///|
+pub fn NavigationPolygon::baking_rect(self : NavigationPolygon) -> @core.Rect2 {
+  self.get_baking_rect()
+}
+
+///|
+pub fn NavigationPolygon::baking_rect_offset(
+  self : NavigationPolygon,
+) -> @core.Vector2 {
+  self.get_baking_rect_offset()
 }
 
 ///|
@@ -10242,6 +11266,42 @@ pub fn NavigationRegion2D::signal_bake_finished(
 }
 
 ///|
+pub fn NavigationRegion2D::navigation_polygon(
+  self : NavigationRegion2D,
+) -> NavigationPolygon {
+  self.get_navigation_polygon()
+}
+
+///|
+pub fn NavigationRegion2D::enabled(self : NavigationRegion2D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn NavigationRegion2D::use_edge_connections(
+  self : NavigationRegion2D,
+) -> Bool {
+  self.get_use_edge_connections()
+}
+
+///|
+pub fn NavigationRegion2D::navigation_layers(
+  self : NavigationRegion2D,
+) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationRegion2D::enter_cost(self : NavigationRegion2D) -> Double {
+  self.get_enter_cost()
+}
+
+///|
+pub fn NavigationRegion2D::travel_cost(self : NavigationRegion2D) -> Double {
+  self.get_travel_cost()
+}
+
+///|
 pub struct NavigationRegion3D {
   obj : @core.Gd
 }
@@ -10628,6 +11688,42 @@ pub fn NavigationRegion3D::signal_bake_finished(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn NavigationRegion3D::navigation_mesh(
+  self : NavigationRegion3D,
+) -> NavigationMesh {
+  self.get_navigation_mesh()
+}
+
+///|
+pub fn NavigationRegion3D::enabled(self : NavigationRegion3D) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn NavigationRegion3D::use_edge_connections(
+  self : NavigationRegion3D,
+) -> Bool {
+  self.get_use_edge_connections()
+}
+
+///|
+pub fn NavigationRegion3D::navigation_layers(
+  self : NavigationRegion3D,
+) -> Int64 {
+  self.get_navigation_layers()
+}
+
+///|
+pub fn NavigationRegion3D::enter_cost(self : NavigationRegion3D) -> Double {
+  self.get_enter_cost()
+}
+
+///|
+pub fn NavigationRegion3D::travel_cost(self : NavigationRegion3D) -> Double {
+  self.get_travel_cost()
 }
 
 ///|
@@ -13424,23 +14520,20 @@ pub fn NavigationServer2D::get_debug_enabled(self : NavigationServer2D) -> Bool 
 ///|
 pub fn NavigationServer2D::get_process_info(
   self : NavigationServer2D,
-  process_info : Int64,
+  process_info : NavigationServer2DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "NavigationServer2D", "get_process_info", 1640219858L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -16795,23 +17888,20 @@ pub fn NavigationServer3D::get_debug_enabled(self : NavigationServer3D) -> Bool 
 ///|
 pub fn NavigationServer3D::get_process_info(
   self : NavigationServer3D,
-  process_info : Int64,
+  process_info : NavigationServer3DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "NavigationServer3D", "get_process_info", 1938440894L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -17043,46 +18133,40 @@ pub fn NinePatchRect::get_texture(self : NinePatchRect) -> Texture2D {
 ///|
 pub fn NinePatchRect::set_patch_margin(
   self : NinePatchRect,
-  margin : Int64,
+  margin : Side,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "set_patch_margin", 437707142L,
   )
-  let margin_variant = @core.Variant::from_int(margin)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn NinePatchRect::get_patch_margin(
   self : NinePatchRect,
-  margin : Int64,
+  margin : Side,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "get_patch_margin", 1983885014L,
   )
-  let margin_variant = @core.Variant::from_int(margin)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let margin_storage = @core.encode_int64_storage(margin.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [margin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(margin_storage)],
+    ret_storage,
   )
-  margin_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -17147,75 +18231,65 @@ pub fn NinePatchRect::is_draw_center_enabled(self : NinePatchRect) -> Bool {
 ///|
 pub fn NinePatchRect::set_h_axis_stretch_mode(
   self : NinePatchRect,
-  mode : Int64,
+  mode : NinePatchRectAxisStretchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "set_h_axis_stretch_mode", 3219608417L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn NinePatchRect::get_h_axis_stretch_mode(self : NinePatchRect) -> Int64 {
+pub fn NinePatchRect::get_h_axis_stretch_mode(
+  self : NinePatchRect,
+) -> NinePatchRectAxisStretchMode {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "get_h_axis_stretch_mode", 3317113799L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NinePatchRectAxisStretchMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn NinePatchRect::set_v_axis_stretch_mode(
   self : NinePatchRect,
-  mode : Int64,
+  mode : NinePatchRectAxisStretchMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "set_v_axis_stretch_mode", 3219608417L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn NinePatchRect::get_v_axis_stretch_mode(self : NinePatchRect) -> Int64 {
+pub fn NinePatchRect::get_v_axis_stretch_mode(
+  self : NinePatchRect,
+) -> NinePatchRectAxisStretchMode {
   let bind = @raw.get_method_bind(
     "NinePatchRect", "get_v_axis_stretch_mode", 3317113799L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NinePatchRectAxisStretchMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -17245,6 +18319,67 @@ pub fn NinePatchRect::signal_texture_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn NinePatchRect::texture(self : NinePatchRect) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn NinePatchRect::draw_center(self : NinePatchRect) -> Bool {
+  self.is_draw_center_enabled()
+}
+
+///|
+pub fn NinePatchRect::region_rect(self : NinePatchRect) -> @core.Rect2 {
+  self.get_region_rect()
+}
+
+///|
+pub fn NinePatchRect::patch_margin_left(
+  self : NinePatchRect,
+  margin : Side,
+) -> Int64 {
+  self.get_patch_margin(margin)
+}
+
+///|
+pub fn NinePatchRect::patch_margin_top(
+  self : NinePatchRect,
+  margin : Side,
+) -> Int64 {
+  self.get_patch_margin(margin)
+}
+
+///|
+pub fn NinePatchRect::patch_margin_right(
+  self : NinePatchRect,
+  margin : Side,
+) -> Int64 {
+  self.get_patch_margin(margin)
+}
+
+///|
+pub fn NinePatchRect::patch_margin_bottom(
+  self : NinePatchRect,
+  margin : Side,
+) -> Int64 {
+  self.get_patch_margin(margin)
+}
+
+///|
+pub fn NinePatchRect::axis_stretch_horizontal(
+  self : NinePatchRect,
+) -> NinePatchRectAxisStretchMode {
+  self.get_h_axis_stretch_mode()
+}
+
+///|
+pub fn NinePatchRect::axis_stretch_vertical(
+  self : NinePatchRect,
+) -> NinePatchRectAxisStretchMode {
+  self.get_v_axis_stretch_mode()
 }
 
 ///|
@@ -17483,29 +18618,25 @@ pub fn Node::add_child(
   self : Node,
   node : Node,
   force_readable_name : Bool,
-  internal : Int64,
+  internal : NodeInternalMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("Node", "add_child", 3863233950L)
-  let node_variant = @core.Variant::from_object(node.gd())
-  let force_readable_name_variant = @core.Variant::from_bool(
+  let node_storage = @core.encode_object_storage(node.gd())
+  let force_readable_name_storage = @core.encode_bool_storage(
     force_readable_name,
   )
-  let internal_variant = @core.Variant::from_int(internal)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let internal_storage = @core.encode_int64_storage(internal.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      node_variant.raw_ptr(),
-      force_readable_name_variant.raw_ptr(),
-      internal_variant.raw_ptr(),
+      @raw.storage_ptr(node_storage),
+      @raw.storage_ptr(force_readable_name_storage),
+      @raw.storage_ptr(internal_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  node_variant.dispose()
-  force_readable_name_variant.dispose()
-  internal_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -18292,33 +19423,24 @@ pub fn Node::is_processing_unhandled_key_input(self : Node) -> Bool {
 }
 
 ///|
-pub fn Node::set_process_mode(self : Node, mode : Int64) -> Unit {
+pub fn Node::set_process_mode(self : Node, mode : NodeProcessMode) -> Unit {
   let bind = @raw.get_method_bind("Node", "set_process_mode", 1841290486L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node::get_process_mode(self : Node) -> Int64 {
+pub fn Node::get_process_mode(self : Node) -> NodeProcessMode {
   let bind = @raw.get_method_bind("Node", "get_process_mode", 739966102L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NodeProcessMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18330,37 +19452,31 @@ pub fn Node::can_process(self : Node) -> Bool {
 }
 
 ///|
-pub fn Node::set_process_thread_group(self : Node, mode : Int64) -> Unit {
+pub fn Node::set_process_thread_group(
+  self : Node,
+  mode : NodeProcessThreadGroup,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Node", "set_process_thread_group", 2275442745L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node::get_process_thread_group(self : Node) -> Int64 {
+pub fn Node::get_process_thread_group(self : Node) -> NodeProcessThreadGroup {
   let bind = @raw.get_method_bind(
     "Node", "get_process_thread_group", 1866404740L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NodeProcessThreadGroup::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18512,37 +19628,35 @@ pub fn Node::is_physics_processing_internal(self : Node) -> Bool {
 }
 
 ///|
-pub fn Node::set_physics_interpolation_mode(self : Node, mode : Int64) -> Unit {
+pub fn Node::set_physics_interpolation_mode(
+  self : Node,
+  mode : NodePhysicsInterpolationMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Node", "set_physics_interpolation_mode", 3202404928L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node::get_physics_interpolation_mode(self : Node) -> Int64 {
+pub fn Node::get_physics_interpolation_mode(
+  self : Node,
+) -> NodePhysicsInterpolationMode {
   let bind = @raw.get_method_bind(
     "Node", "get_physics_interpolation_mode", 2920385216L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NodePhysicsInterpolationMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -18573,35 +19687,29 @@ pub fn Node::reset_physics_interpolation(self : Node) -> Unit {
 }
 
 ///|
-pub fn Node::set_auto_translate_mode(self : Node, mode : Int64) -> Unit {
+pub fn Node::set_auto_translate_mode(
+  self : Node,
+  mode : NodeAutoTranslateMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Node", "set_auto_translate_mode", 776149714L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node::get_auto_translate_mode(self : Node) -> Int64 {
+pub fn Node::get_auto_translate_mode(self : Node) -> NodeAutoTranslateMode {
   let bind = @raw.get_method_bind(
     "Node", "get_auto_translate_mode", 2498906432L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  NodeAutoTranslateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19480,6 +20588,78 @@ pub fn Node::signal_editor_state_changed(self : Node) -> @core.Signal {
 }
 
 ///|
+pub fn Node::name(self : Node) -> @core.StringName {
+  self.get_name()
+}
+
+///|
+pub fn Node::unique_name_in_owner(self : Node) -> Bool {
+  self.is_unique_name_in_owner()
+}
+
+///|
+pub fn Node::scene_file_path(self : Node) -> String {
+  self.get_scene_file_path()
+}
+
+///|
+pub fn Node::owner(self : Node) -> Node {
+  self.get_owner()
+}
+
+///|
+pub fn Node::multiplayer(self : Node) -> MultiplayerAPI {
+  self.get_multiplayer()
+}
+
+///|
+pub fn Node::process_mode(self : Node) -> NodeProcessMode {
+  self.get_process_mode()
+}
+
+///|
+pub fn Node::process_priority(self : Node) -> Int64 {
+  self.get_process_priority()
+}
+
+///|
+pub fn Node::process_physics_priority(self : Node) -> Int64 {
+  self.get_physics_process_priority()
+}
+
+///|
+pub fn Node::process_thread_group(self : Node) -> NodeProcessThreadGroup {
+  self.get_process_thread_group()
+}
+
+///|
+pub fn Node::process_thread_group_order(self : Node) -> Int64 {
+  self.get_process_thread_group_order()
+}
+
+///|
+pub fn Node::process_thread_messages(self : Node) -> Int64 {
+  self.get_process_thread_messages()
+}
+
+///|
+pub fn Node::physics_interpolation_mode(
+  self : Node,
+) -> NodePhysicsInterpolationMode {
+  self.get_physics_interpolation_mode()
+}
+
+///|
+pub fn Node::auto_translate_mode(self : Node) -> NodeAutoTranslateMode {
+  self.get_auto_translate_mode()
+}
+
+///|
+pub fn Node::editor_description(self : Node) -> String {
+  self.get_editor_description()
+}
+
+///|
 pub struct Node2D {
   obj : @core.Gd
 }
@@ -19938,6 +21118,66 @@ pub fn Node2D::get_relative_transform_to_parent(
 }
 
 ///|
+pub fn Node2D::position(self : Node2D) -> @core.Vector2 {
+  self.get_position()
+}
+
+///|
+pub fn Node2D::rotation(self : Node2D) -> Double {
+  self.get_rotation()
+}
+
+///|
+pub fn Node2D::rotation_degrees(self : Node2D) -> Double {
+  self.get_rotation_degrees()
+}
+
+///|
+pub fn Node2D::scale(self : Node2D) -> @core.Vector2 {
+  self.get_scale()
+}
+
+///|
+pub fn Node2D::skew(self : Node2D) -> Double {
+  self.get_skew()
+}
+
+///|
+pub fn Node2D::transform(self : Node2D) -> @core.Transform2D {
+  self.as_canvas_item().get_transform()
+}
+
+///|
+pub fn Node2D::global_position(self : Node2D) -> @core.Vector2 {
+  self.get_global_position()
+}
+
+///|
+pub fn Node2D::global_rotation(self : Node2D) -> Double {
+  self.get_global_rotation()
+}
+
+///|
+pub fn Node2D::global_rotation_degrees(self : Node2D) -> Double {
+  self.get_global_rotation_degrees()
+}
+
+///|
+pub fn Node2D::global_scale(self : Node2D) -> @core.Vector2 {
+  self.get_global_scale()
+}
+
+///|
+pub fn Node2D::global_skew(self : Node2D) -> Double {
+  self.get_global_skew()
+}
+
+///|
+pub fn Node2D::global_transform(self : Node2D) -> @core.Transform2D {
+  self.as_canvas_item().get_global_transform()
+}
+
+///|
 pub struct Node3D {
   obj : @core.Gd
 }
@@ -20060,67 +21300,52 @@ pub fn Node3D::get_rotation_degrees(self : Node3D) -> @core.Vector3 {
 }
 
 ///|
-pub fn Node3D::set_rotation_order(self : Node3D, order : Int64) -> Unit {
+pub fn Node3D::set_rotation_order(self : Node3D, order : EulerOrder) -> Unit {
   let bind = @raw.get_method_bind("Node3D", "set_rotation_order", 1820889989L)
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node3D::get_rotation_order(self : Node3D) -> Int64 {
+pub fn Node3D::get_rotation_order(self : Node3D) -> EulerOrder {
   let bind = @raw.get_method_bind("Node3D", "get_rotation_order", 916939469L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EulerOrder::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Node3D::set_rotation_edit_mode(self : Node3D, edit_mode : Int64) -> Unit {
+pub fn Node3D::set_rotation_edit_mode(
+  self : Node3D,
+  edit_mode : Node3DRotationEditMode,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Node3D", "set_rotation_edit_mode", 141483330L,
   )
-  let edit_mode_variant = @core.Variant::from_int(edit_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let edit_mode_storage = @core.encode_int64_storage(edit_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [edit_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(edit_mode_storage)],
+    ret_storage,
   )
-  edit_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Node3D::get_rotation_edit_mode(self : Node3D) -> Int64 {
+pub fn Node3D::get_rotation_edit_mode(self : Node3D) -> Node3DRotationEditMode {
   let bind = @raw.get_method_bind(
     "Node3D", "get_rotation_edit_mode", 1572188370L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Node3DRotationEditMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -20931,6 +22156,91 @@ pub fn Node3D::signal_visibility_changed(self : Node3D) -> @core.Signal {
 }
 
 ///|
+pub fn Node3D::transform(self : Node3D) -> @core.Transform3D {
+  self.get_transform()
+}
+
+///|
+pub fn Node3D::global_transform(self : Node3D) -> @core.Transform3D {
+  self.get_global_transform()
+}
+
+///|
+pub fn Node3D::position(self : Node3D) -> @core.Vector3 {
+  self.get_position()
+}
+
+///|
+pub fn Node3D::rotation(self : Node3D) -> @core.Vector3 {
+  self.get_rotation()
+}
+
+///|
+pub fn Node3D::rotation_degrees(self : Node3D) -> @core.Vector3 {
+  self.get_rotation_degrees()
+}
+
+///|
+pub fn Node3D::quaternion(self : Node3D) -> @core.Quaternion {
+  self.get_quaternion()
+}
+
+///|
+pub fn Node3D::basis(self : Node3D) -> @core.Basis {
+  self.get_basis()
+}
+
+///|
+pub fn Node3D::scale(self : Node3D) -> @core.Vector3 {
+  self.get_scale()
+}
+
+///|
+pub fn Node3D::rotation_edit_mode(self : Node3D) -> Node3DRotationEditMode {
+  self.get_rotation_edit_mode()
+}
+
+///|
+pub fn Node3D::rotation_order(self : Node3D) -> EulerOrder {
+  self.get_rotation_order()
+}
+
+///|
+pub fn Node3D::top_level(self : Node3D) -> Bool {
+  self.is_set_as_top_level()
+}
+
+///|
+pub fn Node3D::global_position(self : Node3D) -> @core.Vector3 {
+  self.get_global_position()
+}
+
+///|
+pub fn Node3D::global_basis(self : Node3D) -> @core.Basis {
+  self.get_global_basis()
+}
+
+///|
+pub fn Node3D::global_rotation(self : Node3D) -> @core.Vector3 {
+  self.get_global_rotation()
+}
+
+///|
+pub fn Node3D::global_rotation_degrees(self : Node3D) -> @core.Vector3 {
+  self.get_global_rotation_degrees()
+}
+
+///|
+pub fn Node3D::visible(self : Node3D) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn Node3D::visibility_parent(self : Node3D) -> @core.NodePath {
+  self.get_visibility_parent()
+}
+
+///|
 pub struct Node3DGizmo {
   obj : @core.Gd
 }
@@ -21509,6 +22819,66 @@ pub fn NoiseTexture2D::get_bump_strength(self : NoiseTexture2D) -> Double {
 }
 
 ///|
+pub fn NoiseTexture2D::width(self : NoiseTexture2D) -> Int64 {
+  self.as_texture2d().get_width()
+}
+
+///|
+pub fn NoiseTexture2D::height(self : NoiseTexture2D) -> Int64 {
+  self.as_texture2d().get_height()
+}
+
+///|
+pub fn NoiseTexture2D::generate_mipmaps(self : NoiseTexture2D) -> Bool {
+  self.is_generating_mipmaps()
+}
+
+///|
+pub fn NoiseTexture2D::noise(self : NoiseTexture2D) -> Noise {
+  self.get_noise()
+}
+
+///|
+pub fn NoiseTexture2D::color_ramp(self : NoiseTexture2D) -> Gradient {
+  self.get_color_ramp()
+}
+
+///|
+pub fn NoiseTexture2D::seamless(self : NoiseTexture2D) -> Bool {
+  self.get_seamless()
+}
+
+///|
+pub fn NoiseTexture2D::invert(self : NoiseTexture2D) -> Bool {
+  self.get_invert()
+}
+
+///|
+pub fn NoiseTexture2D::in_3d_space(self : NoiseTexture2D) -> Bool {
+  self.is_in_3d_space()
+}
+
+///|
+pub fn NoiseTexture2D::as_normal_map(self : NoiseTexture2D) -> Bool {
+  self.is_normal_map()
+}
+
+///|
+pub fn NoiseTexture2D::normalize(self : NoiseTexture2D) -> Bool {
+  self.is_normalized()
+}
+
+///|
+pub fn NoiseTexture2D::seamless_blend_skirt(self : NoiseTexture2D) -> Double {
+  self.get_seamless_blend_skirt()
+}
+
+///|
+pub fn NoiseTexture2D::bump_strength(self : NoiseTexture2D) -> Double {
+  self.get_bump_strength()
+}
+
+///|
 pub struct NoiseTexture3D {
   obj : @core.Gd
 }
@@ -21720,4 +23090,49 @@ pub fn NoiseTexture3D::get_seamless_blend_skirt(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn NoiseTexture3D::width(self : NoiseTexture3D) -> Int64 {
+  self.as_texture3d().get_width()
+}
+
+///|
+pub fn NoiseTexture3D::height(self : NoiseTexture3D) -> Int64 {
+  self.as_texture3d().get_height()
+}
+
+///|
+pub fn NoiseTexture3D::depth(self : NoiseTexture3D) -> Int64 {
+  self.as_texture3d().get_depth()
+}
+
+///|
+pub fn NoiseTexture3D::noise(self : NoiseTexture3D) -> Noise {
+  self.get_noise()
+}
+
+///|
+pub fn NoiseTexture3D::color_ramp(self : NoiseTexture3D) -> Gradient {
+  self.get_color_ramp()
+}
+
+///|
+pub fn NoiseTexture3D::seamless(self : NoiseTexture3D) -> Bool {
+  self.get_seamless()
+}
+
+///|
+pub fn NoiseTexture3D::invert(self : NoiseTexture3D) -> Bool {
+  self.get_invert()
+}
+
+///|
+pub fn NoiseTexture3D::normalize(self : NoiseTexture3D) -> Bool {
+  self.is_normalized()
+}
+
+///|
+pub fn NoiseTexture3D::seamless_blend_skirt(self : NoiseTexture3D) -> Double {
+  self.get_seamless_blend_skirt()
 }

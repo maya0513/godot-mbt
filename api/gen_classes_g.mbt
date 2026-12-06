@@ -33,20 +33,15 @@ pub fn GDExtension::is_library_open(self : GDExtension) -> Bool {
 ///|
 pub fn GDExtension::get_minimum_library_initialization_level(
   self : GDExtension,
-) -> Int64 {
+) -> GDExtensionInitializationLevel {
   let bind = @raw.get_method_bind(
     "GDExtension", "get_minimum_library_initialization_level", 964858755L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GDExtensionInitializationLevel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -80,66 +75,93 @@ pub fn GDExtensionManager::singleton() -> GDExtensionManager {
 pub fn GDExtensionManager::load_extension(
   self : GDExtensionManager,
   path : String,
-) -> Int64 {
+) -> GDExtensionManagerLoadStatus {
   let bind = @raw.get_method_bind(
     "GDExtensionManager", "load_extension", 4024158731L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  GDExtensionManagerLoadStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
 pub fn GDExtensionManager::reload_extension(
   self : GDExtensionManager,
   path : String,
-) -> Int64 {
+) -> GDExtensionManagerLoadStatus {
   let bind = @raw.get_method_bind(
     "GDExtensionManager", "reload_extension", 4024158731L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  GDExtensionManagerLoadStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
 pub fn GDExtensionManager::unload_extension(
   self : GDExtensionManager,
   path : String,
-) -> Int64 {
+) -> GDExtensionManagerLoadStatus {
   let bind = @raw.get_method_bind(
     "GDExtensionManager", "unload_extension", 4024158731L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  GDExtensionManagerLoadStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -1369,40 +1391,37 @@ pub fn GLTFAccessor::set_byte_offset(
 }
 
 ///|
-pub fn GLTFAccessor::get_component_type(self : GLTFAccessor) -> Int64 {
+pub fn GLTFAccessor::get_component_type(
+  self : GLTFAccessor,
+) -> GLTFAccessorGLTFComponentType {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "get_component_type", 852227802L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFAccessorGLTFComponentType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFAccessor::set_component_type(
   self : GLTFAccessor,
-  component_type : Int64,
+  component_type : GLTFAccessorGLTFComponentType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "set_component_type", 1780020221L,
   )
-  let component_type_variant = @core.Variant::from_int(component_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let component_type_storage = @core.encode_int64_storage(
+    component_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [component_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(component_type_storage)],
+    ret_storage,
   )
-  component_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1451,40 +1470,37 @@ pub fn GLTFAccessor::set_count(self : GLTFAccessor, count : Int64) -> Unit {
 }
 
 ///|
-pub fn GLTFAccessor::get_accessor_type(self : GLTFAccessor) -> Int64 {
+pub fn GLTFAccessor::get_accessor_type(
+  self : GLTFAccessor,
+) -> GLTFAccessorGLTFAccessorType {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "get_accessor_type", 1998183368L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFAccessorGLTFAccessorType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFAccessor::set_accessor_type(
   self : GLTFAccessor,
-  accessor_type : Int64,
+  accessor_type : GLTFAccessorGLTFAccessorType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "set_accessor_type", 2347728198L,
   )
-  let accessor_type_variant = @core.Variant::from_int(accessor_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let accessor_type_storage = @core.encode_int64_storage(
+    accessor_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [accessor_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(accessor_type_storage)],
+    ret_storage,
   )
-  accessor_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1657,42 +1673,35 @@ pub fn GLTFAccessor::set_sparse_indices_byte_offset(
 ///|
 pub fn GLTFAccessor::get_sparse_indices_component_type(
   self : GLTFAccessor,
-) -> Int64 {
+) -> GLTFAccessorGLTFComponentType {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "get_sparse_indices_component_type", 852227802L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFAccessorGLTFComponentType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFAccessor::set_sparse_indices_component_type(
   self : GLTFAccessor,
-  sparse_indices_component_type : Int64,
+  sparse_indices_component_type : GLTFAccessorGLTFComponentType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFAccessor", "set_sparse_indices_component_type", 1780020221L,
   )
-  let sparse_indices_component_type_variant = @core.Variant::from_int(
-    sparse_indices_component_type,
+  let sparse_indices_component_type_storage = @core.encode_int64_storage(
+    sparse_indices_component_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [sparse_indices_component_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(sparse_indices_component_type_storage)],
+    ret_storage,
   )
-  sparse_indices_component_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1757,6 +1766,82 @@ pub fn GLTFAccessor::set_sparse_values_byte_offset(
     [@raw.storage_ptr(sparse_values_byte_offset_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn GLTFAccessor::buffer_view(self : GLTFAccessor) -> Int64 {
+  self.get_buffer_view()
+}
+
+///|
+pub fn GLTFAccessor::byte_offset(self : GLTFAccessor) -> Int64 {
+  self.get_byte_offset()
+}
+
+///|
+pub fn GLTFAccessor::component_type(
+  self : GLTFAccessor,
+) -> GLTFAccessorGLTFComponentType {
+  self.get_component_type()
+}
+
+///|
+pub fn GLTFAccessor::normalized(self : GLTFAccessor) -> Bool {
+  self.get_normalized()
+}
+
+///|
+pub fn GLTFAccessor::count(self : GLTFAccessor) -> Int64 {
+  self.get_count()
+}
+
+///|
+pub fn GLTFAccessor::accessor_type(
+  self : GLTFAccessor,
+) -> GLTFAccessorGLTFAccessorType {
+  self.get_accessor_type()
+}
+
+///|
+pub fn GLTFAccessor::min(self : GLTFAccessor) -> @core.PackedFloat64Array {
+  self.get_min()
+}
+
+///|
+pub fn GLTFAccessor::max(self : GLTFAccessor) -> @core.PackedFloat64Array {
+  self.get_max()
+}
+
+///|
+pub fn GLTFAccessor::sparse_count(self : GLTFAccessor) -> Int64 {
+  self.get_sparse_count()
+}
+
+///|
+pub fn GLTFAccessor::sparse_indices_buffer_view(self : GLTFAccessor) -> Int64 {
+  self.get_sparse_indices_buffer_view()
+}
+
+///|
+pub fn GLTFAccessor::sparse_indices_byte_offset(self : GLTFAccessor) -> Int64 {
+  self.get_sparse_indices_byte_offset()
+}
+
+///|
+pub fn GLTFAccessor::sparse_indices_component_type(
+  self : GLTFAccessor,
+) -> GLTFAccessorGLTFComponentType {
+  self.get_sparse_indices_component_type()
+}
+
+///|
+pub fn GLTFAccessor::sparse_values_buffer_view(self : GLTFAccessor) -> Int64 {
+  self.get_sparse_values_buffer_view()
+}
+
+///|
+pub fn GLTFAccessor::sparse_values_byte_offset(self : GLTFAccessor) -> Int64 {
+  self.get_sparse_values_byte_offset()
 }
 
 ///|
@@ -1885,6 +1970,11 @@ pub fn GLTFAnimation::set_additional_data(
   )
   extension_name_variant.dispose()
   ret_variant.dispose()
+}
+
+///|
+pub fn GLTFAnimation::original_name(self : GLTFAnimation) -> String {
+  self.get_original_name()
 }
 
 ///|
@@ -2121,6 +2211,36 @@ pub fn GLTFBufferView::set_vertex_attributes(
 }
 
 ///|
+pub fn GLTFBufferView::buffer(self : GLTFBufferView) -> Int64 {
+  self.get_buffer()
+}
+
+///|
+pub fn GLTFBufferView::byte_offset(self : GLTFBufferView) -> Int64 {
+  self.get_byte_offset()
+}
+
+///|
+pub fn GLTFBufferView::byte_length(self : GLTFBufferView) -> Int64 {
+  self.get_byte_length()
+}
+
+///|
+pub fn GLTFBufferView::byte_stride(self : GLTFBufferView) -> Int64 {
+  self.get_byte_stride()
+}
+
+///|
+pub fn GLTFBufferView::indices(self : GLTFBufferView) -> Bool {
+  self.get_indices()
+}
+
+///|
+pub fn GLTFBufferView::vertex_attributes(self : GLTFBufferView) -> Bool {
+  self.get_vertex_attributes()
+}
+
+///|
 pub struct GLTFCamera {
   obj : @core.Gd
 }
@@ -2302,6 +2422,31 @@ pub fn GLTFCamera::set_depth_near(
 }
 
 ///|
+pub fn GLTFCamera::perspective(self : GLTFCamera) -> Bool {
+  self.get_perspective()
+}
+
+///|
+pub fn GLTFCamera::fov(self : GLTFCamera) -> Double {
+  self.get_fov()
+}
+
+///|
+pub fn GLTFCamera::size_mag(self : GLTFCamera) -> Double {
+  self.get_size_mag()
+}
+
+///|
+pub fn GLTFCamera::depth_far(self : GLTFCamera) -> Double {
+  self.get_depth_far()
+}
+
+///|
+pub fn GLTFCamera::depth_near(self : GLTFCamera) -> Double {
+  self.get_depth_near()
+}
+
+///|
 pub struct GLTFDocument {
   obj : @core.Gd
 }
@@ -2474,112 +2619,101 @@ pub fn GLTFDocument::get_fallback_image_quality(self : GLTFDocument) -> Double {
 ///|
 pub fn GLTFDocument::set_root_node_mode(
   self : GLTFDocument,
-  root_node_mode : Int64,
+  root_node_mode : GLTFDocumentRootNodeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "set_root_node_mode", 463633402L,
   )
-  let root_node_mode_variant = @core.Variant::from_int(root_node_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let root_node_mode_storage = @core.encode_int64_storage(
+    root_node_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [root_node_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(root_node_mode_storage)],
+    ret_storage,
   )
-  root_node_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GLTFDocument::get_root_node_mode(self : GLTFDocument) -> Int64 {
+pub fn GLTFDocument::get_root_node_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentRootNodeMode {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "get_root_node_mode", 948057992L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFDocumentRootNodeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn GLTFDocument::set_texture_map_mode(
   self : GLTFDocument,
-  texture_map_mode : Int64,
+  texture_map_mode : GLTFDocumentTextureMapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "set_texture_map_mode", 3144426102L,
   )
-  let texture_map_mode_variant = @core.Variant::from_int(texture_map_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let texture_map_mode_storage = @core.encode_int64_storage(
+    texture_map_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [texture_map_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(texture_map_mode_storage)],
+    ret_storage,
   )
-  texture_map_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GLTFDocument::get_texture_map_mode(self : GLTFDocument) -> Int64 {
+pub fn GLTFDocument::get_texture_map_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentTextureMapMode {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "get_texture_map_mode", 2113256994L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFDocumentTextureMapMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFDocument::set_visibility_mode(
   self : GLTFDocument,
-  visibility_mode : Int64,
+  visibility_mode : GLTFDocumentVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "set_visibility_mode", 2803579218L,
   )
-  let visibility_mode_variant = @core.Variant::from_int(visibility_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let visibility_mode_storage = @core.encode_int64_storage(
+    visibility_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [visibility_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(visibility_mode_storage)],
+    ret_storage,
   )
-  visibility_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GLTFDocument::get_visibility_mode(self : GLTFDocument) -> Int64 {
+pub fn GLTFDocument::get_visibility_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentVisibilityMode {
   let bind = @raw.get_method_bind(
     "GLTFDocument", "get_visibility_mode", 3885445962L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFDocumentVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2866,6 +3000,47 @@ pub fn GLTFDocument::get_supported_gltf_extensions() -> @core.PackedStringArray 
   )
   @raw.method_bind_ptrcall(bind, @raw.RawPtr::null(), [], ret_storage)
   @core.PackedStringArray::from_storage(ret_storage)
+}
+
+///|
+pub fn GLTFDocument::image_format(self : GLTFDocument) -> String {
+  self.get_image_format()
+}
+
+///|
+pub fn GLTFDocument::lossy_quality(self : GLTFDocument) -> Double {
+  self.get_lossy_quality()
+}
+
+///|
+pub fn GLTFDocument::fallback_image_format(self : GLTFDocument) -> String {
+  self.get_fallback_image_format()
+}
+
+///|
+pub fn GLTFDocument::fallback_image_quality(self : GLTFDocument) -> Double {
+  self.get_fallback_image_quality()
+}
+
+///|
+pub fn GLTFDocument::root_node_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentRootNodeMode {
+  self.get_root_node_mode()
+}
+
+///|
+pub fn GLTFDocument::texture_map_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentTextureMapMode {
+  self.get_texture_map_mode()
+}
+
+///|
+pub fn GLTFDocument::visibility_mode(
+  self : GLTFDocument,
+) -> GLTFDocumentVisibilityMode {
+  self.get_visibility_mode()
 }
 
 ///|
@@ -3865,6 +4040,36 @@ pub fn GLTFLight::set_additional_data(
 }
 
 ///|
+pub fn GLTFLight::color(self : GLTFLight) -> @core.Color {
+  self.get_color()
+}
+
+///|
+pub fn GLTFLight::intensity(self : GLTFLight) -> Double {
+  self.get_intensity()
+}
+
+///|
+pub fn GLTFLight::light_type(self : GLTFLight) -> String {
+  self.get_light_type()
+}
+
+///|
+pub fn GLTFLight::range(self : GLTFLight) -> Double {
+  self.get_range()
+}
+
+///|
+pub fn GLTFLight::inner_cone_angle(self : GLTFLight) -> Double {
+  self.get_inner_cone_angle()
+}
+
+///|
+pub fn GLTFLight::outer_cone_angle(self : GLTFLight) -> Double {
+  self.get_outer_cone_angle()
+}
+
+///|
 pub struct GLTFMesh {
   obj : @core.Gd
 }
@@ -4050,6 +4255,26 @@ pub fn GLTFMesh::set_additional_data(
   )
   extension_name_variant.dispose()
   ret_variant.dispose()
+}
+
+///|
+pub fn GLTFMesh::original_name(self : GLTFMesh) -> String {
+  self.get_original_name()
+}
+
+///|
+pub fn GLTFMesh::mesh(self : GLTFMesh) -> ImporterMesh {
+  self.get_mesh()
+}
+
+///|
+pub fn GLTFMesh::blend_weights(self : GLTFMesh) -> @core.PackedFloat32Array {
+  self.get_blend_weights()
+}
+
+///|
+pub fn GLTFMesh::instance_materials(self : GLTFMesh) -> @core.GArray {
+  self.get_instance_materials()
 }
 
 ///|
@@ -4494,6 +4719,76 @@ pub fn GLTFNode::get_scene_node_path(
 }
 
 ///|
+pub fn GLTFNode::original_name(self : GLTFNode) -> String {
+  self.get_original_name()
+}
+
+///|
+pub fn GLTFNode::parent(self : GLTFNode) -> Int64 {
+  self.get_parent()
+}
+
+///|
+pub fn GLTFNode::height(self : GLTFNode) -> Int64 {
+  self.get_height()
+}
+
+///|
+pub fn GLTFNode::xform(self : GLTFNode) -> @core.Transform3D {
+  self.get_xform()
+}
+
+///|
+pub fn GLTFNode::mesh(self : GLTFNode) -> Int64 {
+  self.get_mesh()
+}
+
+///|
+pub fn GLTFNode::camera(self : GLTFNode) -> Int64 {
+  self.get_camera()
+}
+
+///|
+pub fn GLTFNode::skin(self : GLTFNode) -> Int64 {
+  self.get_skin()
+}
+
+///|
+pub fn GLTFNode::skeleton(self : GLTFNode) -> Int64 {
+  self.get_skeleton()
+}
+
+///|
+pub fn GLTFNode::position(self : GLTFNode) -> @core.Vector3 {
+  self.get_position()
+}
+
+///|
+pub fn GLTFNode::rotation(self : GLTFNode) -> @core.Quaternion {
+  self.get_rotation()
+}
+
+///|
+pub fn GLTFNode::scale(self : GLTFNode) -> @core.Vector3 {
+  self.get_scale()
+}
+
+///|
+pub fn GLTFNode::children(self : GLTFNode) -> @core.PackedInt32Array {
+  self.get_children()
+}
+
+///|
+pub fn GLTFNode::light(self : GLTFNode) -> Int64 {
+  self.get_light()
+}
+
+///|
+pub fn GLTFNode::visible(self : GLTFNode) -> Bool {
+  self.get_visible()
+}
+
+///|
 pub struct GLTFObjectModelProperty {
   obj : @core.Gd
 }
@@ -4558,20 +4853,15 @@ pub fn GLTFObjectModelProperty::append_path_to_property(
 ///|
 pub fn GLTFObjectModelProperty::get_accessor_type(
   self : GLTFObjectModelProperty,
-) -> Int64 {
+) -> GLTFAccessorGLTFAccessorType {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "get_accessor_type", 1998183368L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFAccessorGLTFAccessorType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4692,40 +4982,33 @@ pub fn GLTFObjectModelProperty::set_node_paths(
 ///|
 pub fn GLTFObjectModelProperty::get_object_model_type(
   self : GLTFObjectModelProperty,
-) -> Int64 {
+) -> GLTFObjectModelPropertyGLTFObjectModelType {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "get_object_model_type", 1094778507L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFObjectModelPropertyGLTFObjectModelType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFObjectModelProperty::set_object_model_type(
   self : GLTFObjectModelProperty,
-  type_ : Int64,
+  type_ : GLTFObjectModelPropertyGLTFObjectModelType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "set_object_model_type", 4108684086L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -4782,63 +5065,98 @@ pub fn GLTFObjectModelProperty::set_json_pointers(
 ///|
 pub fn GLTFObjectModelProperty::get_variant_type(
   self : GLTFObjectModelProperty,
-) -> Int64 {
+) -> VariantType {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "get_variant_type", 3416842102L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VariantType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn GLTFObjectModelProperty::set_variant_type(
   self : GLTFObjectModelProperty,
-  variant_type : Int64,
+  variant_type : VariantType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "set_variant_type", 2887708385L,
   )
-  let variant_type_variant = @core.Variant::from_int(variant_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let variant_type_storage = @core.encode_int64_storage(variant_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [variant_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(variant_type_storage)],
+    ret_storage,
   )
-  variant_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GLTFObjectModelProperty::set_types(
   self : GLTFObjectModelProperty,
-  variant_type : Int64,
-  obj_model_type : Int64,
+  variant_type : VariantType,
+  obj_model_type : GLTFObjectModelPropertyGLTFObjectModelType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFObjectModelProperty", "set_types", 4150728237L,
   )
-  let variant_type_variant = @core.Variant::from_int(variant_type)
-  let obj_model_type_variant = @core.Variant::from_int(obj_model_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let variant_type_storage = @core.encode_int64_storage(variant_type.to_int64())
+  let obj_model_type_storage = @core.encode_int64_storage(
+    obj_model_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [variant_type_variant.raw_ptr(), obj_model_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(variant_type_storage),
+      @raw.storage_ptr(obj_model_type_storage),
+    ],
+    ret_storage,
   )
-  variant_type_variant.dispose()
-  obj_model_type_variant.dispose()
-  ret_variant.dispose()
+}
+
+///|
+pub fn GLTFObjectModelProperty::gltf_to_godot_expression(
+  self : GLTFObjectModelProperty,
+) -> Expression {
+  self.get_gltf_to_godot_expression()
+}
+
+///|
+pub fn GLTFObjectModelProperty::godot_to_gltf_expression(
+  self : GLTFObjectModelProperty,
+) -> Expression {
+  self.get_godot_to_gltf_expression()
+}
+
+///|
+pub fn GLTFObjectModelProperty::node_paths(
+  self : GLTFObjectModelProperty,
+) -> @core.GArray {
+  self.get_node_paths()
+}
+
+///|
+pub fn GLTFObjectModelProperty::object_model_type(
+  self : GLTFObjectModelProperty,
+) -> GLTFObjectModelPropertyGLTFObjectModelType {
+  self.get_object_model_type()
+}
+
+///|
+pub fn GLTFObjectModelProperty::json_pointers(
+  self : GLTFObjectModelProperty,
+) -> @core.GArray {
+  self.get_json_pointers()
+}
+
+///|
+pub fn GLTFObjectModelProperty::variant_type(
+  self : GLTFObjectModelProperty,
+) -> VariantType {
+  self.get_variant_type()
 }
 
 ///|
@@ -5182,6 +5500,54 @@ pub fn GLTFPhysicsBody::set_inertia_tensor(
 }
 
 ///|
+pub fn GLTFPhysicsBody::body_type(self : GLTFPhysicsBody) -> String {
+  self.get_body_type()
+}
+
+///|
+pub fn GLTFPhysicsBody::mass(self : GLTFPhysicsBody) -> Double {
+  self.get_mass()
+}
+
+///|
+pub fn GLTFPhysicsBody::linear_velocity(
+  self : GLTFPhysicsBody,
+) -> @core.Vector3 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn GLTFPhysicsBody::angular_velocity(
+  self : GLTFPhysicsBody,
+) -> @core.Vector3 {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn GLTFPhysicsBody::center_of_mass(self : GLTFPhysicsBody) -> @core.Vector3 {
+  self.get_center_of_mass()
+}
+
+///|
+pub fn GLTFPhysicsBody::inertia_diagonal(
+  self : GLTFPhysicsBody,
+) -> @core.Vector3 {
+  self.get_inertia_diagonal()
+}
+
+///|
+pub fn GLTFPhysicsBody::inertia_orientation(
+  self : GLTFPhysicsBody,
+) -> @core.Quaternion {
+  self.get_inertia_orientation()
+}
+
+///|
+pub fn GLTFPhysicsBody::inertia_tensor(self : GLTFPhysicsBody) -> @core.Basis {
+  self.get_inertia_tensor()
+}
+
+///|
 pub struct GLTFPhysicsShape {
   obj : @core.Gd
 }
@@ -5512,6 +5878,41 @@ pub fn GLTFPhysicsShape::set_importer_mesh(
 }
 
 ///|
+pub fn GLTFPhysicsShape::shape_type(self : GLTFPhysicsShape) -> String {
+  self.get_shape_type()
+}
+
+///|
+pub fn GLTFPhysicsShape::size(self : GLTFPhysicsShape) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn GLTFPhysicsShape::radius(self : GLTFPhysicsShape) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn GLTFPhysicsShape::height(self : GLTFPhysicsShape) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn GLTFPhysicsShape::is_trigger(self : GLTFPhysicsShape) -> Bool {
+  self.get_is_trigger()
+}
+
+///|
+pub fn GLTFPhysicsShape::mesh_index(self : GLTFPhysicsShape) -> Int64 {
+  self.get_mesh_index()
+}
+
+///|
+pub fn GLTFPhysicsShape::importer_mesh(self : GLTFPhysicsShape) -> ImporterMesh {
+  self.get_importer_mesh()
+}
+
+///|
 pub struct GLTFSkeleton {
   obj : @core.Gd
 }
@@ -5692,6 +6093,26 @@ pub fn GLTFSkeleton::get_bone_attachment(
     ret_storage,
   )
   BoneAttachment3D::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn GLTFSkeleton::joints(self : GLTFSkeleton) -> @core.PackedInt32Array {
+  self.get_joints()
+}
+
+///|
+pub fn GLTFSkeleton::roots(self : GLTFSkeleton) -> @core.PackedInt32Array {
+  self.get_roots()
+}
+
+///|
+pub fn GLTFSkeleton::unique_names(self : GLTFSkeleton) -> @core.GArray {
+  self.get_unique_names()
+}
+
+///|
+pub fn GLTFSkeleton::godot_bone_node(self : GLTFSkeleton) -> @core.Dictionary {
+  self.get_godot_bone_node()
 }
 
 ///|
@@ -5983,6 +6404,56 @@ pub fn GLTFSkin::set_godot_skin(self : GLTFSkin, godot_skin : Skin) -> Unit {
 }
 
 ///|
+pub fn GLTFSkin::skin_root(self : GLTFSkin) -> Int64 {
+  self.get_skin_root()
+}
+
+///|
+pub fn GLTFSkin::joints_original(self : GLTFSkin) -> @core.PackedInt32Array {
+  self.get_joints_original()
+}
+
+///|
+pub fn GLTFSkin::inverse_binds(self : GLTFSkin) -> @core.GArray {
+  self.get_inverse_binds()
+}
+
+///|
+pub fn GLTFSkin::joints(self : GLTFSkin) -> @core.PackedInt32Array {
+  self.get_joints()
+}
+
+///|
+pub fn GLTFSkin::non_joints(self : GLTFSkin) -> @core.PackedInt32Array {
+  self.get_non_joints()
+}
+
+///|
+pub fn GLTFSkin::roots(self : GLTFSkin) -> @core.PackedInt32Array {
+  self.get_roots()
+}
+
+///|
+pub fn GLTFSkin::skeleton(self : GLTFSkin) -> Int64 {
+  self.get_skeleton()
+}
+
+///|
+pub fn GLTFSkin::joint_i_to_bone_i(self : GLTFSkin) -> @core.Dictionary {
+  self.get_joint_i_to_bone_i()
+}
+
+///|
+pub fn GLTFSkin::joint_i_to_name(self : GLTFSkin) -> @core.Dictionary {
+  self.get_joint_i_to_name()
+}
+
+///|
+pub fn GLTFSkin::godot_skin(self : GLTFSkin) -> Skin {
+  self.get_godot_skin()
+}
+
+///|
 pub struct GLTFSpecGloss {
   obj : @core.Gd
 }
@@ -6146,6 +6617,31 @@ pub fn GLTFSpecGloss::set_spec_gloss_img(
     [@raw.storage_ptr(spec_gloss_img_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn GLTFSpecGloss::diffuse_img(self : GLTFSpecGloss) -> Image {
+  self.get_diffuse_img()
+}
+
+///|
+pub fn GLTFSpecGloss::diffuse_factor(self : GLTFSpecGloss) -> @core.Color {
+  self.get_diffuse_factor()
+}
+
+///|
+pub fn GLTFSpecGloss::gloss_factor(self : GLTFSpecGloss) -> Double {
+  self.get_gloss_factor()
+}
+
+///|
+pub fn GLTFSpecGloss::specular_factor(self : GLTFSpecGloss) -> @core.Color {
+  self.get_specular_factor()
+}
+
+///|
+pub fn GLTFSpecGloss::spec_gloss_img(self : GLTFSpecGloss) -> Image {
+  self.get_spec_gloss_img()
 }
 
 ///|
@@ -7247,40 +7743,35 @@ pub fn GLTFState::set_additional_data(
 }
 
 ///|
-pub fn GLTFState::get_handle_binary_image_mode(self : GLTFState) -> Int64 {
+pub fn GLTFState::get_handle_binary_image_mode(
+  self : GLTFState,
+) -> GLTFStateHandleBinaryImageMode {
   let bind = @raw.get_method_bind(
     "GLTFState", "get_handle_binary_image_mode", 1363384196L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GLTFStateHandleBinaryImageMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GLTFState::set_handle_binary_image_mode(
   self : GLTFState,
-  method_ : Int64,
+  method_ : GLTFStateHandleBinaryImageMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GLTFState", "set_handle_binary_image_mode", 854676334L,
   )
-  let method__variant = @core.Variant::from_int(method_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let method__storage = @core.encode_int64_storage(method_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [method__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(method__storage)],
+    ret_storage,
   )
-  method__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7330,6 +7821,163 @@ pub fn GLTFState::set_handle_binary_image(
     [@raw.storage_ptr(method__storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn GLTFState::json(self : GLTFState) -> @core.Dictionary {
+  self.get_json()
+}
+
+///|
+pub fn GLTFState::major_version(self : GLTFState) -> Int64 {
+  self.get_major_version()
+}
+
+///|
+pub fn GLTFState::minor_version(self : GLTFState) -> Int64 {
+  self.get_minor_version()
+}
+
+///|
+pub fn GLTFState::copyright(self : GLTFState) -> String {
+  self.get_copyright()
+}
+
+///|
+pub fn GLTFState::glb_data(self : GLTFState) -> @core.PackedByteArray {
+  self.get_glb_data()
+}
+
+///|
+pub fn GLTFState::use_named_skin_binds(self : GLTFState) -> Bool {
+  self.get_use_named_skin_binds()
+}
+
+///|
+pub fn GLTFState::nodes(self : GLTFState) -> @core.GArray {
+  self.get_nodes()
+}
+
+///|
+pub fn GLTFState::buffers(self : GLTFState) -> @core.GArray {
+  self.get_buffers()
+}
+
+///|
+pub fn GLTFState::buffer_views(self : GLTFState) -> @core.GArray {
+  self.get_buffer_views()
+}
+
+///|
+pub fn GLTFState::accessors(self : GLTFState) -> @core.GArray {
+  self.get_accessors()
+}
+
+///|
+pub fn GLTFState::meshes(self : GLTFState) -> @core.GArray {
+  self.get_meshes()
+}
+
+///|
+pub fn GLTFState::materials(self : GLTFState) -> @core.GArray {
+  self.get_materials()
+}
+
+///|
+pub fn GLTFState::scene_name(self : GLTFState) -> String {
+  self.get_scene_name()
+}
+
+///|
+pub fn GLTFState::base_path(self : GLTFState) -> String {
+  self.get_base_path()
+}
+
+///|
+pub fn GLTFState::filename(self : GLTFState) -> String {
+  self.get_filename()
+}
+
+///|
+pub fn GLTFState::root_nodes(self : GLTFState) -> @core.PackedInt32Array {
+  self.get_root_nodes()
+}
+
+///|
+pub fn GLTFState::textures(self : GLTFState) -> @core.GArray {
+  self.get_textures()
+}
+
+///|
+pub fn GLTFState::texture_samplers(self : GLTFState) -> @core.GArray {
+  self.get_texture_samplers()
+}
+
+///|
+pub fn GLTFState::images(self : GLTFState) -> @core.GArray {
+  self.get_images()
+}
+
+///|
+pub fn GLTFState::skins(self : GLTFState) -> @core.GArray {
+  self.get_skins()
+}
+
+///|
+pub fn GLTFState::cameras(self : GLTFState) -> @core.GArray {
+  self.get_cameras()
+}
+
+///|
+pub fn GLTFState::lights(self : GLTFState) -> @core.GArray {
+  self.get_lights()
+}
+
+///|
+pub fn GLTFState::unique_names(self : GLTFState) -> @core.GArray {
+  self.get_unique_names()
+}
+
+///|
+pub fn GLTFState::unique_animation_names(self : GLTFState) -> @core.GArray {
+  self.get_unique_animation_names()
+}
+
+///|
+pub fn GLTFState::skeletons(self : GLTFState) -> @core.GArray {
+  self.get_skeletons()
+}
+
+///|
+pub fn GLTFState::create_animations(self : GLTFState) -> Bool {
+  self.get_create_animations()
+}
+
+///|
+pub fn GLTFState::import_as_skeleton_bones(self : GLTFState) -> Bool {
+  self.get_import_as_skeleton_bones()
+}
+
+///|
+pub fn GLTFState::animations(self : GLTFState) -> @core.GArray {
+  self.get_animations()
+}
+
+///|
+pub fn GLTFState::handle_binary_image_mode(
+  self : GLTFState,
+) -> GLTFStateHandleBinaryImageMode {
+  self.get_handle_binary_image_mode()
+}
+
+///|
+pub fn GLTFState::bake_fps(self : GLTFState) -> Double {
+  self.get_bake_fps()
+}
+
+///|
+pub fn GLTFState::handle_binary_image(self : GLTFState) -> Int64 {
+  self.get_handle_binary_image()
 }
 
 ///|
@@ -7395,6 +8043,16 @@ pub fn GLTFTexture::set_sampler(self : GLTFTexture, sampler : Int64) -> Unit {
     [@raw.storage_ptr(sampler_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn GLTFTexture::src_image(self : GLTFTexture) -> Int64 {
+  self.get_src_image()
+}
+
+///|
+pub fn GLTFTexture::sampler(self : GLTFTexture) -> Int64 {
+  self.get_sampler()
 }
 
 ///|
@@ -7527,6 +8185,26 @@ pub fn GLTFTextureSampler::set_wrap_t(
     [@raw.storage_ptr(wrap_mode_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn GLTFTextureSampler::mag_filter(self : GLTFTextureSampler) -> Int64 {
+  self.get_mag_filter()
+}
+
+///|
+pub fn GLTFTextureSampler::min_filter(self : GLTFTextureSampler) -> Int64 {
+  self.get_min_filter()
+}
+
+///|
+pub fn GLTFTextureSampler::wrap_s(self : GLTFTextureSampler) -> Int64 {
+  self.get_wrap_s()
+}
+
+///|
+pub fn GLTFTextureSampler::wrap_t(self : GLTFTextureSampler) -> Int64 {
+  self.get_wrap_t()
 }
 
 ///|
@@ -8011,38 +8689,31 @@ pub fn GPUParticles2D::get_interp_to_end(self : GPUParticles2D) -> Double {
 ///|
 pub fn GPUParticles2D::set_draw_order(
   self : GPUParticles2D,
-  order : Int64,
+  order : GPUParticles2DDrawOrder,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticles2D", "set_draw_order", 1939677959L,
   )
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GPUParticles2D::get_draw_order(self : GPUParticles2D) -> Int64 {
+pub fn GPUParticles2D::get_draw_order(
+  self : GPUParticles2D,
+) -> GPUParticles2DDrawOrder {
   let bind = @raw.get_method_bind(
     "GPUParticles2D", "get_draw_order", 941479095L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticles2DDrawOrder::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8390,6 +9061,140 @@ pub fn GPUParticles2D::signal_finished(self : GPUParticles2D) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn GPUParticles2D::emitting(self : GPUParticles2D) -> Bool {
+  self.is_emitting()
+}
+
+///|
+pub fn GPUParticles2D::amount(self : GPUParticles2D) -> Int64 {
+  self.get_amount()
+}
+
+///|
+pub fn GPUParticles2D::amount_ratio(self : GPUParticles2D) -> Double {
+  self.get_amount_ratio()
+}
+
+///|
+pub fn GPUParticles2D::sub_emitter(self : GPUParticles2D) -> @core.NodePath {
+  self.get_sub_emitter()
+}
+
+///|
+pub fn GPUParticles2D::texture(self : GPUParticles2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn GPUParticles2D::lifetime(self : GPUParticles2D) -> Double {
+  self.get_lifetime()
+}
+
+///|
+pub fn GPUParticles2D::interp_to_end(self : GPUParticles2D) -> Double {
+  self.get_interp_to_end()
+}
+
+///|
+pub fn GPUParticles2D::one_shot(self : GPUParticles2D) -> Bool {
+  self.get_one_shot()
+}
+
+///|
+pub fn GPUParticles2D::preprocess(self : GPUParticles2D) -> Double {
+  self.get_pre_process_time()
+}
+
+///|
+pub fn GPUParticles2D::speed_scale(self : GPUParticles2D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn GPUParticles2D::explosiveness(self : GPUParticles2D) -> Double {
+  self.get_explosiveness_ratio()
+}
+
+///|
+pub fn GPUParticles2D::randomness(self : GPUParticles2D) -> Double {
+  self.get_randomness_ratio()
+}
+
+///|
+pub fn GPUParticles2D::use_fixed_seed(self : GPUParticles2D) -> Bool {
+  self.get_use_fixed_seed()
+}
+
+///|
+pub fn GPUParticles2D::seed(self : GPUParticles2D) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn GPUParticles2D::fixed_fps(self : GPUParticles2D) -> Int64 {
+  self.get_fixed_fps()
+}
+
+///|
+pub fn GPUParticles2D::interpolate(self : GPUParticles2D) -> Bool {
+  self.get_interpolate()
+}
+
+///|
+pub fn GPUParticles2D::fract_delta(self : GPUParticles2D) -> Bool {
+  self.get_fractional_delta()
+}
+
+///|
+pub fn GPUParticles2D::collision_base_size(self : GPUParticles2D) -> Double {
+  self.get_collision_base_size()
+}
+
+///|
+pub fn GPUParticles2D::visibility_rect(self : GPUParticles2D) -> @core.Rect2 {
+  self.get_visibility_rect()
+}
+
+///|
+pub fn GPUParticles2D::local_coords(self : GPUParticles2D) -> Bool {
+  self.get_use_local_coordinates()
+}
+
+///|
+pub fn GPUParticles2D::draw_order(
+  self : GPUParticles2D,
+) -> GPUParticles2DDrawOrder {
+  self.get_draw_order()
+}
+
+///|
+pub fn GPUParticles2D::trail_enabled(self : GPUParticles2D) -> Bool {
+  self.is_trail_enabled()
+}
+
+///|
+pub fn GPUParticles2D::trail_lifetime(self : GPUParticles2D) -> Double {
+  self.get_trail_lifetime()
+}
+
+///|
+pub fn GPUParticles2D::trail_sections(self : GPUParticles2D) -> Int64 {
+  self.get_trail_sections()
+}
+
+///|
+pub fn GPUParticles2D::trail_section_subdivisions(
+  self : GPUParticles2D,
+) -> Int64 {
+  self.get_trail_section_subdivisions()
+}
+
+///|
+pub fn GPUParticles2D::process_material(self : GPUParticles2D) -> Material {
+  self.get_process_material()
 }
 
 ///|
@@ -8901,38 +9706,31 @@ pub fn GPUParticles3D::get_seed(self : GPUParticles3D) -> Int64 {
 ///|
 pub fn GPUParticles3D::set_draw_order(
   self : GPUParticles3D,
-  order : Int64,
+  order : GPUParticles3DDrawOrder,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "set_draw_order", 1208074815L,
   )
-  let order_variant = @core.Variant::from_int(order)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let order_storage = @core.encode_int64_storage(order.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [order_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(order_storage)],
+    ret_storage,
   )
-  order_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GPUParticles3D::get_draw_order(self : GPUParticles3D) -> Int64 {
+pub fn GPUParticles3D::get_draw_order(
+  self : GPUParticles3D,
+) -> GPUParticles3DDrawOrder {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "get_draw_order", 3770381780L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticles3DDrawOrder::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -9167,114 +9965,99 @@ pub fn GPUParticles3D::get_trail_lifetime(self : GPUParticles3D) -> Double {
 ///|
 pub fn GPUParticles3D::set_transform_align(
   self : GPUParticles3D,
-  align : Int64,
+  align : GPUParticles3DTransformAlign,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "set_transform_align", 3892425954L,
   )
-  let align_variant = @core.Variant::from_int(align)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let align_storage = @core.encode_int64_storage(align.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [align_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(align_storage)],
+    ret_storage,
   )
-  align_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GPUParticles3D::get_transform_align(self : GPUParticles3D) -> Int64 {
+pub fn GPUParticles3D::get_transform_align(
+  self : GPUParticles3D,
+) -> GPUParticles3DTransformAlign {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "get_transform_align", 2100992166L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticles3DTransformAlign::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GPUParticles3D::set_transform_align_channel_filter(
   self : GPUParticles3D,
-  channel_filter : Int64,
+  channel_filter : RenderingServerParticlesTransformAlignCustomSrc,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "set_transform_align_channel_filter", 540833286L,
   )
-  let channel_filter_variant = @core.Variant::from_int(channel_filter)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let channel_filter_storage = @core.encode_int64_storage(
+    channel_filter.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [channel_filter_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(channel_filter_storage)],
+    ret_storage,
   )
-  channel_filter_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GPUParticles3D::get_transform_align_channel_filter(
   self : GPUParticles3D,
-) -> Int64 {
+) -> RenderingServerParticlesTransformAlignCustomSrc {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "get_transform_align_channel_filter", 1664431231L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerParticlesTransformAlignCustomSrc::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GPUParticles3D::set_transform_align_axis(
   self : GPUParticles3D,
-  align : Int64,
+  align : RenderingServerParticlesTransformAlignAxis,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "set_transform_align_axis", 3781785913L,
   )
-  let align_variant = @core.Variant::from_int(align)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let align_storage = @core.encode_int64_storage(align.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [align_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(align_storage)],
+    ret_storage,
   )
-  align_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GPUParticles3D::get_transform_align_axis(self : GPUParticles3D) -> Int64 {
+pub fn GPUParticles3D::get_transform_align_axis(
+  self : GPUParticles3D,
+) -> RenderingServerParticlesTransformAlignAxis {
   let bind = @raw.get_method_bind(
     "GPUParticles3D", "get_transform_align_axis", 2427180841L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerParticlesTransformAlignAxis::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -9373,6 +10156,174 @@ pub fn GPUParticles3D::signal_finished(self : GPUParticles3D) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn GPUParticles3D::emitting(self : GPUParticles3D) -> Bool {
+  self.is_emitting()
+}
+
+///|
+pub fn GPUParticles3D::amount(self : GPUParticles3D) -> Int64 {
+  self.get_amount()
+}
+
+///|
+pub fn GPUParticles3D::amount_ratio(self : GPUParticles3D) -> Double {
+  self.get_amount_ratio()
+}
+
+///|
+pub fn GPUParticles3D::sub_emitter(self : GPUParticles3D) -> @core.NodePath {
+  self.get_sub_emitter()
+}
+
+///|
+pub fn GPUParticles3D::lifetime(self : GPUParticles3D) -> Double {
+  self.get_lifetime()
+}
+
+///|
+pub fn GPUParticles3D::interp_to_end(self : GPUParticles3D) -> Double {
+  self.get_interp_to_end()
+}
+
+///|
+pub fn GPUParticles3D::one_shot(self : GPUParticles3D) -> Bool {
+  self.get_one_shot()
+}
+
+///|
+pub fn GPUParticles3D::preprocess(self : GPUParticles3D) -> Double {
+  self.get_pre_process_time()
+}
+
+///|
+pub fn GPUParticles3D::speed_scale(self : GPUParticles3D) -> Double {
+  self.get_speed_scale()
+}
+
+///|
+pub fn GPUParticles3D::explosiveness(self : GPUParticles3D) -> Double {
+  self.get_explosiveness_ratio()
+}
+
+///|
+pub fn GPUParticles3D::randomness(self : GPUParticles3D) -> Double {
+  self.get_randomness_ratio()
+}
+
+///|
+pub fn GPUParticles3D::use_fixed_seed(self : GPUParticles3D) -> Bool {
+  self.get_use_fixed_seed()
+}
+
+///|
+pub fn GPUParticles3D::seed(self : GPUParticles3D) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn GPUParticles3D::fixed_fps(self : GPUParticles3D) -> Int64 {
+  self.get_fixed_fps()
+}
+
+///|
+pub fn GPUParticles3D::interpolate(self : GPUParticles3D) -> Bool {
+  self.get_interpolate()
+}
+
+///|
+pub fn GPUParticles3D::fract_delta(self : GPUParticles3D) -> Bool {
+  self.get_fractional_delta()
+}
+
+///|
+pub fn GPUParticles3D::collision_base_size(self : GPUParticles3D) -> Double {
+  self.get_collision_base_size()
+}
+
+///|
+pub fn GPUParticles3D::visibility_aabb(self : GPUParticles3D) -> @core.AABB {
+  self.get_visibility_aabb()
+}
+
+///|
+pub fn GPUParticles3D::local_coords(self : GPUParticles3D) -> Bool {
+  self.get_use_local_coordinates()
+}
+
+///|
+pub fn GPUParticles3D::draw_order(
+  self : GPUParticles3D,
+) -> GPUParticles3DDrawOrder {
+  self.get_draw_order()
+}
+
+///|
+pub fn GPUParticles3D::transform_align(
+  self : GPUParticles3D,
+) -> GPUParticles3DTransformAlign {
+  self.get_transform_align()
+}
+
+///|
+pub fn GPUParticles3D::transform_align_axis(
+  self : GPUParticles3D,
+) -> RenderingServerParticlesTransformAlignAxis {
+  self.get_transform_align_axis()
+}
+
+///|
+pub fn GPUParticles3D::transform_align_channel_filter(
+  self : GPUParticles3D,
+) -> RenderingServerParticlesTransformAlignCustomSrc {
+  self.get_transform_align_channel_filter()
+}
+
+///|
+pub fn GPUParticles3D::trail_enabled(self : GPUParticles3D) -> Bool {
+  self.is_trail_enabled()
+}
+
+///|
+pub fn GPUParticles3D::trail_lifetime(self : GPUParticles3D) -> Double {
+  self.get_trail_lifetime()
+}
+
+///|
+pub fn GPUParticles3D::process_material(self : GPUParticles3D) -> Material {
+  self.get_process_material()
+}
+
+///|
+pub fn GPUParticles3D::draw_passes(self : GPUParticles3D) -> Int64 {
+  self.get_draw_passes()
+}
+
+///|
+pub fn GPUParticles3D::draw_pass_1(self : GPUParticles3D, pass : Int64) -> Mesh {
+  self.get_draw_pass_mesh(pass)
+}
+
+///|
+pub fn GPUParticles3D::draw_pass_2(self : GPUParticles3D, pass : Int64) -> Mesh {
+  self.get_draw_pass_mesh(pass)
+}
+
+///|
+pub fn GPUParticles3D::draw_pass_3(self : GPUParticles3D, pass : Int64) -> Mesh {
+  self.get_draw_pass_mesh(pass)
+}
+
+///|
+pub fn GPUParticles3D::draw_pass_4(self : GPUParticles3D, pass : Int64) -> Mesh {
+  self.get_draw_pass_mesh(pass)
+}
+
+///|
+pub fn GPUParticles3D::draw_skin(self : GPUParticles3D) -> Skin {
+  self.get_skin()
 }
 
 ///|
@@ -9520,6 +10471,34 @@ pub fn GPUParticlesAttractor3D::get_directionality(
 }
 
 ///|
+pub fn GPUParticlesAttractor3D::strength(
+  self : GPUParticlesAttractor3D,
+) -> Double {
+  self.get_strength()
+}
+
+///|
+pub fn GPUParticlesAttractor3D::attenuation(
+  self : GPUParticlesAttractor3D,
+) -> Double {
+  self.get_attenuation()
+}
+
+///|
+pub fn GPUParticlesAttractor3D::directionality(
+  self : GPUParticlesAttractor3D,
+) -> Double {
+  self.get_directionality()
+}
+
+///|
+pub fn GPUParticlesAttractor3D::cull_mask(
+  self : GPUParticlesAttractor3D,
+) -> Int64 {
+  self.get_cull_mask()
+}
+
+///|
 pub struct GPUParticlesAttractorBox3D {
   obj : @core.Gd
 }
@@ -9579,6 +10558,13 @@ pub fn GPUParticlesAttractorBox3D::get_size(
 }
 
 ///|
+pub fn GPUParticlesAttractorBox3D::size(
+  self : GPUParticlesAttractorBox3D,
+) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
 pub struct GPUParticlesAttractorSphere3D {
   obj : @core.Gd
 }
@@ -9632,6 +10618,13 @@ pub fn GPUParticlesAttractorSphere3D::get_radius(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn GPUParticlesAttractorSphere3D::radius(
+  self : GPUParticlesAttractorSphere3D,
+) -> Double {
+  self.get_radius()
 }
 
 ///|
@@ -9724,6 +10717,20 @@ pub fn GPUParticlesAttractorVectorField3D::get_texture(
 }
 
 ///|
+pub fn GPUParticlesAttractorVectorField3D::size(
+  self : GPUParticlesAttractorVectorField3D,
+) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn GPUParticlesAttractorVectorField3D::texture(
+  self : GPUParticlesAttractorVectorField3D,
+) -> Texture3D {
+  self.get_texture()
+}
+
+///|
 pub struct GPUParticlesCollision3D {
   obj : @core.Gd
 }
@@ -9775,6 +10782,13 @@ pub fn GPUParticlesCollision3D::get_cull_mask(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn GPUParticlesCollision3D::cull_mask(
+  self : GPUParticlesCollision3D,
+) -> Int64 {
+  self.get_cull_mask()
 }
 
 ///|
@@ -9834,6 +10848,13 @@ pub fn GPUParticlesCollisionBox3D::get_size(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector3::from_storage(ret_storage)
+}
+
+///|
+pub fn GPUParticlesCollisionBox3D::size(
+  self : GPUParticlesCollisionBox3D,
+) -> @core.Vector3 {
+  self.get_size()
 }
 
 ///|
@@ -9898,79 +10919,65 @@ pub fn GPUParticlesCollisionHeightField3D::get_size(
 ///|
 pub fn GPUParticlesCollisionHeightField3D::set_resolution(
   self : GPUParticlesCollisionHeightField3D,
-  resolution : Int64,
+  resolution : GPUParticlesCollisionHeightField3DResolution,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionHeightField3D", "set_resolution", 1009996517L,
   )
-  let resolution_variant = @core.Variant::from_int(resolution)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let resolution_storage = @core.encode_int64_storage(resolution.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [resolution_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(resolution_storage)],
+    ret_storage,
   )
-  resolution_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GPUParticlesCollisionHeightField3D::get_resolution(
   self : GPUParticlesCollisionHeightField3D,
-) -> Int64 {
+) -> GPUParticlesCollisionHeightField3DResolution {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionHeightField3D", "get_resolution", 1156065644L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticlesCollisionHeightField3DResolution::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GPUParticlesCollisionHeightField3D::set_update_mode(
   self : GPUParticlesCollisionHeightField3D,
-  update_mode : Int64,
+  update_mode : GPUParticlesCollisionHeightField3DUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionHeightField3D", "set_update_mode", 673680859L,
   )
-  let update_mode_variant = @core.Variant::from_int(update_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let update_mode_storage = @core.encode_int64_storage(update_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [update_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(update_mode_storage)],
+    ret_storage,
   )
-  update_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GPUParticlesCollisionHeightField3D::get_update_mode(
   self : GPUParticlesCollisionHeightField3D,
-) -> Int64 {
+) -> GPUParticlesCollisionHeightField3DUpdateMode {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionHeightField3D", "get_update_mode", 1998141380L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticlesCollisionHeightField3DUpdateMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10073,6 +11080,41 @@ pub fn GPUParticlesCollisionHeightField3D::is_follow_camera_enabled(
 }
 
 ///|
+pub fn GPUParticlesCollisionHeightField3D::size(
+  self : GPUParticlesCollisionHeightField3D,
+) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3D::resolution(
+  self : GPUParticlesCollisionHeightField3D,
+) -> GPUParticlesCollisionHeightField3DResolution {
+  self.get_resolution()
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3D::update_mode(
+  self : GPUParticlesCollisionHeightField3D,
+) -> GPUParticlesCollisionHeightField3DUpdateMode {
+  self.get_update_mode()
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3D::follow_camera_enabled(
+  self : GPUParticlesCollisionHeightField3D,
+) -> Bool {
+  self.is_follow_camera_enabled()
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3D::heightfield_mask(
+  self : GPUParticlesCollisionHeightField3D,
+) -> Int64 {
+  self.get_heightfield_mask()
+}
+
+///|
 pub struct GPUParticlesCollisionSDF3D {
   obj : @core.Gd
 }
@@ -10134,40 +11176,33 @@ pub fn GPUParticlesCollisionSDF3D::get_size(
 ///|
 pub fn GPUParticlesCollisionSDF3D::set_resolution(
   self : GPUParticlesCollisionSDF3D,
-  resolution : Int64,
+  resolution : GPUParticlesCollisionSDF3DResolution,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionSDF3D", "set_resolution", 1155629297L,
   )
-  let resolution_variant = @core.Variant::from_int(resolution)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let resolution_storage = @core.encode_int64_storage(resolution.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [resolution_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(resolution_storage)],
+    ret_storage,
   )
-  resolution_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GPUParticlesCollisionSDF3D::get_resolution(
   self : GPUParticlesCollisionSDF3D,
-) -> Int64 {
+) -> GPUParticlesCollisionSDF3DResolution {
   let bind = @raw.get_method_bind(
     "GPUParticlesCollisionSDF3D", "get_resolution", 2919555867L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GPUParticlesCollisionSDF3DResolution::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -10300,6 +11335,41 @@ pub fn GPUParticlesCollisionSDF3D::get_bake_mask_value(
 }
 
 ///|
+pub fn GPUParticlesCollisionSDF3D::size(
+  self : GPUParticlesCollisionSDF3D,
+) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3D::resolution(
+  self : GPUParticlesCollisionSDF3D,
+) -> GPUParticlesCollisionSDF3DResolution {
+  self.get_resolution()
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3D::thickness(
+  self : GPUParticlesCollisionSDF3D,
+) -> Double {
+  self.get_thickness()
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3D::bake_mask(
+  self : GPUParticlesCollisionSDF3D,
+) -> Int64 {
+  self.get_bake_mask()
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3D::texture(
+  self : GPUParticlesCollisionSDF3D,
+) -> Texture3D {
+  self.get_texture()
+}
+
+///|
 pub struct GPUParticlesCollisionSphere3D {
   obj : @core.Gd
 }
@@ -10356,6 +11426,13 @@ pub fn GPUParticlesCollisionSphere3D::get_radius(
 }
 
 ///|
+pub fn GPUParticlesCollisionSphere3D::radius(
+  self : GPUParticlesCollisionSphere3D,
+) -> Double {
+  self.get_radius()
+}
+
+///|
 pub struct Generic6DOFJoint3D {
   obj : @core.Gd
 }
@@ -10378,271 +11455,235 @@ pub fn Generic6DOFJoint3D::as_joint3d(self : Generic6DOFJoint3D) -> Joint3D {
 ///|
 pub fn Generic6DOFJoint3D::set_param_x(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_param_x", 2018184242L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_param_x(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_param_x", 2599835054L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn Generic6DOFJoint3D::set_param_y(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_param_y", 2018184242L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_param_y(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_param_y", 2599835054L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn Generic6DOFJoint3D::set_param_z(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_param_z", 2018184242L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_param_z(
   self : Generic6DOFJoint3D,
-  param : Int64,
+  param : Generic6DOFJoint3DParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_param_z", 2599835054L,
   )
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn Generic6DOFJoint3D::set_flag_x(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
   value : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_flag_x", 2451594564L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let value_variant = @core.Variant::from_bool(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let value_storage = @core.encode_bool_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_flag_x(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_flag_x", 2122427807L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn Generic6DOFJoint3D::set_flag_y(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
   value : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_flag_y", 2451594564L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let value_variant = @core.Variant::from_bool(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let value_storage = @core.encode_bool_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_flag_y(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_flag_y", 2122427807L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn Generic6DOFJoint3D::set_flag_z(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
   value : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "set_flag_z", 2451594564L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let value_variant = @core.Variant::from_bool(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let value_storage = @core.encode_bool_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Generic6DOFJoint3D::get_flag_z(
   self : Generic6DOFJoint3D,
-  flag : Int64,
+  flag : Generic6DOFJoint3DFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "Generic6DOFJoint3D", "get_flag_z", 2122427807L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -11195,12 +12236,12 @@ pub fn Geometry2D::offset_polygon(
   self : Geometry2D,
   polygon : @core.PackedVector2Array,
   delta : Double,
-  join_type : Int64,
+  join_type : Geometry2DPolyJoinType,
 ) -> @core.GArray {
   let bind = @raw.get_method_bind("Geometry2D", "offset_polygon", 1275354010L)
   let polygon_variant = @core.Variant::from_packed_vector2_array(polygon)
   let delta_variant = @core.Variant::from_double(delta)
-  let join_type_variant = @core.Variant::from_int(join_type)
+  let join_type_variant = @core.Variant::from_int(join_type.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -11225,14 +12266,14 @@ pub fn Geometry2D::offset_polyline(
   self : Geometry2D,
   polyline : @core.PackedVector2Array,
   delta : Double,
-  join_type : Int64,
-  end_type : Int64,
+  join_type : Geometry2DPolyJoinType,
+  end_type : Geometry2DPolyEndType,
 ) -> @core.GArray {
   let bind = @raw.get_method_bind("Geometry2D", "offset_polyline", 2328231778L)
   let polyline_variant = @core.Variant::from_packed_vector2_array(polyline)
   let delta_variant = @core.Variant::from_double(delta)
-  let join_type_variant = @core.Variant::from_int(join_type)
-  let end_type_variant = @core.Variant::from_int(end_type)
+  let join_type_variant = @core.Variant::from_int(join_type.to_int64())
+  let end_type_variant = @core.Variant::from_int(end_type.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -11867,42 +12908,35 @@ pub fn GeometryInstance3D::get_material_overlay(
 ///|
 pub fn GeometryInstance3D::set_cast_shadows_setting(
   self : GeometryInstance3D,
-  shadow_casting_setting : Int64,
+  shadow_casting_setting : GeometryInstance3DShadowCastingSetting,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "set_cast_shadows_setting", 856677339L,
   )
-  let shadow_casting_setting_variant = @core.Variant::from_int(
-    shadow_casting_setting,
+  let shadow_casting_setting_storage = @core.encode_int64_storage(
+    shadow_casting_setting.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shadow_casting_setting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shadow_casting_setting_storage)],
+    ret_storage,
   )
-  shadow_casting_setting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GeometryInstance3D::get_cast_shadows_setting(
   self : GeometryInstance3D,
-) -> Int64 {
+) -> GeometryInstance3DShadowCastingSetting {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "get_cast_shadows_setting", 3383019359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DShadowCastingSetting::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -12086,40 +13120,33 @@ pub fn GeometryInstance3D::get_visibility_range_begin(
 ///|
 pub fn GeometryInstance3D::set_visibility_range_fade_mode(
   self : GeometryInstance3D,
-  mode : Int64,
+  mode : GeometryInstance3DVisibilityRangeFadeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "set_visibility_range_fade_mode", 1440117808L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GeometryInstance3D::get_visibility_range_fade_mode(
   self : GeometryInstance3D,
-) -> Int64 {
+) -> GeometryInstance3DVisibilityRangeFadeMode {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "get_visibility_range_fade_mode", 2067221882L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DVisibilityRangeFadeMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -12226,77 +13253,63 @@ pub fn GeometryInstance3D::get_lightmap_texel_scale(
 ///|
 pub fn GeometryInstance3D::set_lightmap_scale(
   self : GeometryInstance3D,
-  scale : Int64,
+  scale : GeometryInstance3DLightmapScale,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "set_lightmap_scale", 2462696582L,
   )
-  let scale_variant = @core.Variant::from_int(scale)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scale_storage = @core.encode_int64_storage(scale.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scale_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scale_storage)],
+    ret_storage,
   )
-  scale_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn GeometryInstance3D::get_lightmap_scale(
   self : GeometryInstance3D,
-) -> Int64 {
+) -> GeometryInstance3DLightmapScale {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "get_lightmap_scale", 798767852L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DLightmapScale::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn GeometryInstance3D::set_gi_mode(
   self : GeometryInstance3D,
-  mode : Int64,
+  mode : GeometryInstance3DGIMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "set_gi_mode", 2548557163L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GeometryInstance3D::get_gi_mode(self : GeometryInstance3D) -> Int64 {
+pub fn GeometryInstance3D::get_gi_mode(
+  self : GeometryInstance3D,
+) -> GeometryInstance3DGIMode {
   let bind = @raw.get_method_bind(
     "GeometryInstance3D", "get_gi_mode", 2188566509L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DGIMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -12360,6 +13373,112 @@ pub fn GeometryInstance3D::get_custom_aabb(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.AABB::from_storage(ret_storage)
+}
+
+///|
+pub fn GeometryInstance3D::material_override(
+  self : GeometryInstance3D,
+) -> Material {
+  self.get_material_override()
+}
+
+///|
+pub fn GeometryInstance3D::material_overlay(
+  self : GeometryInstance3D,
+) -> Material {
+  self.get_material_overlay()
+}
+
+///|
+pub fn GeometryInstance3D::transparency(self : GeometryInstance3D) -> Double {
+  self.get_transparency()
+}
+
+///|
+pub fn GeometryInstance3D::cast_shadow(
+  self : GeometryInstance3D,
+) -> GeometryInstance3DShadowCastingSetting {
+  self.get_cast_shadows_setting()
+}
+
+///|
+pub fn GeometryInstance3D::extra_cull_margin(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_extra_cull_margin()
+}
+
+///|
+pub fn GeometryInstance3D::custom_aabb(self : GeometryInstance3D) -> @core.AABB {
+  self.get_custom_aabb()
+}
+
+///|
+pub fn GeometryInstance3D::lod_bias(self : GeometryInstance3D) -> Double {
+  self.get_lod_bias()
+}
+
+///|
+pub fn GeometryInstance3D::ignore_occlusion_culling(
+  self : GeometryInstance3D,
+) -> Bool {
+  self.is_ignoring_occlusion_culling()
+}
+
+///|
+pub fn GeometryInstance3D::gi_mode(
+  self : GeometryInstance3D,
+) -> GeometryInstance3DGIMode {
+  self.get_gi_mode()
+}
+
+///|
+pub fn GeometryInstance3D::gi_lightmap_texel_scale(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_lightmap_texel_scale()
+}
+
+///|
+pub fn GeometryInstance3D::gi_lightmap_scale(
+  self : GeometryInstance3D,
+) -> GeometryInstance3DLightmapScale {
+  self.get_lightmap_scale()
+}
+
+///|
+pub fn GeometryInstance3D::visibility_range_begin(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_visibility_range_begin()
+}
+
+///|
+pub fn GeometryInstance3D::visibility_range_begin_margin(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_visibility_range_begin_margin()
+}
+
+///|
+pub fn GeometryInstance3D::visibility_range_end(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_visibility_range_end()
+}
+
+///|
+pub fn GeometryInstance3D::visibility_range_end_margin(
+  self : GeometryInstance3D,
+) -> Double {
+  self.get_visibility_range_end_margin()
+}
+
+///|
+pub fn GeometryInstance3D::visibility_range_fade_mode(
+  self : GeometryInstance3D,
+) -> GeometryInstance3DVisibilityRangeFadeMode {
+  self.get_visibility_range_fade_mode()
 }
 
 ///|
@@ -12641,77 +13760,89 @@ pub fn Gradient::get_colors(self : Gradient) -> @core.PackedColorArray {
 ///|
 pub fn Gradient::set_interpolation_mode(
   self : Gradient,
-  interpolation_mode : Int64,
+  interpolation_mode : GradientInterpolationMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Gradient", "set_interpolation_mode", 1971444490L,
   )
-  let interpolation_mode_variant = @core.Variant::from_int(interpolation_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let interpolation_mode_storage = @core.encode_int64_storage(
+    interpolation_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [interpolation_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(interpolation_mode_storage)],
+    ret_storage,
   )
-  interpolation_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Gradient::get_interpolation_mode(self : Gradient) -> Int64 {
+pub fn Gradient::get_interpolation_mode(
+  self : Gradient,
+) -> GradientInterpolationMode {
   let bind = @raw.get_method_bind(
     "Gradient", "get_interpolation_mode", 3674172981L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GradientInterpolationMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Gradient::set_interpolation_color_space(
   self : Gradient,
-  interpolation_color_space : Int64,
+  interpolation_color_space : GradientColorSpace,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Gradient", "set_interpolation_color_space", 3685995981L,
   )
-  let interpolation_color_space_variant = @core.Variant::from_int(
-    interpolation_color_space,
+  let interpolation_color_space_storage = @core.encode_int64_storage(
+    interpolation_color_space.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [interpolation_color_space_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(interpolation_color_space_storage)],
+    ret_storage,
   )
-  interpolation_color_space_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Gradient::get_interpolation_color_space(self : Gradient) -> Int64 {
+pub fn Gradient::get_interpolation_color_space(
+  self : Gradient,
+) -> GradientColorSpace {
   let bind = @raw.get_method_bind(
     "Gradient", "get_interpolation_color_space", 1538296000L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GradientColorSpace::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn Gradient::interpolation_mode(
+  self : Gradient,
+) -> GradientInterpolationMode {
+  self.get_interpolation_mode()
+}
+
+///|
+pub fn Gradient::interpolation_color_space(
+  self : Gradient,
+) -> GradientColorSpace {
+  self.get_interpolation_color_space()
+}
+
+///|
+pub fn Gradient::offsets(self : Gradient) -> @core.PackedFloat32Array {
+  self.get_offsets()
+}
+
+///|
+pub fn Gradient::colors(self : Gradient) -> @core.PackedColorArray {
+  self.get_colors()
 }
 
 ///|
@@ -12804,6 +13935,21 @@ pub fn GradientTexture1D::is_using_hdr(self : GradientTexture1D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn GradientTexture1D::gradient(self : GradientTexture1D) -> Gradient {
+  self.get_gradient()
+}
+
+///|
+pub fn GradientTexture1D::width(self : GradientTexture1D) -> Int64 {
+  self.as_texture2d().get_width()
+}
+
+///|
+pub fn GradientTexture1D::use_hdr(self : GradientTexture1D) -> Bool {
+  self.is_using_hdr()
 }
 
 ///|
@@ -12919,34 +14065,27 @@ pub fn GradientTexture2D::is_using_hdr(self : GradientTexture2D) -> Bool {
 ///|
 pub fn GradientTexture2D::set_fill(
   self : GradientTexture2D,
-  fill : Int64,
+  fill : GradientTexture2DFill,
 ) -> Unit {
   let bind = @raw.get_method_bind("GradientTexture2D", "set_fill", 3623927636L)
-  let fill_variant = @core.Variant::from_int(fill)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let fill_storage = @core.encode_int64_storage(fill.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [fill_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(fill_storage)],
+    ret_storage,
   )
-  fill_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GradientTexture2D::get_fill(self : GradientTexture2D) -> Int64 {
+pub fn GradientTexture2D::get_fill(
+  self : GradientTexture2D,
+) -> GradientTexture2DFill {
   let bind = @raw.get_method_bind("GradientTexture2D", "get_fill", 1876227217L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GradientTexture2DFill::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -13018,38 +14157,75 @@ pub fn GradientTexture2D::get_fill_to(
 ///|
 pub fn GradientTexture2D::set_repeat(
   self : GradientTexture2D,
-  repeat : Int64,
+  repeat : GradientTexture2DRepeat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GradientTexture2D", "set_repeat", 1357597002L,
   )
-  let repeat_variant = @core.Variant::from_int(repeat)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let repeat_storage = @core.encode_int64_storage(repeat.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [repeat_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(repeat_storage)],
+    ret_storage,
   )
-  repeat_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GradientTexture2D::get_repeat(self : GradientTexture2D) -> Int64 {
+pub fn GradientTexture2D::get_repeat(
+  self : GradientTexture2D,
+) -> GradientTexture2DRepeat {
   let bind = @raw.get_method_bind(
     "GradientTexture2D", "get_repeat", 3351758665L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GradientTexture2DRepeat::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn GradientTexture2D::gradient(self : GradientTexture2D) -> Gradient {
+  self.get_gradient()
+}
+
+///|
+pub fn GradientTexture2D::width(self : GradientTexture2D) -> Int64 {
+  self.as_texture2d().get_width()
+}
+
+///|
+pub fn GradientTexture2D::height(self : GradientTexture2D) -> Int64 {
+  self.as_texture2d().get_height()
+}
+
+///|
+pub fn GradientTexture2D::use_hdr(self : GradientTexture2D) -> Bool {
+  self.is_using_hdr()
+}
+
+///|
+pub fn GradientTexture2D::fill(
+  self : GradientTexture2D,
+) -> GradientTexture2DFill {
+  self.get_fill()
+}
+
+///|
+pub fn GradientTexture2D::fill_from(self : GradientTexture2D) -> @core.Vector2 {
+  self.get_fill_from()
+}
+
+///|
+pub fn GradientTexture2D::fill_to(self : GradientTexture2D) -> @core.Vector2 {
+  self.get_fill_to()
+}
+
+///|
+pub fn GradientTexture2D::repeat(
+  self : GradientTexture2D,
+) -> GradientTexture2DRepeat {
+  self.get_repeat()
 }
 
 ///|
@@ -13710,33 +14886,29 @@ pub fn GraphEdit::get_attached_nodes_of_frame(
 }
 
 ///|
-pub fn GraphEdit::set_panning_scheme(self : GraphEdit, scheme : Int64) -> Unit {
+pub fn GraphEdit::set_panning_scheme(
+  self : GraphEdit,
+  scheme : GraphEditPanningScheme,
+) -> Unit {
   let bind = @raw.get_method_bind("GraphEdit", "set_panning_scheme", 18893313L)
-  let scheme_variant = @core.Variant::from_int(scheme)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scheme_storage = @core.encode_int64_storage(scheme.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scheme_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scheme_storage)],
+    ret_storage,
   )
-  scheme_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GraphEdit::get_panning_scheme(self : GraphEdit) -> Int64 {
+pub fn GraphEdit::get_panning_scheme(
+  self : GraphEdit,
+) -> GraphEditPanningScheme {
   let bind = @raw.get_method_bind("GraphEdit", "get_panning_scheme", 549924446L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GraphEditPanningScheme::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -13845,33 +15017,27 @@ pub fn GraphEdit::is_showing_grid(self : GraphEdit) -> Bool {
 }
 
 ///|
-pub fn GraphEdit::set_grid_pattern(self : GraphEdit, pattern : Int64) -> Unit {
+pub fn GraphEdit::set_grid_pattern(
+  self : GraphEdit,
+  pattern : GraphEditGridPattern,
+) -> Unit {
   let bind = @raw.get_method_bind("GraphEdit", "set_grid_pattern", 1074098205L)
-  let pattern_variant = @core.Variant::from_int(pattern)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let pattern_storage = @core.encode_int64_storage(pattern.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [pattern_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(pattern_storage)],
+    ret_storage,
   )
-  pattern_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GraphEdit::get_grid_pattern(self : GraphEdit) -> Int64 {
+pub fn GraphEdit::get_grid_pattern(self : GraphEdit) -> GraphEditGridPattern {
   let bind = @raw.get_method_bind("GraphEdit", "get_grid_pattern", 1286127528L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GraphEditGridPattern::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -14858,6 +16024,131 @@ pub fn GraphEdit::signal_scroll_offset_changed(
 }
 
 ///|
+pub fn GraphEdit::scroll_offset(self : GraphEdit) -> @core.Vector2 {
+  self.get_scroll_offset()
+}
+
+///|
+pub fn GraphEdit::show_grid(self : GraphEdit) -> Bool {
+  self.is_showing_grid()
+}
+
+///|
+pub fn GraphEdit::grid_pattern(self : GraphEdit) -> GraphEditGridPattern {
+  self.get_grid_pattern()
+}
+
+///|
+pub fn GraphEdit::snapping_enabled(self : GraphEdit) -> Bool {
+  self.is_snapping_enabled()
+}
+
+///|
+pub fn GraphEdit::snapping_distance(self : GraphEdit) -> Int64 {
+  self.get_snapping_distance()
+}
+
+///|
+pub fn GraphEdit::panning_scheme(self : GraphEdit) -> GraphEditPanningScheme {
+  self.get_panning_scheme()
+}
+
+///|
+pub fn GraphEdit::right_disconnects(self : GraphEdit) -> Bool {
+  self.is_right_disconnects_enabled()
+}
+
+///|
+pub fn GraphEdit::type_names(self : GraphEdit) -> @core.Dictionary {
+  self.get_type_names()
+}
+
+///|
+pub fn GraphEdit::connection_lines_curvature(self : GraphEdit) -> Double {
+  self.get_connection_lines_curvature()
+}
+
+///|
+pub fn GraphEdit::connection_lines_thickness(self : GraphEdit) -> Double {
+  self.get_connection_lines_thickness()
+}
+
+///|
+pub fn GraphEdit::connection_lines_antialiased(self : GraphEdit) -> Bool {
+  self.is_connection_lines_antialiased()
+}
+
+///|
+pub fn GraphEdit::connections(self : GraphEdit) -> @core.GArray {
+  self.get_connection_list()
+}
+
+///|
+pub fn GraphEdit::zoom(self : GraphEdit) -> Double {
+  self.get_zoom()
+}
+
+///|
+pub fn GraphEdit::zoom_min(self : GraphEdit) -> Double {
+  self.get_zoom_min()
+}
+
+///|
+pub fn GraphEdit::zoom_max(self : GraphEdit) -> Double {
+  self.get_zoom_max()
+}
+
+///|
+pub fn GraphEdit::zoom_step(self : GraphEdit) -> Double {
+  self.get_zoom_step()
+}
+
+///|
+pub fn GraphEdit::minimap_enabled(self : GraphEdit) -> Bool {
+  self.is_minimap_enabled()
+}
+
+///|
+pub fn GraphEdit::minimap_size(self : GraphEdit) -> @core.Vector2 {
+  self.get_minimap_size()
+}
+
+///|
+pub fn GraphEdit::minimap_opacity(self : GraphEdit) -> Double {
+  self.get_minimap_opacity()
+}
+
+///|
+pub fn GraphEdit::show_menu(self : GraphEdit) -> Bool {
+  self.is_showing_menu()
+}
+
+///|
+pub fn GraphEdit::show_zoom_label(self : GraphEdit) -> Bool {
+  self.is_showing_zoom_label()
+}
+
+///|
+pub fn GraphEdit::show_zoom_buttons(self : GraphEdit) -> Bool {
+  self.is_showing_zoom_buttons()
+}
+
+///|
+pub fn GraphEdit::show_grid_buttons(self : GraphEdit) -> Bool {
+  self.is_showing_grid_buttons()
+}
+
+///|
+pub fn GraphEdit::show_minimap_button(self : GraphEdit) -> Bool {
+  self.is_showing_minimap_button()
+}
+
+///|
+pub fn GraphEdit::show_arrange_button(self : GraphEdit) -> Bool {
+  self.is_showing_arrange_button()
+}
+
+///|
 pub struct GraphElement {
   obj : @core.Gd
 }
@@ -15248,6 +16539,36 @@ pub fn GraphElement::signal_position_offset_changed(
 }
 
 ///|
+pub fn GraphElement::position_offset(self : GraphElement) -> @core.Vector2 {
+  self.get_position_offset()
+}
+
+///|
+pub fn GraphElement::resizable(self : GraphElement) -> Bool {
+  self.is_resizable()
+}
+
+///|
+pub fn GraphElement::draggable(self : GraphElement) -> Bool {
+  self.is_draggable()
+}
+
+///|
+pub fn GraphElement::selectable(self : GraphElement) -> Bool {
+  self.is_selectable()
+}
+
+///|
+pub fn GraphElement::selected(self : GraphElement) -> Bool {
+  self.is_selected()
+}
+
+///|
+pub fn GraphElement::scaling_menus(self : GraphElement) -> Bool {
+  self.is_scaling_menus()
+}
+
+///|
 pub struct GraphFrame {
   obj : @core.Gd
 }
@@ -15476,6 +16797,36 @@ pub fn GraphFrame::signal_autoshrink_changed(self : GraphFrame) -> @core.Signal 
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn GraphFrame::title(self : GraphFrame) -> String {
+  self.get_title()
+}
+
+///|
+pub fn GraphFrame::autoshrink_enabled(self : GraphFrame) -> Bool {
+  self.is_autoshrink_enabled()
+}
+
+///|
+pub fn GraphFrame::autoshrink_margin(self : GraphFrame) -> Int64 {
+  self.get_autoshrink_margin()
+}
+
+///|
+pub fn GraphFrame::drag_margin(self : GraphFrame) -> Int64 {
+  self.get_drag_margin()
+}
+
+///|
+pub fn GraphFrame::tint_color_enabled(self : GraphFrame) -> Bool {
+  self.is_tint_color_enabled()
+}
+
+///|
+pub fn GraphFrame::tint_color(self : GraphFrame) -> @core.Color {
+  self.get_tint_color()
 }
 
 ///|
@@ -16115,38 +17466,29 @@ pub fn GraphNode::is_ignoring_valid_connection_type(self : GraphNode) -> Bool {
 ///|
 pub fn GraphNode::set_slots_focus_mode(
   self : GraphNode,
-  focus_mode : Int64,
+  focus_mode : ControlFocusMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GraphNode", "set_slots_focus_mode", 3232914922L,
   )
-  let focus_mode_variant = @core.Variant::from_int(focus_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let focus_mode_storage = @core.encode_int64_storage(focus_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [focus_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(focus_mode_storage)],
+    ret_storage,
   )
-  focus_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GraphNode::get_slots_focus_mode(self : GraphNode) -> Int64 {
+pub fn GraphNode::get_slots_focus_mode(self : GraphNode) -> ControlFocusMode {
   let bind = @raw.get_method_bind(
     "GraphNode", "get_slots_focus_mode", 2132829277L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlFocusMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -16388,6 +17730,21 @@ pub fn GraphNode::signal_slot_sizes_changed(self : GraphNode) -> @core.Signal {
 }
 
 ///|
+pub fn GraphNode::title(self : GraphNode) -> String {
+  self.get_title()
+}
+
+///|
+pub fn GraphNode::ignore_invalid_connection_type(self : GraphNode) -> Bool {
+  self.is_ignoring_valid_connection_type()
+}
+
+///|
+pub fn GraphNode::slots_focus_mode(self : GraphNode) -> ControlFocusMode {
+  self.get_slots_focus_mode()
+}
+
+///|
 pub struct GridContainer {
   obj : @core.Gd
 }
@@ -16429,6 +17786,11 @@ pub fn GridContainer::get_columns(self : GridContainer) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn GridContainer::columns(self : GridContainer) -> Int64 {
+  self.get_columns()
 }
 
 ///|
@@ -16602,38 +17964,35 @@ pub fn GridMap::get_collision_priority(self : GridMap) -> Double {
 ///|
 pub fn GridMap::set_collision_visibility_mode(
   self : GridMap,
-  visibility_mode : Int64,
+  visibility_mode : GridMapDebugVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "GridMap", "set_collision_visibility_mode", 4160694578L,
   )
-  let visibility_mode_variant = @core.Variant::from_int(visibility_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let visibility_mode_storage = @core.encode_int64_storage(
+    visibility_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [visibility_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(visibility_mode_storage)],
+    ret_storage,
   )
-  visibility_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn GridMap::get_collision_visibility_mode(self : GridMap) -> Int64 {
+pub fn GridMap::get_collision_visibility_mode(
+  self : GridMap,
+) -> GridMapDebugVisibilityMode {
   let bind = @raw.get_method_bind(
     "GridMap", "get_collision_visibility_mode", 3729798365L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GridMapDebugVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -17367,6 +18726,73 @@ pub fn GridMap::signal_changed(self : GridMap) -> @core.Signal {
 }
 
 ///|
+pub fn GridMap::mesh_library(self : GridMap) -> MeshLibrary {
+  self.get_mesh_library()
+}
+
+///|
+pub fn GridMap::physics_material(self : GridMap) -> PhysicsMaterial {
+  self.get_physics_material()
+}
+
+///|
+pub fn GridMap::cell_size(self : GridMap) -> @core.Vector3 {
+  self.get_cell_size()
+}
+
+///|
+pub fn GridMap::cell_octant_size(self : GridMap) -> Int64 {
+  self.get_octant_size()
+}
+
+///|
+pub fn GridMap::cell_center_x(self : GridMap) -> Bool {
+  self.get_center_x()
+}
+
+///|
+pub fn GridMap::cell_center_y(self : GridMap) -> Bool {
+  self.get_center_y()
+}
+
+///|
+pub fn GridMap::cell_center_z(self : GridMap) -> Bool {
+  self.get_center_z()
+}
+
+///|
+pub fn GridMap::cell_scale(self : GridMap) -> Double {
+  self.get_cell_scale()
+}
+
+///|
+pub fn GridMap::collision_layer(self : GridMap) -> Int64 {
+  self.get_collision_layer()
+}
+
+///|
+pub fn GridMap::collision_mask(self : GridMap) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn GridMap::collision_priority(self : GridMap) -> Double {
+  self.get_collision_priority()
+}
+
+///|
+pub fn GridMap::collision_visibility_mode(
+  self : GridMap,
+) -> GridMapDebugVisibilityMode {
+  self.get_collision_visibility_mode()
+}
+
+///|
+pub fn GridMap::bake_navigation(self : GridMap) -> Bool {
+  self.is_baking_navigation()
+}
+
+///|
 pub struct GridMapEditorPlugin {
   obj : @core.Gd
 }
@@ -17566,4 +18992,14 @@ pub fn GrooveJoint2D::get_initial_offset(self : GrooveJoint2D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn GrooveJoint2D::length(self : GrooveJoint2D) -> Double {
+  self.get_length()
+}
+
+///|
+pub fn GrooveJoint2D::initial_offset(self : GrooveJoint2D) -> Double {
+  self.get_initial_offset()
 }

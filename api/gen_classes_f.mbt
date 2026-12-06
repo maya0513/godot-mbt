@@ -91,6 +91,11 @@ pub fn FBXState::set_allow_geometry_helper_nodes(
 }
 
 ///|
+pub fn FBXState::allow_geometry_helper_nodes(self : FBXState) -> Bool {
+  self.get_allow_geometry_helper_nodes()
+}
+
+///|
 pub struct FastNoiseLite {
   obj : @core.Gd
 }
@@ -113,38 +118,31 @@ pub fn FastNoiseLite::as_noise(self : FastNoiseLite) -> Noise {
 ///|
 pub fn FastNoiseLite::set_noise_type(
   self : FastNoiseLite,
-  type_ : Int64,
+  type_ : FastNoiseLiteNoiseType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_noise_type", 2624461392L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FastNoiseLite::get_noise_type(self : FastNoiseLite) -> Int64 {
+pub fn FastNoiseLite::get_noise_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteNoiseType {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_noise_type", 1458108610L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteNoiseType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -222,38 +220,31 @@ pub fn FastNoiseLite::get_offset(self : FastNoiseLite) -> @core.Vector3 {
 ///|
 pub fn FastNoiseLite::set_fractal_type(
   self : FastNoiseLite,
-  type_ : Int64,
+  type_ : FastNoiseLiteFractalType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_fractal_type", 4132731174L,
   )
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FastNoiseLite::get_fractal_type(self : FastNoiseLite) -> Int64 {
+pub fn FastNoiseLite::get_fractal_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteFractalType {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_fractal_type", 1036889279L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteFractalType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -405,40 +396,33 @@ pub fn FastNoiseLite::get_fractal_ping_pong_strength(
 ///|
 pub fn FastNoiseLite::set_cellular_distance_function(
   self : FastNoiseLite,
-  func : Int64,
+  func : FastNoiseLiteCellularDistanceFunction,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_cellular_distance_function", 1006013267L,
   )
-  let func_variant = @core.Variant::from_int(func)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let func_storage = @core.encode_int64_storage(func.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [func_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(func_storage)],
+    ret_storage,
   )
-  func_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FastNoiseLite::get_cellular_distance_function(
   self : FastNoiseLite,
-) -> Int64 {
+) -> FastNoiseLiteCellularDistanceFunction {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_cellular_distance_function", 2021274088L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteCellularDistanceFunction::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -472,38 +456,33 @@ pub fn FastNoiseLite::get_cellular_jitter(self : FastNoiseLite) -> Double {
 ///|
 pub fn FastNoiseLite::set_cellular_return_type(
   self : FastNoiseLite,
-  ret : Int64,
+  ret : FastNoiseLiteCellularReturnType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_cellular_return_type", 2654169698L,
   )
-  let ret_variant = @core.Variant::from_int(ret)
-  let call_ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage = @core.encode_int64_storage(ret.to_int64())
+  let call_ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ret_variant.raw_ptr()],
-    call_ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ret_storage)],
+    call_ret_storage,
   )
-  ret_variant.dispose()
-  call_ret_variant.dispose()
 }
 
 ///|
-pub fn FastNoiseLite::get_cellular_return_type(self : FastNoiseLite) -> Int64 {
+pub fn FastNoiseLite::get_cellular_return_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteCellularReturnType {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_cellular_return_type", 3699796343L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteCellularReturnType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -539,38 +518,35 @@ pub fn FastNoiseLite::is_domain_warp_enabled(self : FastNoiseLite) -> Bool {
 ///|
 pub fn FastNoiseLite::set_domain_warp_type(
   self : FastNoiseLite,
-  domain_warp_type : Int64,
+  domain_warp_type : FastNoiseLiteDomainWarpType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_domain_warp_type", 3629692980L,
   )
-  let domain_warp_type_variant = @core.Variant::from_int(domain_warp_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let domain_warp_type_storage = @core.encode_int64_storage(
+    domain_warp_type.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [domain_warp_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(domain_warp_type_storage)],
+    ret_storage,
   )
-  domain_warp_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FastNoiseLite::get_domain_warp_type(self : FastNoiseLite) -> Int64 {
+pub fn FastNoiseLite::get_domain_warp_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteDomainWarpType {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_domain_warp_type", 2980162020L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteDomainWarpType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -636,42 +612,35 @@ pub fn FastNoiseLite::get_domain_warp_frequency(self : FastNoiseLite) -> Double 
 ///|
 pub fn FastNoiseLite::set_domain_warp_fractal_type(
   self : FastNoiseLite,
-  domain_warp_fractal_type : Int64,
+  domain_warp_fractal_type : FastNoiseLiteDomainWarpFractalType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "set_domain_warp_fractal_type", 3999408287L,
   )
-  let domain_warp_fractal_type_variant = @core.Variant::from_int(
-    domain_warp_fractal_type,
+  let domain_warp_fractal_type_storage = @core.encode_int64_storage(
+    domain_warp_fractal_type.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [domain_warp_fractal_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(domain_warp_fractal_type_storage)],
+    ret_storage,
   )
-  domain_warp_fractal_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FastNoiseLite::get_domain_warp_fractal_type(
   self : FastNoiseLite,
-) -> Int64 {
+) -> FastNoiseLiteDomainWarpFractalType {
   let bind = @raw.get_method_bind(
     "FastNoiseLite", "get_domain_warp_fractal_type", 407716934L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FastNoiseLiteDomainWarpFractalType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -769,6 +738,129 @@ pub fn FastNoiseLite::get_domain_warp_fractal_gain(
 }
 
 ///|
+pub fn FastNoiseLite::noise_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteNoiseType {
+  self.get_noise_type()
+}
+
+///|
+pub fn FastNoiseLite::seed(self : FastNoiseLite) -> Int64 {
+  self.get_seed()
+}
+
+///|
+pub fn FastNoiseLite::frequency(self : FastNoiseLite) -> Double {
+  self.get_frequency()
+}
+
+///|
+pub fn FastNoiseLite::offset(self : FastNoiseLite) -> @core.Vector3 {
+  self.get_offset()
+}
+
+///|
+pub fn FastNoiseLite::fractal_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteFractalType {
+  self.get_fractal_type()
+}
+
+///|
+pub fn FastNoiseLite::fractal_octaves(self : FastNoiseLite) -> Int64 {
+  self.get_fractal_octaves()
+}
+
+///|
+pub fn FastNoiseLite::fractal_lacunarity(self : FastNoiseLite) -> Double {
+  self.get_fractal_lacunarity()
+}
+
+///|
+pub fn FastNoiseLite::fractal_gain(self : FastNoiseLite) -> Double {
+  self.get_fractal_gain()
+}
+
+///|
+pub fn FastNoiseLite::fractal_weighted_strength(self : FastNoiseLite) -> Double {
+  self.get_fractal_weighted_strength()
+}
+
+///|
+pub fn FastNoiseLite::fractal_ping_pong_strength(
+  self : FastNoiseLite,
+) -> Double {
+  self.get_fractal_ping_pong_strength()
+}
+
+///|
+pub fn FastNoiseLite::cellular_distance_function(
+  self : FastNoiseLite,
+) -> FastNoiseLiteCellularDistanceFunction {
+  self.get_cellular_distance_function()
+}
+
+///|
+pub fn FastNoiseLite::cellular_jitter(self : FastNoiseLite) -> Double {
+  self.get_cellular_jitter()
+}
+
+///|
+pub fn FastNoiseLite::cellular_return_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteCellularReturnType {
+  self.get_cellular_return_type()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_enabled(self : FastNoiseLite) -> Bool {
+  self.is_domain_warp_enabled()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteDomainWarpType {
+  self.get_domain_warp_type()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_amplitude(self : FastNoiseLite) -> Double {
+  self.get_domain_warp_amplitude()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_frequency(self : FastNoiseLite) -> Double {
+  self.get_domain_warp_frequency()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_fractal_type(
+  self : FastNoiseLite,
+) -> FastNoiseLiteDomainWarpFractalType {
+  self.get_domain_warp_fractal_type()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_fractal_octaves(
+  self : FastNoiseLite,
+) -> Int64 {
+  self.get_domain_warp_fractal_octaves()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_fractal_lacunarity(
+  self : FastNoiseLite,
+) -> Double {
+  self.get_domain_warp_fractal_lacunarity()
+}
+
+///|
+pub fn FastNoiseLite::domain_warp_fractal_gain(self : FastNoiseLite) -> Double {
+  self.get_domain_warp_fractal_gain()
+}
+
+///|
 pub struct FileAccess {
   obj : @core.Gd
 }
@@ -789,115 +881,150 @@ pub fn FileAccess::as_ref_counted(self : FileAccess) -> RefCounted {
 }
 
 ///|
-pub fn FileAccess::open(path : String, flags : Int64) -> FileAccess {
+pub fn FileAccess::open(
+  path : String,
+  flags : FileAccessModeFlags,
+) -> FileAccess {
   let bind = @raw.get_method_bind("FileAccess", "open", 1247358404L)
   let path_variant = @core.Variant::from_string(path)
-  let flags_variant = @core.Variant::from_int(flags)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let flags_storage = @core.encode_int64_storage(flags.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
-    [path_variant.raw_ptr(), flags_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage), @raw.storage_ptr(flags_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  flags_variant.dispose()
-  let result = FileAccess::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  FileAccess::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn FileAccess::open_encrypted(
   path : String,
-  mode_flags : Int64,
+  mode_flags : FileAccessModeFlags,
   key : @core.PackedByteArray,
   iv : @core.PackedByteArray,
 ) -> FileAccess {
   let bind = @raw.get_method_bind("FileAccess", "open_encrypted", 788003459L)
   let path_variant = @core.Variant::from_string(path)
-  let mode_flags_variant = @core.Variant::from_int(mode_flags)
-  let key_variant = @core.Variant::from_packed_byte_array(key)
-  let iv_variant = @core.Variant::from_packed_byte_array(iv)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let mode_flags_storage = @core.encode_int64_storage(mode_flags.to_int64())
+  let key_storage = key.storage()
+  let iv_storage = iv.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      path_variant.raw_ptr(),
-      mode_flags_variant.raw_ptr(),
-      key_variant.raw_ptr(),
-      iv_variant.raw_ptr(),
+      @raw.storage_ptr(path_storage),
+      @raw.storage_ptr(mode_flags_storage),
+      @raw.storage_ptr(key_storage),
+      @raw.storage_ptr(iv_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   path_variant.dispose()
-  mode_flags_variant.dispose()
-  key_variant.dispose()
-  iv_variant.dispose()
-  let result = FileAccess::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  FileAccess::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn FileAccess::open_encrypted_with_pass(
   path : String,
-  mode_flags : Int64,
+  mode_flags : FileAccessModeFlags,
   pass : String,
 ) -> FileAccess {
   let bind = @raw.get_method_bind(
     "FileAccess", "open_encrypted_with_pass", 790283377L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let mode_flags_variant = @core.Variant::from_int(mode_flags)
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let mode_flags_storage = @core.encode_int64_storage(mode_flags.to_int64())
   let pass_variant = @core.Variant::from_string(pass)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let pass_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    pass_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    pass_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      path_variant.raw_ptr(),
-      mode_flags_variant.raw_ptr(),
-      pass_variant.raw_ptr(),
+      @raw.storage_ptr(path_storage),
+      @raw.storage_ptr(mode_flags_storage),
+      @raw.storage_ptr(pass_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   path_variant.dispose()
-  mode_flags_variant.dispose()
   pass_variant.dispose()
-  let result = FileAccess::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  FileAccess::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn FileAccess::open_compressed(
   path : String,
-  mode_flags : Int64,
-  compression_mode : Int64,
+  mode_flags : FileAccessModeFlags,
+  compression_mode : FileAccessCompressionMode,
 ) -> FileAccess {
   let bind = @raw.get_method_bind("FileAccess", "open_compressed", 3686439335L)
   let path_variant = @core.Variant::from_string(path)
-  let mode_flags_variant = @core.Variant::from_int(mode_flags)
-  let compression_mode_variant = @core.Variant::from_int(compression_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let mode_flags_storage = @core.encode_int64_storage(mode_flags.to_int64())
+  let compression_mode_storage = @core.encode_int64_storage(
+    compression_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      path_variant.raw_ptr(),
-      mode_flags_variant.raw_ptr(),
-      compression_mode_variant.raw_ptr(),
+      @raw.storage_ptr(path_storage),
+      @raw.storage_ptr(mode_flags_storage),
+      @raw.storage_ptr(compression_mode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   path_variant.dispose()
-  mode_flags_variant.dispose()
-  compression_mode_variant.dispose()
-  let result = FileAccess::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  FileAccess::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -917,35 +1044,49 @@ pub fn FileAccess::get_open_error() -> Int64 {
 
 ///|
 pub fn FileAccess::create_temp(
-  mode_flags : Int64,
+  mode_flags : FileAccessModeFlags,
   prefix : String,
   extension : String,
   keep : Bool,
 ) -> FileAccess {
   let bind = @raw.get_method_bind("FileAccess", "create_temp", 171914364L)
-  let mode_flags_variant = @core.Variant::from_int(mode_flags)
+  let mode_flags_storage = @core.encode_int64_storage(mode_flags.to_int64())
   let prefix_variant = @core.Variant::from_string(prefix)
+  let prefix_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    prefix_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    prefix_storage,
+  )
   let extension_variant = @core.Variant::from_string(extension)
-  let keep_variant = @core.Variant::from_bool(keep)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let extension_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    extension_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    extension_storage,
+  )
+  let keep_storage = @core.encode_bool_storage(keep)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      mode_flags_variant.raw_ptr(),
-      prefix_variant.raw_ptr(),
-      extension_variant.raw_ptr(),
-      keep_variant.raw_ptr(),
+      @raw.storage_ptr(mode_flags_storage),
+      @raw.storage_ptr(prefix_storage),
+      @raw.storage_ptr(extension_storage),
+      @raw.storage_ptr(keep_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  mode_flags_variant.dispose()
   prefix_variant.dispose()
   extension_variant.dispose()
-  keep_variant.dispose()
-  let result = FileAccess::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  FileAccess::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -2112,6 +2253,11 @@ pub fn FileAccess::get_extended_attributes_list(
 }
 
 ///|
+pub fn FileAccess::big_endian(self : FileAccess) -> Bool {
+  self.is_big_endian()
+}
+
+///|
 pub struct FileDialog {
   obj : @core.Gd
 }
@@ -2626,63 +2772,51 @@ pub fn FileDialog::is_mode_overriding_title(self : FileDialog) -> Bool {
 }
 
 ///|
-pub fn FileDialog::set_file_mode(self : FileDialog, mode : Int64) -> Unit {
+pub fn FileDialog::set_file_mode(
+  self : FileDialog,
+  mode : FileDialogFileMode,
+) -> Unit {
   let bind = @raw.get_method_bind("FileDialog", "set_file_mode", 3654936397L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FileDialog::get_file_mode(self : FileDialog) -> Int64 {
+pub fn FileDialog::get_file_mode(self : FileDialog) -> FileDialogFileMode {
   let bind = @raw.get_method_bind("FileDialog", "get_file_mode", 4074825319L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FileDialogFileMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn FileDialog::set_display_mode(self : FileDialog, mode : Int64) -> Unit {
+pub fn FileDialog::set_display_mode(
+  self : FileDialog,
+  mode : FileDialogDisplayMode,
+) -> Unit {
   let bind = @raw.get_method_bind("FileDialog", "set_display_mode", 2692197101L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FileDialog::get_display_mode(self : FileDialog) -> Int64 {
+pub fn FileDialog::get_display_mode(self : FileDialog) -> FileDialogDisplayMode {
   let bind = @raw.get_method_bind("FileDialog", "get_display_mode", 1092104624L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FileDialogDisplayMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2702,33 +2836,27 @@ pub fn FileDialog::get_line_edit(self : FileDialog) -> LineEdit {
 }
 
 ///|
-pub fn FileDialog::set_access(self : FileDialog, access : Int64) -> Unit {
+pub fn FileDialog::set_access(
+  self : FileDialog,
+  access : FileDialogAccess,
+) -> Unit {
   let bind = @raw.get_method_bind("FileDialog", "set_access", 4104413466L)
-  let access_variant = @core.Variant::from_int(access)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let access_storage = @core.encode_int64_storage(access.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [access_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(access_storage)],
+    ret_storage,
   )
-  access_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FileDialog::get_access(self : FileDialog) -> Int64 {
+pub fn FileDialog::get_access(self : FileDialog) -> FileDialogAccess {
   let bind = @raw.get_method_bind("FileDialog", "get_access", 3344081076L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FileDialogAccess::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2831,46 +2959,40 @@ pub fn FileDialog::get_use_native_dialog(self : FileDialog) -> Bool {
 ///|
 pub fn FileDialog::set_customization_flag_enabled(
   self : FileDialog,
-  flag : Int64,
+  flag : FileDialogCustomization,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FileDialog", "set_customization_flag_enabled", 3849177100L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(enabled_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FileDialog::is_customization_flag_enabled(
   self : FileDialog,
-  flag : Int64,
+  flag : FileDialogCustomization,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "FileDialog", "is_customization_flag_enabled", 3722277863L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -3090,6 +3212,143 @@ pub fn FileDialog::signal_filename_filter_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn FileDialog::mode_overrides_title(self : FileDialog) -> Bool {
+  self.is_mode_overriding_title()
+}
+
+///|
+pub fn FileDialog::file_mode(self : FileDialog) -> FileDialogFileMode {
+  self.get_file_mode()
+}
+
+///|
+pub fn FileDialog::display_mode(self : FileDialog) -> FileDialogDisplayMode {
+  self.get_display_mode()
+}
+
+///|
+pub fn FileDialog::access(self : FileDialog) -> FileDialogAccess {
+  self.get_access()
+}
+
+///|
+pub fn FileDialog::root_subfolder(self : FileDialog) -> String {
+  self.get_root_subfolder()
+}
+
+///|
+pub fn FileDialog::filters(self : FileDialog) -> @core.PackedStringArray {
+  self.get_filters()
+}
+
+///|
+pub fn FileDialog::filename_filter(self : FileDialog) -> String {
+  self.get_filename_filter()
+}
+
+///|
+pub fn FileDialog::show_hidden_files(self : FileDialog) -> Bool {
+  self.is_showing_hidden_files()
+}
+
+///|
+pub fn FileDialog::use_native_dialog(self : FileDialog) -> Bool {
+  self.get_use_native_dialog()
+}
+
+///|
+pub fn FileDialog::option_count(self : FileDialog) -> Int64 {
+  self.get_option_count()
+}
+
+///|
+pub fn FileDialog::hidden_files_toggle_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::file_filter_toggle_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::file_sort_options_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::folder_creation_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::favorites_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::recent_list_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::layout_toggle_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::overwrite_warning_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::deleting_enabled(
+  self : FileDialog,
+  flag : FileDialogCustomization,
+) -> Bool {
+  self.is_customization_flag_enabled(flag)
+}
+
+///|
+pub fn FileDialog::current_dir(self : FileDialog) -> String {
+  self.get_current_dir()
+}
+
+///|
+pub fn FileDialog::current_file(self : FileDialog) -> String {
+  self.get_current_file()
+}
+
+///|
+pub fn FileDialog::current_path(self : FileDialog) -> String {
+  self.get_current_path()
 }
 
 ///|
@@ -3497,71 +3756,63 @@ pub fn FlowContainer::get_line_count(self : FlowContainer) -> Int64 {
 ///|
 pub fn FlowContainer::set_alignment(
   self : FlowContainer,
-  alignment : Int64,
+  alignment : FlowContainerAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("FlowContainer", "set_alignment", 575250951L)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FlowContainer::get_alignment(self : FlowContainer) -> Int64 {
+pub fn FlowContainer::get_alignment(
+  self : FlowContainer,
+) -> FlowContainerAlignmentMode {
   let bind = @raw.get_method_bind("FlowContainer", "get_alignment", 3749743559L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FlowContainerAlignmentMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn FlowContainer::set_last_wrap_alignment(
   self : FlowContainer,
-  last_wrap_alignment : Int64,
+  last_wrap_alignment : FlowContainerLastWrapAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FlowContainer", "set_last_wrap_alignment", 2899697495L,
   )
-  let last_wrap_alignment_variant = @core.Variant::from_int(last_wrap_alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let last_wrap_alignment_storage = @core.encode_int64_storage(
+    last_wrap_alignment.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [last_wrap_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(last_wrap_alignment_storage)],
+    ret_storage,
   )
-  last_wrap_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FlowContainer::get_last_wrap_alignment(self : FlowContainer) -> Int64 {
+pub fn FlowContainer::get_last_wrap_alignment(
+  self : FlowContainer,
+) -> FlowContainerLastWrapAlignmentMode {
   let bind = @raw.get_method_bind(
     "FlowContainer", "get_last_wrap_alignment", 3743456014L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FlowContainerLastWrapAlignmentMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3612,6 +3863,30 @@ pub fn FlowContainer::is_reverse_fill(self : FlowContainer) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn FlowContainer::alignment(
+  self : FlowContainer,
+) -> FlowContainerAlignmentMode {
+  self.get_alignment()
+}
+
+///|
+pub fn FlowContainer::last_wrap_alignment(
+  self : FlowContainer,
+) -> FlowContainerLastWrapAlignmentMode {
+  self.get_last_wrap_alignment()
+}
+
+///|
+pub fn FlowContainer::vertical(self : FlowContainer) -> Bool {
+  self.is_vertical()
+}
+
+///|
+pub fn FlowContainer::reverse_fill(self : FlowContainer) -> Bool {
+  self.is_reverse_fill()
 }
 
 ///|
@@ -3792,6 +4067,36 @@ pub fn FogMaterial::get_density_texture(self : FogMaterial) -> Texture3D {
 }
 
 ///|
+pub fn FogMaterial::density(self : FogMaterial) -> Double {
+  self.get_density()
+}
+
+///|
+pub fn FogMaterial::albedo(self : FogMaterial) -> @core.Color {
+  self.get_albedo()
+}
+
+///|
+pub fn FogMaterial::emission(self : FogMaterial) -> @core.Color {
+  self.get_emission()
+}
+
+///|
+pub fn FogMaterial::height_falloff(self : FogMaterial) -> Double {
+  self.get_height_falloff()
+}
+
+///|
+pub fn FogMaterial::edge_fade(self : FogMaterial) -> Double {
+  self.get_edge_fade()
+}
+
+///|
+pub fn FogMaterial::density_texture(self : FogMaterial) -> Texture3D {
+  self.get_density_texture()
+}
+
+///|
 pub struct FogVolume {
   obj : @core.Gd
 }
@@ -3836,33 +4141,29 @@ pub fn FogVolume::get_size(self : FogVolume) -> @core.Vector3 {
 }
 
 ///|
-pub fn FogVolume::set_shape(self : FogVolume, shape : Int64) -> Unit {
+pub fn FogVolume::set_shape(
+  self : FogVolume,
+  shape : RenderingServerFogVolumeShape,
+) -> Unit {
   let bind = @raw.get_method_bind("FogVolume", "set_shape", 1416323362L)
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FogVolume::get_shape(self : FogVolume) -> Int64 {
+pub fn FogVolume::get_shape(self : FogVolume) -> RenderingServerFogVolumeShape {
   let bind = @raw.get_method_bind("FogVolume", "get_shape", 3920334604L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingServerFogVolumeShape::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3884,6 +4185,21 @@ pub fn FogVolume::get_material(self : FogVolume) -> Material {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Material::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn FogVolume::size(self : FogVolume) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn FogVolume::shape(self : FogVolume) -> RenderingServerFogVolumeShape {
+  self.get_shape()
+}
+
+///|
+pub fn FogVolume::material(self : FogVolume) -> Material {
+  self.get_material()
 }
 
 ///|
@@ -4021,40 +4337,31 @@ pub fn FoldableContainer::get_title(self : FoldableContainer) -> String {
 ///|
 pub fn FoldableContainer::set_title_alignment(
   self : FoldableContainer,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "set_title_alignment", 2312603777L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FoldableContainer::get_title_alignment(
   self : FoldableContainer,
-) -> Int64 {
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "get_title_alignment", 341400642L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4106,116 +4413,99 @@ pub fn FoldableContainer::get_language(self : FoldableContainer) -> String {
 ///|
 pub fn FoldableContainer::set_title_text_direction(
   self : FoldableContainer,
-  text_direction : Int64,
+  text_direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "set_title_text_direction", 119160795L,
   )
-  let text_direction_variant = @core.Variant::from_int(text_direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let text_direction_storage = @core.encode_int64_storage(
+    text_direction.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [text_direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(text_direction_storage)],
+    ret_storage,
   )
-  text_direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FoldableContainer::get_title_text_direction(
   self : FoldableContainer,
-) -> Int64 {
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "get_title_text_direction", 797257663L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn FoldableContainer::set_title_text_overrun_behavior(
   self : FoldableContainer,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "set_title_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FoldableContainer::get_title_text_overrun_behavior(
   self : FoldableContainer,
-) -> Int64 {
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "get_title_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn FoldableContainer::set_title_position(
   self : FoldableContainer,
-  title_position : Int64,
+  title_position : FoldableContainerTitlePosition,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "set_title_position", 2276829442L,
   )
-  let title_position_variant = @core.Variant::from_int(title_position)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let title_position_storage = @core.encode_int64_storage(
+    title_position.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [title_position_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(title_position_storage)],
+    ret_storage,
   )
-  title_position_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FoldableContainer::get_title_position(self : FoldableContainer) -> Int64 {
+pub fn FoldableContainer::get_title_position(
+  self : FoldableContainer,
+) -> FoldableContainerTitlePosition {
   let bind = @raw.get_method_bind(
     "FoldableContainer", "get_title_position", 3028840207L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  FoldableContainerTitlePosition::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4281,6 +4571,56 @@ pub fn FoldableContainer::signal_folding_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn FoldableContainer::folded(self : FoldableContainer) -> Bool {
+  self.is_folded()
+}
+
+///|
+pub fn FoldableContainer::title(self : FoldableContainer) -> String {
+  self.get_title()
+}
+
+///|
+pub fn FoldableContainer::title_alignment(
+  self : FoldableContainer,
+) -> HorizontalAlignment {
+  self.get_title_alignment()
+}
+
+///|
+pub fn FoldableContainer::title_position(
+  self : FoldableContainer,
+) -> FoldableContainerTitlePosition {
+  self.get_title_position()
+}
+
+///|
+pub fn FoldableContainer::title_text_overrun_behavior(
+  self : FoldableContainer,
+) -> TextServerOverrunBehavior {
+  self.get_title_text_overrun_behavior()
+}
+
+///|
+pub fn FoldableContainer::foldable_group(
+  self : FoldableContainer,
+) -> FoldableGroup {
+  self.get_foldable_group()
+}
+
+///|
+pub fn FoldableContainer::title_text_direction(
+  self : FoldableContainer,
+) -> ControlTextDirection {
+  self.get_title_text_direction()
+}
+
+///|
+pub fn FoldableContainer::language(self : FoldableContainer) -> String {
+  self.get_language()
 }
 
 ///|
@@ -4385,6 +4725,11 @@ pub fn FoldableGroup::signal_expanded(self : FoldableGroup) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn FoldableGroup::allow_folding_all(self : FoldableGroup) -> Bool {
+  self.is_allow_folding_all()
 }
 
 ///|
@@ -4699,20 +5044,17 @@ pub fn Font::get_palette_colors(
 }
 
 ///|
-pub fn Font::get_spacing(self : Font, spacing : Int64) -> Int64 {
+pub fn Font::get_spacing(self : Font, spacing : TextServerSpacingType) -> Int64 {
   let bind = @raw.get_method_bind("Font", "get_spacing", 1310880908L)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -4751,21 +5093,21 @@ pub fn Font::set_cache_capacity(
 pub fn Font::get_string_size(
   self : Font,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
 ) -> @core.Vector2 {
   let bind = @raw.get_method_bind("Font", "get_string_size", 1868866121L)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -4797,27 +5139,27 @@ pub fn Font::get_string_size(
 pub fn Font::get_multiline_string_size(
   self : Font,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   max_lines : Int64,
   brk_flags : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
 ) -> @core.Vector2 {
   let bind = @raw.get_method_bind(
     "Font", "get_multiline_string_size", 519636710L,
   )
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let max_lines_variant = @core.Variant::from_int(max_lines)
   let brk_flags_variant = @core.Variant::from_int(brk_flags)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -4855,26 +5197,26 @@ pub fn Font::draw_string(
   canvas_item : @core.RID,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   modulate : @core.Color,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("Font", "draw_string", 1976686372L)
   let canvas_item_variant = @core.Variant::from_rid(canvas_item)
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let modulate_variant = @core.Variant::from_color(modulate)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -4915,30 +5257,30 @@ pub fn Font::draw_multiline_string(
   canvas_item : @core.RID,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   max_lines : Int64,
   modulate : @core.Color,
   brk_flags : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("Font", "draw_multiline_string", 2686601589L)
   let canvas_item_variant = @core.Variant::from_rid(canvas_item)
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let max_lines_variant = @core.Variant::from_int(max_lines)
   let modulate_variant = @core.Variant::from_color(modulate)
   let brk_flags_variant = @core.Variant::from_int(brk_flags)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -4983,28 +5325,28 @@ pub fn Font::draw_string_outline(
   canvas_item : @core.RID,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   size : Int64,
   modulate : @core.Color,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("Font", "draw_string_outline", 701417663L)
   let canvas_item_variant = @core.Variant::from_rid(canvas_item)
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let size_variant = @core.Variant::from_int(size)
   let modulate_variant = @core.Variant::from_color(modulate)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -5047,7 +5389,7 @@ pub fn Font::draw_multiline_string_outline(
   canvas_item : @core.RID,
   pos : @core.Vector2,
   text : String,
-  alignment : Int64,
+  alignment : HorizontalAlignment,
   width : Double,
   font_size : Int64,
   max_lines : Int64,
@@ -5055,8 +5397,8 @@ pub fn Font::draw_multiline_string_outline(
   modulate : @core.Color,
   brk_flags : Int64,
   justification_flags : Int64,
-  direction : Int64,
-  orientation : Int64,
+  direction : TextServerDirection,
+  orientation : TextServerOrientation,
   oversampling : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -5065,7 +5407,7 @@ pub fn Font::draw_multiline_string_outline(
   let canvas_item_variant = @core.Variant::from_rid(canvas_item)
   let pos_variant = @core.Variant::from_vector2(pos)
   let text_variant = @core.Variant::from_string(text)
-  let alignment_variant = @core.Variant::from_int(alignment)
+  let alignment_variant = @core.Variant::from_int(alignment.to_int64())
   let width_variant = @core.Variant::from_double(width)
   let font_size_variant = @core.Variant::from_int(font_size)
   let max_lines_variant = @core.Variant::from_int(max_lines)
@@ -5073,8 +5415,8 @@ pub fn Font::draw_multiline_string_outline(
   let modulate_variant = @core.Variant::from_color(modulate)
   let brk_flags_variant = @core.Variant::from_int(brk_flags)
   let justification_flags_variant = @core.Variant::from_int(justification_flags)
-  let direction_variant = @core.Variant::from_int(direction)
-  let orientation_variant = @core.Variant::from_int(orientation)
+  let direction_variant = @core.Variant::from_int(direction.to_int64())
+  let orientation_variant = @core.Variant::from_int(orientation.to_int64())
   let oversampling_variant = @core.Variant::from_double(oversampling)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -5321,6 +5663,11 @@ pub fn Font::get_face_count(self : Font) -> Int64 {
 }
 
 ///|
+pub fn Font::fallbacks(self : Font) -> @core.GArray {
+  self.get_fallbacks()
+}
+
+///|
 pub struct FontFile {
   obj : @core.Gd
 }
@@ -5491,34 +5838,29 @@ pub fn FontFile::set_font_stretch(self : FontFile, stretch : Int64) -> Unit {
 ///|
 pub fn FontFile::set_antialiasing(
   self : FontFile,
-  antialiasing : Int64,
+  antialiasing : TextServerFontAntialiasing,
 ) -> Unit {
   let bind = @raw.get_method_bind("FontFile", "set_antialiasing", 1669900L)
-  let antialiasing_variant = @core.Variant::from_int(antialiasing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let antialiasing_storage = @core.encode_int64_storage(antialiasing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [antialiasing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(antialiasing_storage)],
+    ret_storage,
   )
-  antialiasing_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FontFile::get_antialiasing(self : FontFile) -> Int64 {
+pub fn FontFile::get_antialiasing(
+  self : FontFile,
+) -> TextServerFontAntialiasing {
   let bind = @raw.get_method_bind("FontFile", "get_antialiasing", 4262718649L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerFontAntialiasing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5678,40 +6020,35 @@ pub fn FontFile::get_fixed_size(self : FontFile) -> Int64 {
 ///|
 pub fn FontFile::set_fixed_size_scale_mode(
   self : FontFile,
-  fixed_size_scale_mode : Int64,
+  fixed_size_scale_mode : TextServerFixedSizeScaleMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FontFile", "set_fixed_size_scale_mode", 1660989956L,
   )
-  let fixed_size_scale_mode_variant = @core.Variant::from_int(
-    fixed_size_scale_mode,
+  let fixed_size_scale_mode_storage = @core.encode_int64_storage(
+    fixed_size_scale_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [fixed_size_scale_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(fixed_size_scale_mode_storage)],
+    ret_storage,
   )
-  fixed_size_scale_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FontFile::get_fixed_size_scale_mode(self : FontFile) -> Int64 {
+pub fn FontFile::get_fixed_size_scale_mode(
+  self : FontFile,
+) -> TextServerFixedSizeScaleMode {
   let bind = @raw.get_method_bind(
     "FontFile", "get_fixed_size_scale_mode", 753873478L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerFixedSizeScaleMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5799,72 +6136,61 @@ pub fn FontFile::is_modulate_color_glyphs(self : FontFile) -> Bool {
 }
 
 ///|
-pub fn FontFile::set_hinting(self : FontFile, hinting : Int64) -> Unit {
+pub fn FontFile::set_hinting(
+  self : FontFile,
+  hinting : TextServerHinting,
+) -> Unit {
   let bind = @raw.get_method_bind("FontFile", "set_hinting", 1827459492L)
-  let hinting_variant = @core.Variant::from_int(hinting)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hinting_storage = @core.encode_int64_storage(hinting.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hinting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(hinting_storage)],
+    ret_storage,
   )
-  hinting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FontFile::get_hinting(self : FontFile) -> Int64 {
+pub fn FontFile::get_hinting(self : FontFile) -> TextServerHinting {
   let bind = @raw.get_method_bind("FontFile", "get_hinting", 3683214614L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerHinting::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn FontFile::set_subpixel_positioning(
   self : FontFile,
-  subpixel_positioning : Int64,
+  subpixel_positioning : TextServerSubpixelPositioning,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "FontFile", "set_subpixel_positioning", 4225742182L,
   )
-  let subpixel_positioning_variant = @core.Variant::from_int(
-    subpixel_positioning,
+  let subpixel_positioning_storage = @core.encode_int64_storage(
+    subpixel_positioning.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [subpixel_positioning_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(subpixel_positioning_storage)],
+    ret_storage,
   )
-  subpixel_positioning_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn FontFile::get_subpixel_positioning(self : FontFile) -> Int64 {
+pub fn FontFile::get_subpixel_positioning(
+  self : FontFile,
+) -> TextServerSubpixelPositioning {
   let bind = @raw.get_method_bind(
     "FontFile", "get_subpixel_positioning", 1069238588L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerSubpixelPositioning::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6119,51 +6445,43 @@ pub fn FontFile::get_transform(
 pub fn FontFile::set_extra_spacing(
   self : FontFile,
   cache_index : Int64,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("FontFile", "set_extra_spacing", 62942285L)
-  let cache_index_variant = @core.Variant::from_int(cache_index)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cache_index_storage = @core.encode_int64_storage(cache_index)
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      cache_index_variant.raw_ptr(),
-      spacing_variant.raw_ptr(),
-      value_variant.raw_ptr(),
+      @raw.storage_ptr(cache_index_storage),
+      @raw.storage_ptr(spacing_storage),
+      @raw.storage_ptr(value_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  cache_index_variant.dispose()
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn FontFile::get_extra_spacing(
   self : FontFile,
   cache_index : Int64,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
 ) -> Int64 {
   let bind = @raw.get_method_bind("FontFile", "get_extra_spacing", 1924257185L)
-  let cache_index_variant = @core.Variant::from_int(cache_index)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cache_index_storage = @core.encode_int64_storage(cache_index)
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [cache_index_variant.raw_ptr(), spacing_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(cache_index_storage), @raw.storage_ptr(spacing_storage)],
+    ret_storage,
   )
-  cache_index_variant.dispose()
-  spacing_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -7439,6 +7757,122 @@ pub fn FontFile::get_char_from_glyph_index(
 }
 
 ///|
+pub fn FontFile::data(self : FontFile) -> @core.PackedByteArray {
+  self.get_data()
+}
+
+///|
+pub fn FontFile::generate_mipmaps(self : FontFile) -> Bool {
+  self.get_generate_mipmaps()
+}
+
+///|
+pub fn FontFile::disable_embedded_bitmaps(self : FontFile) -> Bool {
+  self.get_disable_embedded_bitmaps()
+}
+
+///|
+pub fn FontFile::antialiasing(self : FontFile) -> TextServerFontAntialiasing {
+  self.get_antialiasing()
+}
+
+///|
+pub fn FontFile::font_name(self : FontFile) -> String {
+  self.as_font().get_font_name()
+}
+
+///|
+pub fn FontFile::style_name(self : FontFile) -> String {
+  self.as_font().get_font_style_name()
+}
+
+///|
+pub fn FontFile::font_style(self : FontFile) -> Int64 {
+  self.as_font().get_font_style()
+}
+
+///|
+pub fn FontFile::font_weight(self : FontFile) -> Int64 {
+  self.as_font().get_font_weight()
+}
+
+///|
+pub fn FontFile::font_stretch(self : FontFile) -> Int64 {
+  self.as_font().get_font_stretch()
+}
+
+///|
+pub fn FontFile::subpixel_positioning(
+  self : FontFile,
+) -> TextServerSubpixelPositioning {
+  self.get_subpixel_positioning()
+}
+
+///|
+pub fn FontFile::keep_rounding_remainders(self : FontFile) -> Bool {
+  self.get_keep_rounding_remainders()
+}
+
+///|
+pub fn FontFile::multichannel_signed_distance_field(self : FontFile) -> Bool {
+  self.is_multichannel_signed_distance_field()
+}
+
+///|
+pub fn FontFile::msdf_pixel_range(self : FontFile) -> Int64 {
+  self.get_msdf_pixel_range()
+}
+
+///|
+pub fn FontFile::msdf_size(self : FontFile) -> Int64 {
+  self.get_msdf_size()
+}
+
+///|
+pub fn FontFile::allow_system_fallback(self : FontFile) -> Bool {
+  self.is_allow_system_fallback()
+}
+
+///|
+pub fn FontFile::force_autohinter(self : FontFile) -> Bool {
+  self.is_force_autohinter()
+}
+
+///|
+pub fn FontFile::modulate_color_glyphs(self : FontFile) -> Bool {
+  self.is_modulate_color_glyphs()
+}
+
+///|
+pub fn FontFile::hinting(self : FontFile) -> TextServerHinting {
+  self.get_hinting()
+}
+
+///|
+pub fn FontFile::fixed_size(self : FontFile) -> Int64 {
+  self.get_fixed_size()
+}
+
+///|
+pub fn FontFile::fixed_size_scale_mode(
+  self : FontFile,
+) -> TextServerFixedSizeScaleMode {
+  self.get_fixed_size_scale_mode()
+}
+
+///|
+pub fn FontFile::opentype_feature_overrides(
+  self : FontFile,
+) -> @core.Dictionary {
+  self.get_opentype_feature_overrides()
+}
+
+///|
+pub fn FontFile::oversampling(self : FontFile) -> Double {
+  self.get_oversampling()
+}
+
+///|
 pub struct FontVariation {
   obj : @core.Gd
 }
@@ -7622,22 +8056,19 @@ pub fn FontVariation::set_opentype_features(
 ///|
 pub fn FontVariation::set_spacing(
   self : FontVariation,
-  spacing : Int64,
+  spacing : TextServerSpacingType,
   value : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("FontVariation", "set_spacing", 3122339690L)
-  let spacing_variant = @core.Variant::from_int(spacing)
-  let value_variant = @core.Variant::from_int(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let spacing_storage = @core.encode_int64_storage(spacing.to_int64())
+  let value_storage = @core.encode_int64_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [spacing_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(spacing_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  spacing_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7727,6 +8158,91 @@ pub fn FontVariation::set_palette_custom_colors(
     [@raw.storage_ptr(colors_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn FontVariation::base_font(self : FontVariation) -> Font {
+  self.get_base_font()
+}
+
+///|
+pub fn FontVariation::variation_opentype(
+  self : FontVariation,
+) -> @core.Dictionary {
+  self.get_variation_opentype()
+}
+
+///|
+pub fn FontVariation::variation_face_index(self : FontVariation) -> Int64 {
+  self.get_variation_face_index()
+}
+
+///|
+pub fn FontVariation::variation_embolden(self : FontVariation) -> Double {
+  self.get_variation_embolden()
+}
+
+///|
+pub fn FontVariation::variation_transform(
+  self : FontVariation,
+) -> @core.Transform2D {
+  self.get_variation_transform()
+}
+
+///|
+pub fn FontVariation::opentype_features(
+  self : FontVariation,
+) -> @core.Dictionary {
+  self.as_font().get_opentype_features()
+}
+
+///|
+pub fn FontVariation::spacing_glyph(
+  self : FontVariation,
+  spacing : TextServerSpacingType,
+) -> Int64 {
+  self.as_font().get_spacing(spacing)
+}
+
+///|
+pub fn FontVariation::spacing_space(
+  self : FontVariation,
+  spacing : TextServerSpacingType,
+) -> Int64 {
+  self.as_font().get_spacing(spacing)
+}
+
+///|
+pub fn FontVariation::spacing_top(
+  self : FontVariation,
+  spacing : TextServerSpacingType,
+) -> Int64 {
+  self.as_font().get_spacing(spacing)
+}
+
+///|
+pub fn FontVariation::spacing_bottom(
+  self : FontVariation,
+  spacing : TextServerSpacingType,
+) -> Int64 {
+  self.as_font().get_spacing(spacing)
+}
+
+///|
+pub fn FontVariation::baseline_offset(self : FontVariation) -> Double {
+  self.get_baseline_offset()
+}
+
+///|
+pub fn FontVariation::palette_index(self : FontVariation) -> Int64 {
+  self.get_palette_index()
+}
+
+///|
+pub fn FontVariation::palette_custom_colors(
+  self : FontVariation,
+) -> @core.PackedColorArray {
+  self.get_palette_custom_colors()
 }
 
 ///|

@@ -12,12 +12,54 @@ pub enum Side {
 }
 
 ///|
+pub fn Side::to_int64(self : Side) -> Int64 {
+  match self {
+    SIDE_LEFT => 0L
+    SIDE_TOP => 1L
+    SIDE_RIGHT => 2L
+    SIDE_BOTTOM => 3L
+  }
+}
+
+///|
+pub fn Side::from_int64(value : Int64) -> Side {
+  match value {
+    0L => SIDE_LEFT
+    1L => SIDE_TOP
+    2L => SIDE_RIGHT
+    3L => SIDE_BOTTOM
+    _ => SIDE_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Corner {
   CORNER_TOP_LEFT = 0
   CORNER_TOP_RIGHT = 1
   CORNER_BOTTOM_RIGHT = 2
   CORNER_BOTTOM_LEFT = 3
+}
+
+///|
+pub fn Corner::to_int64(self : Corner) -> Int64 {
+  match self {
+    CORNER_TOP_LEFT => 0L
+    CORNER_TOP_RIGHT => 1L
+    CORNER_BOTTOM_RIGHT => 2L
+    CORNER_BOTTOM_LEFT => 3L
+  }
+}
+
+///|
+pub fn Corner::from_int64(value : Int64) -> Corner {
+  match value {
+    0L => CORNER_TOP_LEFT
+    1L => CORNER_TOP_RIGHT
+    2L => CORNER_BOTTOM_RIGHT
+    3L => CORNER_BOTTOM_LEFT
+    _ => CORNER_TOP_LEFT
+  }
 }
 
 ///|
@@ -28,10 +70,44 @@ pub enum Orientation {
 }
 
 ///|
+pub fn Orientation::to_int64(self : Orientation) -> Int64 {
+  match self {
+    VERTICAL => 1L
+    HORIZONTAL => 0L
+  }
+}
+
+///|
+pub fn Orientation::from_int64(value : Int64) -> Orientation {
+  match value {
+    1L => VERTICAL
+    0L => HORIZONTAL
+    _ => VERTICAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ClockDirection {
   CLOCKWISE = 0
   COUNTERCLOCKWISE = 1
+}
+
+///|
+pub fn ClockDirection::to_int64(self : ClockDirection) -> Int64 {
+  match self {
+    CLOCKWISE => 0L
+    COUNTERCLOCKWISE => 1L
+  }
+}
+
+///|
+pub fn ClockDirection::from_int64(value : Int64) -> ClockDirection {
+  match value {
+    0L => CLOCKWISE
+    1L => COUNTERCLOCKWISE
+    _ => CLOCKWISE
+  }
 }
 
 ///|
@@ -44,12 +120,54 @@ pub enum HorizontalAlignment {
 }
 
 ///|
+pub fn HorizontalAlignment::to_int64(self : HorizontalAlignment) -> Int64 {
+  match self {
+    HORIZONTAL_ALIGNMENT_LEFT => 0L
+    HORIZONTAL_ALIGNMENT_CENTER => 1L
+    HORIZONTAL_ALIGNMENT_RIGHT => 2L
+    HORIZONTAL_ALIGNMENT_FILL => 3L
+  }
+}
+
+///|
+pub fn HorizontalAlignment::from_int64(value : Int64) -> HorizontalAlignment {
+  match value {
+    0L => HORIZONTAL_ALIGNMENT_LEFT
+    1L => HORIZONTAL_ALIGNMENT_CENTER
+    2L => HORIZONTAL_ALIGNMENT_RIGHT
+    3L => HORIZONTAL_ALIGNMENT_FILL
+    _ => HORIZONTAL_ALIGNMENT_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VerticalAlignment {
   VERTICAL_ALIGNMENT_TOP = 0
   VERTICAL_ALIGNMENT_CENTER = 1
   VERTICAL_ALIGNMENT_BOTTOM = 2
   VERTICAL_ALIGNMENT_FILL = 3
+}
+
+///|
+pub fn VerticalAlignment::to_int64(self : VerticalAlignment) -> Int64 {
+  match self {
+    VERTICAL_ALIGNMENT_TOP => 0L
+    VERTICAL_ALIGNMENT_CENTER => 1L
+    VERTICAL_ALIGNMENT_BOTTOM => 2L
+    VERTICAL_ALIGNMENT_FILL => 3L
+  }
+}
+
+///|
+pub fn VerticalAlignment::from_int64(value : Int64) -> VerticalAlignment {
+  match value {
+    0L => VERTICAL_ALIGNMENT_TOP
+    1L => VERTICAL_ALIGNMENT_CENTER
+    2L => VERTICAL_ALIGNMENT_BOTTOM
+    3L => VERTICAL_ALIGNMENT_FILL
+    _ => VERTICAL_ALIGNMENT_TOP
+  }
 }
 
 ///|
@@ -61,6 +179,31 @@ pub enum EulerOrder {
   EULER_ORDER_YZX = 3
   EULER_ORDER_ZXY = 4
   EULER_ORDER_ZYX = 5
+}
+
+///|
+pub fn EulerOrder::to_int64(self : EulerOrder) -> Int64 {
+  match self {
+    EULER_ORDER_XYZ => 0L
+    EULER_ORDER_XZY => 1L
+    EULER_ORDER_YXZ => 2L
+    EULER_ORDER_YZX => 3L
+    EULER_ORDER_ZXY => 4L
+    EULER_ORDER_ZYX => 5L
+  }
+}
+
+///|
+pub fn EulerOrder::from_int64(value : Int64) -> EulerOrder {
+  match value {
+    0L => EULER_ORDER_XYZ
+    1L => EULER_ORDER_XZY
+    2L => EULER_ORDER_YXZ
+    3L => EULER_ORDER_YZX
+    4L => EULER_ORDER_ZXY
+    5L => EULER_ORDER_ZYX
+    _ => EULER_ORDER_XYZ
+  }
 }
 
 ///|
@@ -262,11 +405,429 @@ pub enum Key {
 }
 
 ///|
+pub fn Key::to_int64(self : Key) -> Int64 {
+  match self {
+    KEY_NONE => 0L
+    KEY_SPECIAL => 4194304L
+    KEY_ESCAPE => 4194305L
+    KEY_TAB => 4194306L
+    KEY_BACKTAB => 4194307L
+    KEY_BACKSPACE => 4194308L
+    KEY_ENTER => 4194309L
+    KEY_KP_ENTER => 4194310L
+    KEY_INSERT => 4194311L
+    KEY_DELETE => 4194312L
+    KEY_PAUSE => 4194313L
+    KEY_PRINT => 4194314L
+    KEY_SYSREQ => 4194315L
+    KEY_CLEAR => 4194316L
+    KEY_HOME => 4194317L
+    KEY_END => 4194318L
+    KEY_LEFT => 4194319L
+    KEY_UP => 4194320L
+    KEY_RIGHT => 4194321L
+    KEY_DOWN => 4194322L
+    KEY_PAGEUP => 4194323L
+    KEY_PAGEDOWN => 4194324L
+    KEY_SHIFT => 4194325L
+    KEY_CTRL => 4194326L
+    KEY_META => 4194327L
+    KEY_ALT => 4194328L
+    KEY_CAPSLOCK => 4194329L
+    KEY_NUMLOCK => 4194330L
+    KEY_SCROLLLOCK => 4194331L
+    KEY_F1 => 4194332L
+    KEY_F2 => 4194333L
+    KEY_F3 => 4194334L
+    KEY_F4 => 4194335L
+    KEY_F5 => 4194336L
+    KEY_F6 => 4194337L
+    KEY_F7 => 4194338L
+    KEY_F8 => 4194339L
+    KEY_F9 => 4194340L
+    KEY_F10 => 4194341L
+    KEY_F11 => 4194342L
+    KEY_F12 => 4194343L
+    KEY_F13 => 4194344L
+    KEY_F14 => 4194345L
+    KEY_F15 => 4194346L
+    KEY_F16 => 4194347L
+    KEY_F17 => 4194348L
+    KEY_F18 => 4194349L
+    KEY_F19 => 4194350L
+    KEY_F20 => 4194351L
+    KEY_F21 => 4194352L
+    KEY_F22 => 4194353L
+    KEY_F23 => 4194354L
+    KEY_F24 => 4194355L
+    KEY_F25 => 4194356L
+    KEY_F26 => 4194357L
+    KEY_F27 => 4194358L
+    KEY_F28 => 4194359L
+    KEY_F29 => 4194360L
+    KEY_F30 => 4194361L
+    KEY_F31 => 4194362L
+    KEY_F32 => 4194363L
+    KEY_F33 => 4194364L
+    KEY_F34 => 4194365L
+    KEY_F35 => 4194366L
+    KEY_KP_MULTIPLY => 4194433L
+    KEY_KP_DIVIDE => 4194434L
+    KEY_KP_SUBTRACT => 4194435L
+    KEY_KP_PERIOD => 4194436L
+    KEY_KP_ADD => 4194437L
+    KEY_KP_0 => 4194438L
+    KEY_KP_1 => 4194439L
+    KEY_KP_2 => 4194440L
+    KEY_KP_3 => 4194441L
+    KEY_KP_4 => 4194442L
+    KEY_KP_5 => 4194443L
+    KEY_KP_6 => 4194444L
+    KEY_KP_7 => 4194445L
+    KEY_KP_8 => 4194446L
+    KEY_KP_9 => 4194447L
+    KEY_MENU => 4194370L
+    KEY_HYPER => 4194371L
+    KEY_HELP => 4194373L
+    KEY_BACK => 4194376L
+    KEY_FORWARD => 4194377L
+    KEY_STOP => 4194378L
+    KEY_REFRESH => 4194379L
+    KEY_VOLUMEDOWN => 4194380L
+    KEY_VOLUMEMUTE => 4194381L
+    KEY_VOLUMEUP => 4194382L
+    KEY_MEDIAPLAY => 4194388L
+    KEY_MEDIASTOP => 4194389L
+    KEY_MEDIAPREVIOUS => 4194390L
+    KEY_MEDIANEXT => 4194391L
+    KEY_MEDIARECORD => 4194392L
+    KEY_HOMEPAGE => 4194393L
+    KEY_FAVORITES => 4194394L
+    KEY_SEARCH => 4194395L
+    KEY_STANDBY => 4194396L
+    KEY_OPENURL => 4194397L
+    KEY_LAUNCHMAIL => 4194398L
+    KEY_LAUNCHMEDIA => 4194399L
+    KEY_LAUNCH0 => 4194400L
+    KEY_LAUNCH1 => 4194401L
+    KEY_LAUNCH2 => 4194402L
+    KEY_LAUNCH3 => 4194403L
+    KEY_LAUNCH4 => 4194404L
+    KEY_LAUNCH5 => 4194405L
+    KEY_LAUNCH6 => 4194406L
+    KEY_LAUNCH7 => 4194407L
+    KEY_LAUNCH8 => 4194408L
+    KEY_LAUNCH9 => 4194409L
+    KEY_LAUNCHA => 4194410L
+    KEY_LAUNCHB => 4194411L
+    KEY_LAUNCHC => 4194412L
+    KEY_LAUNCHD => 4194413L
+    KEY_LAUNCHE => 4194414L
+    KEY_LAUNCHF => 4194415L
+    KEY_GLOBE => 4194416L
+    KEY_KEYBOARD => 4194417L
+    KEY_JIS_EISU => 4194418L
+    KEY_JIS_KANA => 4194419L
+    KEY_UNKNOWN => 8388607L
+    KEY_SPACE => 32L
+    KEY_EXCLAM => 33L
+    KEY_QUOTEDBL => 34L
+    KEY_NUMBERSIGN => 35L
+    KEY_DOLLAR => 36L
+    KEY_PERCENT => 37L
+    KEY_AMPERSAND => 38L
+    KEY_APOSTROPHE => 39L
+    KEY_PARENLEFT => 40L
+    KEY_PARENRIGHT => 41L
+    KEY_ASTERISK => 42L
+    KEY_PLUS => 43L
+    KEY_COMMA => 44L
+    KEY_MINUS => 45L
+    KEY_PERIOD => 46L
+    KEY_SLASH => 47L
+    KEY_0 => 48L
+    KEY_1 => 49L
+    KEY_2 => 50L
+    KEY_3 => 51L
+    KEY_4 => 52L
+    KEY_5 => 53L
+    KEY_6 => 54L
+    KEY_7 => 55L
+    KEY_8 => 56L
+    KEY_9 => 57L
+    KEY_COLON => 58L
+    KEY_SEMICOLON => 59L
+    KEY_LESS => 60L
+    KEY_EQUAL => 61L
+    KEY_GREATER => 62L
+    KEY_QUESTION => 63L
+    KEY_AT => 64L
+    KEY_A => 65L
+    KEY_B => 66L
+    KEY_C => 67L
+    KEY_D => 68L
+    KEY_E => 69L
+    KEY_F => 70L
+    KEY_G => 71L
+    KEY_H => 72L
+    KEY_I => 73L
+    KEY_J => 74L
+    KEY_K => 75L
+    KEY_L => 76L
+    KEY_M => 77L
+    KEY_N => 78L
+    KEY_O => 79L
+    KEY_P => 80L
+    KEY_Q => 81L
+    KEY_R => 82L
+    KEY_S => 83L
+    KEY_T => 84L
+    KEY_U => 85L
+    KEY_V => 86L
+    KEY_W => 87L
+    KEY_X => 88L
+    KEY_Y => 89L
+    KEY_Z => 90L
+    KEY_BRACKETLEFT => 91L
+    KEY_BACKSLASH => 92L
+    KEY_BRACKETRIGHT => 93L
+    KEY_ASCIICIRCUM => 94L
+    KEY_UNDERSCORE => 95L
+    KEY_QUOTELEFT => 96L
+    KEY_BRACELEFT => 123L
+    KEY_BAR => 124L
+    KEY_BRACERIGHT => 125L
+    KEY_ASCIITILDE => 126L
+    KEY_YEN => 165L
+    KEY_SECTION => 167L
+  }
+}
+
+///|
+pub fn Key::from_int64(value : Int64) -> Key {
+  match value {
+    0L => KEY_NONE
+    4194304L => KEY_SPECIAL
+    4194305L => KEY_ESCAPE
+    4194306L => KEY_TAB
+    4194307L => KEY_BACKTAB
+    4194308L => KEY_BACKSPACE
+    4194309L => KEY_ENTER
+    4194310L => KEY_KP_ENTER
+    4194311L => KEY_INSERT
+    4194312L => KEY_DELETE
+    4194313L => KEY_PAUSE
+    4194314L => KEY_PRINT
+    4194315L => KEY_SYSREQ
+    4194316L => KEY_CLEAR
+    4194317L => KEY_HOME
+    4194318L => KEY_END
+    4194319L => KEY_LEFT
+    4194320L => KEY_UP
+    4194321L => KEY_RIGHT
+    4194322L => KEY_DOWN
+    4194323L => KEY_PAGEUP
+    4194324L => KEY_PAGEDOWN
+    4194325L => KEY_SHIFT
+    4194326L => KEY_CTRL
+    4194327L => KEY_META
+    4194328L => KEY_ALT
+    4194329L => KEY_CAPSLOCK
+    4194330L => KEY_NUMLOCK
+    4194331L => KEY_SCROLLLOCK
+    4194332L => KEY_F1
+    4194333L => KEY_F2
+    4194334L => KEY_F3
+    4194335L => KEY_F4
+    4194336L => KEY_F5
+    4194337L => KEY_F6
+    4194338L => KEY_F7
+    4194339L => KEY_F8
+    4194340L => KEY_F9
+    4194341L => KEY_F10
+    4194342L => KEY_F11
+    4194343L => KEY_F12
+    4194344L => KEY_F13
+    4194345L => KEY_F14
+    4194346L => KEY_F15
+    4194347L => KEY_F16
+    4194348L => KEY_F17
+    4194349L => KEY_F18
+    4194350L => KEY_F19
+    4194351L => KEY_F20
+    4194352L => KEY_F21
+    4194353L => KEY_F22
+    4194354L => KEY_F23
+    4194355L => KEY_F24
+    4194356L => KEY_F25
+    4194357L => KEY_F26
+    4194358L => KEY_F27
+    4194359L => KEY_F28
+    4194360L => KEY_F29
+    4194361L => KEY_F30
+    4194362L => KEY_F31
+    4194363L => KEY_F32
+    4194364L => KEY_F33
+    4194365L => KEY_F34
+    4194366L => KEY_F35
+    4194433L => KEY_KP_MULTIPLY
+    4194434L => KEY_KP_DIVIDE
+    4194435L => KEY_KP_SUBTRACT
+    4194436L => KEY_KP_PERIOD
+    4194437L => KEY_KP_ADD
+    4194438L => KEY_KP_0
+    4194439L => KEY_KP_1
+    4194440L => KEY_KP_2
+    4194441L => KEY_KP_3
+    4194442L => KEY_KP_4
+    4194443L => KEY_KP_5
+    4194444L => KEY_KP_6
+    4194445L => KEY_KP_7
+    4194446L => KEY_KP_8
+    4194447L => KEY_KP_9
+    4194370L => KEY_MENU
+    4194371L => KEY_HYPER
+    4194373L => KEY_HELP
+    4194376L => KEY_BACK
+    4194377L => KEY_FORWARD
+    4194378L => KEY_STOP
+    4194379L => KEY_REFRESH
+    4194380L => KEY_VOLUMEDOWN
+    4194381L => KEY_VOLUMEMUTE
+    4194382L => KEY_VOLUMEUP
+    4194388L => KEY_MEDIAPLAY
+    4194389L => KEY_MEDIASTOP
+    4194390L => KEY_MEDIAPREVIOUS
+    4194391L => KEY_MEDIANEXT
+    4194392L => KEY_MEDIARECORD
+    4194393L => KEY_HOMEPAGE
+    4194394L => KEY_FAVORITES
+    4194395L => KEY_SEARCH
+    4194396L => KEY_STANDBY
+    4194397L => KEY_OPENURL
+    4194398L => KEY_LAUNCHMAIL
+    4194399L => KEY_LAUNCHMEDIA
+    4194400L => KEY_LAUNCH0
+    4194401L => KEY_LAUNCH1
+    4194402L => KEY_LAUNCH2
+    4194403L => KEY_LAUNCH3
+    4194404L => KEY_LAUNCH4
+    4194405L => KEY_LAUNCH5
+    4194406L => KEY_LAUNCH6
+    4194407L => KEY_LAUNCH7
+    4194408L => KEY_LAUNCH8
+    4194409L => KEY_LAUNCH9
+    4194410L => KEY_LAUNCHA
+    4194411L => KEY_LAUNCHB
+    4194412L => KEY_LAUNCHC
+    4194413L => KEY_LAUNCHD
+    4194414L => KEY_LAUNCHE
+    4194415L => KEY_LAUNCHF
+    4194416L => KEY_GLOBE
+    4194417L => KEY_KEYBOARD
+    4194418L => KEY_JIS_EISU
+    4194419L => KEY_JIS_KANA
+    8388607L => KEY_UNKNOWN
+    32L => KEY_SPACE
+    33L => KEY_EXCLAM
+    34L => KEY_QUOTEDBL
+    35L => KEY_NUMBERSIGN
+    36L => KEY_DOLLAR
+    37L => KEY_PERCENT
+    38L => KEY_AMPERSAND
+    39L => KEY_APOSTROPHE
+    40L => KEY_PARENLEFT
+    41L => KEY_PARENRIGHT
+    42L => KEY_ASTERISK
+    43L => KEY_PLUS
+    44L => KEY_COMMA
+    45L => KEY_MINUS
+    46L => KEY_PERIOD
+    47L => KEY_SLASH
+    48L => KEY_0
+    49L => KEY_1
+    50L => KEY_2
+    51L => KEY_3
+    52L => KEY_4
+    53L => KEY_5
+    54L => KEY_6
+    55L => KEY_7
+    56L => KEY_8
+    57L => KEY_9
+    58L => KEY_COLON
+    59L => KEY_SEMICOLON
+    60L => KEY_LESS
+    61L => KEY_EQUAL
+    62L => KEY_GREATER
+    63L => KEY_QUESTION
+    64L => KEY_AT
+    65L => KEY_A
+    66L => KEY_B
+    67L => KEY_C
+    68L => KEY_D
+    69L => KEY_E
+    70L => KEY_F
+    71L => KEY_G
+    72L => KEY_H
+    73L => KEY_I
+    74L => KEY_J
+    75L => KEY_K
+    76L => KEY_L
+    77L => KEY_M
+    78L => KEY_N
+    79L => KEY_O
+    80L => KEY_P
+    81L => KEY_Q
+    82L => KEY_R
+    83L => KEY_S
+    84L => KEY_T
+    85L => KEY_U
+    86L => KEY_V
+    87L => KEY_W
+    88L => KEY_X
+    89L => KEY_Y
+    90L => KEY_Z
+    91L => KEY_BRACKETLEFT
+    92L => KEY_BACKSLASH
+    93L => KEY_BRACKETRIGHT
+    94L => KEY_ASCIICIRCUM
+    95L => KEY_UNDERSCORE
+    96L => KEY_QUOTELEFT
+    123L => KEY_BRACELEFT
+    124L => KEY_BAR
+    125L => KEY_BRACERIGHT
+    126L => KEY_ASCIITILDE
+    165L => KEY_YEN
+    167L => KEY_SECTION
+    _ => KEY_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum KeyLocation {
   KEY_LOCATION_UNSPECIFIED = 0
   KEY_LOCATION_LEFT = 1
   KEY_LOCATION_RIGHT = 2
+}
+
+///|
+pub fn KeyLocation::to_int64(self : KeyLocation) -> Int64 {
+  match self {
+    KEY_LOCATION_UNSPECIFIED => 0L
+    KEY_LOCATION_LEFT => 1L
+    KEY_LOCATION_RIGHT => 2L
+  }
+}
+
+///|
+pub fn KeyLocation::from_int64(value : Int64) -> KeyLocation {
+  match value {
+    0L => KEY_LOCATION_UNSPECIFIED
+    1L => KEY_LOCATION_LEFT
+    2L => KEY_LOCATION_RIGHT
+    _ => KEY_LOCATION_UNSPECIFIED
+  }
 }
 
 ///|
@@ -282,6 +843,39 @@ pub enum MouseButton {
   MOUSE_BUTTON_WHEEL_RIGHT = 7
   MOUSE_BUTTON_XBUTTON1 = 8
   MOUSE_BUTTON_XBUTTON2 = 9
+}
+
+///|
+pub fn MouseButton::to_int64(self : MouseButton) -> Int64 {
+  match self {
+    MOUSE_BUTTON_NONE => 0L
+    MOUSE_BUTTON_LEFT => 1L
+    MOUSE_BUTTON_RIGHT => 2L
+    MOUSE_BUTTON_MIDDLE => 3L
+    MOUSE_BUTTON_WHEEL_UP => 4L
+    MOUSE_BUTTON_WHEEL_DOWN => 5L
+    MOUSE_BUTTON_WHEEL_LEFT => 6L
+    MOUSE_BUTTON_WHEEL_RIGHT => 7L
+    MOUSE_BUTTON_XBUTTON1 => 8L
+    MOUSE_BUTTON_XBUTTON2 => 9L
+  }
+}
+
+///|
+pub fn MouseButton::from_int64(value : Int64) -> MouseButton {
+  match value {
+    0L => MOUSE_BUTTON_NONE
+    1L => MOUSE_BUTTON_LEFT
+    2L => MOUSE_BUTTON_RIGHT
+    3L => MOUSE_BUTTON_MIDDLE
+    4L => MOUSE_BUTTON_WHEEL_UP
+    5L => MOUSE_BUTTON_WHEEL_DOWN
+    6L => MOUSE_BUTTON_WHEEL_LEFT
+    7L => MOUSE_BUTTON_WHEEL_RIGHT
+    8L => MOUSE_BUTTON_XBUTTON1
+    9L => MOUSE_BUTTON_XBUTTON2
+    _ => MOUSE_BUTTON_NONE
+  }
 }
 
 ///|
@@ -306,6 +900,57 @@ pub enum MIDIMessage {
   MIDI_MESSAGE_STOP = 252
   MIDI_MESSAGE_ACTIVE_SENSING = 254
   MIDI_MESSAGE_SYSTEM_RESET = 255
+}
+
+///|
+pub fn MIDIMessage::to_int64(self : MIDIMessage) -> Int64 {
+  match self {
+    MIDI_MESSAGE_NONE => 0L
+    MIDI_MESSAGE_NOTE_OFF => 8L
+    MIDI_MESSAGE_NOTE_ON => 9L
+    MIDI_MESSAGE_AFTERTOUCH => 10L
+    MIDI_MESSAGE_CONTROL_CHANGE => 11L
+    MIDI_MESSAGE_PROGRAM_CHANGE => 12L
+    MIDI_MESSAGE_CHANNEL_PRESSURE => 13L
+    MIDI_MESSAGE_PITCH_BEND => 14L
+    MIDI_MESSAGE_SYSTEM_EXCLUSIVE => 240L
+    MIDI_MESSAGE_QUARTER_FRAME => 241L
+    MIDI_MESSAGE_SONG_POSITION_POINTER => 242L
+    MIDI_MESSAGE_SONG_SELECT => 243L
+    MIDI_MESSAGE_TUNE_REQUEST => 246L
+    MIDI_MESSAGE_TIMING_CLOCK => 248L
+    MIDI_MESSAGE_START => 250L
+    MIDI_MESSAGE_CONTINUE => 251L
+    MIDI_MESSAGE_STOP => 252L
+    MIDI_MESSAGE_ACTIVE_SENSING => 254L
+    MIDI_MESSAGE_SYSTEM_RESET => 255L
+  }
+}
+
+///|
+pub fn MIDIMessage::from_int64(value : Int64) -> MIDIMessage {
+  match value {
+    0L => MIDI_MESSAGE_NONE
+    8L => MIDI_MESSAGE_NOTE_OFF
+    9L => MIDI_MESSAGE_NOTE_ON
+    10L => MIDI_MESSAGE_AFTERTOUCH
+    11L => MIDI_MESSAGE_CONTROL_CHANGE
+    12L => MIDI_MESSAGE_PROGRAM_CHANGE
+    13L => MIDI_MESSAGE_CHANNEL_PRESSURE
+    14L => MIDI_MESSAGE_PITCH_BEND
+    240L => MIDI_MESSAGE_SYSTEM_EXCLUSIVE
+    241L => MIDI_MESSAGE_QUARTER_FRAME
+    242L => MIDI_MESSAGE_SONG_POSITION_POINTER
+    243L => MIDI_MESSAGE_SONG_SELECT
+    246L => MIDI_MESSAGE_TUNE_REQUEST
+    248L => MIDI_MESSAGE_TIMING_CLOCK
+    250L => MIDI_MESSAGE_START
+    251L => MIDI_MESSAGE_CONTINUE
+    252L => MIDI_MESSAGE_STOP
+    254L => MIDI_MESSAGE_ACTIVE_SENSING
+    255L => MIDI_MESSAGE_SYSTEM_RESET
+    _ => MIDI_MESSAGE_NONE
+  }
 }
 
 ///|
@@ -359,6 +1004,109 @@ pub enum PropertyHint {
 }
 
 ///|
+pub fn PropertyHint::to_int64(self : PropertyHint) -> Int64 {
+  match self {
+    PROPERTY_HINT_NONE => 0L
+    PROPERTY_HINT_RANGE => 1L
+    PROPERTY_HINT_ENUM => 2L
+    PROPERTY_HINT_ENUM_SUGGESTION => 3L
+    PROPERTY_HINT_EXP_EASING => 4L
+    PROPERTY_HINT_LINK => 5L
+    PROPERTY_HINT_FLAGS => 6L
+    PROPERTY_HINT_LAYERS_2D_RENDER => 7L
+    PROPERTY_HINT_LAYERS_2D_PHYSICS => 8L
+    PROPERTY_HINT_LAYERS_2D_NAVIGATION => 9L
+    PROPERTY_HINT_LAYERS_3D_RENDER => 10L
+    PROPERTY_HINT_LAYERS_3D_PHYSICS => 11L
+    PROPERTY_HINT_LAYERS_3D_NAVIGATION => 12L
+    PROPERTY_HINT_LAYERS_AVOIDANCE => 37L
+    PROPERTY_HINT_FILE => 13L
+    PROPERTY_HINT_DIR => 14L
+    PROPERTY_HINT_GLOBAL_FILE => 15L
+    PROPERTY_HINT_GLOBAL_DIR => 16L
+    PROPERTY_HINT_RESOURCE_TYPE => 17L
+    PROPERTY_HINT_MULTILINE_TEXT => 18L
+    PROPERTY_HINT_EXPRESSION => 19L
+    PROPERTY_HINT_PLACEHOLDER_TEXT => 20L
+    PROPERTY_HINT_COLOR_NO_ALPHA => 21L
+    PROPERTY_HINT_OBJECT_ID => 22L
+    PROPERTY_HINT_TYPE_STRING => 23L
+    PROPERTY_HINT_NODE_PATH_TO_EDITED_NODE => 24L
+    PROPERTY_HINT_OBJECT_TOO_BIG => 25L
+    PROPERTY_HINT_NODE_PATH_VALID_TYPES => 26L
+    PROPERTY_HINT_SAVE_FILE => 27L
+    PROPERTY_HINT_GLOBAL_SAVE_FILE => 28L
+    PROPERTY_HINT_INT_IS_OBJECTID => 29L
+    PROPERTY_HINT_INT_IS_POINTER => 30L
+    PROPERTY_HINT_ARRAY_TYPE => 31L
+    PROPERTY_HINT_DICTIONARY_TYPE => 38L
+    PROPERTY_HINT_LOCALE_ID => 32L
+    PROPERTY_HINT_LOCALIZABLE_STRING => 33L
+    PROPERTY_HINT_NODE_TYPE => 34L
+    PROPERTY_HINT_HIDE_QUATERNION_EDIT => 35L
+    PROPERTY_HINT_PASSWORD => 36L
+    PROPERTY_HINT_TOOL_BUTTON => 39L
+    PROPERTY_HINT_ONESHOT => 40L
+    PROPERTY_HINT_GROUP_ENABLE => 42L
+    PROPERTY_HINT_INPUT_NAME => 43L
+    PROPERTY_HINT_FILE_PATH => 44L
+    PROPERTY_HINT_MAX => 45L
+  }
+}
+
+///|
+pub fn PropertyHint::from_int64(value : Int64) -> PropertyHint {
+  match value {
+    0L => PROPERTY_HINT_NONE
+    1L => PROPERTY_HINT_RANGE
+    2L => PROPERTY_HINT_ENUM
+    3L => PROPERTY_HINT_ENUM_SUGGESTION
+    4L => PROPERTY_HINT_EXP_EASING
+    5L => PROPERTY_HINT_LINK
+    6L => PROPERTY_HINT_FLAGS
+    7L => PROPERTY_HINT_LAYERS_2D_RENDER
+    8L => PROPERTY_HINT_LAYERS_2D_PHYSICS
+    9L => PROPERTY_HINT_LAYERS_2D_NAVIGATION
+    10L => PROPERTY_HINT_LAYERS_3D_RENDER
+    11L => PROPERTY_HINT_LAYERS_3D_PHYSICS
+    12L => PROPERTY_HINT_LAYERS_3D_NAVIGATION
+    37L => PROPERTY_HINT_LAYERS_AVOIDANCE
+    13L => PROPERTY_HINT_FILE
+    14L => PROPERTY_HINT_DIR
+    15L => PROPERTY_HINT_GLOBAL_FILE
+    16L => PROPERTY_HINT_GLOBAL_DIR
+    17L => PROPERTY_HINT_RESOURCE_TYPE
+    18L => PROPERTY_HINT_MULTILINE_TEXT
+    19L => PROPERTY_HINT_EXPRESSION
+    20L => PROPERTY_HINT_PLACEHOLDER_TEXT
+    21L => PROPERTY_HINT_COLOR_NO_ALPHA
+    22L => PROPERTY_HINT_OBJECT_ID
+    23L => PROPERTY_HINT_TYPE_STRING
+    24L => PROPERTY_HINT_NODE_PATH_TO_EDITED_NODE
+    25L => PROPERTY_HINT_OBJECT_TOO_BIG
+    26L => PROPERTY_HINT_NODE_PATH_VALID_TYPES
+    27L => PROPERTY_HINT_SAVE_FILE
+    28L => PROPERTY_HINT_GLOBAL_SAVE_FILE
+    29L => PROPERTY_HINT_INT_IS_OBJECTID
+    30L => PROPERTY_HINT_INT_IS_POINTER
+    31L => PROPERTY_HINT_ARRAY_TYPE
+    38L => PROPERTY_HINT_DICTIONARY_TYPE
+    32L => PROPERTY_HINT_LOCALE_ID
+    33L => PROPERTY_HINT_LOCALIZABLE_STRING
+    34L => PROPERTY_HINT_NODE_TYPE
+    35L => PROPERTY_HINT_HIDE_QUATERNION_EDIT
+    36L => PROPERTY_HINT_PASSWORD
+    39L => PROPERTY_HINT_TOOL_BUTTON
+    40L => PROPERTY_HINT_ONESHOT
+    42L => PROPERTY_HINT_GROUP_ENABLE
+    43L => PROPERTY_HINT_INPUT_NAME
+    44L => PROPERTY_HINT_FILE_PATH
+    45L => PROPERTY_HINT_MAX
+    _ => PROPERTY_HINT_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VariantType {
   TYPE_NIL = 0
@@ -404,6 +1152,99 @@ pub enum VariantType {
 }
 
 ///|
+pub fn VariantType::to_int64(self : VariantType) -> Int64 {
+  match self {
+    TYPE_NIL => 0L
+    TYPE_BOOL => 1L
+    TYPE_INT => 2L
+    TYPE_FLOAT => 3L
+    TYPE_STRING => 4L
+    TYPE_VECTOR2 => 5L
+    TYPE_VECTOR2I => 6L
+    TYPE_RECT2 => 7L
+    TYPE_RECT2I => 8L
+    TYPE_VECTOR3 => 9L
+    TYPE_VECTOR3I => 10L
+    TYPE_TRANSFORM2D => 11L
+    TYPE_VECTOR4 => 12L
+    TYPE_VECTOR4I => 13L
+    TYPE_PLANE => 14L
+    TYPE_QUATERNION => 15L
+    TYPE_AABB => 16L
+    TYPE_BASIS => 17L
+    TYPE_TRANSFORM3D => 18L
+    TYPE_PROJECTION => 19L
+    TYPE_COLOR => 20L
+    TYPE_STRING_NAME => 21L
+    TYPE_NODE_PATH => 22L
+    TYPE_RID => 23L
+    TYPE_OBJECT => 24L
+    TYPE_CALLABLE => 25L
+    TYPE_SIGNAL => 26L
+    TYPE_DICTIONARY => 27L
+    TYPE_ARRAY => 28L
+    TYPE_PACKED_BYTE_ARRAY => 29L
+    TYPE_PACKED_INT32_ARRAY => 30L
+    TYPE_PACKED_INT64_ARRAY => 31L
+    TYPE_PACKED_FLOAT32_ARRAY => 32L
+    TYPE_PACKED_FLOAT64_ARRAY => 33L
+    TYPE_PACKED_STRING_ARRAY => 34L
+    TYPE_PACKED_VECTOR2_ARRAY => 35L
+    TYPE_PACKED_VECTOR3_ARRAY => 36L
+    TYPE_PACKED_COLOR_ARRAY => 37L
+    TYPE_PACKED_VECTOR4_ARRAY => 38L
+    TYPE_MAX => 39L
+  }
+}
+
+///|
+pub fn VariantType::from_int64(value : Int64) -> VariantType {
+  match value {
+    0L => TYPE_NIL
+    1L => TYPE_BOOL
+    2L => TYPE_INT
+    3L => TYPE_FLOAT
+    4L => TYPE_STRING
+    5L => TYPE_VECTOR2
+    6L => TYPE_VECTOR2I
+    7L => TYPE_RECT2
+    8L => TYPE_RECT2I
+    9L => TYPE_VECTOR3
+    10L => TYPE_VECTOR3I
+    11L => TYPE_TRANSFORM2D
+    12L => TYPE_VECTOR4
+    13L => TYPE_VECTOR4I
+    14L => TYPE_PLANE
+    15L => TYPE_QUATERNION
+    16L => TYPE_AABB
+    17L => TYPE_BASIS
+    18L => TYPE_TRANSFORM3D
+    19L => TYPE_PROJECTION
+    20L => TYPE_COLOR
+    21L => TYPE_STRING_NAME
+    22L => TYPE_NODE_PATH
+    23L => TYPE_RID
+    24L => TYPE_OBJECT
+    25L => TYPE_CALLABLE
+    26L => TYPE_SIGNAL
+    27L => TYPE_DICTIONARY
+    28L => TYPE_ARRAY
+    29L => TYPE_PACKED_BYTE_ARRAY
+    30L => TYPE_PACKED_INT32_ARRAY
+    31L => TYPE_PACKED_INT64_ARRAY
+    32L => TYPE_PACKED_FLOAT32_ARRAY
+    33L => TYPE_PACKED_FLOAT64_ARRAY
+    34L => TYPE_PACKED_STRING_ARRAY
+    35L => TYPE_PACKED_VECTOR2_ARRAY
+    36L => TYPE_PACKED_VECTOR3_ARRAY
+    37L => TYPE_PACKED_COLOR_ARRAY
+    38L => TYPE_PACKED_VECTOR4_ARRAY
+    39L => TYPE_MAX
+    _ => TYPE_NIL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VariantOperator {
   OP_EQUAL = 0
@@ -435,6 +1276,71 @@ pub enum VariantOperator {
 }
 
 ///|
+pub fn VariantOperator::to_int64(self : VariantOperator) -> Int64 {
+  match self {
+    OP_EQUAL => 0L
+    OP_NOT_EQUAL => 1L
+    OP_LESS => 2L
+    OP_LESS_EQUAL => 3L
+    OP_GREATER => 4L
+    OP_GREATER_EQUAL => 5L
+    OP_ADD => 6L
+    OP_SUBTRACT => 7L
+    OP_MULTIPLY => 8L
+    OP_DIVIDE => 9L
+    OP_NEGATE => 10L
+    OP_POSITIVE => 11L
+    OP_MODULE => 12L
+    OP_POWER => 13L
+    OP_SHIFT_LEFT => 14L
+    OP_SHIFT_RIGHT => 15L
+    OP_BIT_AND => 16L
+    OP_BIT_OR => 17L
+    OP_BIT_XOR => 18L
+    OP_BIT_NEGATE => 19L
+    OP_AND => 20L
+    OP_OR => 21L
+    OP_XOR => 22L
+    OP_NOT => 23L
+    OP_IN => 24L
+    OP_MAX => 25L
+  }
+}
+
+///|
+pub fn VariantOperator::from_int64(value : Int64) -> VariantOperator {
+  match value {
+    0L => OP_EQUAL
+    1L => OP_NOT_EQUAL
+    2L => OP_LESS
+    3L => OP_LESS_EQUAL
+    4L => OP_GREATER
+    5L => OP_GREATER_EQUAL
+    6L => OP_ADD
+    7L => OP_SUBTRACT
+    8L => OP_MULTIPLY
+    9L => OP_DIVIDE
+    10L => OP_NEGATE
+    11L => OP_POSITIVE
+    12L => OP_MODULE
+    13L => OP_POWER
+    14L => OP_SHIFT_LEFT
+    15L => OP_SHIFT_RIGHT
+    16L => OP_BIT_AND
+    17L => OP_BIT_OR
+    18L => OP_BIT_XOR
+    19L => OP_BIT_NEGATE
+    20L => OP_AND
+    21L => OP_OR
+    22L => OP_XOR
+    23L => OP_NOT
+    24L => OP_IN
+    25L => OP_MAX
+    _ => OP_EQUAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AESContextMode {
   MODE_ECB_ENCRYPT = 0
@@ -442,6 +1348,29 @@ pub enum AESContextMode {
   MODE_CBC_ENCRYPT = 2
   MODE_CBC_DECRYPT = 3
   MODE_MAX = 4
+}
+
+///|
+pub fn AESContextMode::to_int64(self : AESContextMode) -> Int64 {
+  match self {
+    MODE_ECB_ENCRYPT => 0L
+    MODE_ECB_DECRYPT => 1L
+    MODE_CBC_ENCRYPT => 2L
+    MODE_CBC_DECRYPT => 3L
+    MODE_MAX => 4L
+  }
+}
+
+///|
+pub fn AESContextMode::from_int64(value : Int64) -> AESContextMode {
+  match value {
+    0L => MODE_ECB_ENCRYPT
+    1L => MODE_ECB_DECRYPT
+    2L => MODE_CBC_ENCRYPT
+    3L => MODE_CBC_DECRYPT
+    4L => MODE_MAX
+    _ => MODE_ECB_ENCRYPT
+  }
 }
 
 ///|
@@ -455,6 +1384,29 @@ pub enum AStarGrid2DHeuristic {
 }
 
 ///|
+pub fn AStarGrid2DHeuristic::to_int64(self : AStarGrid2DHeuristic) -> Int64 {
+  match self {
+    HEURISTIC_EUCLIDEAN => 0L
+    HEURISTIC_MANHATTAN => 1L
+    HEURISTIC_OCTILE => 2L
+    HEURISTIC_CHEBYSHEV => 3L
+    HEURISTIC_MAX => 4L
+  }
+}
+
+///|
+pub fn AStarGrid2DHeuristic::from_int64(value : Int64) -> AStarGrid2DHeuristic {
+  match value {
+    0L => HEURISTIC_EUCLIDEAN
+    1L => HEURISTIC_MANHATTAN
+    2L => HEURISTIC_OCTILE
+    3L => HEURISTIC_CHEBYSHEV
+    4L => HEURISTIC_MAX
+    _ => HEURISTIC_EUCLIDEAN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AStarGrid2DDiagonalMode {
   DIAGONAL_MODE_ALWAYS = 0
@@ -465,12 +1417,60 @@ pub enum AStarGrid2DDiagonalMode {
 }
 
 ///|
+pub fn AStarGrid2DDiagonalMode::to_int64(
+  self : AStarGrid2DDiagonalMode,
+) -> Int64 {
+  match self {
+    DIAGONAL_MODE_ALWAYS => 0L
+    DIAGONAL_MODE_NEVER => 1L
+    DIAGONAL_MODE_AT_LEAST_ONE_WALKABLE => 2L
+    DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES => 3L
+    DIAGONAL_MODE_MAX => 4L
+  }
+}
+
+///|
+pub fn AStarGrid2DDiagonalMode::from_int64(
+  value : Int64,
+) -> AStarGrid2DDiagonalMode {
+  match value {
+    0L => DIAGONAL_MODE_ALWAYS
+    1L => DIAGONAL_MODE_NEVER
+    2L => DIAGONAL_MODE_AT_LEAST_ONE_WALKABLE
+    3L => DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+    4L => DIAGONAL_MODE_MAX
+    _ => DIAGONAL_MODE_ALWAYS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AStarGrid2DCellShape {
   CELL_SHAPE_SQUARE = 0
   CELL_SHAPE_ISOMETRIC_RIGHT = 1
   CELL_SHAPE_ISOMETRIC_DOWN = 2
   CELL_SHAPE_MAX = 3
+}
+
+///|
+pub fn AStarGrid2DCellShape::to_int64(self : AStarGrid2DCellShape) -> Int64 {
+  match self {
+    CELL_SHAPE_SQUARE => 0L
+    CELL_SHAPE_ISOMETRIC_RIGHT => 1L
+    CELL_SHAPE_ISOMETRIC_DOWN => 2L
+    CELL_SHAPE_MAX => 3L
+  }
+}
+
+///|
+pub fn AStarGrid2DCellShape::from_int64(value : Int64) -> AStarGrid2DCellShape {
+  match value {
+    0L => CELL_SHAPE_SQUARE
+    1L => CELL_SHAPE_ISOMETRIC_RIGHT
+    2L => CELL_SHAPE_ISOMETRIC_DOWN
+    3L => CELL_SHAPE_MAX
+    _ => CELL_SHAPE_SQUARE
+  }
 }
 
 ///|
@@ -527,12 +1527,150 @@ pub enum AccessibilityServerAccessibilityRole {
 }
 
 ///|
+pub fn AccessibilityServerAccessibilityRole::to_int64(
+  self : AccessibilityServerAccessibilityRole,
+) -> Int64 {
+  match self {
+    ROLE_UNKNOWN => 0L
+    ROLE_DEFAULT_BUTTON => 1L
+    ROLE_AUDIO => 2L
+    ROLE_VIDEO => 3L
+    ROLE_STATIC_TEXT => 4L
+    ROLE_CONTAINER => 5L
+    ROLE_PANEL => 6L
+    ROLE_BUTTON => 7L
+    ROLE_LINK => 8L
+    ROLE_CHECK_BOX => 9L
+    ROLE_RADIO_BUTTON => 10L
+    ROLE_CHECK_BUTTON => 11L
+    ROLE_SCROLL_BAR => 12L
+    ROLE_SCROLL_VIEW => 13L
+    ROLE_SPLITTER => 14L
+    ROLE_SLIDER => 15L
+    ROLE_SPIN_BUTTON => 16L
+    ROLE_PROGRESS_INDICATOR => 17L
+    ROLE_TEXT_FIELD => 18L
+    ROLE_MULTILINE_TEXT_FIELD => 19L
+    ROLE_COLOR_PICKER => 20L
+    ROLE_TABLE => 21L
+    ROLE_CELL => 22L
+    ROLE_ROW => 23L
+    ROLE_ROW_GROUP => 24L
+    ROLE_ROW_HEADER => 25L
+    ROLE_COLUMN_HEADER => 26L
+    ROLE_TREE => 27L
+    ROLE_TREE_ITEM => 28L
+    ROLE_LIST => 29L
+    ROLE_LIST_ITEM => 30L
+    ROLE_LIST_BOX => 31L
+    ROLE_LIST_BOX_OPTION => 32L
+    ROLE_TAB_BAR => 33L
+    ROLE_TAB => 34L
+    ROLE_TAB_PANEL => 35L
+    ROLE_MENU_BAR => 36L
+    ROLE_MENU => 37L
+    ROLE_MENU_ITEM => 38L
+    ROLE_MENU_ITEM_CHECK_BOX => 39L
+    ROLE_MENU_ITEM_RADIO => 40L
+    ROLE_IMAGE => 41L
+    ROLE_WINDOW => 42L
+    ROLE_TITLE_BAR => 43L
+    ROLE_DIALOG => 44L
+    ROLE_TOOLTIP => 45L
+    ROLE_REGION => 46L
+    ROLE_TEXT_RUN => 47L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityRole::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityRole {
+  match value {
+    0L => ROLE_UNKNOWN
+    1L => ROLE_DEFAULT_BUTTON
+    2L => ROLE_AUDIO
+    3L => ROLE_VIDEO
+    4L => ROLE_STATIC_TEXT
+    5L => ROLE_CONTAINER
+    6L => ROLE_PANEL
+    7L => ROLE_BUTTON
+    8L => ROLE_LINK
+    9L => ROLE_CHECK_BOX
+    10L => ROLE_RADIO_BUTTON
+    11L => ROLE_CHECK_BUTTON
+    12L => ROLE_SCROLL_BAR
+    13L => ROLE_SCROLL_VIEW
+    14L => ROLE_SPLITTER
+    15L => ROLE_SLIDER
+    16L => ROLE_SPIN_BUTTON
+    17L => ROLE_PROGRESS_INDICATOR
+    18L => ROLE_TEXT_FIELD
+    19L => ROLE_MULTILINE_TEXT_FIELD
+    20L => ROLE_COLOR_PICKER
+    21L => ROLE_TABLE
+    22L => ROLE_CELL
+    23L => ROLE_ROW
+    24L => ROLE_ROW_GROUP
+    25L => ROLE_ROW_HEADER
+    26L => ROLE_COLUMN_HEADER
+    27L => ROLE_TREE
+    28L => ROLE_TREE_ITEM
+    29L => ROLE_LIST
+    30L => ROLE_LIST_ITEM
+    31L => ROLE_LIST_BOX
+    32L => ROLE_LIST_BOX_OPTION
+    33L => ROLE_TAB_BAR
+    34L => ROLE_TAB
+    35L => ROLE_TAB_PANEL
+    36L => ROLE_MENU_BAR
+    37L => ROLE_MENU
+    38L => ROLE_MENU_ITEM
+    39L => ROLE_MENU_ITEM_CHECK_BOX
+    40L => ROLE_MENU_ITEM_RADIO
+    41L => ROLE_IMAGE
+    42L => ROLE_WINDOW
+    43L => ROLE_TITLE_BAR
+    44L => ROLE_DIALOG
+    45L => ROLE_TOOLTIP
+    46L => ROLE_REGION
+    47L => ROLE_TEXT_RUN
+    _ => ROLE_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityPopupType {
   POPUP_MENU = 0
   POPUP_LIST = 1
   POPUP_TREE = 2
   POPUP_DIALOG = 3
+}
+
+///|
+pub fn AccessibilityServerAccessibilityPopupType::to_int64(
+  self : AccessibilityServerAccessibilityPopupType,
+) -> Int64 {
+  match self {
+    POPUP_MENU => 0L
+    POPUP_LIST => 1L
+    POPUP_TREE => 2L
+    POPUP_DIALOG => 3L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityPopupType::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityPopupType {
+  match value {
+    0L => POPUP_MENU
+    1L => POPUP_LIST
+    2L => POPUP_TREE
+    3L => POPUP_DIALOG
+    _ => POPUP_MENU
+  }
 }
 
 ///|
@@ -548,6 +1686,43 @@ pub enum AccessibilityServerAccessibilityFlags {
   FLAG_READONLY = 7
   FLAG_DISABLED = 8
   FLAG_CLIPS_CHILDREN = 9
+}
+
+///|
+pub fn AccessibilityServerAccessibilityFlags::to_int64(
+  self : AccessibilityServerAccessibilityFlags,
+) -> Int64 {
+  match self {
+    FLAG_HIDDEN => 0L
+    FLAG_MULTISELECTABLE => 1L
+    FLAG_REQUIRED => 2L
+    FLAG_VISITED => 3L
+    FLAG_BUSY => 4L
+    FLAG_MODAL => 5L
+    FLAG_TOUCH_PASSTHROUGH => 6L
+    FLAG_READONLY => 7L
+    FLAG_DISABLED => 8L
+    FLAG_CLIPS_CHILDREN => 9L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityFlags::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityFlags {
+  match value {
+    0L => FLAG_HIDDEN
+    1L => FLAG_MULTISELECTABLE
+    2L => FLAG_REQUIRED
+    3L => FLAG_VISITED
+    4L => FLAG_BUSY
+    5L => FLAG_MODAL
+    6L => FLAG_TOUCH_PASSTHROUGH
+    7L => FLAG_READONLY
+    8L => FLAG_DISABLED
+    9L => FLAG_CLIPS_CHILDREN
+    _ => FLAG_HIDDEN
+  }
 }
 
 ///|
@@ -579,6 +1754,69 @@ pub enum AccessibilityServerAccessibilityAction {
 }
 
 ///|
+pub fn AccessibilityServerAccessibilityAction::to_int64(
+  self : AccessibilityServerAccessibilityAction,
+) -> Int64 {
+  match self {
+    ACTION_CLICK => 0L
+    ACTION_FOCUS => 1L
+    ACTION_BLUR => 2L
+    ACTION_COLLAPSE => 3L
+    ACTION_EXPAND => 4L
+    ACTION_DECREMENT => 5L
+    ACTION_INCREMENT => 6L
+    ACTION_HIDE_TOOLTIP => 7L
+    ACTION_SHOW_TOOLTIP => 8L
+    ACTION_SET_TEXT_SELECTION => 9L
+    ACTION_REPLACE_SELECTED_TEXT => 10L
+    ACTION_SCROLL_BACKWARD => 11L
+    ACTION_SCROLL_DOWN => 12L
+    ACTION_SCROLL_FORWARD => 13L
+    ACTION_SCROLL_LEFT => 14L
+    ACTION_SCROLL_RIGHT => 15L
+    ACTION_SCROLL_UP => 16L
+    ACTION_SCROLL_INTO_VIEW => 17L
+    ACTION_SCROLL_TO_POINT => 18L
+    ACTION_SET_SCROLL_OFFSET => 19L
+    ACTION_SET_VALUE => 20L
+    ACTION_SHOW_CONTEXT_MENU => 21L
+    ACTION_CUSTOM => 22L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityAction::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityAction {
+  match value {
+    0L => ACTION_CLICK
+    1L => ACTION_FOCUS
+    2L => ACTION_BLUR
+    3L => ACTION_COLLAPSE
+    4L => ACTION_EXPAND
+    5L => ACTION_DECREMENT
+    6L => ACTION_INCREMENT
+    7L => ACTION_HIDE_TOOLTIP
+    8L => ACTION_SHOW_TOOLTIP
+    9L => ACTION_SET_TEXT_SELECTION
+    10L => ACTION_REPLACE_SELECTED_TEXT
+    11L => ACTION_SCROLL_BACKWARD
+    12L => ACTION_SCROLL_DOWN
+    13L => ACTION_SCROLL_FORWARD
+    14L => ACTION_SCROLL_LEFT
+    15L => ACTION_SCROLL_RIGHT
+    16L => ACTION_SCROLL_UP
+    17L => ACTION_SCROLL_INTO_VIEW
+    18L => ACTION_SCROLL_TO_POINT
+    19L => ACTION_SET_SCROLL_OFFSET
+    20L => ACTION_SET_VALUE
+    21L => ACTION_SHOW_CONTEXT_MENU
+    22L => ACTION_CUSTOM
+    _ => ACTION_CLICK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityLiveMode {
   LIVE_OFF = 0
@@ -587,10 +1825,54 @@ pub enum AccessibilityServerAccessibilityLiveMode {
 }
 
 ///|
+pub fn AccessibilityServerAccessibilityLiveMode::to_int64(
+  self : AccessibilityServerAccessibilityLiveMode,
+) -> Int64 {
+  match self {
+    LIVE_OFF => 0L
+    LIVE_POLITE => 1L
+    LIVE_ASSERTIVE => 2L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityLiveMode::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityLiveMode {
+  match value {
+    0L => LIVE_OFF
+    1L => LIVE_POLITE
+    2L => LIVE_ASSERTIVE
+    _ => LIVE_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AccessibilityServerAccessibilityScrollUnit {
   SCROLL_UNIT_ITEM = 0
   SCROLL_UNIT_PAGE = 1
+}
+
+///|
+pub fn AccessibilityServerAccessibilityScrollUnit::to_int64(
+  self : AccessibilityServerAccessibilityScrollUnit,
+) -> Int64 {
+  match self {
+    SCROLL_UNIT_ITEM => 0L
+    SCROLL_UNIT_PAGE => 1L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityScrollUnit::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityScrollUnit {
+  match value {
+    0L => SCROLL_UNIT_ITEM
+    1L => SCROLL_UNIT_PAGE
+    _ => SCROLL_UNIT_ITEM
+  }
 }
 
 ///|
@@ -602,6 +1884,35 @@ pub enum AccessibilityServerAccessibilityScrollHint {
   SCROLL_HINT_BOTTOM_EDGE = 3
   SCROLL_HINT_LEFT_EDGE = 4
   SCROLL_HINT_RIGHT_EDGE = 5
+}
+
+///|
+pub fn AccessibilityServerAccessibilityScrollHint::to_int64(
+  self : AccessibilityServerAccessibilityScrollHint,
+) -> Int64 {
+  match self {
+    SCROLL_HINT_TOP_LEFT => 0L
+    SCROLL_HINT_BOTTOM_RIGHT => 1L
+    SCROLL_HINT_TOP_EDGE => 2L
+    SCROLL_HINT_BOTTOM_EDGE => 3L
+    SCROLL_HINT_LEFT_EDGE => 4L
+    SCROLL_HINT_RIGHT_EDGE => 5L
+  }
+}
+
+///|
+pub fn AccessibilityServerAccessibilityScrollHint::from_int64(
+  value : Int64,
+) -> AccessibilityServerAccessibilityScrollHint {
+  match value {
+    0L => SCROLL_HINT_TOP_LEFT
+    1L => SCROLL_HINT_BOTTOM_RIGHT
+    2L => SCROLL_HINT_TOP_EDGE
+    3L => SCROLL_HINT_BOTTOM_EDGE
+    4L => SCROLL_HINT_LEFT_EDGE
+    5L => SCROLL_HINT_RIGHT_EDGE
+    _ => SCROLL_HINT_TOP_LEFT
+  }
 }
 
 ///|
@@ -619,6 +1930,37 @@ pub enum AnimationTrackType {
 }
 
 ///|
+pub fn AnimationTrackType::to_int64(self : AnimationTrackType) -> Int64 {
+  match self {
+    TYPE_VALUE => 0L
+    TYPE_POSITION_3D => 1L
+    TYPE_ROTATION_3D => 2L
+    TYPE_SCALE_3D => 3L
+    TYPE_BLEND_SHAPE => 4L
+    TYPE_METHOD => 5L
+    TYPE_BEZIER => 6L
+    TYPE_AUDIO => 7L
+    TYPE_ANIMATION => 8L
+  }
+}
+
+///|
+pub fn AnimationTrackType::from_int64(value : Int64) -> AnimationTrackType {
+  match value {
+    0L => TYPE_VALUE
+    1L => TYPE_POSITION_3D
+    2L => TYPE_ROTATION_3D
+    3L => TYPE_SCALE_3D
+    4L => TYPE_BLEND_SHAPE
+    5L => TYPE_METHOD
+    6L => TYPE_BEZIER
+    7L => TYPE_AUDIO
+    8L => TYPE_ANIMATION
+    _ => TYPE_VALUE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationInterpolationType {
   INTERPOLATION_NEAREST = 0
@@ -626,6 +1968,33 @@ pub enum AnimationInterpolationType {
   INTERPOLATION_CUBIC = 2
   INTERPOLATION_LINEAR_ANGLE = 3
   INTERPOLATION_CUBIC_ANGLE = 4
+}
+
+///|
+pub fn AnimationInterpolationType::to_int64(
+  self : AnimationInterpolationType,
+) -> Int64 {
+  match self {
+    INTERPOLATION_NEAREST => 0L
+    INTERPOLATION_LINEAR => 1L
+    INTERPOLATION_CUBIC => 2L
+    INTERPOLATION_LINEAR_ANGLE => 3L
+    INTERPOLATION_CUBIC_ANGLE => 4L
+  }
+}
+
+///|
+pub fn AnimationInterpolationType::from_int64(
+  value : Int64,
+) -> AnimationInterpolationType {
+  match value {
+    0L => INTERPOLATION_NEAREST
+    1L => INTERPOLATION_LINEAR
+    2L => INTERPOLATION_CUBIC
+    3L => INTERPOLATION_LINEAR_ANGLE
+    4L => INTERPOLATION_CUBIC_ANGLE
+    _ => INTERPOLATION_NEAREST
+  }
 }
 
 ///|
@@ -637,11 +2006,49 @@ pub enum AnimationUpdateMode {
 }
 
 ///|
+pub fn AnimationUpdateMode::to_int64(self : AnimationUpdateMode) -> Int64 {
+  match self {
+    UPDATE_CONTINUOUS => 0L
+    UPDATE_DISCRETE => 1L
+    UPDATE_CAPTURE => 2L
+  }
+}
+
+///|
+pub fn AnimationUpdateMode::from_int64(value : Int64) -> AnimationUpdateMode {
+  match value {
+    0L => UPDATE_CONTINUOUS
+    1L => UPDATE_DISCRETE
+    2L => UPDATE_CAPTURE
+    _ => UPDATE_CONTINUOUS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationLoopMode {
   LOOP_NONE = 0
   LOOP_LINEAR = 1
   LOOP_PINGPONG = 2
+}
+
+///|
+pub fn AnimationLoopMode::to_int64(self : AnimationLoopMode) -> Int64 {
+  match self {
+    LOOP_NONE => 0L
+    LOOP_LINEAR => 1L
+    LOOP_PINGPONG => 2L
+  }
+}
+
+///|
+pub fn AnimationLoopMode::from_int64(value : Int64) -> AnimationLoopMode {
+  match value {
+    0L => LOOP_NONE
+    1L => LOOP_LINEAR
+    2L => LOOP_PINGPONG
+    _ => LOOP_NONE
+  }
 }
 
 ///|
@@ -653,11 +2060,49 @@ pub enum AnimationLoopedFlag {
 }
 
 ///|
+pub fn AnimationLoopedFlag::to_int64(self : AnimationLoopedFlag) -> Int64 {
+  match self {
+    LOOPED_FLAG_NONE => 0L
+    LOOPED_FLAG_END => 1L
+    LOOPED_FLAG_START => 2L
+  }
+}
+
+///|
+pub fn AnimationLoopedFlag::from_int64(value : Int64) -> AnimationLoopedFlag {
+  match value {
+    0L => LOOPED_FLAG_NONE
+    1L => LOOPED_FLAG_END
+    2L => LOOPED_FLAG_START
+    _ => LOOPED_FLAG_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationFindMode {
   FIND_MODE_NEAREST = 0
   FIND_MODE_APPROX = 1
   FIND_MODE_EXACT = 2
+}
+
+///|
+pub fn AnimationFindMode::to_int64(self : AnimationFindMode) -> Int64 {
+  match self {
+    FIND_MODE_NEAREST => 0L
+    FIND_MODE_APPROX => 1L
+    FIND_MODE_EXACT => 2L
+  }
+}
+
+///|
+pub fn AnimationFindMode::from_int64(value : Int64) -> AnimationFindMode {
+  match value {
+    0L => FIND_MODE_NEAREST
+    1L => FIND_MODE_APPROX
+    2L => FIND_MODE_EXACT
+    _ => FIND_MODE_NEAREST
+  }
 }
 
 ///|
@@ -669,10 +2114,54 @@ pub enum AnimationMixerAnimationCallbackModeProcess {
 }
 
 ///|
+pub fn AnimationMixerAnimationCallbackModeProcess::to_int64(
+  self : AnimationMixerAnimationCallbackModeProcess,
+) -> Int64 {
+  match self {
+    ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS => 0L
+    ANIMATION_CALLBACK_MODE_PROCESS_IDLE => 1L
+    ANIMATION_CALLBACK_MODE_PROCESS_MANUAL => 2L
+  }
+}
+
+///|
+pub fn AnimationMixerAnimationCallbackModeProcess::from_int64(
+  value : Int64,
+) -> AnimationMixerAnimationCallbackModeProcess {
+  match value {
+    0L => ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+    1L => ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+    2L => ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    _ => ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationMixerAnimationCallbackModeMethod {
   ANIMATION_CALLBACK_MODE_METHOD_DEFERRED = 0
   ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE = 1
+}
+
+///|
+pub fn AnimationMixerAnimationCallbackModeMethod::to_int64(
+  self : AnimationMixerAnimationCallbackModeMethod,
+) -> Int64 {
+  match self {
+    ANIMATION_CALLBACK_MODE_METHOD_DEFERRED => 0L
+    ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE => 1L
+  }
+}
+
+///|
+pub fn AnimationMixerAnimationCallbackModeMethod::from_int64(
+  value : Int64,
+) -> AnimationMixerAnimationCallbackModeMethod {
+  match value {
+    0L => ANIMATION_CALLBACK_MODE_METHOD_DEFERRED
+    1L => ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
+    _ => ANIMATION_CALLBACK_MODE_METHOD_DEFERRED
+  }
 }
 
 ///|
@@ -681,6 +2170,29 @@ pub enum AnimationMixerAnimationCallbackModeDiscrete {
   ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT = 0
   ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE = 1
   ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS = 2
+}
+
+///|
+pub fn AnimationMixerAnimationCallbackModeDiscrete::to_int64(
+  self : AnimationMixerAnimationCallbackModeDiscrete,
+) -> Int64 {
+  match self {
+    ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT => 0L
+    ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE => 1L
+    ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS => 2L
+  }
+}
+
+///|
+pub fn AnimationMixerAnimationCallbackModeDiscrete::from_int64(
+  value : Int64,
+) -> AnimationMixerAnimationCallbackModeDiscrete {
+  match value {
+    0L => ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT
+    1L => ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE
+    2L => ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS
+    _ => ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT
+  }
 }
 
 ///|
@@ -693,10 +2205,56 @@ pub enum AnimationNodeFilterAction {
 }
 
 ///|
+pub fn AnimationNodeFilterAction::to_int64(
+  self : AnimationNodeFilterAction,
+) -> Int64 {
+  match self {
+    FILTER_IGNORE => 0L
+    FILTER_PASS => 1L
+    FILTER_STOP => 2L
+    FILTER_BLEND => 3L
+  }
+}
+
+///|
+pub fn AnimationNodeFilterAction::from_int64(
+  value : Int64,
+) -> AnimationNodeFilterAction {
+  match value {
+    0L => FILTER_IGNORE
+    1L => FILTER_PASS
+    2L => FILTER_STOP
+    3L => FILTER_BLEND
+    _ => FILTER_IGNORE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationNodeAnimationPlayMode {
   PLAY_MODE_FORWARD = 0
   PLAY_MODE_BACKWARD = 1
+}
+
+///|
+pub fn AnimationNodeAnimationPlayMode::to_int64(
+  self : AnimationNodeAnimationPlayMode,
+) -> Int64 {
+  match self {
+    PLAY_MODE_FORWARD => 0L
+    PLAY_MODE_BACKWARD => 1L
+  }
+}
+
+///|
+pub fn AnimationNodeAnimationPlayMode::from_int64(
+  value : Int64,
+) -> AnimationNodeAnimationPlayMode {
+  match value {
+    0L => PLAY_MODE_FORWARD
+    1L => PLAY_MODE_BACKWARD
+    _ => PLAY_MODE_FORWARD
+  }
 }
 
 ///|
@@ -705,6 +2263,29 @@ pub enum AnimationNodeBlendSpace1DBlendMode {
   BLEND_MODE_INTERPOLATED = 0
   BLEND_MODE_DISCRETE = 1
   BLEND_MODE_DISCRETE_CARRY = 2
+}
+
+///|
+pub fn AnimationNodeBlendSpace1DBlendMode::to_int64(
+  self : AnimationNodeBlendSpace1DBlendMode,
+) -> Int64 {
+  match self {
+    BLEND_MODE_INTERPOLATED => 0L
+    BLEND_MODE_DISCRETE => 1L
+    BLEND_MODE_DISCRETE_CARRY => 2L
+  }
+}
+
+///|
+pub fn AnimationNodeBlendSpace1DBlendMode::from_int64(
+  value : Int64,
+) -> AnimationNodeBlendSpace1DBlendMode {
+  match value {
+    0L => BLEND_MODE_INTERPOLATED
+    1L => BLEND_MODE_DISCRETE
+    2L => BLEND_MODE_DISCRETE_CARRY
+    _ => BLEND_MODE_INTERPOLATED
+  }
 }
 
 ///|
@@ -717,11 +2298,59 @@ pub enum AnimationNodeBlendSpace1DSyncMode {
 }
 
 ///|
+pub fn AnimationNodeBlendSpace1DSyncMode::to_int64(
+  self : AnimationNodeBlendSpace1DSyncMode,
+) -> Int64 {
+  match self {
+    SYNC_MODE_NONE => 0L
+    SYNC_MODE_INDEPENDENT => 1L
+    SYNC_MODE_CYCLIC_MUTABLE => 2L
+    SYNC_MODE_CYCLIC_CONSTANT => 3L
+  }
+}
+
+///|
+pub fn AnimationNodeBlendSpace1DSyncMode::from_int64(
+  value : Int64,
+) -> AnimationNodeBlendSpace1DSyncMode {
+  match value {
+    0L => SYNC_MODE_NONE
+    1L => SYNC_MODE_INDEPENDENT
+    2L => SYNC_MODE_CYCLIC_MUTABLE
+    3L => SYNC_MODE_CYCLIC_CONSTANT
+    _ => SYNC_MODE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationNodeBlendSpace2DBlendMode {
   BLEND_MODE_INTERPOLATED = 0
   BLEND_MODE_DISCRETE = 1
   BLEND_MODE_DISCRETE_CARRY = 2
+}
+
+///|
+pub fn AnimationNodeBlendSpace2DBlendMode::to_int64(
+  self : AnimationNodeBlendSpace2DBlendMode,
+) -> Int64 {
+  match self {
+    BLEND_MODE_INTERPOLATED => 0L
+    BLEND_MODE_DISCRETE => 1L
+    BLEND_MODE_DISCRETE_CARRY => 2L
+  }
+}
+
+///|
+pub fn AnimationNodeBlendSpace2DBlendMode::from_int64(
+  value : Int64,
+) -> AnimationNodeBlendSpace2DBlendMode {
+  match value {
+    0L => BLEND_MODE_INTERPOLATED
+    1L => BLEND_MODE_DISCRETE
+    2L => BLEND_MODE_DISCRETE_CARRY
+    _ => BLEND_MODE_INTERPOLATED
+  }
 }
 
 ///|
@@ -734,6 +2363,31 @@ pub enum AnimationNodeBlendSpace2DSyncMode {
 }
 
 ///|
+pub fn AnimationNodeBlendSpace2DSyncMode::to_int64(
+  self : AnimationNodeBlendSpace2DSyncMode,
+) -> Int64 {
+  match self {
+    SYNC_MODE_NONE => 0L
+    SYNC_MODE_INDEPENDENT => 1L
+    SYNC_MODE_CYCLIC_MUTABLE => 2L
+    SYNC_MODE_CYCLIC_CONSTANT => 3L
+  }
+}
+
+///|
+pub fn AnimationNodeBlendSpace2DSyncMode::from_int64(
+  value : Int64,
+) -> AnimationNodeBlendSpace2DSyncMode {
+  match value {
+    0L => SYNC_MODE_NONE
+    1L => SYNC_MODE_INDEPENDENT
+    2L => SYNC_MODE_CYCLIC_MUTABLE
+    3L => SYNC_MODE_CYCLIC_CONSTANT
+    _ => SYNC_MODE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationNodeOneShotOneShotRequest {
   ONE_SHOT_REQUEST_NONE = 0
@@ -743,10 +2397,56 @@ pub enum AnimationNodeOneShotOneShotRequest {
 }
 
 ///|
+pub fn AnimationNodeOneShotOneShotRequest::to_int64(
+  self : AnimationNodeOneShotOneShotRequest,
+) -> Int64 {
+  match self {
+    ONE_SHOT_REQUEST_NONE => 0L
+    ONE_SHOT_REQUEST_FIRE => 1L
+    ONE_SHOT_REQUEST_ABORT => 2L
+    ONE_SHOT_REQUEST_FADE_OUT => 3L
+  }
+}
+
+///|
+pub fn AnimationNodeOneShotOneShotRequest::from_int64(
+  value : Int64,
+) -> AnimationNodeOneShotOneShotRequest {
+  match value {
+    0L => ONE_SHOT_REQUEST_NONE
+    1L => ONE_SHOT_REQUEST_FIRE
+    2L => ONE_SHOT_REQUEST_ABORT
+    3L => ONE_SHOT_REQUEST_FADE_OUT
+    _ => ONE_SHOT_REQUEST_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationNodeOneShotMixMode {
   MIX_MODE_BLEND = 0
   MIX_MODE_ADD = 1
+}
+
+///|
+pub fn AnimationNodeOneShotMixMode::to_int64(
+  self : AnimationNodeOneShotMixMode,
+) -> Int64 {
+  match self {
+    MIX_MODE_BLEND => 0L
+    MIX_MODE_ADD => 1L
+  }
+}
+
+///|
+pub fn AnimationNodeOneShotMixMode::from_int64(
+  value : Int64,
+) -> AnimationNodeOneShotMixMode {
+  match value {
+    0L => MIX_MODE_BLEND
+    1L => MIX_MODE_ADD
+    _ => MIX_MODE_BLEND
+  }
 }
 
 ///|
@@ -758,11 +2458,57 @@ pub enum AnimationNodeStateMachineStateMachineType {
 }
 
 ///|
+pub fn AnimationNodeStateMachineStateMachineType::to_int64(
+  self : AnimationNodeStateMachineStateMachineType,
+) -> Int64 {
+  match self {
+    STATE_MACHINE_TYPE_ROOT => 0L
+    STATE_MACHINE_TYPE_NESTED => 1L
+    STATE_MACHINE_TYPE_GROUPED => 2L
+  }
+}
+
+///|
+pub fn AnimationNodeStateMachineStateMachineType::from_int64(
+  value : Int64,
+) -> AnimationNodeStateMachineStateMachineType {
+  match value {
+    0L => STATE_MACHINE_TYPE_ROOT
+    1L => STATE_MACHINE_TYPE_NESTED
+    2L => STATE_MACHINE_TYPE_GROUPED
+    _ => STATE_MACHINE_TYPE_ROOT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationNodeStateMachineTransitionSwitchMode {
   SWITCH_MODE_IMMEDIATE = 0
   SWITCH_MODE_SYNC = 1
   SWITCH_MODE_AT_END = 2
+}
+
+///|
+pub fn AnimationNodeStateMachineTransitionSwitchMode::to_int64(
+  self : AnimationNodeStateMachineTransitionSwitchMode,
+) -> Int64 {
+  match self {
+    SWITCH_MODE_IMMEDIATE => 0L
+    SWITCH_MODE_SYNC => 1L
+    SWITCH_MODE_AT_END => 2L
+  }
+}
+
+///|
+pub fn AnimationNodeStateMachineTransitionSwitchMode::from_int64(
+  value : Int64,
+) -> AnimationNodeStateMachineTransitionSwitchMode {
+  match value {
+    0L => SWITCH_MODE_IMMEDIATE
+    1L => SWITCH_MODE_SYNC
+    2L => SWITCH_MODE_AT_END
+    _ => SWITCH_MODE_IMMEDIATE
+  }
 }
 
 ///|
@@ -774,11 +2520,57 @@ pub enum AnimationNodeStateMachineTransitionAdvanceMode {
 }
 
 ///|
+pub fn AnimationNodeStateMachineTransitionAdvanceMode::to_int64(
+  self : AnimationNodeStateMachineTransitionAdvanceMode,
+) -> Int64 {
+  match self {
+    ADVANCE_MODE_DISABLED => 0L
+    ADVANCE_MODE_ENABLED => 1L
+    ADVANCE_MODE_AUTO => 2L
+  }
+}
+
+///|
+pub fn AnimationNodeStateMachineTransitionAdvanceMode::from_int64(
+  value : Int64,
+) -> AnimationNodeStateMachineTransitionAdvanceMode {
+  match value {
+    0L => ADVANCE_MODE_DISABLED
+    1L => ADVANCE_MODE_ENABLED
+    2L => ADVANCE_MODE_AUTO
+    _ => ADVANCE_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationPlayerAnimationProcessCallback {
   ANIMATION_PROCESS_PHYSICS = 0
   ANIMATION_PROCESS_IDLE = 1
   ANIMATION_PROCESS_MANUAL = 2
+}
+
+///|
+pub fn AnimationPlayerAnimationProcessCallback::to_int64(
+  self : AnimationPlayerAnimationProcessCallback,
+) -> Int64 {
+  match self {
+    ANIMATION_PROCESS_PHYSICS => 0L
+    ANIMATION_PROCESS_IDLE => 1L
+    ANIMATION_PROCESS_MANUAL => 2L
+  }
+}
+
+///|
+pub fn AnimationPlayerAnimationProcessCallback::from_int64(
+  value : Int64,
+) -> AnimationPlayerAnimationProcessCallback {
+  match value {
+    0L => ANIMATION_PROCESS_PHYSICS
+    1L => ANIMATION_PROCESS_IDLE
+    2L => ANIMATION_PROCESS_MANUAL
+    _ => ANIMATION_PROCESS_PHYSICS
+  }
 }
 
 ///|
@@ -789,11 +2581,55 @@ pub enum AnimationPlayerAnimationMethodCallMode {
 }
 
 ///|
+pub fn AnimationPlayerAnimationMethodCallMode::to_int64(
+  self : AnimationPlayerAnimationMethodCallMode,
+) -> Int64 {
+  match self {
+    ANIMATION_METHOD_CALL_DEFERRED => 0L
+    ANIMATION_METHOD_CALL_IMMEDIATE => 1L
+  }
+}
+
+///|
+pub fn AnimationPlayerAnimationMethodCallMode::from_int64(
+  value : Int64,
+) -> AnimationPlayerAnimationMethodCallMode {
+  match value {
+    0L => ANIMATION_METHOD_CALL_DEFERRED
+    1L => ANIMATION_METHOD_CALL_IMMEDIATE
+    _ => ANIMATION_METHOD_CALL_DEFERRED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AnimationTreeAnimationProcessCallback {
   ANIMATION_PROCESS_PHYSICS = 0
   ANIMATION_PROCESS_IDLE = 1
   ANIMATION_PROCESS_MANUAL = 2
+}
+
+///|
+pub fn AnimationTreeAnimationProcessCallback::to_int64(
+  self : AnimationTreeAnimationProcessCallback,
+) -> Int64 {
+  match self {
+    ANIMATION_PROCESS_PHYSICS => 0L
+    ANIMATION_PROCESS_IDLE => 1L
+    ANIMATION_PROCESS_MANUAL => 2L
+  }
+}
+
+///|
+pub fn AnimationTreeAnimationProcessCallback::from_int64(
+  value : Int64,
+) -> AnimationTreeAnimationProcessCallback {
+  match value {
+    0L => ANIMATION_PROCESS_PHYSICS
+    1L => ANIMATION_PROCESS_IDLE
+    2L => ANIMATION_PROCESS_MANUAL
+    _ => ANIMATION_PROCESS_PHYSICS
+  }
 }
 
 ///|
@@ -807,6 +2643,29 @@ pub enum Area2DSpaceOverride {
 }
 
 ///|
+pub fn Area2DSpaceOverride::to_int64(self : Area2DSpaceOverride) -> Int64 {
+  match self {
+    SPACE_OVERRIDE_DISABLED => 0L
+    SPACE_OVERRIDE_COMBINE => 1L
+    SPACE_OVERRIDE_COMBINE_REPLACE => 2L
+    SPACE_OVERRIDE_REPLACE => 3L
+    SPACE_OVERRIDE_REPLACE_COMBINE => 4L
+  }
+}
+
+///|
+pub fn Area2DSpaceOverride::from_int64(value : Int64) -> Area2DSpaceOverride {
+  match value {
+    0L => SPACE_OVERRIDE_DISABLED
+    1L => SPACE_OVERRIDE_COMBINE
+    2L => SPACE_OVERRIDE_COMBINE_REPLACE
+    3L => SPACE_OVERRIDE_REPLACE
+    4L => SPACE_OVERRIDE_REPLACE_COMBINE
+    _ => SPACE_OVERRIDE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Area3DSpaceOverride {
   SPACE_OVERRIDE_DISABLED = 0
@@ -814,6 +2673,29 @@ pub enum Area3DSpaceOverride {
   SPACE_OVERRIDE_COMBINE_REPLACE = 2
   SPACE_OVERRIDE_REPLACE = 3
   SPACE_OVERRIDE_REPLACE_COMBINE = 4
+}
+
+///|
+pub fn Area3DSpaceOverride::to_int64(self : Area3DSpaceOverride) -> Int64 {
+  match self {
+    SPACE_OVERRIDE_DISABLED => 0L
+    SPACE_OVERRIDE_COMBINE => 1L
+    SPACE_OVERRIDE_COMBINE_REPLACE => 2L
+    SPACE_OVERRIDE_REPLACE => 3L
+    SPACE_OVERRIDE_REPLACE_COMBINE => 4L
+  }
+}
+
+///|
+pub fn Area3DSpaceOverride::from_int64(value : Int64) -> Area3DSpaceOverride {
+  match value {
+    0L => SPACE_OVERRIDE_DISABLED
+    1L => SPACE_OVERRIDE_COMBINE
+    2L => SPACE_OVERRIDE_COMBINE_REPLACE
+    3L => SPACE_OVERRIDE_REPLACE
+    4L => SPACE_OVERRIDE_REPLACE_COMBINE
+    _ => SPACE_OVERRIDE_DISABLED
+  }
 }
 
 ///|
@@ -826,11 +2708,59 @@ pub enum AspectRatioContainerStretchMode {
 }
 
 ///|
+pub fn AspectRatioContainerStretchMode::to_int64(
+  self : AspectRatioContainerStretchMode,
+) -> Int64 {
+  match self {
+    STRETCH_WIDTH_CONTROLS_HEIGHT => 0L
+    STRETCH_HEIGHT_CONTROLS_WIDTH => 1L
+    STRETCH_FIT => 2L
+    STRETCH_COVER => 3L
+  }
+}
+
+///|
+pub fn AspectRatioContainerStretchMode::from_int64(
+  value : Int64,
+) -> AspectRatioContainerStretchMode {
+  match value {
+    0L => STRETCH_WIDTH_CONTROLS_HEIGHT
+    1L => STRETCH_HEIGHT_CONTROLS_WIDTH
+    2L => STRETCH_FIT
+    3L => STRETCH_COVER
+    _ => STRETCH_WIDTH_CONTROLS_HEIGHT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AspectRatioContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
   ALIGNMENT_CENTER = 1
   ALIGNMENT_END = 2
+}
+
+///|
+pub fn AspectRatioContainerAlignmentMode::to_int64(
+  self : AspectRatioContainerAlignmentMode,
+) -> Int64 {
+  match self {
+    ALIGNMENT_BEGIN => 0L
+    ALIGNMENT_CENTER => 1L
+    ALIGNMENT_END => 2L
+  }
+}
+
+///|
+pub fn AspectRatioContainerAlignmentMode::from_int64(
+  value : Int64,
+) -> AspectRatioContainerAlignmentMode {
+  match value {
+    0L => ALIGNMENT_BEGIN
+    1L => ALIGNMENT_CENTER
+    2L => ALIGNMENT_END
+    _ => ALIGNMENT_BEGIN
+  }
 }
 
 ///|
@@ -844,12 +2774,64 @@ pub enum AudioEffectDistortionMode {
 }
 
 ///|
+pub fn AudioEffectDistortionMode::to_int64(
+  self : AudioEffectDistortionMode,
+) -> Int64 {
+  match self {
+    MODE_CLIP => 0L
+    MODE_ATAN => 1L
+    MODE_LOFI => 2L
+    MODE_OVERDRIVE => 3L
+    MODE_WAVESHAPE => 4L
+  }
+}
+
+///|
+pub fn AudioEffectDistortionMode::from_int64(
+  value : Int64,
+) -> AudioEffectDistortionMode {
+  match value {
+    0L => MODE_CLIP
+    1L => MODE_ATAN
+    2L => MODE_LOFI
+    3L => MODE_OVERDRIVE
+    4L => MODE_WAVESHAPE
+    _ => MODE_CLIP
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioEffectFilterFilterDB {
   FILTER_6DB = 0
   FILTER_12DB = 1
   FILTER_18DB = 2
   FILTER_24DB = 3
+}
+
+///|
+pub fn AudioEffectFilterFilterDB::to_int64(
+  self : AudioEffectFilterFilterDB,
+) -> Int64 {
+  match self {
+    FILTER_6DB => 0L
+    FILTER_12DB => 1L
+    FILTER_18DB => 2L
+    FILTER_24DB => 3L
+  }
+}
+
+///|
+pub fn AudioEffectFilterFilterDB::from_int64(
+  value : Int64,
+) -> AudioEffectFilterFilterDB {
+  match value {
+    0L => FILTER_6DB
+    1L => FILTER_12DB
+    2L => FILTER_18DB
+    3L => FILTER_24DB
+    _ => FILTER_6DB
+  }
 }
 
 ///|
@@ -864,6 +2846,35 @@ pub enum AudioEffectPitchShiftFFTSize {
 }
 
 ///|
+pub fn AudioEffectPitchShiftFFTSize::to_int64(
+  self : AudioEffectPitchShiftFFTSize,
+) -> Int64 {
+  match self {
+    FFT_SIZE_256 => 0L
+    FFT_SIZE_512 => 1L
+    FFT_SIZE_1024 => 2L
+    FFT_SIZE_2048 => 3L
+    FFT_SIZE_4096 => 4L
+    FFT_SIZE_MAX => 5L
+  }
+}
+
+///|
+pub fn AudioEffectPitchShiftFFTSize::from_int64(
+  value : Int64,
+) -> AudioEffectPitchShiftFFTSize {
+  match value {
+    0L => FFT_SIZE_256
+    1L => FFT_SIZE_512
+    2L => FFT_SIZE_1024
+    3L => FFT_SIZE_2048
+    4L => FFT_SIZE_4096
+    5L => FFT_SIZE_MAX
+    _ => FFT_SIZE_256
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioEffectSpectrumAnalyzerFFTSize {
   FFT_SIZE_256 = 0
@@ -875,10 +2886,60 @@ pub enum AudioEffectSpectrumAnalyzerFFTSize {
 }
 
 ///|
+pub fn AudioEffectSpectrumAnalyzerFFTSize::to_int64(
+  self : AudioEffectSpectrumAnalyzerFFTSize,
+) -> Int64 {
+  match self {
+    FFT_SIZE_256 => 0L
+    FFT_SIZE_512 => 1L
+    FFT_SIZE_1024 => 2L
+    FFT_SIZE_2048 => 3L
+    FFT_SIZE_4096 => 4L
+    FFT_SIZE_MAX => 5L
+  }
+}
+
+///|
+pub fn AudioEffectSpectrumAnalyzerFFTSize::from_int64(
+  value : Int64,
+) -> AudioEffectSpectrumAnalyzerFFTSize {
+  match value {
+    0L => FFT_SIZE_256
+    1L => FFT_SIZE_512
+    2L => FFT_SIZE_1024
+    3L => FFT_SIZE_2048
+    4L => FFT_SIZE_4096
+    5L => FFT_SIZE_MAX
+    _ => FFT_SIZE_256
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioEffectSpectrumAnalyzerInstanceMagnitudeMode {
   MAGNITUDE_AVERAGE = 0
   MAGNITUDE_MAX = 1
+}
+
+///|
+pub fn AudioEffectSpectrumAnalyzerInstanceMagnitudeMode::to_int64(
+  self : AudioEffectSpectrumAnalyzerInstanceMagnitudeMode,
+) -> Int64 {
+  match self {
+    MAGNITUDE_AVERAGE => 0L
+    MAGNITUDE_MAX => 1L
+  }
+}
+
+///|
+pub fn AudioEffectSpectrumAnalyzerInstanceMagnitudeMode::from_int64(
+  value : Int64,
+) -> AudioEffectSpectrumAnalyzerInstanceMagnitudeMode {
+  match value {
+    0L => MAGNITUDE_AVERAGE
+    1L => MAGNITUDE_MAX
+    _ => MAGNITUDE_AVERAGE
+  }
 }
 
 ///|
@@ -887,6 +2948,29 @@ pub enum AudioListener3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
   DOPPLER_TRACKING_IDLE_STEP = 1
   DOPPLER_TRACKING_PHYSICS_STEP = 2
+}
+
+///|
+pub fn AudioListener3DDopplerTracking::to_int64(
+  self : AudioListener3DDopplerTracking,
+) -> Int64 {
+  match self {
+    DOPPLER_TRACKING_DISABLED => 0L
+    DOPPLER_TRACKING_IDLE_STEP => 1L
+    DOPPLER_TRACKING_PHYSICS_STEP => 2L
+  }
+}
+
+///|
+pub fn AudioListener3DDopplerTracking::from_int64(
+  value : Int64,
+) -> AudioListener3DDopplerTracking {
+  match value {
+    0L => DOPPLER_TRACKING_DISABLED
+    1L => DOPPLER_TRACKING_IDLE_STEP
+    2L => DOPPLER_TRACKING_PHYSICS_STEP
+    _ => DOPPLER_TRACKING_DISABLED
+  }
 }
 
 ///|
@@ -899,12 +2983,60 @@ pub enum AudioServerSpeakerMode {
 }
 
 ///|
+pub fn AudioServerSpeakerMode::to_int64(self : AudioServerSpeakerMode) -> Int64 {
+  match self {
+    SPEAKER_MODE_STEREO => 0L
+    SPEAKER_SURROUND_31 => 1L
+    SPEAKER_SURROUND_51 => 2L
+    SPEAKER_SURROUND_71 => 3L
+  }
+}
+
+///|
+pub fn AudioServerSpeakerMode::from_int64(
+  value : Int64,
+) -> AudioServerSpeakerMode {
+  match value {
+    0L => SPEAKER_MODE_STEREO
+    1L => SPEAKER_SURROUND_31
+    2L => SPEAKER_SURROUND_51
+    3L => SPEAKER_SURROUND_71
+    _ => SPEAKER_MODE_STEREO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioServerPlaybackType {
   PLAYBACK_TYPE_DEFAULT = 0
   PLAYBACK_TYPE_STREAM = 1
   PLAYBACK_TYPE_SAMPLE = 2
   PLAYBACK_TYPE_MAX = 3
+}
+
+///|
+pub fn AudioServerPlaybackType::to_int64(
+  self : AudioServerPlaybackType,
+) -> Int64 {
+  match self {
+    PLAYBACK_TYPE_DEFAULT => 0L
+    PLAYBACK_TYPE_STREAM => 1L
+    PLAYBACK_TYPE_SAMPLE => 2L
+    PLAYBACK_TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn AudioServerPlaybackType::from_int64(
+  value : Int64,
+) -> AudioServerPlaybackType {
+  match value {
+    0L => PLAYBACK_TYPE_DEFAULT
+    1L => PLAYBACK_TYPE_STREAM
+    2L => PLAYBACK_TYPE_SAMPLE
+    3L => PLAYBACK_TYPE_MAX
+    _ => PLAYBACK_TYPE_DEFAULT
+  }
 }
 
 ///|
@@ -917,6 +3049,31 @@ pub enum AudioStreamGeneratorAudioStreamGeneratorMixRate {
 }
 
 ///|
+pub fn AudioStreamGeneratorAudioStreamGeneratorMixRate::to_int64(
+  self : AudioStreamGeneratorAudioStreamGeneratorMixRate,
+) -> Int64 {
+  match self {
+    MIX_RATE_OUTPUT => 0L
+    MIX_RATE_INPUT => 1L
+    MIX_RATE_CUSTOM => 2L
+    MIX_RATE_MAX => 3L
+  }
+}
+
+///|
+pub fn AudioStreamGeneratorAudioStreamGeneratorMixRate::from_int64(
+  value : Int64,
+) -> AudioStreamGeneratorAudioStreamGeneratorMixRate {
+  match value {
+    0L => MIX_RATE_OUTPUT
+    1L => MIX_RATE_INPUT
+    2L => MIX_RATE_CUSTOM
+    3L => MIX_RATE_MAX
+    _ => MIX_RATE_OUTPUT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamInteractiveTransitionFromTime {
   TRANSITION_FROM_TIME_IMMEDIATE = 0
@@ -926,11 +3083,59 @@ pub enum AudioStreamInteractiveTransitionFromTime {
 }
 
 ///|
+pub fn AudioStreamInteractiveTransitionFromTime::to_int64(
+  self : AudioStreamInteractiveTransitionFromTime,
+) -> Int64 {
+  match self {
+    TRANSITION_FROM_TIME_IMMEDIATE => 0L
+    TRANSITION_FROM_TIME_NEXT_BEAT => 1L
+    TRANSITION_FROM_TIME_NEXT_BAR => 2L
+    TRANSITION_FROM_TIME_END => 3L
+  }
+}
+
+///|
+pub fn AudioStreamInteractiveTransitionFromTime::from_int64(
+  value : Int64,
+) -> AudioStreamInteractiveTransitionFromTime {
+  match value {
+    0L => TRANSITION_FROM_TIME_IMMEDIATE
+    1L => TRANSITION_FROM_TIME_NEXT_BEAT
+    2L => TRANSITION_FROM_TIME_NEXT_BAR
+    3L => TRANSITION_FROM_TIME_END
+    _ => TRANSITION_FROM_TIME_IMMEDIATE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamInteractiveTransitionToTime {
   TRANSITION_TO_TIME_SAME_POSITION = 0
   TRANSITION_TO_TIME_START = 1
   TRANSITION_TO_TIME_PREVIOUS_POSITION = 2
+}
+
+///|
+pub fn AudioStreamInteractiveTransitionToTime::to_int64(
+  self : AudioStreamInteractiveTransitionToTime,
+) -> Int64 {
+  match self {
+    TRANSITION_TO_TIME_SAME_POSITION => 0L
+    TRANSITION_TO_TIME_START => 1L
+    TRANSITION_TO_TIME_PREVIOUS_POSITION => 2L
+  }
+}
+
+///|
+pub fn AudioStreamInteractiveTransitionToTime::from_int64(
+  value : Int64,
+) -> AudioStreamInteractiveTransitionToTime {
+  match value {
+    0L => TRANSITION_TO_TIME_SAME_POSITION
+    1L => TRANSITION_TO_TIME_START
+    2L => TRANSITION_TO_TIME_PREVIOUS_POSITION
+    _ => TRANSITION_TO_TIME_SAME_POSITION
+  }
 }
 
 ///|
@@ -944,6 +3149,33 @@ pub enum AudioStreamInteractiveFadeMode {
 }
 
 ///|
+pub fn AudioStreamInteractiveFadeMode::to_int64(
+  self : AudioStreamInteractiveFadeMode,
+) -> Int64 {
+  match self {
+    FADE_DISABLED => 0L
+    FADE_IN => 1L
+    FADE_OUT => 2L
+    FADE_CROSS => 3L
+    FADE_AUTOMATIC => 4L
+  }
+}
+
+///|
+pub fn AudioStreamInteractiveFadeMode::from_int64(
+  value : Int64,
+) -> AudioStreamInteractiveFadeMode {
+  match value {
+    0L => FADE_DISABLED
+    1L => FADE_IN
+    2L => FADE_OUT
+    3L => FADE_CROSS
+    4L => FADE_AUTOMATIC
+    _ => FADE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamInteractiveAutoAdvanceMode {
   AUTO_ADVANCE_DISABLED = 0
@@ -952,11 +3184,57 @@ pub enum AudioStreamInteractiveAutoAdvanceMode {
 }
 
 ///|
+pub fn AudioStreamInteractiveAutoAdvanceMode::to_int64(
+  self : AudioStreamInteractiveAutoAdvanceMode,
+) -> Int64 {
+  match self {
+    AUTO_ADVANCE_DISABLED => 0L
+    AUTO_ADVANCE_ENABLED => 1L
+    AUTO_ADVANCE_RETURN_TO_HOLD => 2L
+  }
+}
+
+///|
+pub fn AudioStreamInteractiveAutoAdvanceMode::from_int64(
+  value : Int64,
+) -> AudioStreamInteractiveAutoAdvanceMode {
+  match value {
+    0L => AUTO_ADVANCE_DISABLED
+    1L => AUTO_ADVANCE_ENABLED
+    2L => AUTO_ADVANCE_RETURN_TO_HOLD
+    _ => AUTO_ADVANCE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamPlayerMixTarget {
   MIX_TARGET_STEREO = 0
   MIX_TARGET_SURROUND = 1
   MIX_TARGET_CENTER = 2
+}
+
+///|
+pub fn AudioStreamPlayerMixTarget::to_int64(
+  self : AudioStreamPlayerMixTarget,
+) -> Int64 {
+  match self {
+    MIX_TARGET_STEREO => 0L
+    MIX_TARGET_SURROUND => 1L
+    MIX_TARGET_CENTER => 2L
+  }
+}
+
+///|
+pub fn AudioStreamPlayerMixTarget::from_int64(
+  value : Int64,
+) -> AudioStreamPlayerMixTarget {
+  match value {
+    0L => MIX_TARGET_STEREO
+    1L => MIX_TARGET_SURROUND
+    2L => MIX_TARGET_CENTER
+    _ => MIX_TARGET_STEREO
+  }
 }
 
 ///|
@@ -969,6 +3247,31 @@ pub enum AudioStreamPlayer3DAttenuationModel {
 }
 
 ///|
+pub fn AudioStreamPlayer3DAttenuationModel::to_int64(
+  self : AudioStreamPlayer3DAttenuationModel,
+) -> Int64 {
+  match self {
+    ATTENUATION_INVERSE_DISTANCE => 0L
+    ATTENUATION_INVERSE_SQUARE_DISTANCE => 1L
+    ATTENUATION_LOGARITHMIC => 2L
+    ATTENUATION_DISABLED => 3L
+  }
+}
+
+///|
+pub fn AudioStreamPlayer3DAttenuationModel::from_int64(
+  value : Int64,
+) -> AudioStreamPlayer3DAttenuationModel {
+  match value {
+    0L => ATTENUATION_INVERSE_DISTANCE
+    1L => ATTENUATION_INVERSE_SQUARE_DISTANCE
+    2L => ATTENUATION_LOGARITHMIC
+    3L => ATTENUATION_DISABLED
+    _ => ATTENUATION_INVERSE_DISTANCE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamPlayer3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
@@ -977,11 +3280,57 @@ pub enum AudioStreamPlayer3DDopplerTracking {
 }
 
 ///|
+pub fn AudioStreamPlayer3DDopplerTracking::to_int64(
+  self : AudioStreamPlayer3DDopplerTracking,
+) -> Int64 {
+  match self {
+    DOPPLER_TRACKING_DISABLED => 0L
+    DOPPLER_TRACKING_IDLE_STEP => 1L
+    DOPPLER_TRACKING_PHYSICS_STEP => 2L
+  }
+}
+
+///|
+pub fn AudioStreamPlayer3DDopplerTracking::from_int64(
+  value : Int64,
+) -> AudioStreamPlayer3DDopplerTracking {
+  match value {
+    0L => DOPPLER_TRACKING_DISABLED
+    1L => DOPPLER_TRACKING_IDLE_STEP
+    2L => DOPPLER_TRACKING_PHYSICS_STEP
+    _ => DOPPLER_TRACKING_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamRandomizerPlaybackMode {
   PLAYBACK_RANDOM_NO_REPEATS = 0
   PLAYBACK_RANDOM = 1
   PLAYBACK_SEQUENTIAL = 2
+}
+
+///|
+pub fn AudioStreamRandomizerPlaybackMode::to_int64(
+  self : AudioStreamRandomizerPlaybackMode,
+) -> Int64 {
+  match self {
+    PLAYBACK_RANDOM_NO_REPEATS => 0L
+    PLAYBACK_RANDOM => 1L
+    PLAYBACK_SEQUENTIAL => 2L
+  }
+}
+
+///|
+pub fn AudioStreamRandomizerPlaybackMode::from_int64(
+  value : Int64,
+) -> AudioStreamRandomizerPlaybackMode {
+  match value {
+    0L => PLAYBACK_RANDOM_NO_REPEATS
+    1L => PLAYBACK_RANDOM
+    2L => PLAYBACK_SEQUENTIAL
+    _ => PLAYBACK_RANDOM_NO_REPEATS
+  }
 }
 
 ///|
@@ -994,6 +3343,27 @@ pub enum AudioStreamWAVFormat {
 }
 
 ///|
+pub fn AudioStreamWAVFormat::to_int64(self : AudioStreamWAVFormat) -> Int64 {
+  match self {
+    FORMAT_8_BITS => 0L
+    FORMAT_16_BITS => 1L
+    FORMAT_IMA_ADPCM => 2L
+    FORMAT_QOA => 3L
+  }
+}
+
+///|
+pub fn AudioStreamWAVFormat::from_int64(value : Int64) -> AudioStreamWAVFormat {
+  match value {
+    0L => FORMAT_8_BITS
+    1L => FORMAT_16_BITS
+    2L => FORMAT_IMA_ADPCM
+    3L => FORMAT_QOA
+    _ => FORMAT_8_BITS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum AudioStreamWAVLoopMode {
   LOOP_DISABLED = 0
@@ -1003,11 +3373,55 @@ pub enum AudioStreamWAVLoopMode {
 }
 
 ///|
+pub fn AudioStreamWAVLoopMode::to_int64(self : AudioStreamWAVLoopMode) -> Int64 {
+  match self {
+    LOOP_DISABLED => 0L
+    LOOP_FORWARD => 1L
+    LOOP_PINGPONG => 2L
+    LOOP_BACKWARD => 3L
+  }
+}
+
+///|
+pub fn AudioStreamWAVLoopMode::from_int64(
+  value : Int64,
+) -> AudioStreamWAVLoopMode {
+  match value {
+    0L => LOOP_DISABLED
+    1L => LOOP_FORWARD
+    2L => LOOP_PINGPONG
+    3L => LOOP_BACKWARD
+    _ => LOOP_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BackBufferCopyCopyMode {
   COPY_MODE_DISABLED = 0
   COPY_MODE_RECT = 1
   COPY_MODE_VIEWPORT = 2
+}
+
+///|
+pub fn BackBufferCopyCopyMode::to_int64(self : BackBufferCopyCopyMode) -> Int64 {
+  match self {
+    COPY_MODE_DISABLED => 0L
+    COPY_MODE_RECT => 1L
+    COPY_MODE_VIEWPORT => 2L
+  }
+}
+
+///|
+pub fn BackBufferCopyCopyMode::from_int64(
+  value : Int64,
+) -> BackBufferCopyCopyMode {
+  match value {
+    0L => COPY_MODE_DISABLED
+    1L => COPY_MODE_RECT
+    2L => COPY_MODE_VIEWPORT
+    _ => COPY_MODE_DISABLED
+  }
 }
 
 ///|
@@ -1021,10 +3435,50 @@ pub enum BaseButtonDrawMode {
 }
 
 ///|
+pub fn BaseButtonDrawMode::to_int64(self : BaseButtonDrawMode) -> Int64 {
+  match self {
+    DRAW_NORMAL => 0L
+    DRAW_PRESSED => 1L
+    DRAW_HOVER => 2L
+    DRAW_DISABLED => 3L
+    DRAW_HOVER_PRESSED => 4L
+  }
+}
+
+///|
+pub fn BaseButtonDrawMode::from_int64(value : Int64) -> BaseButtonDrawMode {
+  match value {
+    0L => DRAW_NORMAL
+    1L => DRAW_PRESSED
+    2L => DRAW_HOVER
+    3L => DRAW_DISABLED
+    4L => DRAW_HOVER_PRESSED
+    _ => DRAW_NORMAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseButtonActionMode {
   ACTION_MODE_BUTTON_PRESS = 0
   ACTION_MODE_BUTTON_RELEASE = 1
+}
+
+///|
+pub fn BaseButtonActionMode::to_int64(self : BaseButtonActionMode) -> Int64 {
+  match self {
+    ACTION_MODE_BUTTON_PRESS => 0L
+    ACTION_MODE_BUTTON_RELEASE => 1L
+  }
+}
+
+///|
+pub fn BaseButtonActionMode::from_int64(value : Int64) -> BaseButtonActionMode {
+  match value {
+    0L => ACTION_MODE_BUTTON_PRESS
+    1L => ACTION_MODE_BUTTON_RELEASE
+    _ => ACTION_MODE_BUTTON_PRESS
+  }
 }
 
 ///|
@@ -1053,6 +3507,63 @@ pub enum BaseMaterial3DTextureParam {
 }
 
 ///|
+pub fn BaseMaterial3DTextureParam::to_int64(
+  self : BaseMaterial3DTextureParam,
+) -> Int64 {
+  match self {
+    TEXTURE_ALBEDO => 0L
+    TEXTURE_METALLIC => 1L
+    TEXTURE_ROUGHNESS => 2L
+    TEXTURE_EMISSION => 3L
+    TEXTURE_NORMAL => 4L
+    TEXTURE_BENT_NORMAL => 18L
+    TEXTURE_RIM => 5L
+    TEXTURE_CLEARCOAT => 6L
+    TEXTURE_FLOWMAP => 7L
+    TEXTURE_AMBIENT_OCCLUSION => 8L
+    TEXTURE_HEIGHTMAP => 9L
+    TEXTURE_SUBSURFACE_SCATTERING => 10L
+    TEXTURE_SUBSURFACE_TRANSMITTANCE => 11L
+    TEXTURE_BACKLIGHT => 12L
+    TEXTURE_REFRACTION => 13L
+    TEXTURE_DETAIL_MASK => 14L
+    TEXTURE_DETAIL_ALBEDO => 15L
+    TEXTURE_DETAIL_NORMAL => 16L
+    TEXTURE_ORM => 17L
+    TEXTURE_MAX => 19L
+  }
+}
+
+///|
+pub fn BaseMaterial3DTextureParam::from_int64(
+  value : Int64,
+) -> BaseMaterial3DTextureParam {
+  match value {
+    0L => TEXTURE_ALBEDO
+    1L => TEXTURE_METALLIC
+    2L => TEXTURE_ROUGHNESS
+    3L => TEXTURE_EMISSION
+    4L => TEXTURE_NORMAL
+    18L => TEXTURE_BENT_NORMAL
+    5L => TEXTURE_RIM
+    6L => TEXTURE_CLEARCOAT
+    7L => TEXTURE_FLOWMAP
+    8L => TEXTURE_AMBIENT_OCCLUSION
+    9L => TEXTURE_HEIGHTMAP
+    10L => TEXTURE_SUBSURFACE_SCATTERING
+    11L => TEXTURE_SUBSURFACE_TRANSMITTANCE
+    12L => TEXTURE_BACKLIGHT
+    13L => TEXTURE_REFRACTION
+    14L => TEXTURE_DETAIL_MASK
+    15L => TEXTURE_DETAIL_ALBEDO
+    16L => TEXTURE_DETAIL_NORMAL
+    17L => TEXTURE_ORM
+    19L => TEXTURE_MAX
+    _ => TEXTURE_ALBEDO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DTextureFilter {
   TEXTURE_FILTER_NEAREST = 0
@@ -1065,10 +3576,60 @@ pub enum BaseMaterial3DTextureFilter {
 }
 
 ///|
+pub fn BaseMaterial3DTextureFilter::to_int64(
+  self : BaseMaterial3DTextureFilter,
+) -> Int64 {
+  match self {
+    TEXTURE_FILTER_NEAREST => 0L
+    TEXTURE_FILTER_LINEAR => 1L
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS => 2L
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS => 3L
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC => 4L
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC => 5L
+    TEXTURE_FILTER_MAX => 6L
+  }
+}
+
+///|
+pub fn BaseMaterial3DTextureFilter::from_int64(
+  value : Int64,
+) -> BaseMaterial3DTextureFilter {
+  match value {
+    0L => TEXTURE_FILTER_NEAREST
+    1L => TEXTURE_FILTER_LINEAR
+    2L => TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+    3L => TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    4L => TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+    5L => TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    6L => TEXTURE_FILTER_MAX
+    _ => TEXTURE_FILTER_NEAREST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DDetailUV {
   DETAIL_UV_1 = 0
   DETAIL_UV_2 = 1
+}
+
+///|
+pub fn BaseMaterial3DDetailUV::to_int64(self : BaseMaterial3DDetailUV) -> Int64 {
+  match self {
+    DETAIL_UV_1 => 0L
+    DETAIL_UV_2 => 1L
+  }
+}
+
+///|
+pub fn BaseMaterial3DDetailUV::from_int64(
+  value : Int64,
+) -> BaseMaterial3DDetailUV {
+  match value {
+    0L => DETAIL_UV_1
+    1L => DETAIL_UV_2
+    _ => DETAIL_UV_1
+  }
 }
 
 ///|
@@ -1083,12 +3644,66 @@ pub enum BaseMaterial3DTransparency {
 }
 
 ///|
+pub fn BaseMaterial3DTransparency::to_int64(
+  self : BaseMaterial3DTransparency,
+) -> Int64 {
+  match self {
+    TRANSPARENCY_DISABLED => 0L
+    TRANSPARENCY_ALPHA => 1L
+    TRANSPARENCY_ALPHA_SCISSOR => 2L
+    TRANSPARENCY_ALPHA_HASH => 3L
+    TRANSPARENCY_ALPHA_DEPTH_PRE_PASS => 4L
+    TRANSPARENCY_MAX => 5L
+  }
+}
+
+///|
+pub fn BaseMaterial3DTransparency::from_int64(
+  value : Int64,
+) -> BaseMaterial3DTransparency {
+  match value {
+    0L => TRANSPARENCY_DISABLED
+    1L => TRANSPARENCY_ALPHA
+    2L => TRANSPARENCY_ALPHA_SCISSOR
+    3L => TRANSPARENCY_ALPHA_HASH
+    4L => TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+    5L => TRANSPARENCY_MAX
+    _ => TRANSPARENCY_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DShadingMode {
   SHADING_MODE_UNSHADED = 0
   SHADING_MODE_PER_PIXEL = 1
   SHADING_MODE_PER_VERTEX = 2
   SHADING_MODE_MAX = 3
+}
+
+///|
+pub fn BaseMaterial3DShadingMode::to_int64(
+  self : BaseMaterial3DShadingMode,
+) -> Int64 {
+  match self {
+    SHADING_MODE_UNSHADED => 0L
+    SHADING_MODE_PER_PIXEL => 1L
+    SHADING_MODE_PER_VERTEX => 2L
+    SHADING_MODE_MAX => 3L
+  }
+}
+
+///|
+pub fn BaseMaterial3DShadingMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DShadingMode {
+  match value {
+    0L => SHADING_MODE_UNSHADED
+    1L => SHADING_MODE_PER_PIXEL
+    2L => SHADING_MODE_PER_VERTEX
+    3L => SHADING_MODE_MAX
+    _ => SHADING_MODE_UNSHADED
+  }
 }
 
 ///|
@@ -1111,6 +3726,49 @@ pub enum BaseMaterial3DFeature {
 }
 
 ///|
+pub fn BaseMaterial3DFeature::to_int64(self : BaseMaterial3DFeature) -> Int64 {
+  match self {
+    FEATURE_EMISSION => 0L
+    FEATURE_NORMAL_MAPPING => 1L
+    FEATURE_RIM => 2L
+    FEATURE_CLEARCOAT => 3L
+    FEATURE_ANISOTROPY => 4L
+    FEATURE_AMBIENT_OCCLUSION => 5L
+    FEATURE_HEIGHT_MAPPING => 6L
+    FEATURE_SUBSURFACE_SCATTERING => 7L
+    FEATURE_SUBSURFACE_TRANSMITTANCE => 8L
+    FEATURE_BACKLIGHT => 9L
+    FEATURE_REFRACTION => 10L
+    FEATURE_DETAIL => 11L
+    FEATURE_BENT_NORMAL_MAPPING => 12L
+    FEATURE_MAX => 13L
+  }
+}
+
+///|
+pub fn BaseMaterial3DFeature::from_int64(
+  value : Int64,
+) -> BaseMaterial3DFeature {
+  match value {
+    0L => FEATURE_EMISSION
+    1L => FEATURE_NORMAL_MAPPING
+    2L => FEATURE_RIM
+    3L => FEATURE_CLEARCOAT
+    4L => FEATURE_ANISOTROPY
+    5L => FEATURE_AMBIENT_OCCLUSION
+    6L => FEATURE_HEIGHT_MAPPING
+    7L => FEATURE_SUBSURFACE_SCATTERING
+    8L => FEATURE_SUBSURFACE_TRANSMITTANCE
+    9L => FEATURE_BACKLIGHT
+    10L => FEATURE_REFRACTION
+    11L => FEATURE_DETAIL
+    12L => FEATURE_BENT_NORMAL_MAPPING
+    13L => FEATURE_MAX
+    _ => FEATURE_EMISSION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DBlendMode {
   BLEND_MODE_MIX = 0
@@ -1118,6 +3776,33 @@ pub enum BaseMaterial3DBlendMode {
   BLEND_MODE_SUB = 2
   BLEND_MODE_MUL = 3
   BLEND_MODE_PREMULT_ALPHA = 4
+}
+
+///|
+pub fn BaseMaterial3DBlendMode::to_int64(
+  self : BaseMaterial3DBlendMode,
+) -> Int64 {
+  match self {
+    BLEND_MODE_MIX => 0L
+    BLEND_MODE_ADD => 1L
+    BLEND_MODE_SUB => 2L
+    BLEND_MODE_MUL => 3L
+    BLEND_MODE_PREMULT_ALPHA => 4L
+  }
+}
+
+///|
+pub fn BaseMaterial3DBlendMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DBlendMode {
+  match value {
+    0L => BLEND_MODE_MIX
+    1L => BLEND_MODE_ADD
+    2L => BLEND_MODE_SUB
+    3L => BLEND_MODE_MUL
+    4L => BLEND_MODE_PREMULT_ALPHA
+    _ => BLEND_MODE_MIX
+  }
 }
 
 ///|
@@ -1129,11 +3814,57 @@ pub enum BaseMaterial3DAlphaAntiAliasing {
 }
 
 ///|
+pub fn BaseMaterial3DAlphaAntiAliasing::to_int64(
+  self : BaseMaterial3DAlphaAntiAliasing,
+) -> Int64 {
+  match self {
+    ALPHA_ANTIALIASING_OFF => 0L
+    ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE => 1L
+    ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE => 2L
+  }
+}
+
+///|
+pub fn BaseMaterial3DAlphaAntiAliasing::from_int64(
+  value : Int64,
+) -> BaseMaterial3DAlphaAntiAliasing {
+  match value {
+    0L => ALPHA_ANTIALIASING_OFF
+    1L => ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+    2L => ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE
+    _ => ALPHA_ANTIALIASING_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DDepthDrawMode {
   DEPTH_DRAW_OPAQUE_ONLY = 0
   DEPTH_DRAW_ALWAYS = 1
   DEPTH_DRAW_DISABLED = 2
+}
+
+///|
+pub fn BaseMaterial3DDepthDrawMode::to_int64(
+  self : BaseMaterial3DDepthDrawMode,
+) -> Int64 {
+  match self {
+    DEPTH_DRAW_OPAQUE_ONLY => 0L
+    DEPTH_DRAW_ALWAYS => 1L
+    DEPTH_DRAW_DISABLED => 2L
+  }
+}
+
+///|
+pub fn BaseMaterial3DDepthDrawMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DDepthDrawMode {
+  match value {
+    0L => DEPTH_DRAW_OPAQUE_ONLY
+    1L => DEPTH_DRAW_ALWAYS
+    2L => DEPTH_DRAW_DISABLED
+    _ => DEPTH_DRAW_OPAQUE_ONLY
+  }
 }
 
 ///|
@@ -1144,11 +3875,53 @@ pub enum BaseMaterial3DDepthTest {
 }
 
 ///|
+pub fn BaseMaterial3DDepthTest::to_int64(
+  self : BaseMaterial3DDepthTest,
+) -> Int64 {
+  match self {
+    DEPTH_TEST_DEFAULT => 0L
+    DEPTH_TEST_INVERTED => 1L
+  }
+}
+
+///|
+pub fn BaseMaterial3DDepthTest::from_int64(
+  value : Int64,
+) -> BaseMaterial3DDepthTest {
+  match value {
+    0L => DEPTH_TEST_DEFAULT
+    1L => DEPTH_TEST_INVERTED
+    _ => DEPTH_TEST_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DCullMode {
   CULL_BACK = 0
   CULL_FRONT = 1
   CULL_DISABLED = 2
+}
+
+///|
+pub fn BaseMaterial3DCullMode::to_int64(self : BaseMaterial3DCullMode) -> Int64 {
+  match self {
+    CULL_BACK => 0L
+    CULL_FRONT => 1L
+    CULL_DISABLED => 2L
+  }
+}
+
+///|
+pub fn BaseMaterial3DCullMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DCullMode {
+  match value {
+    0L => CULL_BACK
+    1L => CULL_FRONT
+    2L => CULL_DISABLED
+    _ => CULL_BACK
+  }
 }
 
 ///|
@@ -1183,12 +3956,102 @@ pub enum BaseMaterial3DFlags {
 }
 
 ///|
+pub fn BaseMaterial3DFlags::to_int64(self : BaseMaterial3DFlags) -> Int64 {
+  match self {
+    FLAG_DISABLE_DEPTH_TEST => 0L
+    FLAG_ALBEDO_FROM_VERTEX_COLOR => 1L
+    FLAG_SRGB_VERTEX_COLOR => 2L
+    FLAG_USE_POINT_SIZE => 3L
+    FLAG_FIXED_SIZE => 4L
+    FLAG_BILLBOARD_KEEP_SCALE => 5L
+    FLAG_UV1_USE_TRIPLANAR => 6L
+    FLAG_UV2_USE_TRIPLANAR => 7L
+    FLAG_UV1_USE_WORLD_TRIPLANAR => 8L
+    FLAG_UV2_USE_WORLD_TRIPLANAR => 9L
+    FLAG_AO_ON_UV2 => 10L
+    FLAG_EMISSION_ON_UV2 => 11L
+    FLAG_ALBEDO_TEXTURE_FORCE_SRGB => 12L
+    FLAG_DONT_RECEIVE_SHADOWS => 13L
+    FLAG_DISABLE_AMBIENT_LIGHT => 14L
+    FLAG_USE_SHADOW_TO_OPACITY => 15L
+    FLAG_USE_TEXTURE_REPEAT => 16L
+    FLAG_INVERT_HEIGHTMAP => 17L
+    FLAG_SUBSURFACE_MODE_SKIN => 18L
+    FLAG_PARTICLE_TRAILS_MODE => 19L
+    FLAG_ALBEDO_TEXTURE_MSDF => 20L
+    FLAG_DISABLE_FOG => 21L
+    FLAG_DISABLE_SPECULAR_OCCLUSION => 22L
+    FLAG_USE_Z_CLIP_SCALE => 23L
+    FLAG_USE_FOV_OVERRIDE => 24L
+    FLAG_MAX => 25L
+  }
+}
+
+///|
+pub fn BaseMaterial3DFlags::from_int64(value : Int64) -> BaseMaterial3DFlags {
+  match value {
+    0L => FLAG_DISABLE_DEPTH_TEST
+    1L => FLAG_ALBEDO_FROM_VERTEX_COLOR
+    2L => FLAG_SRGB_VERTEX_COLOR
+    3L => FLAG_USE_POINT_SIZE
+    4L => FLAG_FIXED_SIZE
+    5L => FLAG_BILLBOARD_KEEP_SCALE
+    6L => FLAG_UV1_USE_TRIPLANAR
+    7L => FLAG_UV2_USE_TRIPLANAR
+    8L => FLAG_UV1_USE_WORLD_TRIPLANAR
+    9L => FLAG_UV2_USE_WORLD_TRIPLANAR
+    10L => FLAG_AO_ON_UV2
+    11L => FLAG_EMISSION_ON_UV2
+    12L => FLAG_ALBEDO_TEXTURE_FORCE_SRGB
+    13L => FLAG_DONT_RECEIVE_SHADOWS
+    14L => FLAG_DISABLE_AMBIENT_LIGHT
+    15L => FLAG_USE_SHADOW_TO_OPACITY
+    16L => FLAG_USE_TEXTURE_REPEAT
+    17L => FLAG_INVERT_HEIGHTMAP
+    18L => FLAG_SUBSURFACE_MODE_SKIN
+    19L => FLAG_PARTICLE_TRAILS_MODE
+    20L => FLAG_ALBEDO_TEXTURE_MSDF
+    21L => FLAG_DISABLE_FOG
+    22L => FLAG_DISABLE_SPECULAR_OCCLUSION
+    23L => FLAG_USE_Z_CLIP_SCALE
+    24L => FLAG_USE_FOV_OVERRIDE
+    25L => FLAG_MAX
+    _ => FLAG_DISABLE_DEPTH_TEST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DDiffuseMode {
   DIFFUSE_BURLEY = 0
   DIFFUSE_LAMBERT = 1
   DIFFUSE_LAMBERT_WRAP = 2
   DIFFUSE_TOON = 3
+}
+
+///|
+pub fn BaseMaterial3DDiffuseMode::to_int64(
+  self : BaseMaterial3DDiffuseMode,
+) -> Int64 {
+  match self {
+    DIFFUSE_BURLEY => 0L
+    DIFFUSE_LAMBERT => 1L
+    DIFFUSE_LAMBERT_WRAP => 2L
+    DIFFUSE_TOON => 3L
+  }
+}
+
+///|
+pub fn BaseMaterial3DDiffuseMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DDiffuseMode {
+  match value {
+    0L => DIFFUSE_BURLEY
+    1L => DIFFUSE_LAMBERT
+    2L => DIFFUSE_LAMBERT_WRAP
+    3L => DIFFUSE_TOON
+    _ => DIFFUSE_BURLEY
+  }
 }
 
 ///|
@@ -1200,12 +4063,60 @@ pub enum BaseMaterial3DSpecularMode {
 }
 
 ///|
+pub fn BaseMaterial3DSpecularMode::to_int64(
+  self : BaseMaterial3DSpecularMode,
+) -> Int64 {
+  match self {
+    SPECULAR_SCHLICK_GGX => 0L
+    SPECULAR_TOON => 1L
+    SPECULAR_DISABLED => 2L
+  }
+}
+
+///|
+pub fn BaseMaterial3DSpecularMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DSpecularMode {
+  match value {
+    0L => SPECULAR_SCHLICK_GGX
+    1L => SPECULAR_TOON
+    2L => SPECULAR_DISABLED
+    _ => SPECULAR_SCHLICK_GGX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DBillboardMode {
   BILLBOARD_DISABLED = 0
   BILLBOARD_ENABLED = 1
   BILLBOARD_FIXED_Y = 2
   BILLBOARD_PARTICLES = 3
+}
+
+///|
+pub fn BaseMaterial3DBillboardMode::to_int64(
+  self : BaseMaterial3DBillboardMode,
+) -> Int64 {
+  match self {
+    BILLBOARD_DISABLED => 0L
+    BILLBOARD_ENABLED => 1L
+    BILLBOARD_FIXED_Y => 2L
+    BILLBOARD_PARTICLES => 3L
+  }
+}
+
+///|
+pub fn BaseMaterial3DBillboardMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DBillboardMode {
+  match value {
+    0L => BILLBOARD_DISABLED
+    1L => BILLBOARD_ENABLED
+    2L => BILLBOARD_FIXED_Y
+    3L => BILLBOARD_PARTICLES
+    _ => BILLBOARD_DISABLED
+  }
 }
 
 ///|
@@ -1219,10 +4130,58 @@ pub enum BaseMaterial3DTextureChannel {
 }
 
 ///|
+pub fn BaseMaterial3DTextureChannel::to_int64(
+  self : BaseMaterial3DTextureChannel,
+) -> Int64 {
+  match self {
+    TEXTURE_CHANNEL_RED => 0L
+    TEXTURE_CHANNEL_GREEN => 1L
+    TEXTURE_CHANNEL_BLUE => 2L
+    TEXTURE_CHANNEL_ALPHA => 3L
+    TEXTURE_CHANNEL_GRAYSCALE => 4L
+  }
+}
+
+///|
+pub fn BaseMaterial3DTextureChannel::from_int64(
+  value : Int64,
+) -> BaseMaterial3DTextureChannel {
+  match value {
+    0L => TEXTURE_CHANNEL_RED
+    1L => TEXTURE_CHANNEL_GREEN
+    2L => TEXTURE_CHANNEL_BLUE
+    3L => TEXTURE_CHANNEL_ALPHA
+    4L => TEXTURE_CHANNEL_GRAYSCALE
+    _ => TEXTURE_CHANNEL_RED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DEmissionOperator {
   EMISSION_OP_ADD = 0
   EMISSION_OP_MULTIPLY = 1
+}
+
+///|
+pub fn BaseMaterial3DEmissionOperator::to_int64(
+  self : BaseMaterial3DEmissionOperator,
+) -> Int64 {
+  match self {
+    EMISSION_OP_ADD => 0L
+    EMISSION_OP_MULTIPLY => 1L
+  }
+}
+
+///|
+pub fn BaseMaterial3DEmissionOperator::from_int64(
+  value : Int64,
+) -> BaseMaterial3DEmissionOperator {
+  match value {
+    0L => EMISSION_OP_ADD
+    1L => EMISSION_OP_MULTIPLY
+    _ => EMISSION_OP_ADD
+  }
 }
 
 ///|
@@ -1235,6 +4194,31 @@ pub enum BaseMaterial3DDistanceFadeMode {
 }
 
 ///|
+pub fn BaseMaterial3DDistanceFadeMode::to_int64(
+  self : BaseMaterial3DDistanceFadeMode,
+) -> Int64 {
+  match self {
+    DISTANCE_FADE_DISABLED => 0L
+    DISTANCE_FADE_PIXEL_ALPHA => 1L
+    DISTANCE_FADE_PIXEL_DITHER => 2L
+    DISTANCE_FADE_OBJECT_DITHER => 3L
+  }
+}
+
+///|
+pub fn BaseMaterial3DDistanceFadeMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DDistanceFadeMode {
+  match value {
+    0L => DISTANCE_FADE_DISABLED
+    1L => DISTANCE_FADE_PIXEL_ALPHA
+    2L => DISTANCE_FADE_PIXEL_DITHER
+    3L => DISTANCE_FADE_OBJECT_DITHER
+    _ => DISTANCE_FADE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DStencilMode {
   STENCIL_MODE_DISABLED = 0
@@ -1244,11 +4228,59 @@ pub enum BaseMaterial3DStencilMode {
 }
 
 ///|
+pub fn BaseMaterial3DStencilMode::to_int64(
+  self : BaseMaterial3DStencilMode,
+) -> Int64 {
+  match self {
+    STENCIL_MODE_DISABLED => 0L
+    STENCIL_MODE_OUTLINE => 1L
+    STENCIL_MODE_XRAY => 2L
+    STENCIL_MODE_CUSTOM => 3L
+  }
+}
+
+///|
+pub fn BaseMaterial3DStencilMode::from_int64(
+  value : Int64,
+) -> BaseMaterial3DStencilMode {
+  match value {
+    0L => STENCIL_MODE_DISABLED
+    1L => STENCIL_MODE_OUTLINE
+    2L => STENCIL_MODE_XRAY
+    3L => STENCIL_MODE_CUSTOM
+    _ => STENCIL_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BaseMaterial3DStencilFlags {
   STENCIL_FLAG_READ = 1
   STENCIL_FLAG_WRITE = 2
   STENCIL_FLAG_WRITE_DEPTH_FAIL = 4
+}
+
+///|
+pub fn BaseMaterial3DStencilFlags::to_int64(
+  self : BaseMaterial3DStencilFlags,
+) -> Int64 {
+  match self {
+    STENCIL_FLAG_READ => 1L
+    STENCIL_FLAG_WRITE => 2L
+    STENCIL_FLAG_WRITE_DEPTH_FAIL => 4L
+  }
+}
+
+///|
+pub fn BaseMaterial3DStencilFlags::from_int64(
+  value : Int64,
+) -> BaseMaterial3DStencilFlags {
+  match value {
+    1L => STENCIL_FLAG_READ
+    2L => STENCIL_FLAG_WRITE
+    4L => STENCIL_FLAG_WRITE_DEPTH_FAIL
+    _ => STENCIL_FLAG_READ
+  }
 }
 
 ///|
@@ -1264,6 +4296,37 @@ pub enum BaseMaterial3DStencilCompare {
 }
 
 ///|
+pub fn BaseMaterial3DStencilCompare::to_int64(
+  self : BaseMaterial3DStencilCompare,
+) -> Int64 {
+  match self {
+    STENCIL_COMPARE_ALWAYS => 0L
+    STENCIL_COMPARE_LESS => 1L
+    STENCIL_COMPARE_EQUAL => 2L
+    STENCIL_COMPARE_LESS_OR_EQUAL => 3L
+    STENCIL_COMPARE_GREATER => 4L
+    STENCIL_COMPARE_NOT_EQUAL => 5L
+    STENCIL_COMPARE_GREATER_OR_EQUAL => 6L
+  }
+}
+
+///|
+pub fn BaseMaterial3DStencilCompare::from_int64(
+  value : Int64,
+) -> BaseMaterial3DStencilCompare {
+  match value {
+    0L => STENCIL_COMPARE_ALWAYS
+    1L => STENCIL_COMPARE_LESS
+    2L => STENCIL_COMPARE_EQUAL
+    3L => STENCIL_COMPARE_LESS_OR_EQUAL
+    4L => STENCIL_COMPARE_GREATER
+    5L => STENCIL_COMPARE_NOT_EQUAL
+    6L => STENCIL_COMPARE_GREATER_OR_EQUAL
+    _ => STENCIL_COMPARE_ALWAYS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BlitMaterialBlendMode {
   BLEND_MODE_MIX = 0
@@ -1274,10 +4337,56 @@ pub enum BlitMaterialBlendMode {
 }
 
 ///|
+pub fn BlitMaterialBlendMode::to_int64(self : BlitMaterialBlendMode) -> Int64 {
+  match self {
+    BLEND_MODE_MIX => 0L
+    BLEND_MODE_ADD => 1L
+    BLEND_MODE_SUB => 2L
+    BLEND_MODE_MUL => 3L
+    BLEND_MODE_DISABLED => 4L
+  }
+}
+
+///|
+pub fn BlitMaterialBlendMode::from_int64(
+  value : Int64,
+) -> BlitMaterialBlendMode {
+  match value {
+    0L => BLEND_MODE_MIX
+    1L => BLEND_MODE_ADD
+    2L => BLEND_MODE_SUB
+    3L => BLEND_MODE_MUL
+    4L => BLEND_MODE_DISABLED
+    _ => BLEND_MODE_MIX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BoneConstraint3DReferenceType {
   REFERENCE_TYPE_BONE = 0
   REFERENCE_TYPE_NODE = 1
+}
+
+///|
+pub fn BoneConstraint3DReferenceType::to_int64(
+  self : BoneConstraint3DReferenceType,
+) -> Int64 {
+  match self {
+    REFERENCE_TYPE_BONE => 0L
+    REFERENCE_TYPE_NODE => 1L
+  }
+}
+
+///|
+pub fn BoneConstraint3DReferenceType::from_int64(
+  value : Int64,
+) -> BoneConstraint3DReferenceType {
+  match value {
+    0L => REFERENCE_TYPE_BONE
+    1L => REFERENCE_TYPE_NODE
+    _ => REFERENCE_TYPE_BONE
+  }
 }
 
 ///|
@@ -1289,6 +4398,29 @@ pub enum BoneTwistDisperser3DDisperseMode {
 }
 
 ///|
+pub fn BoneTwistDisperser3DDisperseMode::to_int64(
+  self : BoneTwistDisperser3DDisperseMode,
+) -> Int64 {
+  match self {
+    DISPERSE_MODE_EVEN => 0L
+    DISPERSE_MODE_WEIGHTED => 1L
+    DISPERSE_MODE_CUSTOM => 2L
+  }
+}
+
+///|
+pub fn BoneTwistDisperser3DDisperseMode::from_int64(
+  value : Int64,
+) -> BoneTwistDisperser3DDisperseMode {
+  match value {
+    0L => DISPERSE_MODE_EVEN
+    1L => DISPERSE_MODE_WEIGHTED
+    2L => DISPERSE_MODE_CUSTOM
+    _ => DISPERSE_MODE_EVEN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum BoxContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
@@ -1297,10 +4429,54 @@ pub enum BoxContainerAlignmentMode {
 }
 
 ///|
+pub fn BoxContainerAlignmentMode::to_int64(
+  self : BoxContainerAlignmentMode,
+) -> Int64 {
+  match self {
+    ALIGNMENT_BEGIN => 0L
+    ALIGNMENT_CENTER => 1L
+    ALIGNMENT_END => 2L
+  }
+}
+
+///|
+pub fn BoxContainerAlignmentMode::from_int64(
+  value : Int64,
+) -> BoxContainerAlignmentMode {
+  match value {
+    0L => ALIGNMENT_BEGIN
+    1L => ALIGNMENT_CENTER
+    2L => ALIGNMENT_END
+    _ => ALIGNMENT_BEGIN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CPUParticles2DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
+}
+
+///|
+pub fn CPUParticles2DDrawOrder::to_int64(
+  self : CPUParticles2DDrawOrder,
+) -> Int64 {
+  match self {
+    DRAW_ORDER_INDEX => 0L
+    DRAW_ORDER_LIFETIME => 1L
+  }
+}
+
+///|
+pub fn CPUParticles2DDrawOrder::from_int64(
+  value : Int64,
+) -> CPUParticles2DDrawOrder {
+  match value {
+    0L => DRAW_ORDER_INDEX
+    1L => DRAW_ORDER_LIFETIME
+    _ => DRAW_ORDER_INDEX
+  }
 }
 
 ///|
@@ -1322,12 +4498,80 @@ pub enum CPUParticles2DParameter {
 }
 
 ///|
+pub fn CPUParticles2DParameter::to_int64(
+  self : CPUParticles2DParameter,
+) -> Int64 {
+  match self {
+    PARAM_INITIAL_LINEAR_VELOCITY => 0L
+    PARAM_ANGULAR_VELOCITY => 1L
+    PARAM_ORBIT_VELOCITY => 2L
+    PARAM_LINEAR_ACCEL => 3L
+    PARAM_RADIAL_ACCEL => 4L
+    PARAM_TANGENTIAL_ACCEL => 5L
+    PARAM_DAMPING => 6L
+    PARAM_ANGLE => 7L
+    PARAM_SCALE => 8L
+    PARAM_HUE_VARIATION => 9L
+    PARAM_ANIM_SPEED => 10L
+    PARAM_ANIM_OFFSET => 11L
+    PARAM_MAX => 12L
+  }
+}
+
+///|
+pub fn CPUParticles2DParameter::from_int64(
+  value : Int64,
+) -> CPUParticles2DParameter {
+  match value {
+    0L => PARAM_INITIAL_LINEAR_VELOCITY
+    1L => PARAM_ANGULAR_VELOCITY
+    2L => PARAM_ORBIT_VELOCITY
+    3L => PARAM_LINEAR_ACCEL
+    4L => PARAM_RADIAL_ACCEL
+    5L => PARAM_TANGENTIAL_ACCEL
+    6L => PARAM_DAMPING
+    7L => PARAM_ANGLE
+    8L => PARAM_SCALE
+    9L => PARAM_HUE_VARIATION
+    10L => PARAM_ANIM_SPEED
+    11L => PARAM_ANIM_OFFSET
+    12L => PARAM_MAX
+    _ => PARAM_INITIAL_LINEAR_VELOCITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CPUParticles2DParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
   PARTICLE_FLAG_ROTATE_Y = 1
   PARTICLE_FLAG_DISABLE_Z = 2
   PARTICLE_FLAG_MAX = 3
+}
+
+///|
+pub fn CPUParticles2DParticleFlags::to_int64(
+  self : CPUParticles2DParticleFlags,
+) -> Int64 {
+  match self {
+    PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY => 0L
+    PARTICLE_FLAG_ROTATE_Y => 1L
+    PARTICLE_FLAG_DISABLE_Z => 2L
+    PARTICLE_FLAG_MAX => 3L
+  }
+}
+
+///|
+pub fn CPUParticles2DParticleFlags::from_int64(
+  value : Int64,
+) -> CPUParticles2DParticleFlags {
+  match value {
+    0L => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+    1L => PARTICLE_FLAG_ROTATE_Y
+    2L => PARTICLE_FLAG_DISABLE_Z
+    3L => PARTICLE_FLAG_MAX
+    _ => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+  }
 }
 
 ///|
@@ -1344,11 +4588,67 @@ pub enum CPUParticles2DEmissionShape {
 }
 
 ///|
+pub fn CPUParticles2DEmissionShape::to_int64(
+  self : CPUParticles2DEmissionShape,
+) -> Int64 {
+  match self {
+    EMISSION_SHAPE_POINT => 0L
+    EMISSION_SHAPE_SPHERE => 1L
+    EMISSION_SHAPE_SPHERE_SURFACE => 2L
+    EMISSION_SHAPE_RECTANGLE => 3L
+    EMISSION_SHAPE_POINTS => 4L
+    EMISSION_SHAPE_DIRECTED_POINTS => 5L
+    EMISSION_SHAPE_RING => 6L
+    EMISSION_SHAPE_MAX => 7L
+  }
+}
+
+///|
+pub fn CPUParticles2DEmissionShape::from_int64(
+  value : Int64,
+) -> CPUParticles2DEmissionShape {
+  match value {
+    0L => EMISSION_SHAPE_POINT
+    1L => EMISSION_SHAPE_SPHERE
+    2L => EMISSION_SHAPE_SPHERE_SURFACE
+    3L => EMISSION_SHAPE_RECTANGLE
+    4L => EMISSION_SHAPE_POINTS
+    5L => EMISSION_SHAPE_DIRECTED_POINTS
+    6L => EMISSION_SHAPE_RING
+    7L => EMISSION_SHAPE_MAX
+    _ => EMISSION_SHAPE_POINT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CPUParticles3DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
   DRAW_ORDER_VIEW_DEPTH = 2
+}
+
+///|
+pub fn CPUParticles3DDrawOrder::to_int64(
+  self : CPUParticles3DDrawOrder,
+) -> Int64 {
+  match self {
+    DRAW_ORDER_INDEX => 0L
+    DRAW_ORDER_LIFETIME => 1L
+    DRAW_ORDER_VIEW_DEPTH => 2L
+  }
+}
+
+///|
+pub fn CPUParticles3DDrawOrder::from_int64(
+  value : Int64,
+) -> CPUParticles3DDrawOrder {
+  match value {
+    0L => DRAW_ORDER_INDEX
+    1L => DRAW_ORDER_LIFETIME
+    2L => DRAW_ORDER_VIEW_DEPTH
+    _ => DRAW_ORDER_INDEX
+  }
 }
 
 ///|
@@ -1370,12 +4670,80 @@ pub enum CPUParticles3DParameter {
 }
 
 ///|
+pub fn CPUParticles3DParameter::to_int64(
+  self : CPUParticles3DParameter,
+) -> Int64 {
+  match self {
+    PARAM_INITIAL_LINEAR_VELOCITY => 0L
+    PARAM_ANGULAR_VELOCITY => 1L
+    PARAM_ORBIT_VELOCITY => 2L
+    PARAM_LINEAR_ACCEL => 3L
+    PARAM_RADIAL_ACCEL => 4L
+    PARAM_TANGENTIAL_ACCEL => 5L
+    PARAM_DAMPING => 6L
+    PARAM_ANGLE => 7L
+    PARAM_SCALE => 8L
+    PARAM_HUE_VARIATION => 9L
+    PARAM_ANIM_SPEED => 10L
+    PARAM_ANIM_OFFSET => 11L
+    PARAM_MAX => 12L
+  }
+}
+
+///|
+pub fn CPUParticles3DParameter::from_int64(
+  value : Int64,
+) -> CPUParticles3DParameter {
+  match value {
+    0L => PARAM_INITIAL_LINEAR_VELOCITY
+    1L => PARAM_ANGULAR_VELOCITY
+    2L => PARAM_ORBIT_VELOCITY
+    3L => PARAM_LINEAR_ACCEL
+    4L => PARAM_RADIAL_ACCEL
+    5L => PARAM_TANGENTIAL_ACCEL
+    6L => PARAM_DAMPING
+    7L => PARAM_ANGLE
+    8L => PARAM_SCALE
+    9L => PARAM_HUE_VARIATION
+    10L => PARAM_ANIM_SPEED
+    11L => PARAM_ANIM_OFFSET
+    12L => PARAM_MAX
+    _ => PARAM_INITIAL_LINEAR_VELOCITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CPUParticles3DParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
   PARTICLE_FLAG_ROTATE_Y = 1
   PARTICLE_FLAG_DISABLE_Z = 2
   PARTICLE_FLAG_MAX = 3
+}
+
+///|
+pub fn CPUParticles3DParticleFlags::to_int64(
+  self : CPUParticles3DParticleFlags,
+) -> Int64 {
+  match self {
+    PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY => 0L
+    PARTICLE_FLAG_ROTATE_Y => 1L
+    PARTICLE_FLAG_DISABLE_Z => 2L
+    PARTICLE_FLAG_MAX => 3L
+  }
+}
+
+///|
+pub fn CPUParticles3DParticleFlags::from_int64(
+  value : Int64,
+) -> CPUParticles3DParticleFlags {
+  match value {
+    0L => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+    1L => PARTICLE_FLAG_ROTATE_Y
+    2L => PARTICLE_FLAG_DISABLE_Z
+    3L => PARTICLE_FLAG_MAX
+    _ => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+  }
 }
 
 ///|
@@ -1392,11 +4760,63 @@ pub enum CPUParticles3DEmissionShape {
 }
 
 ///|
+pub fn CPUParticles3DEmissionShape::to_int64(
+  self : CPUParticles3DEmissionShape,
+) -> Int64 {
+  match self {
+    EMISSION_SHAPE_POINT => 0L
+    EMISSION_SHAPE_SPHERE => 1L
+    EMISSION_SHAPE_SPHERE_SURFACE => 2L
+    EMISSION_SHAPE_BOX => 3L
+    EMISSION_SHAPE_POINTS => 4L
+    EMISSION_SHAPE_DIRECTED_POINTS => 5L
+    EMISSION_SHAPE_RING => 6L
+    EMISSION_SHAPE_MAX => 7L
+  }
+}
+
+///|
+pub fn CPUParticles3DEmissionShape::from_int64(
+  value : Int64,
+) -> CPUParticles3DEmissionShape {
+  match value {
+    0L => EMISSION_SHAPE_POINT
+    1L => EMISSION_SHAPE_SPHERE
+    2L => EMISSION_SHAPE_SPHERE_SURFACE
+    3L => EMISSION_SHAPE_BOX
+    4L => EMISSION_SHAPE_POINTS
+    5L => EMISSION_SHAPE_DIRECTED_POINTS
+    6L => EMISSION_SHAPE_RING
+    7L => EMISSION_SHAPE_MAX
+    _ => EMISSION_SHAPE_POINT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CSGPolygon3DMode {
   MODE_DEPTH = 0
   MODE_SPIN = 1
   MODE_PATH = 2
+}
+
+///|
+pub fn CSGPolygon3DMode::to_int64(self : CSGPolygon3DMode) -> Int64 {
+  match self {
+    MODE_DEPTH => 0L
+    MODE_SPIN => 1L
+    MODE_PATH => 2L
+  }
+}
+
+///|
+pub fn CSGPolygon3DMode::from_int64(value : Int64) -> CSGPolygon3DMode {
+  match value {
+    0L => MODE_DEPTH
+    1L => MODE_SPIN
+    2L => MODE_PATH
+    _ => MODE_DEPTH
+  }
 }
 
 ///|
@@ -1408,10 +4828,54 @@ pub enum CSGPolygon3DPathRotation {
 }
 
 ///|
+pub fn CSGPolygon3DPathRotation::to_int64(
+  self : CSGPolygon3DPathRotation,
+) -> Int64 {
+  match self {
+    PATH_ROTATION_POLYGON => 0L
+    PATH_ROTATION_PATH => 1L
+    PATH_ROTATION_PATH_FOLLOW => 2L
+  }
+}
+
+///|
+pub fn CSGPolygon3DPathRotation::from_int64(
+  value : Int64,
+) -> CSGPolygon3DPathRotation {
+  match value {
+    0L => PATH_ROTATION_POLYGON
+    1L => PATH_ROTATION_PATH
+    2L => PATH_ROTATION_PATH_FOLLOW
+    _ => PATH_ROTATION_POLYGON
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CSGPolygon3DPathIntervalType {
   PATH_INTERVAL_DISTANCE = 0
   PATH_INTERVAL_SUBDIVIDE = 1
+}
+
+///|
+pub fn CSGPolygon3DPathIntervalType::to_int64(
+  self : CSGPolygon3DPathIntervalType,
+) -> Int64 {
+  match self {
+    PATH_INTERVAL_DISTANCE => 0L
+    PATH_INTERVAL_SUBDIVIDE => 1L
+  }
+}
+
+///|
+pub fn CSGPolygon3DPathIntervalType::from_int64(
+  value : Int64,
+) -> CSGPolygon3DPathIntervalType {
+  match value {
+    0L => PATH_INTERVAL_DISTANCE
+    1L => PATH_INTERVAL_SUBDIVIDE
+    _ => PATH_INTERVAL_DISTANCE
+  }
 }
 
 ///|
@@ -1423,6 +4887,25 @@ pub enum CSGShape3DOperation {
 }
 
 ///|
+pub fn CSGShape3DOperation::to_int64(self : CSGShape3DOperation) -> Int64 {
+  match self {
+    OPERATION_UNION => 0L
+    OPERATION_INTERSECTION => 1L
+    OPERATION_SUBTRACTION => 2L
+  }
+}
+
+///|
+pub fn CSGShape3DOperation::from_int64(value : Int64) -> CSGShape3DOperation {
+  match value {
+    0L => OPERATION_UNION
+    1L => OPERATION_INTERSECTION
+    2L => OPERATION_SUBTRACTION
+    _ => OPERATION_UNION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Camera2DAnchorMode {
   ANCHOR_MODE_FIXED_TOP_LEFT = 0
@@ -1430,10 +4913,48 @@ pub enum Camera2DAnchorMode {
 }
 
 ///|
+pub fn Camera2DAnchorMode::to_int64(self : Camera2DAnchorMode) -> Int64 {
+  match self {
+    ANCHOR_MODE_FIXED_TOP_LEFT => 0L
+    ANCHOR_MODE_DRAG_CENTER => 1L
+  }
+}
+
+///|
+pub fn Camera2DAnchorMode::from_int64(value : Int64) -> Camera2DAnchorMode {
+  match value {
+    0L => ANCHOR_MODE_FIXED_TOP_LEFT
+    1L => ANCHOR_MODE_DRAG_CENTER
+    _ => ANCHOR_MODE_FIXED_TOP_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Camera2DCamera2DProcessCallback {
   CAMERA2D_PROCESS_PHYSICS = 0
   CAMERA2D_PROCESS_IDLE = 1
+}
+
+///|
+pub fn Camera2DCamera2DProcessCallback::to_int64(
+  self : Camera2DCamera2DProcessCallback,
+) -> Int64 {
+  match self {
+    CAMERA2D_PROCESS_PHYSICS => 0L
+    CAMERA2D_PROCESS_IDLE => 1L
+  }
+}
+
+///|
+pub fn Camera2DCamera2DProcessCallback::from_int64(
+  value : Int64,
+) -> Camera2DCamera2DProcessCallback {
+  match value {
+    0L => CAMERA2D_PROCESS_PHYSICS
+    1L => CAMERA2D_PROCESS_IDLE
+    _ => CAMERA2D_PROCESS_PHYSICS
+  }
 }
 
 ///|
@@ -1445,10 +4966,48 @@ pub enum Camera3DProjectionType {
 }
 
 ///|
+pub fn Camera3DProjectionType::to_int64(self : Camera3DProjectionType) -> Int64 {
+  match self {
+    PROJECTION_PERSPECTIVE => 0L
+    PROJECTION_ORTHOGONAL => 1L
+    PROJECTION_FRUSTUM => 2L
+  }
+}
+
+///|
+pub fn Camera3DProjectionType::from_int64(
+  value : Int64,
+) -> Camera3DProjectionType {
+  match value {
+    0L => PROJECTION_PERSPECTIVE
+    1L => PROJECTION_ORTHOGONAL
+    2L => PROJECTION_FRUSTUM
+    _ => PROJECTION_PERSPECTIVE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Camera3DKeepAspect {
   KEEP_WIDTH = 0
   KEEP_HEIGHT = 1
+}
+
+///|
+pub fn Camera3DKeepAspect::to_int64(self : Camera3DKeepAspect) -> Int64 {
+  match self {
+    KEEP_WIDTH => 0L
+    KEEP_HEIGHT => 1L
+  }
+}
+
+///|
+pub fn Camera3DKeepAspect::from_int64(value : Int64) -> Camera3DKeepAspect {
+  match value {
+    0L => KEEP_WIDTH
+    1L => KEEP_HEIGHT
+    _ => KEEP_WIDTH
+  }
 }
 
 ///|
@@ -1457,6 +5016,29 @@ pub enum Camera3DDopplerTracking {
   DOPPLER_TRACKING_DISABLED = 0
   DOPPLER_TRACKING_IDLE_STEP = 1
   DOPPLER_TRACKING_PHYSICS_STEP = 2
+}
+
+///|
+pub fn Camera3DDopplerTracking::to_int64(
+  self : Camera3DDopplerTracking,
+) -> Int64 {
+  match self {
+    DOPPLER_TRACKING_DISABLED => 0L
+    DOPPLER_TRACKING_IDLE_STEP => 1L
+    DOPPLER_TRACKING_PHYSICS_STEP => 2L
+  }
+}
+
+///|
+pub fn Camera3DDopplerTracking::from_int64(
+  value : Int64,
+) -> Camera3DDopplerTracking {
+  match value {
+    0L => DOPPLER_TRACKING_DISABLED
+    1L => DOPPLER_TRACKING_IDLE_STEP
+    2L => DOPPLER_TRACKING_PHYSICS_STEP
+    _ => DOPPLER_TRACKING_DISABLED
+  }
 }
 
 ///|
@@ -1470,11 +5052,57 @@ pub enum CameraFeedFeedDataType {
 }
 
 ///|
+pub fn CameraFeedFeedDataType::to_int64(self : CameraFeedFeedDataType) -> Int64 {
+  match self {
+    FEED_NOIMAGE => 0L
+    FEED_RGB => 1L
+    FEED_YCBCR => 2L
+    FEED_YCBCR_SEP => 3L
+    FEED_EXTERNAL => 4L
+  }
+}
+
+///|
+pub fn CameraFeedFeedDataType::from_int64(
+  value : Int64,
+) -> CameraFeedFeedDataType {
+  match value {
+    0L => FEED_NOIMAGE
+    1L => FEED_RGB
+    2L => FEED_YCBCR
+    3L => FEED_YCBCR_SEP
+    4L => FEED_EXTERNAL
+    _ => FEED_NOIMAGE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CameraFeedFeedPosition {
   FEED_UNSPECIFIED = 0
   FEED_FRONT = 1
   FEED_BACK = 2
+}
+
+///|
+pub fn CameraFeedFeedPosition::to_int64(self : CameraFeedFeedPosition) -> Int64 {
+  match self {
+    FEED_UNSPECIFIED => 0L
+    FEED_FRONT => 1L
+    FEED_BACK => 2L
+  }
+}
+
+///|
+pub fn CameraFeedFeedPosition::from_int64(
+  value : Int64,
+) -> CameraFeedFeedPosition {
+  match value {
+    0L => FEED_UNSPECIFIED
+    1L => FEED_FRONT
+    2L => FEED_BACK
+    _ => FEED_UNSPECIFIED
+  }
 }
 
 ///|
@@ -1491,6 +5119,39 @@ pub enum CanvasItemTextureFilter {
 }
 
 ///|
+pub fn CanvasItemTextureFilter::to_int64(
+  self : CanvasItemTextureFilter,
+) -> Int64 {
+  match self {
+    TEXTURE_FILTER_PARENT_NODE => 0L
+    TEXTURE_FILTER_NEAREST => 1L
+    TEXTURE_FILTER_LINEAR => 2L
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS => 3L
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS => 4L
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC => 5L
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC => 6L
+    TEXTURE_FILTER_MAX => 7L
+  }
+}
+
+///|
+pub fn CanvasItemTextureFilter::from_int64(
+  value : Int64,
+) -> CanvasItemTextureFilter {
+  match value {
+    0L => TEXTURE_FILTER_PARENT_NODE
+    1L => TEXTURE_FILTER_NEAREST
+    2L => TEXTURE_FILTER_LINEAR
+    3L => TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+    4L => TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    5L => TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+    6L => TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    7L => TEXTURE_FILTER_MAX
+    _ => TEXTURE_FILTER_PARENT_NODE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CanvasItemTextureRepeat {
   TEXTURE_REPEAT_PARENT_NODE = 0
@@ -1498,6 +5159,33 @@ pub enum CanvasItemTextureRepeat {
   TEXTURE_REPEAT_ENABLED = 2
   TEXTURE_REPEAT_MIRROR = 3
   TEXTURE_REPEAT_MAX = 4
+}
+
+///|
+pub fn CanvasItemTextureRepeat::to_int64(
+  self : CanvasItemTextureRepeat,
+) -> Int64 {
+  match self {
+    TEXTURE_REPEAT_PARENT_NODE => 0L
+    TEXTURE_REPEAT_DISABLED => 1L
+    TEXTURE_REPEAT_ENABLED => 2L
+    TEXTURE_REPEAT_MIRROR => 3L
+    TEXTURE_REPEAT_MAX => 4L
+  }
+}
+
+///|
+pub fn CanvasItemTextureRepeat::from_int64(
+  value : Int64,
+) -> CanvasItemTextureRepeat {
+  match value {
+    0L => TEXTURE_REPEAT_PARENT_NODE
+    1L => TEXTURE_REPEAT_DISABLED
+    2L => TEXTURE_REPEAT_ENABLED
+    3L => TEXTURE_REPEAT_MIRROR
+    4L => TEXTURE_REPEAT_MAX
+    _ => TEXTURE_REPEAT_PARENT_NODE
+  }
 }
 
 ///|
@@ -1510,12 +5198,62 @@ pub enum CanvasItemClipChildrenMode {
 }
 
 ///|
+pub fn CanvasItemClipChildrenMode::to_int64(
+  self : CanvasItemClipChildrenMode,
+) -> Int64 {
+  match self {
+    CLIP_CHILDREN_DISABLED => 0L
+    CLIP_CHILDREN_ONLY => 1L
+    CLIP_CHILDREN_AND_DRAW => 2L
+    CLIP_CHILDREN_MAX => 3L
+  }
+}
+
+///|
+pub fn CanvasItemClipChildrenMode::from_int64(
+  value : Int64,
+) -> CanvasItemClipChildrenMode {
+  match value {
+    0L => CLIP_CHILDREN_DISABLED
+    1L => CLIP_CHILDREN_ONLY
+    2L => CLIP_CHILDREN_AND_DRAW
+    3L => CLIP_CHILDREN_MAX
+    _ => CLIP_CHILDREN_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CanvasItemOversamplingWithScale {
   OVERSAMPLING_WITH_SCALE_PARENT_NODE = 0
   OVERSAMPLING_WITH_SCALE_DISABLED = 1
   OVERSAMPLING_WITH_SCALE_ENABLED = 2
   OVERSAMPLING_WITH_SCALE_MAX = 3
+}
+
+///|
+pub fn CanvasItemOversamplingWithScale::to_int64(
+  self : CanvasItemOversamplingWithScale,
+) -> Int64 {
+  match self {
+    OVERSAMPLING_WITH_SCALE_PARENT_NODE => 0L
+    OVERSAMPLING_WITH_SCALE_DISABLED => 1L
+    OVERSAMPLING_WITH_SCALE_ENABLED => 2L
+    OVERSAMPLING_WITH_SCALE_MAX => 3L
+  }
+}
+
+///|
+pub fn CanvasItemOversamplingWithScale::from_int64(
+  value : Int64,
+) -> CanvasItemOversamplingWithScale {
+  match value {
+    0L => OVERSAMPLING_WITH_SCALE_PARENT_NODE
+    1L => OVERSAMPLING_WITH_SCALE_DISABLED
+    2L => OVERSAMPLING_WITH_SCALE_ENABLED
+    3L => OVERSAMPLING_WITH_SCALE_MAX
+    _ => OVERSAMPLING_WITH_SCALE_PARENT_NODE
+  }
 }
 
 ///|
@@ -1529,6 +5267,33 @@ pub enum CanvasItemMaterialBlendMode {
 }
 
 ///|
+pub fn CanvasItemMaterialBlendMode::to_int64(
+  self : CanvasItemMaterialBlendMode,
+) -> Int64 {
+  match self {
+    BLEND_MODE_MIX => 0L
+    BLEND_MODE_ADD => 1L
+    BLEND_MODE_SUB => 2L
+    BLEND_MODE_MUL => 3L
+    BLEND_MODE_PREMULT_ALPHA => 4L
+  }
+}
+
+///|
+pub fn CanvasItemMaterialBlendMode::from_int64(
+  value : Int64,
+) -> CanvasItemMaterialBlendMode {
+  match value {
+    0L => BLEND_MODE_MIX
+    1L => BLEND_MODE_ADD
+    2L => BLEND_MODE_SUB
+    3L => BLEND_MODE_MUL
+    4L => BLEND_MODE_PREMULT_ALPHA
+    _ => BLEND_MODE_MIX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CanvasItemMaterialLightMode {
   LIGHT_MODE_NORMAL = 0
@@ -1537,10 +5302,54 @@ pub enum CanvasItemMaterialLightMode {
 }
 
 ///|
+pub fn CanvasItemMaterialLightMode::to_int64(
+  self : CanvasItemMaterialLightMode,
+) -> Int64 {
+  match self {
+    LIGHT_MODE_NORMAL => 0L
+    LIGHT_MODE_UNSHADED => 1L
+    LIGHT_MODE_LIGHT_ONLY => 2L
+  }
+}
+
+///|
+pub fn CanvasItemMaterialLightMode::from_int64(
+  value : Int64,
+) -> CanvasItemMaterialLightMode {
+  match value {
+    0L => LIGHT_MODE_NORMAL
+    1L => LIGHT_MODE_UNSHADED
+    2L => LIGHT_MODE_LIGHT_ONLY
+    _ => LIGHT_MODE_NORMAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CharacterBody2DMotionMode {
   MOTION_MODE_GROUNDED = 0
   MOTION_MODE_FLOATING = 1
+}
+
+///|
+pub fn CharacterBody2DMotionMode::to_int64(
+  self : CharacterBody2DMotionMode,
+) -> Int64 {
+  match self {
+    MOTION_MODE_GROUNDED => 0L
+    MOTION_MODE_FLOATING => 1L
+  }
+}
+
+///|
+pub fn CharacterBody2DMotionMode::from_int64(
+  value : Int64,
+) -> CharacterBody2DMotionMode {
+  match value {
+    0L => MOTION_MODE_GROUNDED
+    1L => MOTION_MODE_FLOATING
+    _ => MOTION_MODE_GROUNDED
+  }
 }
 
 ///|
@@ -1552,10 +5361,54 @@ pub enum CharacterBody2DPlatformOnLeave {
 }
 
 ///|
+pub fn CharacterBody2DPlatformOnLeave::to_int64(
+  self : CharacterBody2DPlatformOnLeave,
+) -> Int64 {
+  match self {
+    PLATFORM_ON_LEAVE_ADD_VELOCITY => 0L
+    PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY => 1L
+    PLATFORM_ON_LEAVE_DO_NOTHING => 2L
+  }
+}
+
+///|
+pub fn CharacterBody2DPlatformOnLeave::from_int64(
+  value : Int64,
+) -> CharacterBody2DPlatformOnLeave {
+  match value {
+    0L => PLATFORM_ON_LEAVE_ADD_VELOCITY
+    1L => PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY
+    2L => PLATFORM_ON_LEAVE_DO_NOTHING
+    _ => PLATFORM_ON_LEAVE_ADD_VELOCITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CharacterBody3DMotionMode {
   MOTION_MODE_GROUNDED = 0
   MOTION_MODE_FLOATING = 1
+}
+
+///|
+pub fn CharacterBody3DMotionMode::to_int64(
+  self : CharacterBody3DMotionMode,
+) -> Int64 {
+  match self {
+    MOTION_MODE_GROUNDED => 0L
+    MOTION_MODE_FLOATING => 1L
+  }
+}
+
+///|
+pub fn CharacterBody3DMotionMode::from_int64(
+  value : Int64,
+) -> CharacterBody3DMotionMode {
+  match value {
+    0L => MOTION_MODE_GROUNDED
+    1L => MOTION_MODE_FLOATING
+    _ => MOTION_MODE_GROUNDED
+  }
 }
 
 ///|
@@ -1567,6 +5420,29 @@ pub enum CharacterBody3DPlatformOnLeave {
 }
 
 ///|
+pub fn CharacterBody3DPlatformOnLeave::to_int64(
+  self : CharacterBody3DPlatformOnLeave,
+) -> Int64 {
+  match self {
+    PLATFORM_ON_LEAVE_ADD_VELOCITY => 0L
+    PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY => 1L
+    PLATFORM_ON_LEAVE_DO_NOTHING => 2L
+  }
+}
+
+///|
+pub fn CharacterBody3DPlatformOnLeave::from_int64(
+  value : Int64,
+) -> CharacterBody3DPlatformOnLeave {
+  match value {
+    0L => PLATFORM_ON_LEAVE_ADD_VELOCITY
+    1L => PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY
+    2L => PLATFORM_ON_LEAVE_DO_NOTHING
+    _ => PLATFORM_ON_LEAVE_ADD_VELOCITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ClassDBAPIType {
   API_CORE = 0
@@ -1574,6 +5450,29 @@ pub enum ClassDBAPIType {
   API_EXTENSION = 2
   API_EDITOR_EXTENSION = 3
   API_NONE = 4
+}
+
+///|
+pub fn ClassDBAPIType::to_int64(self : ClassDBAPIType) -> Int64 {
+  match self {
+    API_CORE => 0L
+    API_EDITOR => 1L
+    API_EXTENSION => 2L
+    API_EDITOR_EXTENSION => 3L
+    API_NONE => 4L
+  }
+}
+
+///|
+pub fn ClassDBAPIType::from_int64(value : Int64) -> ClassDBAPIType {
+  match value {
+    0L => API_CORE
+    1L => API_EDITOR
+    2L => API_EXTENSION
+    3L => API_EDITOR_EXTENSION
+    4L => API_NONE
+    _ => API_CORE
+  }
 }
 
 ///|
@@ -1593,12 +5492,76 @@ pub enum CodeEditCodeCompletionKind {
 }
 
 ///|
+pub fn CodeEditCodeCompletionKind::to_int64(
+  self : CodeEditCodeCompletionKind,
+) -> Int64 {
+  match self {
+    KIND_CLASS => 0L
+    KIND_FUNCTION => 1L
+    KIND_SIGNAL => 2L
+    KIND_VARIABLE => 3L
+    KIND_MEMBER => 4L
+    KIND_ENUM => 5L
+    KIND_CONSTANT => 6L
+    KIND_NODE_PATH => 7L
+    KIND_FILE_PATH => 8L
+    KIND_PLAIN_TEXT => 9L
+    KIND_KEYWORD => 10L
+  }
+}
+
+///|
+pub fn CodeEditCodeCompletionKind::from_int64(
+  value : Int64,
+) -> CodeEditCodeCompletionKind {
+  match value {
+    0L => KIND_CLASS
+    1L => KIND_FUNCTION
+    2L => KIND_SIGNAL
+    3L => KIND_VARIABLE
+    4L => KIND_MEMBER
+    5L => KIND_ENUM
+    6L => KIND_CONSTANT
+    7L => KIND_NODE_PATH
+    8L => KIND_FILE_PATH
+    9L => KIND_PLAIN_TEXT
+    10L => KIND_KEYWORD
+    _ => KIND_CLASS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CodeEditCodeCompletionLocation {
   LOCATION_LOCAL = 0
   LOCATION_PARENT_MASK = 256
   LOCATION_OTHER_USER_CODE = 512
   LOCATION_OTHER = 1024
+}
+
+///|
+pub fn CodeEditCodeCompletionLocation::to_int64(
+  self : CodeEditCodeCompletionLocation,
+) -> Int64 {
+  match self {
+    LOCATION_LOCAL => 0L
+    LOCATION_PARENT_MASK => 256L
+    LOCATION_OTHER_USER_CODE => 512L
+    LOCATION_OTHER => 1024L
+  }
+}
+
+///|
+pub fn CodeEditCodeCompletionLocation::from_int64(
+  value : Int64,
+) -> CodeEditCodeCompletionLocation {
+  match value {
+    0L => LOCATION_LOCAL
+    256L => LOCATION_PARENT_MASK
+    512L => LOCATION_OTHER_USER_CODE
+    1024L => LOCATION_OTHER
+    _ => LOCATION_LOCAL
+  }
 }
 
 ///|
@@ -1610,6 +5573,29 @@ pub enum CollisionObject2DDisableMode {
 }
 
 ///|
+pub fn CollisionObject2DDisableMode::to_int64(
+  self : CollisionObject2DDisableMode,
+) -> Int64 {
+  match self {
+    DISABLE_MODE_REMOVE => 0L
+    DISABLE_MODE_MAKE_STATIC => 1L
+    DISABLE_MODE_KEEP_ACTIVE => 2L
+  }
+}
+
+///|
+pub fn CollisionObject2DDisableMode::from_int64(
+  value : Int64,
+) -> CollisionObject2DDisableMode {
+  match value {
+    0L => DISABLE_MODE_REMOVE
+    1L => DISABLE_MODE_MAKE_STATIC
+    2L => DISABLE_MODE_KEEP_ACTIVE
+    _ => DISABLE_MODE_REMOVE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CollisionObject3DDisableMode {
   DISABLE_MODE_REMOVE = 0
@@ -1618,10 +5604,54 @@ pub enum CollisionObject3DDisableMode {
 }
 
 ///|
+pub fn CollisionObject3DDisableMode::to_int64(
+  self : CollisionObject3DDisableMode,
+) -> Int64 {
+  match self {
+    DISABLE_MODE_REMOVE => 0L
+    DISABLE_MODE_MAKE_STATIC => 1L
+    DISABLE_MODE_KEEP_ACTIVE => 2L
+  }
+}
+
+///|
+pub fn CollisionObject3DDisableMode::from_int64(
+  value : Int64,
+) -> CollisionObject3DDisableMode {
+  match value {
+    0L => DISABLE_MODE_REMOVE
+    1L => DISABLE_MODE_MAKE_STATIC
+    2L => DISABLE_MODE_KEEP_ACTIVE
+    _ => DISABLE_MODE_REMOVE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CollisionPolygon2DBuildMode {
   BUILD_SOLIDS = 0
   BUILD_SEGMENTS = 1
+}
+
+///|
+pub fn CollisionPolygon2DBuildMode::to_int64(
+  self : CollisionPolygon2DBuildMode,
+) -> Int64 {
+  match self {
+    BUILD_SOLIDS => 0L
+    BUILD_SEGMENTS => 1L
+  }
+}
+
+///|
+pub fn CollisionPolygon2DBuildMode::from_int64(
+  value : Int64,
+) -> CollisionPolygon2DBuildMode {
+  match value {
+    0L => BUILD_SOLIDS
+    1L => BUILD_SEGMENTS
+    _ => BUILD_SOLIDS
+  }
 }
 
 ///|
@@ -1637,6 +5667,37 @@ pub enum ColorPickerPickerShapeType {
 }
 
 ///|
+pub fn ColorPickerPickerShapeType::to_int64(
+  self : ColorPickerPickerShapeType,
+) -> Int64 {
+  match self {
+    SHAPE_HSV_RECTANGLE => 0L
+    SHAPE_HSV_WHEEL => 1L
+    SHAPE_VHS_CIRCLE => 2L
+    SHAPE_OKHSL_CIRCLE => 3L
+    SHAPE_NONE => 4L
+    SHAPE_OK_HS_RECTANGLE => 5L
+    SHAPE_OK_HL_RECTANGLE => 6L
+  }
+}
+
+///|
+pub fn ColorPickerPickerShapeType::from_int64(
+  value : Int64,
+) -> ColorPickerPickerShapeType {
+  match value {
+    0L => SHAPE_HSV_RECTANGLE
+    1L => SHAPE_HSV_WHEEL
+    2L => SHAPE_VHS_CIRCLE
+    3L => SHAPE_OKHSL_CIRCLE
+    4L => SHAPE_NONE
+    5L => SHAPE_OK_HS_RECTANGLE
+    6L => SHAPE_OK_HL_RECTANGLE
+    _ => SHAPE_HSV_RECTANGLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CompositorEffectEffectCallbackType {
   EFFECT_CALLBACK_TYPE_PRE_OPAQUE = 0
@@ -1645,6 +5706,35 @@ pub enum CompositorEffectEffectCallbackType {
   EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT = 3
   EFFECT_CALLBACK_TYPE_POST_TRANSPARENT = 4
   EFFECT_CALLBACK_TYPE_MAX = 5
+}
+
+///|
+pub fn CompositorEffectEffectCallbackType::to_int64(
+  self : CompositorEffectEffectCallbackType,
+) -> Int64 {
+  match self {
+    EFFECT_CALLBACK_TYPE_PRE_OPAQUE => 0L
+    EFFECT_CALLBACK_TYPE_POST_OPAQUE => 1L
+    EFFECT_CALLBACK_TYPE_POST_SKY => 2L
+    EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT => 3L
+    EFFECT_CALLBACK_TYPE_POST_TRANSPARENT => 4L
+    EFFECT_CALLBACK_TYPE_MAX => 5L
+  }
+}
+
+///|
+pub fn CompositorEffectEffectCallbackType::from_int64(
+  value : Int64,
+) -> CompositorEffectEffectCallbackType {
+  match value {
+    0L => EFFECT_CALLBACK_TYPE_PRE_OPAQUE
+    1L => EFFECT_CALLBACK_TYPE_POST_OPAQUE
+    2L => EFFECT_CALLBACK_TYPE_POST_SKY
+    3L => EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT
+    4L => EFFECT_CALLBACK_TYPE_POST_TRANSPARENT
+    5L => EFFECT_CALLBACK_TYPE_MAX
+    _ => EFFECT_CALLBACK_TYPE_PRE_OPAQUE
+  }
 }
 
 ///|
@@ -1659,12 +5749,60 @@ pub enum ConeTwistJoint3DParam {
 }
 
 ///|
+pub fn ConeTwistJoint3DParam::to_int64(self : ConeTwistJoint3DParam) -> Int64 {
+  match self {
+    PARAM_SWING_SPAN => 0L
+    PARAM_TWIST_SPAN => 1L
+    PARAM_BIAS => 2L
+    PARAM_SOFTNESS => 3L
+    PARAM_RELAXATION => 4L
+    PARAM_MAX => 5L
+  }
+}
+
+///|
+pub fn ConeTwistJoint3DParam::from_int64(
+  value : Int64,
+) -> ConeTwistJoint3DParam {
+  match value {
+    0L => PARAM_SWING_SPAN
+    1L => PARAM_TWIST_SPAN
+    2L => PARAM_BIAS
+    3L => PARAM_SOFTNESS
+    4L => PARAM_RELAXATION
+    5L => PARAM_MAX
+    _ => PARAM_SWING_SPAN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlFocusMode {
   FOCUS_NONE = 0
   FOCUS_CLICK = 1
   FOCUS_ALL = 2
   FOCUS_ACCESSIBILITY = 3
+}
+
+///|
+pub fn ControlFocusMode::to_int64(self : ControlFocusMode) -> Int64 {
+  match self {
+    FOCUS_NONE => 0L
+    FOCUS_CLICK => 1L
+    FOCUS_ALL => 2L
+    FOCUS_ACCESSIBILITY => 3L
+  }
+}
+
+///|
+pub fn ControlFocusMode::from_int64(value : Int64) -> ControlFocusMode {
+  match value {
+    0L => FOCUS_NONE
+    1L => FOCUS_CLICK
+    2L => FOCUS_ALL
+    3L => FOCUS_ACCESSIBILITY
+    _ => FOCUS_NONE
+  }
 }
 
 ///|
@@ -1676,11 +5814,57 @@ pub enum ControlFocusBehaviorRecursive {
 }
 
 ///|
+pub fn ControlFocusBehaviorRecursive::to_int64(
+  self : ControlFocusBehaviorRecursive,
+) -> Int64 {
+  match self {
+    FOCUS_BEHAVIOR_INHERITED => 0L
+    FOCUS_BEHAVIOR_DISABLED => 1L
+    FOCUS_BEHAVIOR_ENABLED => 2L
+  }
+}
+
+///|
+pub fn ControlFocusBehaviorRecursive::from_int64(
+  value : Int64,
+) -> ControlFocusBehaviorRecursive {
+  match value {
+    0L => FOCUS_BEHAVIOR_INHERITED
+    1L => FOCUS_BEHAVIOR_DISABLED
+    2L => FOCUS_BEHAVIOR_ENABLED
+    _ => FOCUS_BEHAVIOR_INHERITED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlMouseBehaviorRecursive {
   MOUSE_BEHAVIOR_INHERITED = 0
   MOUSE_BEHAVIOR_DISABLED = 1
   MOUSE_BEHAVIOR_ENABLED = 2
+}
+
+///|
+pub fn ControlMouseBehaviorRecursive::to_int64(
+  self : ControlMouseBehaviorRecursive,
+) -> Int64 {
+  match self {
+    MOUSE_BEHAVIOR_INHERITED => 0L
+    MOUSE_BEHAVIOR_DISABLED => 1L
+    MOUSE_BEHAVIOR_ENABLED => 2L
+  }
+}
+
+///|
+pub fn ControlMouseBehaviorRecursive::from_int64(
+  value : Int64,
+) -> ControlMouseBehaviorRecursive {
+  match value {
+    0L => MOUSE_BEHAVIOR_INHERITED
+    1L => MOUSE_BEHAVIOR_DISABLED
+    2L => MOUSE_BEHAVIOR_ENABLED
+    _ => MOUSE_BEHAVIOR_INHERITED
+  }
 }
 
 ///|
@@ -1706,6 +5890,53 @@ pub enum ControlCursorShape {
 }
 
 ///|
+pub fn ControlCursorShape::to_int64(self : ControlCursorShape) -> Int64 {
+  match self {
+    CURSOR_ARROW => 0L
+    CURSOR_IBEAM => 1L
+    CURSOR_POINTING_HAND => 2L
+    CURSOR_CROSS => 3L
+    CURSOR_WAIT => 4L
+    CURSOR_BUSY => 5L
+    CURSOR_DRAG => 6L
+    CURSOR_CAN_DROP => 7L
+    CURSOR_FORBIDDEN => 8L
+    CURSOR_VSIZE => 9L
+    CURSOR_HSIZE => 10L
+    CURSOR_BDIAGSIZE => 11L
+    CURSOR_FDIAGSIZE => 12L
+    CURSOR_MOVE => 13L
+    CURSOR_VSPLIT => 14L
+    CURSOR_HSPLIT => 15L
+    CURSOR_HELP => 16L
+  }
+}
+
+///|
+pub fn ControlCursorShape::from_int64(value : Int64) -> ControlCursorShape {
+  match value {
+    0L => CURSOR_ARROW
+    1L => CURSOR_IBEAM
+    2L => CURSOR_POINTING_HAND
+    3L => CURSOR_CROSS
+    4L => CURSOR_WAIT
+    5L => CURSOR_BUSY
+    6L => CURSOR_DRAG
+    7L => CURSOR_CAN_DROP
+    8L => CURSOR_FORBIDDEN
+    9L => CURSOR_VSIZE
+    10L => CURSOR_HSIZE
+    11L => CURSOR_BDIAGSIZE
+    12L => CURSOR_FDIAGSIZE
+    13L => CURSOR_MOVE
+    14L => CURSOR_VSPLIT
+    15L => CURSOR_HSPLIT
+    16L => CURSOR_HELP
+    _ => CURSOR_ARROW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlLayoutPreset {
   PRESET_TOP_LEFT = 0
@@ -1727,12 +5958,82 @@ pub enum ControlLayoutPreset {
 }
 
 ///|
+pub fn ControlLayoutPreset::to_int64(self : ControlLayoutPreset) -> Int64 {
+  match self {
+    PRESET_TOP_LEFT => 0L
+    PRESET_TOP_RIGHT => 1L
+    PRESET_BOTTOM_LEFT => 2L
+    PRESET_BOTTOM_RIGHT => 3L
+    PRESET_CENTER_LEFT => 4L
+    PRESET_CENTER_TOP => 5L
+    PRESET_CENTER_RIGHT => 6L
+    PRESET_CENTER_BOTTOM => 7L
+    PRESET_CENTER => 8L
+    PRESET_LEFT_WIDE => 9L
+    PRESET_TOP_WIDE => 10L
+    PRESET_RIGHT_WIDE => 11L
+    PRESET_BOTTOM_WIDE => 12L
+    PRESET_VCENTER_WIDE => 13L
+    PRESET_HCENTER_WIDE => 14L
+    PRESET_FULL_RECT => 15L
+  }
+}
+
+///|
+pub fn ControlLayoutPreset::from_int64(value : Int64) -> ControlLayoutPreset {
+  match value {
+    0L => PRESET_TOP_LEFT
+    1L => PRESET_TOP_RIGHT
+    2L => PRESET_BOTTOM_LEFT
+    3L => PRESET_BOTTOM_RIGHT
+    4L => PRESET_CENTER_LEFT
+    5L => PRESET_CENTER_TOP
+    6L => PRESET_CENTER_RIGHT
+    7L => PRESET_CENTER_BOTTOM
+    8L => PRESET_CENTER
+    9L => PRESET_LEFT_WIDE
+    10L => PRESET_TOP_WIDE
+    11L => PRESET_RIGHT_WIDE
+    12L => PRESET_BOTTOM_WIDE
+    13L => PRESET_VCENTER_WIDE
+    14L => PRESET_HCENTER_WIDE
+    15L => PRESET_FULL_RECT
+    _ => PRESET_TOP_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlLayoutPresetMode {
   PRESET_MODE_MINSIZE = 0
   PRESET_MODE_KEEP_WIDTH = 1
   PRESET_MODE_KEEP_HEIGHT = 2
   PRESET_MODE_KEEP_SIZE = 3
+}
+
+///|
+pub fn ControlLayoutPresetMode::to_int64(
+  self : ControlLayoutPresetMode,
+) -> Int64 {
+  match self {
+    PRESET_MODE_MINSIZE => 0L
+    PRESET_MODE_KEEP_WIDTH => 1L
+    PRESET_MODE_KEEP_HEIGHT => 2L
+    PRESET_MODE_KEEP_SIZE => 3L
+  }
+}
+
+///|
+pub fn ControlLayoutPresetMode::from_int64(
+  value : Int64,
+) -> ControlLayoutPresetMode {
+  match value {
+    0L => PRESET_MODE_MINSIZE
+    1L => PRESET_MODE_KEEP_WIDTH
+    2L => PRESET_MODE_KEEP_HEIGHT
+    3L => PRESET_MODE_KEEP_SIZE
+    _ => PRESET_MODE_MINSIZE
+  }
 }
 
 ///|
@@ -1744,6 +6045,25 @@ pub enum ControlMouseFilter {
 }
 
 ///|
+pub fn ControlMouseFilter::to_int64(self : ControlMouseFilter) -> Int64 {
+  match self {
+    MOUSE_FILTER_STOP => 0L
+    MOUSE_FILTER_PASS => 1L
+    MOUSE_FILTER_IGNORE => 2L
+  }
+}
+
+///|
+pub fn ControlMouseFilter::from_int64(value : Int64) -> ControlMouseFilter {
+  match value {
+    0L => MOUSE_FILTER_STOP
+    1L => MOUSE_FILTER_PASS
+    2L => MOUSE_FILTER_IGNORE
+    _ => MOUSE_FILTER_STOP
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlGrowDirection {
   GROW_DIRECTION_BEGIN = 0
@@ -1752,10 +6072,46 @@ pub enum ControlGrowDirection {
 }
 
 ///|
+pub fn ControlGrowDirection::to_int64(self : ControlGrowDirection) -> Int64 {
+  match self {
+    GROW_DIRECTION_BEGIN => 0L
+    GROW_DIRECTION_END => 1L
+    GROW_DIRECTION_BOTH => 2L
+  }
+}
+
+///|
+pub fn ControlGrowDirection::from_int64(value : Int64) -> ControlGrowDirection {
+  match value {
+    0L => GROW_DIRECTION_BEGIN
+    1L => GROW_DIRECTION_END
+    2L => GROW_DIRECTION_BOTH
+    _ => GROW_DIRECTION_BEGIN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ControlAnchor {
   ANCHOR_BEGIN = 0
   ANCHOR_END = 1
+}
+
+///|
+pub fn ControlAnchor::to_int64(self : ControlAnchor) -> Int64 {
+  match self {
+    ANCHOR_BEGIN => 0L
+    ANCHOR_END => 1L
+  }
+}
+
+///|
+pub fn ControlAnchor::from_int64(value : Int64) -> ControlAnchor {
+  match value {
+    0L => ANCHOR_BEGIN
+    1L => ANCHOR_END
+    _ => ANCHOR_BEGIN
+  }
 }
 
 ///|
@@ -1768,11 +6124,55 @@ pub enum ControlTextDirection {
 }
 
 ///|
+pub fn ControlTextDirection::to_int64(self : ControlTextDirection) -> Int64 {
+  match self {
+    TEXT_DIRECTION_INHERITED => 3L
+    TEXT_DIRECTION_AUTO => 0L
+    TEXT_DIRECTION_LTR => 1L
+    TEXT_DIRECTION_RTL => 2L
+  }
+}
+
+///|
+pub fn ControlTextDirection::from_int64(value : Int64) -> ControlTextDirection {
+  match value {
+    3L => TEXT_DIRECTION_INHERITED
+    0L => TEXT_DIRECTION_AUTO
+    1L => TEXT_DIRECTION_LTR
+    2L => TEXT_DIRECTION_RTL
+    _ => TEXT_DIRECTION_INHERITED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ConvertTransformModifier3DTransformMode {
   TRANSFORM_MODE_POSITION = 0
   TRANSFORM_MODE_ROTATION = 1
   TRANSFORM_MODE_SCALE = 2
+}
+
+///|
+pub fn ConvertTransformModifier3DTransformMode::to_int64(
+  self : ConvertTransformModifier3DTransformMode,
+) -> Int64 {
+  match self {
+    TRANSFORM_MODE_POSITION => 0L
+    TRANSFORM_MODE_ROTATION => 1L
+    TRANSFORM_MODE_SCALE => 2L
+  }
+}
+
+///|
+pub fn ConvertTransformModifier3DTransformMode::from_int64(
+  value : Int64,
+) -> ConvertTransformModifier3DTransformMode {
+  match value {
+    0L => TRANSFORM_MODE_POSITION
+    1L => TRANSFORM_MODE_ROTATION
+    2L => TRANSFORM_MODE_SCALE
+    _ => TRANSFORM_MODE_POSITION
+  }
 }
 
 ///|
@@ -1784,10 +6184,50 @@ pub enum CurveTangentMode {
 }
 
 ///|
+pub fn CurveTangentMode::to_int64(self : CurveTangentMode) -> Int64 {
+  match self {
+    TANGENT_FREE => 0L
+    TANGENT_LINEAR => 1L
+    TANGENT_MODE_COUNT => 2L
+  }
+}
+
+///|
+pub fn CurveTangentMode::from_int64(value : Int64) -> CurveTangentMode {
+  match value {
+    0L => TANGENT_FREE
+    1L => TANGENT_LINEAR
+    2L => TANGENT_MODE_COUNT
+    _ => TANGENT_FREE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum CurveTextureTextureMode {
   TEXTURE_MODE_RGB = 0
   TEXTURE_MODE_RED = 1
+}
+
+///|
+pub fn CurveTextureTextureMode::to_int64(
+  self : CurveTextureTextureMode,
+) -> Int64 {
+  match self {
+    TEXTURE_MODE_RGB => 0L
+    TEXTURE_MODE_RED => 1L
+  }
+}
+
+///|
+pub fn CurveTextureTextureMode::from_int64(
+  value : Int64,
+) -> CurveTextureTextureMode {
+  match value {
+    0L => TEXTURE_MODE_RGB
+    1L => TEXTURE_MODE_RED
+    _ => TEXTURE_MODE_RGB
+  }
 }
 
 ///|
@@ -1801,6 +6241,29 @@ pub enum DecalDecalTexture {
 }
 
 ///|
+pub fn DecalDecalTexture::to_int64(self : DecalDecalTexture) -> Int64 {
+  match self {
+    TEXTURE_ALBEDO => 0L
+    TEXTURE_NORMAL => 1L
+    TEXTURE_ORM => 2L
+    TEXTURE_EMISSION => 3L
+    TEXTURE_MAX => 4L
+  }
+}
+
+///|
+pub fn DecalDecalTexture::from_int64(value : Int64) -> DecalDecalTexture {
+  match value {
+    0L => TEXTURE_ALBEDO
+    1L => TEXTURE_NORMAL
+    2L => TEXTURE_ORM
+    3L => TEXTURE_EMISSION
+    4L => TEXTURE_MAX
+    _ => TEXTURE_ALBEDO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DirectionalLight3DShadowMode {
   SHADOW_ORTHOGONAL = 0
@@ -1809,11 +6272,57 @@ pub enum DirectionalLight3DShadowMode {
 }
 
 ///|
+pub fn DirectionalLight3DShadowMode::to_int64(
+  self : DirectionalLight3DShadowMode,
+) -> Int64 {
+  match self {
+    SHADOW_ORTHOGONAL => 0L
+    SHADOW_PARALLEL_2_SPLITS => 1L
+    SHADOW_PARALLEL_4_SPLITS => 2L
+  }
+}
+
+///|
+pub fn DirectionalLight3DShadowMode::from_int64(
+  value : Int64,
+) -> DirectionalLight3DShadowMode {
+  match value {
+    0L => SHADOW_ORTHOGONAL
+    1L => SHADOW_PARALLEL_2_SPLITS
+    2L => SHADOW_PARALLEL_4_SPLITS
+    _ => SHADOW_ORTHOGONAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DirectionalLight3DSkyMode {
   SKY_MODE_LIGHT_AND_SKY = 0
   SKY_MODE_LIGHT_ONLY = 1
   SKY_MODE_SKY_ONLY = 2
+}
+
+///|
+pub fn DirectionalLight3DSkyMode::to_int64(
+  self : DirectionalLight3DSkyMode,
+) -> Int64 {
+  match self {
+    SKY_MODE_LIGHT_AND_SKY => 0L
+    SKY_MODE_LIGHT_ONLY => 1L
+    SKY_MODE_SKY_ONLY => 2L
+  }
+}
+
+///|
+pub fn DirectionalLight3DSkyMode::from_int64(
+  value : Int64,
+) -> DirectionalLight3DSkyMode {
+  match value {
+    0L => SKY_MODE_LIGHT_AND_SKY
+    1L => SKY_MODE_LIGHT_ONLY
+    2L => SKY_MODE_SKY_ONLY
+    _ => SKY_MODE_LIGHT_AND_SKY
+  }
 }
 
 ///|
@@ -1855,6 +6364,91 @@ pub enum DisplayServerFeature {
   FEATURE_ACCESSIBILITY_SCREEN_READER = 34
   FEATURE_HDR_OUTPUT = 35
   FEATURE_PIP_MODE = 36
+}
+
+///|
+pub fn DisplayServerFeature::to_int64(self : DisplayServerFeature) -> Int64 {
+  match self {
+    FEATURE_GLOBAL_MENU => 0L
+    FEATURE_SUBWINDOWS => 1L
+    FEATURE_TOUCHSCREEN => 2L
+    FEATURE_MOUSE => 3L
+    FEATURE_MOUSE_WARP => 4L
+    FEATURE_CLIPBOARD => 5L
+    FEATURE_VIRTUAL_KEYBOARD => 6L
+    FEATURE_CURSOR_SHAPE => 7L
+    FEATURE_CUSTOM_CURSOR_SHAPE => 8L
+    FEATURE_NATIVE_DIALOG => 9L
+    FEATURE_IME => 10L
+    FEATURE_WINDOW_TRANSPARENCY => 11L
+    FEATURE_HIDPI => 12L
+    FEATURE_ICON => 13L
+    FEATURE_NATIVE_ICON => 14L
+    FEATURE_ORIENTATION => 15L
+    FEATURE_SWAP_BUFFERS => 16L
+    FEATURE_CLIPBOARD_PRIMARY => 18L
+    FEATURE_TEXT_TO_SPEECH => 19L
+    FEATURE_EXTEND_TO_TITLE => 20L
+    FEATURE_SCREEN_CAPTURE => 21L
+    FEATURE_STATUS_INDICATOR => 22L
+    FEATURE_NATIVE_HELP => 23L
+    FEATURE_NATIVE_DIALOG_INPUT => 24L
+    FEATURE_NATIVE_DIALOG_FILE => 25L
+    FEATURE_NATIVE_DIALOG_FILE_EXTRA => 26L
+    FEATURE_WINDOW_DRAG => 27L
+    FEATURE_SCREEN_EXCLUDE_FROM_CAPTURE => 28L
+    FEATURE_WINDOW_EMBEDDING => 29L
+    FEATURE_NATIVE_DIALOG_FILE_MIME => 30L
+    FEATURE_EMOJI_AND_SYMBOL_PICKER => 31L
+    FEATURE_NATIVE_COLOR_PICKER => 32L
+    FEATURE_SELF_FITTING_WINDOWS => 33L
+    FEATURE_ACCESSIBILITY_SCREEN_READER => 34L
+    FEATURE_HDR_OUTPUT => 35L
+    FEATURE_PIP_MODE => 36L
+  }
+}
+
+///|
+pub fn DisplayServerFeature::from_int64(value : Int64) -> DisplayServerFeature {
+  match value {
+    0L => FEATURE_GLOBAL_MENU
+    1L => FEATURE_SUBWINDOWS
+    2L => FEATURE_TOUCHSCREEN
+    3L => FEATURE_MOUSE
+    4L => FEATURE_MOUSE_WARP
+    5L => FEATURE_CLIPBOARD
+    6L => FEATURE_VIRTUAL_KEYBOARD
+    7L => FEATURE_CURSOR_SHAPE
+    8L => FEATURE_CUSTOM_CURSOR_SHAPE
+    9L => FEATURE_NATIVE_DIALOG
+    10L => FEATURE_IME
+    11L => FEATURE_WINDOW_TRANSPARENCY
+    12L => FEATURE_HIDPI
+    13L => FEATURE_ICON
+    14L => FEATURE_NATIVE_ICON
+    15L => FEATURE_ORIENTATION
+    16L => FEATURE_SWAP_BUFFERS
+    18L => FEATURE_CLIPBOARD_PRIMARY
+    19L => FEATURE_TEXT_TO_SPEECH
+    20L => FEATURE_EXTEND_TO_TITLE
+    21L => FEATURE_SCREEN_CAPTURE
+    22L => FEATURE_STATUS_INDICATOR
+    23L => FEATURE_NATIVE_HELP
+    24L => FEATURE_NATIVE_DIALOG_INPUT
+    25L => FEATURE_NATIVE_DIALOG_FILE
+    26L => FEATURE_NATIVE_DIALOG_FILE_EXTRA
+    27L => FEATURE_WINDOW_DRAG
+    28L => FEATURE_SCREEN_EXCLUDE_FROM_CAPTURE
+    29L => FEATURE_WINDOW_EMBEDDING
+    30L => FEATURE_NATIVE_DIALOG_FILE_MIME
+    31L => FEATURE_EMOJI_AND_SYMBOL_PICKER
+    32L => FEATURE_NATIVE_COLOR_PICKER
+    33L => FEATURE_SELF_FITTING_WINDOWS
+    34L => FEATURE_ACCESSIBILITY_SCREEN_READER
+    35L => FEATURE_HDR_OUTPUT
+    36L => FEATURE_PIP_MODE
+    _ => FEATURE_GLOBAL_MENU
+  }
 }
 
 ///|
@@ -1911,12 +6505,150 @@ pub enum DisplayServerAccessibilityRole {
 }
 
 ///|
+pub fn DisplayServerAccessibilityRole::to_int64(
+  self : DisplayServerAccessibilityRole,
+) -> Int64 {
+  match self {
+    ROLE_UNKNOWN => 0L
+    ROLE_DEFAULT_BUTTON => 1L
+    ROLE_AUDIO => 2L
+    ROLE_VIDEO => 3L
+    ROLE_STATIC_TEXT => 4L
+    ROLE_CONTAINER => 5L
+    ROLE_PANEL => 6L
+    ROLE_BUTTON => 7L
+    ROLE_LINK => 8L
+    ROLE_CHECK_BOX => 9L
+    ROLE_RADIO_BUTTON => 10L
+    ROLE_CHECK_BUTTON => 11L
+    ROLE_SCROLL_BAR => 12L
+    ROLE_SCROLL_VIEW => 13L
+    ROLE_SPLITTER => 14L
+    ROLE_SLIDER => 15L
+    ROLE_SPIN_BUTTON => 16L
+    ROLE_PROGRESS_INDICATOR => 17L
+    ROLE_TEXT_FIELD => 18L
+    ROLE_MULTILINE_TEXT_FIELD => 19L
+    ROLE_COLOR_PICKER => 20L
+    ROLE_TABLE => 21L
+    ROLE_CELL => 22L
+    ROLE_ROW => 23L
+    ROLE_ROW_GROUP => 24L
+    ROLE_ROW_HEADER => 25L
+    ROLE_COLUMN_HEADER => 26L
+    ROLE_TREE => 27L
+    ROLE_TREE_ITEM => 28L
+    ROLE_LIST => 29L
+    ROLE_LIST_ITEM => 30L
+    ROLE_LIST_BOX => 31L
+    ROLE_LIST_BOX_OPTION => 32L
+    ROLE_TAB_BAR => 33L
+    ROLE_TAB => 34L
+    ROLE_TAB_PANEL => 35L
+    ROLE_MENU_BAR => 36L
+    ROLE_MENU => 37L
+    ROLE_MENU_ITEM => 38L
+    ROLE_MENU_ITEM_CHECK_BOX => 39L
+    ROLE_MENU_ITEM_RADIO => 40L
+    ROLE_IMAGE => 41L
+    ROLE_WINDOW => 42L
+    ROLE_TITLE_BAR => 43L
+    ROLE_DIALOG => 44L
+    ROLE_TOOLTIP => 45L
+    ROLE_REGION => 46L
+    ROLE_TEXT_RUN => 47L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityRole::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityRole {
+  match value {
+    0L => ROLE_UNKNOWN
+    1L => ROLE_DEFAULT_BUTTON
+    2L => ROLE_AUDIO
+    3L => ROLE_VIDEO
+    4L => ROLE_STATIC_TEXT
+    5L => ROLE_CONTAINER
+    6L => ROLE_PANEL
+    7L => ROLE_BUTTON
+    8L => ROLE_LINK
+    9L => ROLE_CHECK_BOX
+    10L => ROLE_RADIO_BUTTON
+    11L => ROLE_CHECK_BUTTON
+    12L => ROLE_SCROLL_BAR
+    13L => ROLE_SCROLL_VIEW
+    14L => ROLE_SPLITTER
+    15L => ROLE_SLIDER
+    16L => ROLE_SPIN_BUTTON
+    17L => ROLE_PROGRESS_INDICATOR
+    18L => ROLE_TEXT_FIELD
+    19L => ROLE_MULTILINE_TEXT_FIELD
+    20L => ROLE_COLOR_PICKER
+    21L => ROLE_TABLE
+    22L => ROLE_CELL
+    23L => ROLE_ROW
+    24L => ROLE_ROW_GROUP
+    25L => ROLE_ROW_HEADER
+    26L => ROLE_COLUMN_HEADER
+    27L => ROLE_TREE
+    28L => ROLE_TREE_ITEM
+    29L => ROLE_LIST
+    30L => ROLE_LIST_ITEM
+    31L => ROLE_LIST_BOX
+    32L => ROLE_LIST_BOX_OPTION
+    33L => ROLE_TAB_BAR
+    34L => ROLE_TAB
+    35L => ROLE_TAB_PANEL
+    36L => ROLE_MENU_BAR
+    37L => ROLE_MENU
+    38L => ROLE_MENU_ITEM
+    39L => ROLE_MENU_ITEM_CHECK_BOX
+    40L => ROLE_MENU_ITEM_RADIO
+    41L => ROLE_IMAGE
+    42L => ROLE_WINDOW
+    43L => ROLE_TITLE_BAR
+    44L => ROLE_DIALOG
+    45L => ROLE_TOOLTIP
+    46L => ROLE_REGION
+    47L => ROLE_TEXT_RUN
+    _ => ROLE_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityPopupType {
   POPUP_MENU = 0
   POPUP_LIST = 1
   POPUP_TREE = 2
   POPUP_DIALOG = 3
+}
+
+///|
+pub fn DisplayServerAccessibilityPopupType::to_int64(
+  self : DisplayServerAccessibilityPopupType,
+) -> Int64 {
+  match self {
+    POPUP_MENU => 0L
+    POPUP_LIST => 1L
+    POPUP_TREE => 2L
+    POPUP_DIALOG => 3L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityPopupType::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityPopupType {
+  match value {
+    0L => POPUP_MENU
+    1L => POPUP_LIST
+    2L => POPUP_TREE
+    3L => POPUP_DIALOG
+    _ => POPUP_MENU
+  }
 }
 
 ///|
@@ -1932,6 +6664,43 @@ pub enum DisplayServerAccessibilityFlags {
   FLAG_READONLY = 7
   FLAG_DISABLED = 8
   FLAG_CLIPS_CHILDREN = 9
+}
+
+///|
+pub fn DisplayServerAccessibilityFlags::to_int64(
+  self : DisplayServerAccessibilityFlags,
+) -> Int64 {
+  match self {
+    FLAG_HIDDEN => 0L
+    FLAG_MULTISELECTABLE => 1L
+    FLAG_REQUIRED => 2L
+    FLAG_VISITED => 3L
+    FLAG_BUSY => 4L
+    FLAG_MODAL => 5L
+    FLAG_TOUCH_PASSTHROUGH => 6L
+    FLAG_READONLY => 7L
+    FLAG_DISABLED => 8L
+    FLAG_CLIPS_CHILDREN => 9L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityFlags::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityFlags {
+  match value {
+    0L => FLAG_HIDDEN
+    1L => FLAG_MULTISELECTABLE
+    2L => FLAG_REQUIRED
+    3L => FLAG_VISITED
+    4L => FLAG_BUSY
+    5L => FLAG_MODAL
+    6L => FLAG_TOUCH_PASSTHROUGH
+    7L => FLAG_READONLY
+    8L => FLAG_DISABLED
+    9L => FLAG_CLIPS_CHILDREN
+    _ => FLAG_HIDDEN
+  }
 }
 
 ///|
@@ -1963,6 +6732,69 @@ pub enum DisplayServerAccessibilityAction {
 }
 
 ///|
+pub fn DisplayServerAccessibilityAction::to_int64(
+  self : DisplayServerAccessibilityAction,
+) -> Int64 {
+  match self {
+    ACTION_CLICK => 0L
+    ACTION_FOCUS => 1L
+    ACTION_BLUR => 2L
+    ACTION_COLLAPSE => 3L
+    ACTION_EXPAND => 4L
+    ACTION_DECREMENT => 5L
+    ACTION_INCREMENT => 6L
+    ACTION_HIDE_TOOLTIP => 7L
+    ACTION_SHOW_TOOLTIP => 8L
+    ACTION_SET_TEXT_SELECTION => 9L
+    ACTION_REPLACE_SELECTED_TEXT => 10L
+    ACTION_SCROLL_BACKWARD => 11L
+    ACTION_SCROLL_DOWN => 12L
+    ACTION_SCROLL_FORWARD => 13L
+    ACTION_SCROLL_LEFT => 14L
+    ACTION_SCROLL_RIGHT => 15L
+    ACTION_SCROLL_UP => 16L
+    ACTION_SCROLL_INTO_VIEW => 17L
+    ACTION_SCROLL_TO_POINT => 18L
+    ACTION_SET_SCROLL_OFFSET => 19L
+    ACTION_SET_VALUE => 20L
+    ACTION_SHOW_CONTEXT_MENU => 21L
+    ACTION_CUSTOM => 22L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityAction::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityAction {
+  match value {
+    0L => ACTION_CLICK
+    1L => ACTION_FOCUS
+    2L => ACTION_BLUR
+    3L => ACTION_COLLAPSE
+    4L => ACTION_EXPAND
+    5L => ACTION_DECREMENT
+    6L => ACTION_INCREMENT
+    7L => ACTION_HIDE_TOOLTIP
+    8L => ACTION_SHOW_TOOLTIP
+    9L => ACTION_SET_TEXT_SELECTION
+    10L => ACTION_REPLACE_SELECTED_TEXT
+    11L => ACTION_SCROLL_BACKWARD
+    12L => ACTION_SCROLL_DOWN
+    13L => ACTION_SCROLL_FORWARD
+    14L => ACTION_SCROLL_LEFT
+    15L => ACTION_SCROLL_RIGHT
+    16L => ACTION_SCROLL_UP
+    17L => ACTION_SCROLL_INTO_VIEW
+    18L => ACTION_SCROLL_TO_POINT
+    19L => ACTION_SET_SCROLL_OFFSET
+    20L => ACTION_SET_VALUE
+    21L => ACTION_SHOW_CONTEXT_MENU
+    22L => ACTION_CUSTOM
+    _ => ACTION_CLICK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityLiveMode {
   LIVE_OFF = 0
@@ -1971,10 +6803,54 @@ pub enum DisplayServerAccessibilityLiveMode {
 }
 
 ///|
+pub fn DisplayServerAccessibilityLiveMode::to_int64(
+  self : DisplayServerAccessibilityLiveMode,
+) -> Int64 {
+  match self {
+    LIVE_OFF => 0L
+    LIVE_POLITE => 1L
+    LIVE_ASSERTIVE => 2L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityLiveMode::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityLiveMode {
+  match value {
+    0L => LIVE_OFF
+    1L => LIVE_POLITE
+    2L => LIVE_ASSERTIVE
+    _ => LIVE_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerAccessibilityScrollUnit {
   SCROLL_UNIT_ITEM = 0
   SCROLL_UNIT_PAGE = 1
+}
+
+///|
+pub fn DisplayServerAccessibilityScrollUnit::to_int64(
+  self : DisplayServerAccessibilityScrollUnit,
+) -> Int64 {
+  match self {
+    SCROLL_UNIT_ITEM => 0L
+    SCROLL_UNIT_PAGE => 1L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityScrollUnit::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityScrollUnit {
+  match value {
+    0L => SCROLL_UNIT_ITEM
+    1L => SCROLL_UNIT_PAGE
+    _ => SCROLL_UNIT_ITEM
+  }
 }
 
 ///|
@@ -1989,6 +6865,35 @@ pub enum DisplayServerAccessibilityScrollHint {
 }
 
 ///|
+pub fn DisplayServerAccessibilityScrollHint::to_int64(
+  self : DisplayServerAccessibilityScrollHint,
+) -> Int64 {
+  match self {
+    SCROLL_HINT_TOP_LEFT => 0L
+    SCROLL_HINT_BOTTOM_RIGHT => 1L
+    SCROLL_HINT_TOP_EDGE => 2L
+    SCROLL_HINT_BOTTOM_EDGE => 3L
+    SCROLL_HINT_LEFT_EDGE => 4L
+    SCROLL_HINT_RIGHT_EDGE => 5L
+  }
+}
+
+///|
+pub fn DisplayServerAccessibilityScrollHint::from_int64(
+  value : Int64,
+) -> DisplayServerAccessibilityScrollHint {
+  match value {
+    0L => SCROLL_HINT_TOP_LEFT
+    1L => SCROLL_HINT_BOTTOM_RIGHT
+    2L => SCROLL_HINT_TOP_EDGE
+    3L => SCROLL_HINT_BOTTOM_EDGE
+    4L => SCROLL_HINT_LEFT_EDGE
+    5L => SCROLL_HINT_RIGHT_EDGE
+    _ => SCROLL_HINT_TOP_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerMouseMode {
   MOUSE_MODE_VISIBLE = 0
@@ -1997,6 +6902,33 @@ pub enum DisplayServerMouseMode {
   MOUSE_MODE_CONFINED = 3
   MOUSE_MODE_CONFINED_HIDDEN = 4
   MOUSE_MODE_MAX = 5
+}
+
+///|
+pub fn DisplayServerMouseMode::to_int64(self : DisplayServerMouseMode) -> Int64 {
+  match self {
+    MOUSE_MODE_VISIBLE => 0L
+    MOUSE_MODE_HIDDEN => 1L
+    MOUSE_MODE_CAPTURED => 2L
+    MOUSE_MODE_CONFINED => 3L
+    MOUSE_MODE_CONFINED_HIDDEN => 4L
+    MOUSE_MODE_MAX => 5L
+  }
+}
+
+///|
+pub fn DisplayServerMouseMode::from_int64(
+  value : Int64,
+) -> DisplayServerMouseMode {
+  match value {
+    0L => MOUSE_MODE_VISIBLE
+    1L => MOUSE_MODE_HIDDEN
+    2L => MOUSE_MODE_CAPTURED
+    3L => MOUSE_MODE_CONFINED
+    4L => MOUSE_MODE_CONFINED_HIDDEN
+    5L => MOUSE_MODE_MAX
+    _ => MOUSE_MODE_VISIBLE
+  }
 }
 
 ///|
@@ -2012,6 +6944,37 @@ pub enum DisplayServerScreenOrientation {
 }
 
 ///|
+pub fn DisplayServerScreenOrientation::to_int64(
+  self : DisplayServerScreenOrientation,
+) -> Int64 {
+  match self {
+    SCREEN_LANDSCAPE => 0L
+    SCREEN_PORTRAIT => 1L
+    SCREEN_REVERSE_LANDSCAPE => 2L
+    SCREEN_REVERSE_PORTRAIT => 3L
+    SCREEN_SENSOR_LANDSCAPE => 4L
+    SCREEN_SENSOR_PORTRAIT => 5L
+    SCREEN_SENSOR => 6L
+  }
+}
+
+///|
+pub fn DisplayServerScreenOrientation::from_int64(
+  value : Int64,
+) -> DisplayServerScreenOrientation {
+  match value {
+    0L => SCREEN_LANDSCAPE
+    1L => SCREEN_PORTRAIT
+    2L => SCREEN_REVERSE_LANDSCAPE
+    3L => SCREEN_REVERSE_PORTRAIT
+    4L => SCREEN_SENSOR_LANDSCAPE
+    5L => SCREEN_SENSOR_PORTRAIT
+    6L => SCREEN_SENSOR
+    _ => SCREEN_LANDSCAPE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerVirtualKeyboardType {
   KEYBOARD_TYPE_DEFAULT = 0
@@ -2022,6 +6985,39 @@ pub enum DisplayServerVirtualKeyboardType {
   KEYBOARD_TYPE_EMAIL_ADDRESS = 5
   KEYBOARD_TYPE_PASSWORD = 6
   KEYBOARD_TYPE_URL = 7
+}
+
+///|
+pub fn DisplayServerVirtualKeyboardType::to_int64(
+  self : DisplayServerVirtualKeyboardType,
+) -> Int64 {
+  match self {
+    KEYBOARD_TYPE_DEFAULT => 0L
+    KEYBOARD_TYPE_MULTILINE => 1L
+    KEYBOARD_TYPE_NUMBER => 2L
+    KEYBOARD_TYPE_NUMBER_DECIMAL => 3L
+    KEYBOARD_TYPE_PHONE => 4L
+    KEYBOARD_TYPE_EMAIL_ADDRESS => 5L
+    KEYBOARD_TYPE_PASSWORD => 6L
+    KEYBOARD_TYPE_URL => 7L
+  }
+}
+
+///|
+pub fn DisplayServerVirtualKeyboardType::from_int64(
+  value : Int64,
+) -> DisplayServerVirtualKeyboardType {
+  match value {
+    0L => KEYBOARD_TYPE_DEFAULT
+    1L => KEYBOARD_TYPE_MULTILINE
+    2L => KEYBOARD_TYPE_NUMBER
+    3L => KEYBOARD_TYPE_NUMBER_DECIMAL
+    4L => KEYBOARD_TYPE_PHONE
+    5L => KEYBOARD_TYPE_EMAIL_ADDRESS
+    6L => KEYBOARD_TYPE_PASSWORD
+    7L => KEYBOARD_TYPE_URL
+    _ => KEYBOARD_TYPE_DEFAULT
+  }
 }
 
 ///|
@@ -2048,6 +7044,59 @@ pub enum DisplayServerCursorShape {
 }
 
 ///|
+pub fn DisplayServerCursorShape::to_int64(
+  self : DisplayServerCursorShape,
+) -> Int64 {
+  match self {
+    CURSOR_ARROW => 0L
+    CURSOR_IBEAM => 1L
+    CURSOR_POINTING_HAND => 2L
+    CURSOR_CROSS => 3L
+    CURSOR_WAIT => 4L
+    CURSOR_BUSY => 5L
+    CURSOR_DRAG => 6L
+    CURSOR_CAN_DROP => 7L
+    CURSOR_FORBIDDEN => 8L
+    CURSOR_VSIZE => 9L
+    CURSOR_HSIZE => 10L
+    CURSOR_BDIAGSIZE => 11L
+    CURSOR_FDIAGSIZE => 12L
+    CURSOR_MOVE => 13L
+    CURSOR_VSPLIT => 14L
+    CURSOR_HSPLIT => 15L
+    CURSOR_HELP => 16L
+    CURSOR_MAX => 17L
+  }
+}
+
+///|
+pub fn DisplayServerCursorShape::from_int64(
+  value : Int64,
+) -> DisplayServerCursorShape {
+  match value {
+    0L => CURSOR_ARROW
+    1L => CURSOR_IBEAM
+    2L => CURSOR_POINTING_HAND
+    3L => CURSOR_CROSS
+    4L => CURSOR_WAIT
+    5L => CURSOR_BUSY
+    6L => CURSOR_DRAG
+    7L => CURSOR_CAN_DROP
+    8L => CURSOR_FORBIDDEN
+    9L => CURSOR_VSIZE
+    10L => CURSOR_HSIZE
+    11L => CURSOR_BDIAGSIZE
+    12L => CURSOR_FDIAGSIZE
+    13L => CURSOR_MOVE
+    14L => CURSOR_VSPLIT
+    15L => CURSOR_HSPLIT
+    16L => CURSOR_HELP
+    17L => CURSOR_MAX
+    _ => CURSOR_ARROW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerFileDialogMode {
   FILE_DIALOG_MODE_OPEN_FILE = 0
@@ -2055,6 +7104,33 @@ pub enum DisplayServerFileDialogMode {
   FILE_DIALOG_MODE_OPEN_DIR = 2
   FILE_DIALOG_MODE_OPEN_ANY = 3
   FILE_DIALOG_MODE_SAVE_FILE = 4
+}
+
+///|
+pub fn DisplayServerFileDialogMode::to_int64(
+  self : DisplayServerFileDialogMode,
+) -> Int64 {
+  match self {
+    FILE_DIALOG_MODE_OPEN_FILE => 0L
+    FILE_DIALOG_MODE_OPEN_FILES => 1L
+    FILE_DIALOG_MODE_OPEN_DIR => 2L
+    FILE_DIALOG_MODE_OPEN_ANY => 3L
+    FILE_DIALOG_MODE_SAVE_FILE => 4L
+  }
+}
+
+///|
+pub fn DisplayServerFileDialogMode::from_int64(
+  value : Int64,
+) -> DisplayServerFileDialogMode {
+  match value {
+    0L => FILE_DIALOG_MODE_OPEN_FILE
+    1L => FILE_DIALOG_MODE_OPEN_FILES
+    2L => FILE_DIALOG_MODE_OPEN_DIR
+    3L => FILE_DIALOG_MODE_OPEN_ANY
+    4L => FILE_DIALOG_MODE_SAVE_FILE
+    _ => FILE_DIALOG_MODE_OPEN_FILE
+  }
 }
 
 ///|
@@ -2068,6 +7144,33 @@ pub enum DisplayServerWindowMode {
 }
 
 ///|
+pub fn DisplayServerWindowMode::to_int64(
+  self : DisplayServerWindowMode,
+) -> Int64 {
+  match self {
+    WINDOW_MODE_WINDOWED => 0L
+    WINDOW_MODE_MINIMIZED => 1L
+    WINDOW_MODE_MAXIMIZED => 2L
+    WINDOW_MODE_FULLSCREEN => 3L
+    WINDOW_MODE_EXCLUSIVE_FULLSCREEN => 4L
+  }
+}
+
+///|
+pub fn DisplayServerWindowMode::from_int64(
+  value : Int64,
+) -> DisplayServerWindowMode {
+  match value {
+    0L => WINDOW_MODE_WINDOWED
+    1L => WINDOW_MODE_MINIMIZED
+    2L => WINDOW_MODE_MAXIMIZED
+    3L => WINDOW_MODE_FULLSCREEN
+    4L => WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+    _ => WINDOW_MODE_WINDOWED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerProgressState {
   PROGRESS_STATE_NOPROGRESS = 0
@@ -2075,6 +7178,33 @@ pub enum DisplayServerProgressState {
   PROGRESS_STATE_NORMAL = 2
   PROGRESS_STATE_ERROR = 3
   PROGRESS_STATE_PAUSED = 4
+}
+
+///|
+pub fn DisplayServerProgressState::to_int64(
+  self : DisplayServerProgressState,
+) -> Int64 {
+  match self {
+    PROGRESS_STATE_NOPROGRESS => 0L
+    PROGRESS_STATE_INDETERMINATE => 1L
+    PROGRESS_STATE_NORMAL => 2L
+    PROGRESS_STATE_ERROR => 3L
+    PROGRESS_STATE_PAUSED => 4L
+  }
+}
+
+///|
+pub fn DisplayServerProgressState::from_int64(
+  value : Int64,
+) -> DisplayServerProgressState {
+  match value {
+    0L => PROGRESS_STATE_NOPROGRESS
+    1L => PROGRESS_STATE_INDETERMINATE
+    2L => PROGRESS_STATE_NORMAL
+    3L => PROGRESS_STATE_ERROR
+    4L => PROGRESS_STATE_PAUSED
+    _ => PROGRESS_STATE_NOPROGRESS
+  }
 }
 
 ///|
@@ -2097,6 +7227,51 @@ pub enum DisplayServerWindowFlags {
 }
 
 ///|
+pub fn DisplayServerWindowFlags::to_int64(
+  self : DisplayServerWindowFlags,
+) -> Int64 {
+  match self {
+    WINDOW_FLAG_RESIZE_DISABLED => 0L
+    WINDOW_FLAG_BORDERLESS => 1L
+    WINDOW_FLAG_ALWAYS_ON_TOP => 2L
+    WINDOW_FLAG_TRANSPARENT => 3L
+    WINDOW_FLAG_NO_FOCUS => 4L
+    WINDOW_FLAG_POPUP => 5L
+    WINDOW_FLAG_EXTEND_TO_TITLE => 6L
+    WINDOW_FLAG_MOUSE_PASSTHROUGH => 7L
+    WINDOW_FLAG_SHARP_CORNERS => 8L
+    WINDOW_FLAG_EXCLUDE_FROM_CAPTURE => 9L
+    WINDOW_FLAG_POPUP_WM_HINT => 10L
+    WINDOW_FLAG_MINIMIZE_DISABLED => 11L
+    WINDOW_FLAG_MAXIMIZE_DISABLED => 12L
+    WINDOW_FLAG_MAX => 13L
+  }
+}
+
+///|
+pub fn DisplayServerWindowFlags::from_int64(
+  value : Int64,
+) -> DisplayServerWindowFlags {
+  match value {
+    0L => WINDOW_FLAG_RESIZE_DISABLED
+    1L => WINDOW_FLAG_BORDERLESS
+    2L => WINDOW_FLAG_ALWAYS_ON_TOP
+    3L => WINDOW_FLAG_TRANSPARENT
+    4L => WINDOW_FLAG_NO_FOCUS
+    5L => WINDOW_FLAG_POPUP
+    6L => WINDOW_FLAG_EXTEND_TO_TITLE
+    7L => WINDOW_FLAG_MOUSE_PASSTHROUGH
+    8L => WINDOW_FLAG_SHARP_CORNERS
+    9L => WINDOW_FLAG_EXCLUDE_FROM_CAPTURE
+    10L => WINDOW_FLAG_POPUP_WM_HINT
+    11L => WINDOW_FLAG_MINIMIZE_DISABLED
+    12L => WINDOW_FLAG_MAXIMIZE_DISABLED
+    13L => WINDOW_FLAG_MAX
+    _ => WINDOW_FLAG_RESIZE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerWindowEvent {
   WINDOW_EVENT_MOUSE_ENTER = 0
@@ -2109,6 +7284,43 @@ pub enum DisplayServerWindowEvent {
   WINDOW_EVENT_TITLEBAR_CHANGE = 7
   WINDOW_EVENT_FORCE_CLOSE = 8
   WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED = 9
+}
+
+///|
+pub fn DisplayServerWindowEvent::to_int64(
+  self : DisplayServerWindowEvent,
+) -> Int64 {
+  match self {
+    WINDOW_EVENT_MOUSE_ENTER => 0L
+    WINDOW_EVENT_MOUSE_EXIT => 1L
+    WINDOW_EVENT_FOCUS_IN => 2L
+    WINDOW_EVENT_FOCUS_OUT => 3L
+    WINDOW_EVENT_CLOSE_REQUEST => 4L
+    WINDOW_EVENT_GO_BACK_REQUEST => 5L
+    WINDOW_EVENT_DPI_CHANGE => 6L
+    WINDOW_EVENT_TITLEBAR_CHANGE => 7L
+    WINDOW_EVENT_FORCE_CLOSE => 8L
+    WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED => 9L
+  }
+}
+
+///|
+pub fn DisplayServerWindowEvent::from_int64(
+  value : Int64,
+) -> DisplayServerWindowEvent {
+  match value {
+    0L => WINDOW_EVENT_MOUSE_ENTER
+    1L => WINDOW_EVENT_MOUSE_EXIT
+    2L => WINDOW_EVENT_FOCUS_IN
+    3L => WINDOW_EVENT_FOCUS_OUT
+    4L => WINDOW_EVENT_CLOSE_REQUEST
+    5L => WINDOW_EVENT_GO_BACK_REQUEST
+    6L => WINDOW_EVENT_DPI_CHANGE
+    7L => WINDOW_EVENT_TITLEBAR_CHANGE
+    8L => WINDOW_EVENT_FORCE_CLOSE
+    9L => WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED
+    _ => WINDOW_EVENT_MOUSE_ENTER
+  }
 }
 
 ///|
@@ -2126,12 +7338,70 @@ pub enum DisplayServerWindowResizeEdge {
 }
 
 ///|
+pub fn DisplayServerWindowResizeEdge::to_int64(
+  self : DisplayServerWindowResizeEdge,
+) -> Int64 {
+  match self {
+    WINDOW_EDGE_TOP_LEFT => 0L
+    WINDOW_EDGE_TOP => 1L
+    WINDOW_EDGE_TOP_RIGHT => 2L
+    WINDOW_EDGE_LEFT => 3L
+    WINDOW_EDGE_RIGHT => 4L
+    WINDOW_EDGE_BOTTOM_LEFT => 5L
+    WINDOW_EDGE_BOTTOM => 6L
+    WINDOW_EDGE_BOTTOM_RIGHT => 7L
+    WINDOW_EDGE_MAX => 8L
+  }
+}
+
+///|
+pub fn DisplayServerWindowResizeEdge::from_int64(
+  value : Int64,
+) -> DisplayServerWindowResizeEdge {
+  match value {
+    0L => WINDOW_EDGE_TOP_LEFT
+    1L => WINDOW_EDGE_TOP
+    2L => WINDOW_EDGE_TOP_RIGHT
+    3L => WINDOW_EDGE_LEFT
+    4L => WINDOW_EDGE_RIGHT
+    5L => WINDOW_EDGE_BOTTOM_LEFT
+    6L => WINDOW_EDGE_BOTTOM
+    7L => WINDOW_EDGE_BOTTOM_RIGHT
+    8L => WINDOW_EDGE_MAX
+    _ => WINDOW_EDGE_TOP_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerVSyncMode {
   VSYNC_DISABLED = 0
   VSYNC_ENABLED = 1
   VSYNC_ADAPTIVE = 2
   VSYNC_MAILBOX = 3
+}
+
+///|
+pub fn DisplayServerVSyncMode::to_int64(self : DisplayServerVSyncMode) -> Int64 {
+  match self {
+    VSYNC_DISABLED => 0L
+    VSYNC_ENABLED => 1L
+    VSYNC_ADAPTIVE => 2L
+    VSYNC_MAILBOX => 3L
+  }
+}
+
+///|
+pub fn DisplayServerVSyncMode::from_int64(
+  value : Int64,
+) -> DisplayServerVSyncMode {
+  match value {
+    0L => VSYNC_DISABLED
+    1L => VSYNC_ENABLED
+    2L => VSYNC_ADAPTIVE
+    3L => VSYNC_MAILBOX
+    _ => VSYNC_DISABLED
+  }
 }
 
 ///|
@@ -2148,6 +7418,39 @@ pub enum DisplayServerHandleType {
 }
 
 ///|
+pub fn DisplayServerHandleType::to_int64(
+  self : DisplayServerHandleType,
+) -> Int64 {
+  match self {
+    DISPLAY_HANDLE => 0L
+    WINDOW_HANDLE => 1L
+    WINDOW_VIEW => 2L
+    OPENGL_CONTEXT => 3L
+    EGL_DISPLAY => 4L
+    EGL_CONFIG => 5L
+    GLX_VISUALID => 6L
+    GLX_FBCONFIG => 7L
+  }
+}
+
+///|
+pub fn DisplayServerHandleType::from_int64(
+  value : Int64,
+) -> DisplayServerHandleType {
+  match value {
+    0L => DISPLAY_HANDLE
+    1L => WINDOW_HANDLE
+    2L => WINDOW_VIEW
+    3L => OPENGL_CONTEXT
+    4L => EGL_DISPLAY
+    5L => EGL_CONFIG
+    6L => GLX_VISUALID
+    7L => GLX_FBCONFIG
+    _ => DISPLAY_HANDLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DisplayServerTTSUtteranceEvent {
   TTS_UTTERANCE_STARTED = 0
@@ -2157,12 +7460,62 @@ pub enum DisplayServerTTSUtteranceEvent {
 }
 
 ///|
+pub fn DisplayServerTTSUtteranceEvent::to_int64(
+  self : DisplayServerTTSUtteranceEvent,
+) -> Int64 {
+  match self {
+    TTS_UTTERANCE_STARTED => 0L
+    TTS_UTTERANCE_ENDED => 1L
+    TTS_UTTERANCE_CANCELED => 2L
+    TTS_UTTERANCE_BOUNDARY => 3L
+  }
+}
+
+///|
+pub fn DisplayServerTTSUtteranceEvent::from_int64(
+  value : Int64,
+) -> DisplayServerTTSUtteranceEvent {
+  match value {
+    0L => TTS_UTTERANCE_STARTED
+    1L => TTS_UTTERANCE_ENDED
+    2L => TTS_UTTERANCE_CANCELED
+    3L => TTS_UTTERANCE_BOUNDARY
+    _ => TTS_UTTERANCE_STARTED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum DrawableTexture2DDrawableFormat {
   DRAWABLE_FORMAT_RGBA8 = 0
   DRAWABLE_FORMAT_RGBA8_SRGB = 1
   DRAWABLE_FORMAT_RGBAH = 2
   DRAWABLE_FORMAT_RGBAF = 3
+}
+
+///|
+pub fn DrawableTexture2DDrawableFormat::to_int64(
+  self : DrawableTexture2DDrawableFormat,
+) -> Int64 {
+  match self {
+    DRAWABLE_FORMAT_RGBA8 => 0L
+    DRAWABLE_FORMAT_RGBA8_SRGB => 1L
+    DRAWABLE_FORMAT_RGBAH => 2L
+    DRAWABLE_FORMAT_RGBAF => 3L
+  }
+}
+
+///|
+pub fn DrawableTexture2DDrawableFormat::from_int64(
+  value : Int64,
+) -> DrawableTexture2DDrawableFormat {
+  match value {
+    0L => DRAWABLE_FORMAT_RGBA8
+    1L => DRAWABLE_FORMAT_RGBA8_SRGB
+    2L => DRAWABLE_FORMAT_RGBAH
+    3L => DRAWABLE_FORMAT_RGBAF
+    _ => DRAWABLE_FORMAT_RGBA8
+  }
 }
 
 ///|
@@ -2176,12 +7529,64 @@ pub enum ENetConnectionCompressionMode {
 }
 
 ///|
+pub fn ENetConnectionCompressionMode::to_int64(
+  self : ENetConnectionCompressionMode,
+) -> Int64 {
+  match self {
+    COMPRESS_NONE => 0L
+    COMPRESS_RANGE_CODER => 1L
+    COMPRESS_FASTLZ => 2L
+    COMPRESS_ZLIB => 3L
+    COMPRESS_ZSTD => 4L
+  }
+}
+
+///|
+pub fn ENetConnectionCompressionMode::from_int64(
+  value : Int64,
+) -> ENetConnectionCompressionMode {
+  match value {
+    0L => COMPRESS_NONE
+    1L => COMPRESS_RANGE_CODER
+    2L => COMPRESS_FASTLZ
+    3L => COMPRESS_ZLIB
+    4L => COMPRESS_ZSTD
+    _ => COMPRESS_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ENetConnectionHostStatistic {
   HOST_TOTAL_SENT_DATA = 0
   HOST_TOTAL_SENT_PACKETS = 1
   HOST_TOTAL_RECEIVED_DATA = 2
   HOST_TOTAL_RECEIVED_PACKETS = 3
+}
+
+///|
+pub fn ENetConnectionHostStatistic::to_int64(
+  self : ENetConnectionHostStatistic,
+) -> Int64 {
+  match self {
+    HOST_TOTAL_SENT_DATA => 0L
+    HOST_TOTAL_SENT_PACKETS => 1L
+    HOST_TOTAL_RECEIVED_DATA => 2L
+    HOST_TOTAL_RECEIVED_PACKETS => 3L
+  }
+}
+
+///|
+pub fn ENetConnectionHostStatistic::from_int64(
+  value : Int64,
+) -> ENetConnectionHostStatistic {
+  match value {
+    0L => HOST_TOTAL_SENT_DATA
+    1L => HOST_TOTAL_SENT_PACKETS
+    2L => HOST_TOTAL_RECEIVED_DATA
+    3L => HOST_TOTAL_RECEIVED_PACKETS
+    _ => HOST_TOTAL_SENT_DATA
+  }
 }
 
 ///|
@@ -2197,6 +7602,43 @@ pub enum ENetPacketPeerPeerState {
   STATE_DISCONNECTING = 7
   STATE_ACKNOWLEDGING_DISCONNECT = 8
   STATE_ZOMBIE = 9
+}
+
+///|
+pub fn ENetPacketPeerPeerState::to_int64(
+  self : ENetPacketPeerPeerState,
+) -> Int64 {
+  match self {
+    STATE_DISCONNECTED => 0L
+    STATE_CONNECTING => 1L
+    STATE_ACKNOWLEDGING_CONNECT => 2L
+    STATE_CONNECTION_PENDING => 3L
+    STATE_CONNECTION_SUCCEEDED => 4L
+    STATE_CONNECTED => 5L
+    STATE_DISCONNECT_LATER => 6L
+    STATE_DISCONNECTING => 7L
+    STATE_ACKNOWLEDGING_DISCONNECT => 8L
+    STATE_ZOMBIE => 9L
+  }
+}
+
+///|
+pub fn ENetPacketPeerPeerState::from_int64(
+  value : Int64,
+) -> ENetPacketPeerPeerState {
+  match value {
+    0L => STATE_DISCONNECTED
+    1L => STATE_CONNECTING
+    2L => STATE_ACKNOWLEDGING_CONNECT
+    3L => STATE_CONNECTION_PENDING
+    4L => STATE_CONNECTION_SUCCEEDED
+    5L => STATE_CONNECTED
+    6L => STATE_DISCONNECT_LATER
+    7L => STATE_DISCONNECTING
+    8L => STATE_ACKNOWLEDGING_DISCONNECT
+    9L => STATE_ZOMBIE
+    _ => STATE_DISCONNECTED
+  }
 }
 
 ///|
@@ -2219,6 +7661,51 @@ pub enum ENetPacketPeerPeerStatistic {
 }
 
 ///|
+pub fn ENetPacketPeerPeerStatistic::to_int64(
+  self : ENetPacketPeerPeerStatistic,
+) -> Int64 {
+  match self {
+    PEER_PACKET_LOSS => 0L
+    PEER_PACKET_LOSS_VARIANCE => 1L
+    PEER_PACKET_LOSS_EPOCH => 2L
+    PEER_ROUND_TRIP_TIME => 3L
+    PEER_ROUND_TRIP_TIME_VARIANCE => 4L
+    PEER_LAST_ROUND_TRIP_TIME => 5L
+    PEER_LAST_ROUND_TRIP_TIME_VARIANCE => 6L
+    PEER_PACKET_THROTTLE => 7L
+    PEER_PACKET_THROTTLE_LIMIT => 8L
+    PEER_PACKET_THROTTLE_COUNTER => 9L
+    PEER_PACKET_THROTTLE_EPOCH => 10L
+    PEER_PACKET_THROTTLE_ACCELERATION => 11L
+    PEER_PACKET_THROTTLE_DECELERATION => 12L
+    PEER_PACKET_THROTTLE_INTERVAL => 13L
+  }
+}
+
+///|
+pub fn ENetPacketPeerPeerStatistic::from_int64(
+  value : Int64,
+) -> ENetPacketPeerPeerStatistic {
+  match value {
+    0L => PEER_PACKET_LOSS
+    1L => PEER_PACKET_LOSS_VARIANCE
+    2L => PEER_PACKET_LOSS_EPOCH
+    3L => PEER_ROUND_TRIP_TIME
+    4L => PEER_ROUND_TRIP_TIME_VARIANCE
+    5L => PEER_LAST_ROUND_TRIP_TIME
+    6L => PEER_LAST_ROUND_TRIP_TIME_VARIANCE
+    7L => PEER_PACKET_THROTTLE
+    8L => PEER_PACKET_THROTTLE_LIMIT
+    9L => PEER_PACKET_THROTTLE_COUNTER
+    10L => PEER_PACKET_THROTTLE_EPOCH
+    11L => PEER_PACKET_THROTTLE_ACCELERATION
+    12L => PEER_PACKET_THROTTLE_DECELERATION
+    13L => PEER_PACKET_THROTTLE_INTERVAL
+    _ => PEER_PACKET_LOSS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorContextMenuPluginContextMenuSlot {
   CONTEXT_SLOT_SCENE_TREE = 0
@@ -2232,12 +7719,70 @@ pub enum EditorContextMenuPluginContextMenuSlot {
 }
 
 ///|
+pub fn EditorContextMenuPluginContextMenuSlot::to_int64(
+  self : EditorContextMenuPluginContextMenuSlot,
+) -> Int64 {
+  match self {
+    CONTEXT_SLOT_SCENE_TREE => 0L
+    CONTEXT_SLOT_FILESYSTEM => 1L
+    CONTEXT_SLOT_SCRIPT_EDITOR => 2L
+    CONTEXT_SLOT_FILESYSTEM_CREATE => 3L
+    CONTEXT_SLOT_SCRIPT_EDITOR_CODE => 4L
+    CONTEXT_SLOT_SCENE_TABS => 5L
+    CONTEXT_SLOT_2D_EDITOR => 6L
+    CONTEXT_SLOT_INSPECTOR_PROPERTY => 7L
+  }
+}
+
+///|
+pub fn EditorContextMenuPluginContextMenuSlot::from_int64(
+  value : Int64,
+) -> EditorContextMenuPluginContextMenuSlot {
+  match value {
+    0L => CONTEXT_SLOT_SCENE_TREE
+    1L => CONTEXT_SLOT_FILESYSTEM
+    2L => CONTEXT_SLOT_SCRIPT_EDITOR
+    3L => CONTEXT_SLOT_FILESYSTEM_CREATE
+    4L => CONTEXT_SLOT_SCRIPT_EDITOR_CODE
+    5L => CONTEXT_SLOT_SCENE_TABS
+    6L => CONTEXT_SLOT_2D_EDITOR
+    7L => CONTEXT_SLOT_INSPECTOR_PROPERTY
+    _ => CONTEXT_SLOT_SCENE_TREE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorExportPlatformExportMessageType {
   EXPORT_MESSAGE_NONE = 0
   EXPORT_MESSAGE_INFO = 1
   EXPORT_MESSAGE_WARNING = 2
   EXPORT_MESSAGE_ERROR = 3
+}
+
+///|
+pub fn EditorExportPlatformExportMessageType::to_int64(
+  self : EditorExportPlatformExportMessageType,
+) -> Int64 {
+  match self {
+    EXPORT_MESSAGE_NONE => 0L
+    EXPORT_MESSAGE_INFO => 1L
+    EXPORT_MESSAGE_WARNING => 2L
+    EXPORT_MESSAGE_ERROR => 3L
+  }
+}
+
+///|
+pub fn EditorExportPlatformExportMessageType::from_int64(
+  value : Int64,
+) -> EditorExportPlatformExportMessageType {
+  match value {
+    0L => EXPORT_MESSAGE_NONE
+    1L => EXPORT_MESSAGE_INFO
+    2L => EXPORT_MESSAGE_WARNING
+    3L => EXPORT_MESSAGE_ERROR
+    _ => EXPORT_MESSAGE_NONE
+  }
 }
 
 ///|
@@ -2251,6 +7796,33 @@ pub enum EditorExportPresetExportFilter {
 }
 
 ///|
+pub fn EditorExportPresetExportFilter::to_int64(
+  self : EditorExportPresetExportFilter,
+) -> Int64 {
+  match self {
+    EXPORT_ALL_RESOURCES => 0L
+    EXPORT_SELECTED_SCENES => 1L
+    EXPORT_SELECTED_RESOURCES => 2L
+    EXCLUDE_SELECTED_RESOURCES => 3L
+    EXPORT_CUSTOMIZED => 4L
+  }
+}
+
+///|
+pub fn EditorExportPresetExportFilter::from_int64(
+  value : Int64,
+) -> EditorExportPresetExportFilter {
+  match value {
+    0L => EXPORT_ALL_RESOURCES
+    1L => EXPORT_SELECTED_SCENES
+    2L => EXPORT_SELECTED_RESOURCES
+    3L => EXCLUDE_SELECTED_RESOURCES
+    4L => EXPORT_CUSTOMIZED
+    _ => EXPORT_ALL_RESOURCES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorExportPresetFileExportMode {
   MODE_FILE_NOT_CUSTOMIZED = 0
@@ -2260,11 +7832,59 @@ pub enum EditorExportPresetFileExportMode {
 }
 
 ///|
+pub fn EditorExportPresetFileExportMode::to_int64(
+  self : EditorExportPresetFileExportMode,
+) -> Int64 {
+  match self {
+    MODE_FILE_NOT_CUSTOMIZED => 0L
+    MODE_FILE_STRIP => 1L
+    MODE_FILE_KEEP => 2L
+    MODE_FILE_REMOVE => 3L
+  }
+}
+
+///|
+pub fn EditorExportPresetFileExportMode::from_int64(
+  value : Int64,
+) -> EditorExportPresetFileExportMode {
+  match value {
+    0L => MODE_FILE_NOT_CUSTOMIZED
+    1L => MODE_FILE_STRIP
+    2L => MODE_FILE_KEEP
+    3L => MODE_FILE_REMOVE
+    _ => MODE_FILE_NOT_CUSTOMIZED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorExportPresetScriptExportMode {
   MODE_SCRIPT_TEXT = 0
   MODE_SCRIPT_BINARY_TOKENS = 1
   MODE_SCRIPT_BINARY_TOKENS_COMPRESSED = 2
+}
+
+///|
+pub fn EditorExportPresetScriptExportMode::to_int64(
+  self : EditorExportPresetScriptExportMode,
+) -> Int64 {
+  match self {
+    MODE_SCRIPT_TEXT => 0L
+    MODE_SCRIPT_BINARY_TOKENS => 1L
+    MODE_SCRIPT_BINARY_TOKENS_COMPRESSED => 2L
+  }
+}
+
+///|
+pub fn EditorExportPresetScriptExportMode::from_int64(
+  value : Int64,
+) -> EditorExportPresetScriptExportMode {
+  match value {
+    0L => MODE_SCRIPT_TEXT
+    1L => MODE_SCRIPT_BINARY_TOKENS
+    2L => MODE_SCRIPT_BINARY_TOKENS_COMPRESSED
+    _ => MODE_SCRIPT_TEXT
+  }
 }
 
 ///|
@@ -2285,6 +7905,47 @@ pub enum EditorFeatureProfileFeature {
 }
 
 ///|
+pub fn EditorFeatureProfileFeature::to_int64(
+  self : EditorFeatureProfileFeature,
+) -> Int64 {
+  match self {
+    FEATURE_3D => 0L
+    FEATURE_SCRIPT => 1L
+    FEATURE_ASSET_LIB => 2L
+    FEATURE_SCENE_TREE => 3L
+    FEATURE_NODE_DOCK => 4L
+    FEATURE_FILESYSTEM_DOCK => 5L
+    FEATURE_IMPORT_DOCK => 6L
+    FEATURE_HISTORY_DOCK => 7L
+    FEATURE_GAME => 8L
+    FEATURE_SIGNALS_DOCK => 9L
+    FEATURE_GROUPS_DOCK => 10L
+    FEATURE_MAX => 11L
+  }
+}
+
+///|
+pub fn EditorFeatureProfileFeature::from_int64(
+  value : Int64,
+) -> EditorFeatureProfileFeature {
+  match value {
+    0L => FEATURE_3D
+    1L => FEATURE_SCRIPT
+    2L => FEATURE_ASSET_LIB
+    3L => FEATURE_SCENE_TREE
+    4L => FEATURE_NODE_DOCK
+    5L => FEATURE_FILESYSTEM_DOCK
+    6L => FEATURE_IMPORT_DOCK
+    7L => FEATURE_HISTORY_DOCK
+    8L => FEATURE_GAME
+    9L => FEATURE_SIGNALS_DOCK
+    10L => FEATURE_GROUPS_DOCK
+    11L => FEATURE_MAX
+    _ => FEATURE_3D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorPluginCustomControlContainer {
   CONTAINER_TOOLBAR = 0
@@ -2302,11 +7963,75 @@ pub enum EditorPluginCustomControlContainer {
 }
 
 ///|
+pub fn EditorPluginCustomControlContainer::to_int64(
+  self : EditorPluginCustomControlContainer,
+) -> Int64 {
+  match self {
+    CONTAINER_TOOLBAR => 0L
+    CONTAINER_SPATIAL_EDITOR_MENU => 1L
+    CONTAINER_SPATIAL_EDITOR_SIDE_LEFT => 2L
+    CONTAINER_SPATIAL_EDITOR_SIDE_RIGHT => 3L
+    CONTAINER_SPATIAL_EDITOR_BOTTOM => 4L
+    CONTAINER_CANVAS_EDITOR_MENU => 5L
+    CONTAINER_CANVAS_EDITOR_SIDE_LEFT => 6L
+    CONTAINER_CANVAS_EDITOR_SIDE_RIGHT => 7L
+    CONTAINER_CANVAS_EDITOR_BOTTOM => 8L
+    CONTAINER_INSPECTOR_BOTTOM => 9L
+    CONTAINER_PROJECT_SETTING_TAB_LEFT => 10L
+    CONTAINER_PROJECT_SETTING_TAB_RIGHT => 11L
+  }
+}
+
+///|
+pub fn EditorPluginCustomControlContainer::from_int64(
+  value : Int64,
+) -> EditorPluginCustomControlContainer {
+  match value {
+    0L => CONTAINER_TOOLBAR
+    1L => CONTAINER_SPATIAL_EDITOR_MENU
+    2L => CONTAINER_SPATIAL_EDITOR_SIDE_LEFT
+    3L => CONTAINER_SPATIAL_EDITOR_SIDE_RIGHT
+    4L => CONTAINER_SPATIAL_EDITOR_BOTTOM
+    5L => CONTAINER_CANVAS_EDITOR_MENU
+    6L => CONTAINER_CANVAS_EDITOR_SIDE_LEFT
+    7L => CONTAINER_CANVAS_EDITOR_SIDE_RIGHT
+    8L => CONTAINER_CANVAS_EDITOR_BOTTOM
+    9L => CONTAINER_INSPECTOR_BOTTOM
+    10L => CONTAINER_PROJECT_SETTING_TAB_LEFT
+    11L => CONTAINER_PROJECT_SETTING_TAB_RIGHT
+    _ => CONTAINER_TOOLBAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorPluginAfterGUIInput {
   AFTER_GUI_INPUT_PASS = 0
   AFTER_GUI_INPUT_STOP = 1
   AFTER_GUI_INPUT_CUSTOM = 2
+}
+
+///|
+pub fn EditorPluginAfterGUIInput::to_int64(
+  self : EditorPluginAfterGUIInput,
+) -> Int64 {
+  match self {
+    AFTER_GUI_INPUT_PASS => 0L
+    AFTER_GUI_INPUT_STOP => 1L
+    AFTER_GUI_INPUT_CUSTOM => 2L
+  }
+}
+
+///|
+pub fn EditorPluginAfterGUIInput::from_int64(
+  value : Int64,
+) -> EditorPluginAfterGUIInput {
+  match value {
+    0L => AFTER_GUI_INPUT_PASS
+    1L => AFTER_GUI_INPUT_STOP
+    2L => AFTER_GUI_INPUT_CUSTOM
+    _ => AFTER_GUI_INPUT_PASS
+  }
 }
 
 ///|
@@ -2323,6 +8048,39 @@ pub enum EditorScenePostImportPluginInternalImportCategory {
 }
 
 ///|
+pub fn EditorScenePostImportPluginInternalImportCategory::to_int64(
+  self : EditorScenePostImportPluginInternalImportCategory,
+) -> Int64 {
+  match self {
+    INTERNAL_IMPORT_CATEGORY_NODE => 0L
+    INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE => 1L
+    INTERNAL_IMPORT_CATEGORY_MESH => 2L
+    INTERNAL_IMPORT_CATEGORY_MATERIAL => 3L
+    INTERNAL_IMPORT_CATEGORY_ANIMATION => 4L
+    INTERNAL_IMPORT_CATEGORY_ANIMATION_NODE => 5L
+    INTERNAL_IMPORT_CATEGORY_SKELETON_3D_NODE => 6L
+    INTERNAL_IMPORT_CATEGORY_MAX => 7L
+  }
+}
+
+///|
+pub fn EditorScenePostImportPluginInternalImportCategory::from_int64(
+  value : Int64,
+) -> EditorScenePostImportPluginInternalImportCategory {
+  match value {
+    0L => INTERNAL_IMPORT_CATEGORY_NODE
+    1L => INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE
+    2L => INTERNAL_IMPORT_CATEGORY_MESH
+    3L => INTERNAL_IMPORT_CATEGORY_MATERIAL
+    4L => INTERNAL_IMPORT_CATEGORY_ANIMATION
+    5L => INTERNAL_IMPORT_CATEGORY_ANIMATION_NODE
+    6L => INTERNAL_IMPORT_CATEGORY_SKELETON_3D_NODE
+    7L => INTERNAL_IMPORT_CATEGORY_MAX
+    _ => INTERNAL_IMPORT_CATEGORY_NODE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorSpinSliderControlState {
   CONTROL_STATE_DEFAULT = 0
@@ -2331,11 +8089,55 @@ pub enum EditorSpinSliderControlState {
 }
 
 ///|
+pub fn EditorSpinSliderControlState::to_int64(
+  self : EditorSpinSliderControlState,
+) -> Int64 {
+  match self {
+    CONTROL_STATE_DEFAULT => 0L
+    CONTROL_STATE_PREFER_SLIDER => 1L
+    CONTROL_STATE_HIDE => 2L
+  }
+}
+
+///|
+pub fn EditorSpinSliderControlState::from_int64(
+  value : Int64,
+) -> EditorSpinSliderControlState {
+  match value {
+    0L => CONTROL_STATE_DEFAULT
+    1L => CONTROL_STATE_PREFER_SLIDER
+    2L => CONTROL_STATE_HIDE
+    _ => CONTROL_STATE_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorToasterSeverity {
   SEVERITY_INFO = 0
   SEVERITY_WARNING = 1
   SEVERITY_ERROR = 2
+}
+
+///|
+pub fn EditorToasterSeverity::to_int64(self : EditorToasterSeverity) -> Int64 {
+  match self {
+    SEVERITY_INFO => 0L
+    SEVERITY_WARNING => 1L
+    SEVERITY_ERROR => 2L
+  }
+}
+
+///|
+pub fn EditorToasterSeverity::from_int64(
+  value : Int64,
+) -> EditorToasterSeverity {
+  match value {
+    0L => SEVERITY_INFO
+    1L => SEVERITY_WARNING
+    2L => SEVERITY_ERROR
+    _ => SEVERITY_INFO
+  }
 }
 
 ///|
@@ -2350,11 +8152,63 @@ pub enum EditorVCSInterfaceChangeType {
 }
 
 ///|
+pub fn EditorVCSInterfaceChangeType::to_int64(
+  self : EditorVCSInterfaceChangeType,
+) -> Int64 {
+  match self {
+    CHANGE_TYPE_NEW => 0L
+    CHANGE_TYPE_MODIFIED => 1L
+    CHANGE_TYPE_RENAMED => 2L
+    CHANGE_TYPE_DELETED => 3L
+    CHANGE_TYPE_TYPECHANGE => 4L
+    CHANGE_TYPE_UNMERGED => 5L
+  }
+}
+
+///|
+pub fn EditorVCSInterfaceChangeType::from_int64(
+  value : Int64,
+) -> EditorVCSInterfaceChangeType {
+  match value {
+    0L => CHANGE_TYPE_NEW
+    1L => CHANGE_TYPE_MODIFIED
+    2L => CHANGE_TYPE_RENAMED
+    3L => CHANGE_TYPE_DELETED
+    4L => CHANGE_TYPE_TYPECHANGE
+    5L => CHANGE_TYPE_UNMERGED
+    _ => CHANGE_TYPE_NEW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EditorVCSInterfaceTreeArea {
   TREE_AREA_COMMIT = 0
   TREE_AREA_STAGED = 1
   TREE_AREA_UNSTAGED = 2
+}
+
+///|
+pub fn EditorVCSInterfaceTreeArea::to_int64(
+  self : EditorVCSInterfaceTreeArea,
+) -> Int64 {
+  match self {
+    TREE_AREA_COMMIT => 0L
+    TREE_AREA_STAGED => 1L
+    TREE_AREA_UNSTAGED => 2L
+  }
+}
+
+///|
+pub fn EditorVCSInterfaceTreeArea::from_int64(
+  value : Int64,
+) -> EditorVCSInterfaceTreeArea {
+  match value {
+    0L => TREE_AREA_COMMIT
+    1L => TREE_AREA_STAGED
+    2L => TREE_AREA_UNSTAGED
+    _ => TREE_AREA_COMMIT
+  }
 }
 
 ///|
@@ -2370,6 +8224,33 @@ pub enum EnvironmentBGMode {
 }
 
 ///|
+pub fn EnvironmentBGMode::to_int64(self : EnvironmentBGMode) -> Int64 {
+  match self {
+    BG_CLEAR_COLOR => 0L
+    BG_COLOR => 1L
+    BG_SKY => 2L
+    BG_CANVAS => 3L
+    BG_KEEP => 4L
+    BG_CAMERA_FEED => 5L
+    BG_MAX => 6L
+  }
+}
+
+///|
+pub fn EnvironmentBGMode::from_int64(value : Int64) -> EnvironmentBGMode {
+  match value {
+    0L => BG_CLEAR_COLOR
+    1L => BG_COLOR
+    2L => BG_SKY
+    3L => BG_CANVAS
+    4L => BG_KEEP
+    5L => BG_CAMERA_FEED
+    6L => BG_MAX
+    _ => BG_CLEAR_COLOR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EnvironmentAmbientSource {
   AMBIENT_SOURCE_BG = 0
@@ -2379,11 +8260,59 @@ pub enum EnvironmentAmbientSource {
 }
 
 ///|
+pub fn EnvironmentAmbientSource::to_int64(
+  self : EnvironmentAmbientSource,
+) -> Int64 {
+  match self {
+    AMBIENT_SOURCE_BG => 0L
+    AMBIENT_SOURCE_DISABLED => 1L
+    AMBIENT_SOURCE_COLOR => 2L
+    AMBIENT_SOURCE_SKY => 3L
+  }
+}
+
+///|
+pub fn EnvironmentAmbientSource::from_int64(
+  value : Int64,
+) -> EnvironmentAmbientSource {
+  match value {
+    0L => AMBIENT_SOURCE_BG
+    1L => AMBIENT_SOURCE_DISABLED
+    2L => AMBIENT_SOURCE_COLOR
+    3L => AMBIENT_SOURCE_SKY
+    _ => AMBIENT_SOURCE_BG
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EnvironmentReflectionSource {
   REFLECTION_SOURCE_BG = 0
   REFLECTION_SOURCE_DISABLED = 1
   REFLECTION_SOURCE_SKY = 2
+}
+
+///|
+pub fn EnvironmentReflectionSource::to_int64(
+  self : EnvironmentReflectionSource,
+) -> Int64 {
+  match self {
+    REFLECTION_SOURCE_BG => 0L
+    REFLECTION_SOURCE_DISABLED => 1L
+    REFLECTION_SOURCE_SKY => 2L
+  }
+}
+
+///|
+pub fn EnvironmentReflectionSource::from_int64(
+  value : Int64,
+) -> EnvironmentReflectionSource {
+  match value {
+    0L => REFLECTION_SOURCE_BG
+    1L => REFLECTION_SOURCE_DISABLED
+    2L => REFLECTION_SOURCE_SKY
+    _ => REFLECTION_SOURCE_BG
+  }
 }
 
 ///|
@@ -2397,6 +8326,31 @@ pub enum EnvironmentToneMapper {
 }
 
 ///|
+pub fn EnvironmentToneMapper::to_int64(self : EnvironmentToneMapper) -> Int64 {
+  match self {
+    TONE_MAPPER_LINEAR => 0L
+    TONE_MAPPER_REINHARDT => 1L
+    TONE_MAPPER_FILMIC => 2L
+    TONE_MAPPER_ACES => 3L
+    TONE_MAPPER_AGX => 4L
+  }
+}
+
+///|
+pub fn EnvironmentToneMapper::from_int64(
+  value : Int64,
+) -> EnvironmentToneMapper {
+  match value {
+    0L => TONE_MAPPER_LINEAR
+    1L => TONE_MAPPER_REINHARDT
+    2L => TONE_MAPPER_FILMIC
+    3L => TONE_MAPPER_ACES
+    4L => TONE_MAPPER_AGX
+    _ => TONE_MAPPER_LINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EnvironmentGlowBlendMode {
   GLOW_BLEND_MODE_ADDITIVE = 0
@@ -2407,10 +8361,54 @@ pub enum EnvironmentGlowBlendMode {
 }
 
 ///|
+pub fn EnvironmentGlowBlendMode::to_int64(
+  self : EnvironmentGlowBlendMode,
+) -> Int64 {
+  match self {
+    GLOW_BLEND_MODE_ADDITIVE => 0L
+    GLOW_BLEND_MODE_SCREEN => 1L
+    GLOW_BLEND_MODE_SOFTLIGHT => 2L
+    GLOW_BLEND_MODE_REPLACE => 3L
+    GLOW_BLEND_MODE_MIX => 4L
+  }
+}
+
+///|
+pub fn EnvironmentGlowBlendMode::from_int64(
+  value : Int64,
+) -> EnvironmentGlowBlendMode {
+  match value {
+    0L => GLOW_BLEND_MODE_ADDITIVE
+    1L => GLOW_BLEND_MODE_SCREEN
+    2L => GLOW_BLEND_MODE_SOFTLIGHT
+    3L => GLOW_BLEND_MODE_REPLACE
+    4L => GLOW_BLEND_MODE_MIX
+    _ => GLOW_BLEND_MODE_ADDITIVE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum EnvironmentFogMode {
   FOG_MODE_EXPONENTIAL = 0
   FOG_MODE_DEPTH = 1
+}
+
+///|
+pub fn EnvironmentFogMode::to_int64(self : EnvironmentFogMode) -> Int64 {
+  match self {
+    FOG_MODE_EXPONENTIAL => 0L
+    FOG_MODE_DEPTH => 1L
+  }
+}
+
+///|
+pub fn EnvironmentFogMode::from_int64(value : Int64) -> EnvironmentFogMode {
+  match value {
+    0L => FOG_MODE_EXPONENTIAL
+    1L => FOG_MODE_DEPTH
+    _ => FOG_MODE_EXPONENTIAL
+  }
 }
 
 ///|
@@ -2419,6 +8417,27 @@ pub enum EnvironmentSDFGIYScale {
   SDFGI_Y_SCALE_50_PERCENT = 0
   SDFGI_Y_SCALE_75_PERCENT = 1
   SDFGI_Y_SCALE_100_PERCENT = 2
+}
+
+///|
+pub fn EnvironmentSDFGIYScale::to_int64(self : EnvironmentSDFGIYScale) -> Int64 {
+  match self {
+    SDFGI_Y_SCALE_50_PERCENT => 0L
+    SDFGI_Y_SCALE_75_PERCENT => 1L
+    SDFGI_Y_SCALE_100_PERCENT => 2L
+  }
+}
+
+///|
+pub fn EnvironmentSDFGIYScale::from_int64(
+  value : Int64,
+) -> EnvironmentSDFGIYScale {
+  match value {
+    0L => SDFGI_Y_SCALE_50_PERCENT
+    1L => SDFGI_Y_SCALE_75_PERCENT
+    2L => SDFGI_Y_SCALE_100_PERCENT
+    _ => SDFGI_Y_SCALE_50_PERCENT
+  }
 }
 
 ///|
@@ -2433,6 +8452,33 @@ pub enum FastNoiseLiteNoiseType {
 }
 
 ///|
+pub fn FastNoiseLiteNoiseType::to_int64(self : FastNoiseLiteNoiseType) -> Int64 {
+  match self {
+    TYPE_VALUE => 5L
+    TYPE_VALUE_CUBIC => 4L
+    TYPE_PERLIN => 3L
+    TYPE_CELLULAR => 2L
+    TYPE_SIMPLEX => 0L
+    TYPE_SIMPLEX_SMOOTH => 1L
+  }
+}
+
+///|
+pub fn FastNoiseLiteNoiseType::from_int64(
+  value : Int64,
+) -> FastNoiseLiteNoiseType {
+  match value {
+    5L => TYPE_VALUE
+    4L => TYPE_VALUE_CUBIC
+    3L => TYPE_PERLIN
+    2L => TYPE_CELLULAR
+    0L => TYPE_SIMPLEX
+    1L => TYPE_SIMPLEX_SMOOTH
+    _ => TYPE_VALUE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FastNoiseLiteFractalType {
   FRACTAL_NONE = 0
@@ -2442,12 +8488,62 @@ pub enum FastNoiseLiteFractalType {
 }
 
 ///|
+pub fn FastNoiseLiteFractalType::to_int64(
+  self : FastNoiseLiteFractalType,
+) -> Int64 {
+  match self {
+    FRACTAL_NONE => 0L
+    FRACTAL_FBM => 1L
+    FRACTAL_RIDGED => 2L
+    FRACTAL_PING_PONG => 3L
+  }
+}
+
+///|
+pub fn FastNoiseLiteFractalType::from_int64(
+  value : Int64,
+) -> FastNoiseLiteFractalType {
+  match value {
+    0L => FRACTAL_NONE
+    1L => FRACTAL_FBM
+    2L => FRACTAL_RIDGED
+    3L => FRACTAL_PING_PONG
+    _ => FRACTAL_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FastNoiseLiteCellularDistanceFunction {
   DISTANCE_EUCLIDEAN = 0
   DISTANCE_EUCLIDEAN_SQUARED = 1
   DISTANCE_MANHATTAN = 2
   DISTANCE_HYBRID = 3
+}
+
+///|
+pub fn FastNoiseLiteCellularDistanceFunction::to_int64(
+  self : FastNoiseLiteCellularDistanceFunction,
+) -> Int64 {
+  match self {
+    DISTANCE_EUCLIDEAN => 0L
+    DISTANCE_EUCLIDEAN_SQUARED => 1L
+    DISTANCE_MANHATTAN => 2L
+    DISTANCE_HYBRID => 3L
+  }
+}
+
+///|
+pub fn FastNoiseLiteCellularDistanceFunction::from_int64(
+  value : Int64,
+) -> FastNoiseLiteCellularDistanceFunction {
+  match value {
+    0L => DISTANCE_EUCLIDEAN
+    1L => DISTANCE_EUCLIDEAN_SQUARED
+    2L => DISTANCE_MANHATTAN
+    3L => DISTANCE_HYBRID
+    _ => DISTANCE_EUCLIDEAN
+  }
 }
 
 ///|
@@ -2463,11 +8559,65 @@ pub enum FastNoiseLiteCellularReturnType {
 }
 
 ///|
+pub fn FastNoiseLiteCellularReturnType::to_int64(
+  self : FastNoiseLiteCellularReturnType,
+) -> Int64 {
+  match self {
+    RETURN_CELL_VALUE => 0L
+    RETURN_DISTANCE => 1L
+    RETURN_DISTANCE2 => 2L
+    RETURN_DISTANCE2_ADD => 3L
+    RETURN_DISTANCE2_SUB => 4L
+    RETURN_DISTANCE2_MUL => 5L
+    RETURN_DISTANCE2_DIV => 6L
+  }
+}
+
+///|
+pub fn FastNoiseLiteCellularReturnType::from_int64(
+  value : Int64,
+) -> FastNoiseLiteCellularReturnType {
+  match value {
+    0L => RETURN_CELL_VALUE
+    1L => RETURN_DISTANCE
+    2L => RETURN_DISTANCE2
+    3L => RETURN_DISTANCE2_ADD
+    4L => RETURN_DISTANCE2_SUB
+    5L => RETURN_DISTANCE2_MUL
+    6L => RETURN_DISTANCE2_DIV
+    _ => RETURN_CELL_VALUE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FastNoiseLiteDomainWarpType {
   DOMAIN_WARP_SIMPLEX = 0
   DOMAIN_WARP_SIMPLEX_REDUCED = 1
   DOMAIN_WARP_BASIC_GRID = 2
+}
+
+///|
+pub fn FastNoiseLiteDomainWarpType::to_int64(
+  self : FastNoiseLiteDomainWarpType,
+) -> Int64 {
+  match self {
+    DOMAIN_WARP_SIMPLEX => 0L
+    DOMAIN_WARP_SIMPLEX_REDUCED => 1L
+    DOMAIN_WARP_BASIC_GRID => 2L
+  }
+}
+
+///|
+pub fn FastNoiseLiteDomainWarpType::from_int64(
+  value : Int64,
+) -> FastNoiseLiteDomainWarpType {
+  match value {
+    0L => DOMAIN_WARP_SIMPLEX
+    1L => DOMAIN_WARP_SIMPLEX_REDUCED
+    2L => DOMAIN_WARP_BASIC_GRID
+    _ => DOMAIN_WARP_SIMPLEX
+  }
 }
 
 ///|
@@ -2479,12 +8629,56 @@ pub enum FastNoiseLiteDomainWarpFractalType {
 }
 
 ///|
+pub fn FastNoiseLiteDomainWarpFractalType::to_int64(
+  self : FastNoiseLiteDomainWarpFractalType,
+) -> Int64 {
+  match self {
+    DOMAIN_WARP_FRACTAL_NONE => 0L
+    DOMAIN_WARP_FRACTAL_PROGRESSIVE => 1L
+    DOMAIN_WARP_FRACTAL_INDEPENDENT => 2L
+  }
+}
+
+///|
+pub fn FastNoiseLiteDomainWarpFractalType::from_int64(
+  value : Int64,
+) -> FastNoiseLiteDomainWarpFractalType {
+  match value {
+    0L => DOMAIN_WARP_FRACTAL_NONE
+    1L => DOMAIN_WARP_FRACTAL_PROGRESSIVE
+    2L => DOMAIN_WARP_FRACTAL_INDEPENDENT
+    _ => DOMAIN_WARP_FRACTAL_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FileAccessModeFlags {
   READ = 1
   WRITE = 2
   READ_WRITE = 3
   WRITE_READ = 7
+}
+
+///|
+pub fn FileAccessModeFlags::to_int64(self : FileAccessModeFlags) -> Int64 {
+  match self {
+    READ => 1L
+    WRITE => 2L
+    READ_WRITE => 3L
+    WRITE_READ => 7L
+  }
+}
+
+///|
+pub fn FileAccessModeFlags::from_int64(value : Int64) -> FileAccessModeFlags {
+  match value {
+    1L => READ
+    2L => WRITE
+    3L => READ_WRITE
+    7L => WRITE_READ
+    _ => READ
+  }
 }
 
 ///|
@@ -2498,6 +8692,33 @@ pub enum FileAccessCompressionMode {
 }
 
 ///|
+pub fn FileAccessCompressionMode::to_int64(
+  self : FileAccessCompressionMode,
+) -> Int64 {
+  match self {
+    COMPRESSION_FASTLZ => 0L
+    COMPRESSION_DEFLATE => 1L
+    COMPRESSION_ZSTD => 2L
+    COMPRESSION_GZIP => 3L
+    COMPRESSION_BROTLI => 4L
+  }
+}
+
+///|
+pub fn FileAccessCompressionMode::from_int64(
+  value : Int64,
+) -> FileAccessCompressionMode {
+  match value {
+    0L => COMPRESSION_FASTLZ
+    1L => COMPRESSION_DEFLATE
+    2L => COMPRESSION_ZSTD
+    3L => COMPRESSION_GZIP
+    4L => COMPRESSION_BROTLI
+    _ => COMPRESSION_FASTLZ
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FileDialogFileMode {
   FILE_MODE_OPEN_FILE = 0
@@ -2505,6 +8726,29 @@ pub enum FileDialogFileMode {
   FILE_MODE_OPEN_DIR = 2
   FILE_MODE_OPEN_ANY = 3
   FILE_MODE_SAVE_FILE = 4
+}
+
+///|
+pub fn FileDialogFileMode::to_int64(self : FileDialogFileMode) -> Int64 {
+  match self {
+    FILE_MODE_OPEN_FILE => 0L
+    FILE_MODE_OPEN_FILES => 1L
+    FILE_MODE_OPEN_DIR => 2L
+    FILE_MODE_OPEN_ANY => 3L
+    FILE_MODE_SAVE_FILE => 4L
+  }
+}
+
+///|
+pub fn FileDialogFileMode::from_int64(value : Int64) -> FileDialogFileMode {
+  match value {
+    0L => FILE_MODE_OPEN_FILE
+    1L => FILE_MODE_OPEN_FILES
+    2L => FILE_MODE_OPEN_DIR
+    3L => FILE_MODE_OPEN_ANY
+    4L => FILE_MODE_SAVE_FILE
+    _ => FILE_MODE_OPEN_FILE
+  }
 }
 
 ///|
@@ -2516,10 +8760,48 @@ pub enum FileDialogAccess {
 }
 
 ///|
+pub fn FileDialogAccess::to_int64(self : FileDialogAccess) -> Int64 {
+  match self {
+    ACCESS_RESOURCES => 0L
+    ACCESS_USERDATA => 1L
+    ACCESS_FILESYSTEM => 2L
+  }
+}
+
+///|
+pub fn FileDialogAccess::from_int64(value : Int64) -> FileDialogAccess {
+  match value {
+    0L => ACCESS_RESOURCES
+    1L => ACCESS_USERDATA
+    2L => ACCESS_FILESYSTEM
+    _ => ACCESS_RESOURCES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FileDialogDisplayMode {
   DISPLAY_THUMBNAILS = 0
   DISPLAY_LIST = 1
+}
+
+///|
+pub fn FileDialogDisplayMode::to_int64(self : FileDialogDisplayMode) -> Int64 {
+  match self {
+    DISPLAY_THUMBNAILS => 0L
+    DISPLAY_LIST => 1L
+  }
+}
+
+///|
+pub fn FileDialogDisplayMode::from_int64(
+  value : Int64,
+) -> FileDialogDisplayMode {
+  match value {
+    0L => DISPLAY_THUMBNAILS
+    1L => DISPLAY_LIST
+    _ => DISPLAY_THUMBNAILS
+  }
 }
 
 ///|
@@ -2537,11 +8819,69 @@ pub enum FileDialogCustomization {
 }
 
 ///|
+pub fn FileDialogCustomization::to_int64(
+  self : FileDialogCustomization,
+) -> Int64 {
+  match self {
+    CUSTOMIZATION_HIDDEN_FILES => 0L
+    CUSTOMIZATION_CREATE_FOLDER => 1L
+    CUSTOMIZATION_FILE_FILTER => 2L
+    CUSTOMIZATION_FILE_SORT => 3L
+    CUSTOMIZATION_FAVORITES => 4L
+    CUSTOMIZATION_RECENT => 5L
+    CUSTOMIZATION_LAYOUT => 6L
+    CUSTOMIZATION_OVERWRITE_WARNING => 7L
+    CUSTOMIZATION_DELETE => 8L
+  }
+}
+
+///|
+pub fn FileDialogCustomization::from_int64(
+  value : Int64,
+) -> FileDialogCustomization {
+  match value {
+    0L => CUSTOMIZATION_HIDDEN_FILES
+    1L => CUSTOMIZATION_CREATE_FOLDER
+    2L => CUSTOMIZATION_FILE_FILTER
+    3L => CUSTOMIZATION_FILE_SORT
+    4L => CUSTOMIZATION_FAVORITES
+    5L => CUSTOMIZATION_RECENT
+    6L => CUSTOMIZATION_LAYOUT
+    7L => CUSTOMIZATION_OVERWRITE_WARNING
+    8L => CUSTOMIZATION_DELETE
+    _ => CUSTOMIZATION_HIDDEN_FILES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FlowContainerAlignmentMode {
   ALIGNMENT_BEGIN = 0
   ALIGNMENT_CENTER = 1
   ALIGNMENT_END = 2
+}
+
+///|
+pub fn FlowContainerAlignmentMode::to_int64(
+  self : FlowContainerAlignmentMode,
+) -> Int64 {
+  match self {
+    ALIGNMENT_BEGIN => 0L
+    ALIGNMENT_CENTER => 1L
+    ALIGNMENT_END => 2L
+  }
+}
+
+///|
+pub fn FlowContainerAlignmentMode::from_int64(
+  value : Int64,
+) -> FlowContainerAlignmentMode {
+  match value {
+    0L => ALIGNMENT_BEGIN
+    1L => ALIGNMENT_CENTER
+    2L => ALIGNMENT_END
+    _ => ALIGNMENT_BEGIN
+  }
 }
 
 ///|
@@ -2554,10 +8894,56 @@ pub enum FlowContainerLastWrapAlignmentMode {
 }
 
 ///|
+pub fn FlowContainerLastWrapAlignmentMode::to_int64(
+  self : FlowContainerLastWrapAlignmentMode,
+) -> Int64 {
+  match self {
+    LAST_WRAP_ALIGNMENT_INHERIT => 0L
+    LAST_WRAP_ALIGNMENT_BEGIN => 1L
+    LAST_WRAP_ALIGNMENT_CENTER => 2L
+    LAST_WRAP_ALIGNMENT_END => 3L
+  }
+}
+
+///|
+pub fn FlowContainerLastWrapAlignmentMode::from_int64(
+  value : Int64,
+) -> FlowContainerLastWrapAlignmentMode {
+  match value {
+    0L => LAST_WRAP_ALIGNMENT_INHERIT
+    1L => LAST_WRAP_ALIGNMENT_BEGIN
+    2L => LAST_WRAP_ALIGNMENT_CENTER
+    3L => LAST_WRAP_ALIGNMENT_END
+    _ => LAST_WRAP_ALIGNMENT_INHERIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum FoldableContainerTitlePosition {
   POSITION_TOP = 0
   POSITION_BOTTOM = 1
+}
+
+///|
+pub fn FoldableContainerTitlePosition::to_int64(
+  self : FoldableContainerTitlePosition,
+) -> Int64 {
+  match self {
+    POSITION_TOP => 0L
+    POSITION_BOTTOM => 1L
+  }
+}
+
+///|
+pub fn FoldableContainerTitlePosition::from_int64(
+  value : Int64,
+) -> FoldableContainerTitlePosition {
+  match value {
+    0L => POSITION_TOP
+    1L => POSITION_BOTTOM
+    _ => POSITION_TOP
+  }
 }
 
 ///|
@@ -2567,6 +8953,31 @@ pub enum GDExtensionInitializationLevel {
   INITIALIZATION_LEVEL_SERVERS = 1
   INITIALIZATION_LEVEL_SCENE = 2
   INITIALIZATION_LEVEL_EDITOR = 3
+}
+
+///|
+pub fn GDExtensionInitializationLevel::to_int64(
+  self : GDExtensionInitializationLevel,
+) -> Int64 {
+  match self {
+    INITIALIZATION_LEVEL_CORE => 0L
+    INITIALIZATION_LEVEL_SERVERS => 1L
+    INITIALIZATION_LEVEL_SCENE => 2L
+    INITIALIZATION_LEVEL_EDITOR => 3L
+  }
+}
+
+///|
+pub fn GDExtensionInitializationLevel::from_int64(
+  value : Int64,
+) -> GDExtensionInitializationLevel {
+  match value {
+    0L => INITIALIZATION_LEVEL_CORE
+    1L => INITIALIZATION_LEVEL_SERVERS
+    2L => INITIALIZATION_LEVEL_SCENE
+    3L => INITIALIZATION_LEVEL_EDITOR
+    _ => INITIALIZATION_LEVEL_CORE
+  }
 }
 
 ///|
@@ -2580,6 +8991,33 @@ pub enum GDExtensionManagerLoadStatus {
 }
 
 ///|
+pub fn GDExtensionManagerLoadStatus::to_int64(
+  self : GDExtensionManagerLoadStatus,
+) -> Int64 {
+  match self {
+    LOAD_STATUS_OK => 0L
+    LOAD_STATUS_FAILED => 1L
+    LOAD_STATUS_ALREADY_LOADED => 2L
+    LOAD_STATUS_NOT_LOADED => 3L
+    LOAD_STATUS_NEEDS_RESTART => 4L
+  }
+}
+
+///|
+pub fn GDExtensionManagerLoadStatus::from_int64(
+  value : Int64,
+) -> GDExtensionManagerLoadStatus {
+  match value {
+    0L => LOAD_STATUS_OK
+    1L => LOAD_STATUS_FAILED
+    2L => LOAD_STATUS_ALREADY_LOADED
+    3L => LOAD_STATUS_NOT_LOADED
+    4L => LOAD_STATUS_NEEDS_RESTART
+    _ => LOAD_STATUS_OK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GLTFAccessorGLTFAccessorType {
   TYPE_SCALAR = 0
@@ -2589,6 +9027,37 @@ pub enum GLTFAccessorGLTFAccessorType {
   TYPE_MAT2 = 4
   TYPE_MAT3 = 5
   TYPE_MAT4 = 6
+}
+
+///|
+pub fn GLTFAccessorGLTFAccessorType::to_int64(
+  self : GLTFAccessorGLTFAccessorType,
+) -> Int64 {
+  match self {
+    TYPE_SCALAR => 0L
+    TYPE_VEC2 => 1L
+    TYPE_VEC3 => 2L
+    TYPE_VEC4 => 3L
+    TYPE_MAT2 => 4L
+    TYPE_MAT3 => 5L
+    TYPE_MAT4 => 6L
+  }
+}
+
+///|
+pub fn GLTFAccessorGLTFAccessorType::from_int64(
+  value : Int64,
+) -> GLTFAccessorGLTFAccessorType {
+  match value {
+    0L => TYPE_SCALAR
+    1L => TYPE_VEC2
+    2L => TYPE_VEC3
+    3L => TYPE_VEC4
+    4L => TYPE_MAT2
+    5L => TYPE_MAT3
+    6L => TYPE_MAT4
+    _ => TYPE_SCALAR
+  }
 }
 
 ///|
@@ -2609,11 +9078,75 @@ pub enum GLTFAccessorGLTFComponentType {
 }
 
 ///|
+pub fn GLTFAccessorGLTFComponentType::to_int64(
+  self : GLTFAccessorGLTFComponentType,
+) -> Int64 {
+  match self {
+    COMPONENT_TYPE_NONE => 0L
+    COMPONENT_TYPE_SIGNED_BYTE => 5120L
+    COMPONENT_TYPE_UNSIGNED_BYTE => 5121L
+    COMPONENT_TYPE_SIGNED_SHORT => 5122L
+    COMPONENT_TYPE_UNSIGNED_SHORT => 5123L
+    COMPONENT_TYPE_SIGNED_INT => 5124L
+    COMPONENT_TYPE_UNSIGNED_INT => 5125L
+    COMPONENT_TYPE_SINGLE_FLOAT => 5126L
+    COMPONENT_TYPE_DOUBLE_FLOAT => 5130L
+    COMPONENT_TYPE_HALF_FLOAT => 5131L
+    COMPONENT_TYPE_SIGNED_LONG => 5134L
+    COMPONENT_TYPE_UNSIGNED_LONG => 5135L
+  }
+}
+
+///|
+pub fn GLTFAccessorGLTFComponentType::from_int64(
+  value : Int64,
+) -> GLTFAccessorGLTFComponentType {
+  match value {
+    0L => COMPONENT_TYPE_NONE
+    5120L => COMPONENT_TYPE_SIGNED_BYTE
+    5121L => COMPONENT_TYPE_UNSIGNED_BYTE
+    5122L => COMPONENT_TYPE_SIGNED_SHORT
+    5123L => COMPONENT_TYPE_UNSIGNED_SHORT
+    5124L => COMPONENT_TYPE_SIGNED_INT
+    5125L => COMPONENT_TYPE_UNSIGNED_INT
+    5126L => COMPONENT_TYPE_SINGLE_FLOAT
+    5130L => COMPONENT_TYPE_DOUBLE_FLOAT
+    5131L => COMPONENT_TYPE_HALF_FLOAT
+    5134L => COMPONENT_TYPE_SIGNED_LONG
+    5135L => COMPONENT_TYPE_UNSIGNED_LONG
+    _ => COMPONENT_TYPE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GLTFDocumentRootNodeMode {
   ROOT_NODE_MODE_SINGLE_ROOT = 0
   ROOT_NODE_MODE_KEEP_ROOT = 1
   ROOT_NODE_MODE_MULTI_ROOT = 2
+}
+
+///|
+pub fn GLTFDocumentRootNodeMode::to_int64(
+  self : GLTFDocumentRootNodeMode,
+) -> Int64 {
+  match self {
+    ROOT_NODE_MODE_SINGLE_ROOT => 0L
+    ROOT_NODE_MODE_KEEP_ROOT => 1L
+    ROOT_NODE_MODE_MULTI_ROOT => 2L
+  }
+}
+
+///|
+pub fn GLTFDocumentRootNodeMode::from_int64(
+  value : Int64,
+) -> GLTFDocumentRootNodeMode {
+  match value {
+    0L => ROOT_NODE_MODE_SINGLE_ROOT
+    1L => ROOT_NODE_MODE_KEEP_ROOT
+    2L => ROOT_NODE_MODE_MULTI_ROOT
+    _ => ROOT_NODE_MODE_SINGLE_ROOT
+  }
 }
 
 ///|
@@ -2624,11 +9157,55 @@ pub enum GLTFDocumentTextureMapMode {
 }
 
 ///|
+pub fn GLTFDocumentTextureMapMode::to_int64(
+  self : GLTFDocumentTextureMapMode,
+) -> Int64 {
+  match self {
+    TEXTURE_MAP_MODE_DO_NOT_REMAP => 0L
+    TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL => 1L
+  }
+}
+
+///|
+pub fn GLTFDocumentTextureMapMode::from_int64(
+  value : Int64,
+) -> GLTFDocumentTextureMapMode {
+  match value {
+    0L => TEXTURE_MAP_MODE_DO_NOT_REMAP
+    1L => TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL
+    _ => TEXTURE_MAP_MODE_DO_NOT_REMAP
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GLTFDocumentVisibilityMode {
   VISIBILITY_MODE_INCLUDE_REQUIRED = 0
   VISIBILITY_MODE_INCLUDE_OPTIONAL = 1
   VISIBILITY_MODE_EXCLUDE = 2
+}
+
+///|
+pub fn GLTFDocumentVisibilityMode::to_int64(
+  self : GLTFDocumentVisibilityMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_MODE_INCLUDE_REQUIRED => 0L
+    VISIBILITY_MODE_INCLUDE_OPTIONAL => 1L
+    VISIBILITY_MODE_EXCLUDE => 2L
+  }
+}
+
+///|
+pub fn GLTFDocumentVisibilityMode::from_int64(
+  value : Int64,
+) -> GLTFDocumentVisibilityMode {
+  match value {
+    0L => VISIBILITY_MODE_INCLUDE_REQUIRED
+    1L => VISIBILITY_MODE_INCLUDE_OPTIONAL
+    2L => VISIBILITY_MODE_EXCLUDE
+    _ => VISIBILITY_MODE_INCLUDE_REQUIRED
+  }
 }
 
 ///|
@@ -2648,6 +9225,45 @@ pub enum GLTFObjectModelPropertyGLTFObjectModelType {
 }
 
 ///|
+pub fn GLTFObjectModelPropertyGLTFObjectModelType::to_int64(
+  self : GLTFObjectModelPropertyGLTFObjectModelType,
+) -> Int64 {
+  match self {
+    GLTF_OBJECT_MODEL_TYPE_UNKNOWN => 0L
+    GLTF_OBJECT_MODEL_TYPE_BOOL => 1L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT => 2L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT_ARRAY => 3L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT2 => 4L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT3 => 5L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT4 => 6L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT2X2 => 7L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT3X3 => 8L
+    GLTF_OBJECT_MODEL_TYPE_FLOAT4X4 => 9L
+    GLTF_OBJECT_MODEL_TYPE_INT => 10L
+  }
+}
+
+///|
+pub fn GLTFObjectModelPropertyGLTFObjectModelType::from_int64(
+  value : Int64,
+) -> GLTFObjectModelPropertyGLTFObjectModelType {
+  match value {
+    0L => GLTF_OBJECT_MODEL_TYPE_UNKNOWN
+    1L => GLTF_OBJECT_MODEL_TYPE_BOOL
+    2L => GLTF_OBJECT_MODEL_TYPE_FLOAT
+    3L => GLTF_OBJECT_MODEL_TYPE_FLOAT_ARRAY
+    4L => GLTF_OBJECT_MODEL_TYPE_FLOAT2
+    5L => GLTF_OBJECT_MODEL_TYPE_FLOAT3
+    6L => GLTF_OBJECT_MODEL_TYPE_FLOAT4
+    7L => GLTF_OBJECT_MODEL_TYPE_FLOAT2X2
+    8L => GLTF_OBJECT_MODEL_TYPE_FLOAT3X3
+    9L => GLTF_OBJECT_MODEL_TYPE_FLOAT4X4
+    10L => GLTF_OBJECT_MODEL_TYPE_INT
+    _ => GLTF_OBJECT_MODEL_TYPE_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GLTFStateHandleBinaryImageMode {
   HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES = 0
@@ -2657,11 +9273,59 @@ pub enum GLTFStateHandleBinaryImageMode {
 }
 
 ///|
+pub fn GLTFStateHandleBinaryImageMode::to_int64(
+  self : GLTFStateHandleBinaryImageMode,
+) -> Int64 {
+  match self {
+    HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES => 0L
+    HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES => 1L
+    HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU => 2L
+    HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED => 3L
+  }
+}
+
+///|
+pub fn GLTFStateHandleBinaryImageMode::from_int64(
+  value : Int64,
+) -> GLTFStateHandleBinaryImageMode {
+  match value {
+    0L => HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES
+    1L => HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES
+    2L => HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU
+    3L => HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED
+    _ => HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GPUParticles2DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
   DRAW_ORDER_REVERSE_LIFETIME = 2
+}
+
+///|
+pub fn GPUParticles2DDrawOrder::to_int64(
+  self : GPUParticles2DDrawOrder,
+) -> Int64 {
+  match self {
+    DRAW_ORDER_INDEX => 0L
+    DRAW_ORDER_LIFETIME => 1L
+    DRAW_ORDER_REVERSE_LIFETIME => 2L
+  }
+}
+
+///|
+pub fn GPUParticles2DDrawOrder::from_int64(
+  value : Int64,
+) -> GPUParticles2DDrawOrder {
+  match value {
+    0L => DRAW_ORDER_INDEX
+    1L => DRAW_ORDER_LIFETIME
+    2L => DRAW_ORDER_REVERSE_LIFETIME
+    _ => DRAW_ORDER_INDEX
+  }
 }
 
 ///|
@@ -2675,12 +9339,64 @@ pub enum GPUParticles2DEmitFlags {
 }
 
 ///|
+pub fn GPUParticles2DEmitFlags::to_int64(
+  self : GPUParticles2DEmitFlags,
+) -> Int64 {
+  match self {
+    EMIT_FLAG_POSITION => 1L
+    EMIT_FLAG_ROTATION_SCALE => 2L
+    EMIT_FLAG_VELOCITY => 4L
+    EMIT_FLAG_COLOR => 8L
+    EMIT_FLAG_CUSTOM => 16L
+  }
+}
+
+///|
+pub fn GPUParticles2DEmitFlags::from_int64(
+  value : Int64,
+) -> GPUParticles2DEmitFlags {
+  match value {
+    1L => EMIT_FLAG_POSITION
+    2L => EMIT_FLAG_ROTATION_SCALE
+    4L => EMIT_FLAG_VELOCITY
+    8L => EMIT_FLAG_COLOR
+    16L => EMIT_FLAG_CUSTOM
+    _ => EMIT_FLAG_POSITION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GPUParticles3DDrawOrder {
   DRAW_ORDER_INDEX = 0
   DRAW_ORDER_LIFETIME = 1
   DRAW_ORDER_REVERSE_LIFETIME = 2
   DRAW_ORDER_VIEW_DEPTH = 3
+}
+
+///|
+pub fn GPUParticles3DDrawOrder::to_int64(
+  self : GPUParticles3DDrawOrder,
+) -> Int64 {
+  match self {
+    DRAW_ORDER_INDEX => 0L
+    DRAW_ORDER_LIFETIME => 1L
+    DRAW_ORDER_REVERSE_LIFETIME => 2L
+    DRAW_ORDER_VIEW_DEPTH => 3L
+  }
+}
+
+///|
+pub fn GPUParticles3DDrawOrder::from_int64(
+  value : Int64,
+) -> GPUParticles3DDrawOrder {
+  match value {
+    0L => DRAW_ORDER_INDEX
+    1L => DRAW_ORDER_LIFETIME
+    2L => DRAW_ORDER_REVERSE_LIFETIME
+    3L => DRAW_ORDER_VIEW_DEPTH
+    _ => DRAW_ORDER_INDEX
+  }
 }
 
 ///|
@@ -2694,6 +9410,33 @@ pub enum GPUParticles3DEmitFlags {
 }
 
 ///|
+pub fn GPUParticles3DEmitFlags::to_int64(
+  self : GPUParticles3DEmitFlags,
+) -> Int64 {
+  match self {
+    EMIT_FLAG_POSITION => 1L
+    EMIT_FLAG_ROTATION_SCALE => 2L
+    EMIT_FLAG_VELOCITY => 4L
+    EMIT_FLAG_COLOR => 8L
+    EMIT_FLAG_CUSTOM => 16L
+  }
+}
+
+///|
+pub fn GPUParticles3DEmitFlags::from_int64(
+  value : Int64,
+) -> GPUParticles3DEmitFlags {
+  match value {
+    1L => EMIT_FLAG_POSITION
+    2L => EMIT_FLAG_ROTATION_SCALE
+    4L => EMIT_FLAG_VELOCITY
+    8L => EMIT_FLAG_COLOR
+    16L => EMIT_FLAG_CUSTOM
+    _ => EMIT_FLAG_POSITION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GPUParticles3DTransformAlign {
   TRANSFORM_ALIGN_DISABLED = 0
@@ -2701,6 +9444,33 @@ pub enum GPUParticles3DTransformAlign {
   TRANSFORM_ALIGN_Y_TO_VELOCITY = 2
   TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY = 3
   TRANSFORM_ALIGN_LOCAL_BILLBOARD = 4
+}
+
+///|
+pub fn GPUParticles3DTransformAlign::to_int64(
+  self : GPUParticles3DTransformAlign,
+) -> Int64 {
+  match self {
+    TRANSFORM_ALIGN_DISABLED => 0L
+    TRANSFORM_ALIGN_Z_BILLBOARD => 1L
+    TRANSFORM_ALIGN_Y_TO_VELOCITY => 2L
+    TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY => 3L
+    TRANSFORM_ALIGN_LOCAL_BILLBOARD => 4L
+  }
+}
+
+///|
+pub fn GPUParticles3DTransformAlign::from_int64(
+  value : Int64,
+) -> GPUParticles3DTransformAlign {
+  match value {
+    0L => TRANSFORM_ALIGN_DISABLED
+    1L => TRANSFORM_ALIGN_Z_BILLBOARD
+    2L => TRANSFORM_ALIGN_Y_TO_VELOCITY
+    3L => TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
+    4L => TRANSFORM_ALIGN_LOCAL_BILLBOARD
+    _ => TRANSFORM_ALIGN_DISABLED
+  }
 }
 
 ///|
@@ -2716,10 +9486,62 @@ pub enum GPUParticlesCollisionHeightField3DResolution {
 }
 
 ///|
+pub fn GPUParticlesCollisionHeightField3DResolution::to_int64(
+  self : GPUParticlesCollisionHeightField3DResolution,
+) -> Int64 {
+  match self {
+    RESOLUTION_256 => 0L
+    RESOLUTION_512 => 1L
+    RESOLUTION_1024 => 2L
+    RESOLUTION_2048 => 3L
+    RESOLUTION_4096 => 4L
+    RESOLUTION_8192 => 5L
+    RESOLUTION_MAX => 6L
+  }
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3DResolution::from_int64(
+  value : Int64,
+) -> GPUParticlesCollisionHeightField3DResolution {
+  match value {
+    0L => RESOLUTION_256
+    1L => RESOLUTION_512
+    2L => RESOLUTION_1024
+    3L => RESOLUTION_2048
+    4L => RESOLUTION_4096
+    5L => RESOLUTION_8192
+    6L => RESOLUTION_MAX
+    _ => RESOLUTION_256
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GPUParticlesCollisionHeightField3DUpdateMode {
   UPDATE_MODE_WHEN_MOVED = 0
   UPDATE_MODE_ALWAYS = 1
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3DUpdateMode::to_int64(
+  self : GPUParticlesCollisionHeightField3DUpdateMode,
+) -> Int64 {
+  match self {
+    UPDATE_MODE_WHEN_MOVED => 0L
+    UPDATE_MODE_ALWAYS => 1L
+  }
+}
+
+///|
+pub fn GPUParticlesCollisionHeightField3DUpdateMode::from_int64(
+  value : Int64,
+) -> GPUParticlesCollisionHeightField3DUpdateMode {
+  match value {
+    0L => UPDATE_MODE_WHEN_MOVED
+    1L => UPDATE_MODE_ALWAYS
+    _ => UPDATE_MODE_WHEN_MOVED
+  }
 }
 
 ///|
@@ -2732,6 +9554,37 @@ pub enum GPUParticlesCollisionSDF3DResolution {
   RESOLUTION_256 = 4
   RESOLUTION_512 = 5
   RESOLUTION_MAX = 6
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3DResolution::to_int64(
+  self : GPUParticlesCollisionSDF3DResolution,
+) -> Int64 {
+  match self {
+    RESOLUTION_16 => 0L
+    RESOLUTION_32 => 1L
+    RESOLUTION_64 => 2L
+    RESOLUTION_128 => 3L
+    RESOLUTION_256 => 4L
+    RESOLUTION_512 => 5L
+    RESOLUTION_MAX => 6L
+  }
+}
+
+///|
+pub fn GPUParticlesCollisionSDF3DResolution::from_int64(
+  value : Int64,
+) -> GPUParticlesCollisionSDF3DResolution {
+  match value {
+    0L => RESOLUTION_16
+    1L => RESOLUTION_32
+    2L => RESOLUTION_64
+    3L => RESOLUTION_128
+    4L => RESOLUTION_256
+    5L => RESOLUTION_512
+    6L => RESOLUTION_MAX
+    _ => RESOLUTION_16
+  }
 }
 
 ///|
@@ -2763,6 +9616,69 @@ pub enum Generic6DOFJoint3DParam {
 }
 
 ///|
+pub fn Generic6DOFJoint3DParam::to_int64(
+  self : Generic6DOFJoint3DParam,
+) -> Int64 {
+  match self {
+    PARAM_LINEAR_LOWER_LIMIT => 0L
+    PARAM_LINEAR_UPPER_LIMIT => 1L
+    PARAM_LINEAR_LIMIT_SOFTNESS => 2L
+    PARAM_LINEAR_RESTITUTION => 3L
+    PARAM_LINEAR_DAMPING => 4L
+    PARAM_LINEAR_MOTOR_TARGET_VELOCITY => 5L
+    PARAM_LINEAR_MOTOR_FORCE_LIMIT => 6L
+    PARAM_LINEAR_SPRING_STIFFNESS => 7L
+    PARAM_LINEAR_SPRING_DAMPING => 8L
+    PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT => 9L
+    PARAM_ANGULAR_LOWER_LIMIT => 10L
+    PARAM_ANGULAR_UPPER_LIMIT => 11L
+    PARAM_ANGULAR_LIMIT_SOFTNESS => 12L
+    PARAM_ANGULAR_DAMPING => 13L
+    PARAM_ANGULAR_RESTITUTION => 14L
+    PARAM_ANGULAR_FORCE_LIMIT => 15L
+    PARAM_ANGULAR_ERP => 16L
+    PARAM_ANGULAR_MOTOR_TARGET_VELOCITY => 17L
+    PARAM_ANGULAR_MOTOR_FORCE_LIMIT => 18L
+    PARAM_ANGULAR_SPRING_STIFFNESS => 19L
+    PARAM_ANGULAR_SPRING_DAMPING => 20L
+    PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT => 21L
+    PARAM_MAX => 22L
+  }
+}
+
+///|
+pub fn Generic6DOFJoint3DParam::from_int64(
+  value : Int64,
+) -> Generic6DOFJoint3DParam {
+  match value {
+    0L => PARAM_LINEAR_LOWER_LIMIT
+    1L => PARAM_LINEAR_UPPER_LIMIT
+    2L => PARAM_LINEAR_LIMIT_SOFTNESS
+    3L => PARAM_LINEAR_RESTITUTION
+    4L => PARAM_LINEAR_DAMPING
+    5L => PARAM_LINEAR_MOTOR_TARGET_VELOCITY
+    6L => PARAM_LINEAR_MOTOR_FORCE_LIMIT
+    7L => PARAM_LINEAR_SPRING_STIFFNESS
+    8L => PARAM_LINEAR_SPRING_DAMPING
+    9L => PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT
+    10L => PARAM_ANGULAR_LOWER_LIMIT
+    11L => PARAM_ANGULAR_UPPER_LIMIT
+    12L => PARAM_ANGULAR_LIMIT_SOFTNESS
+    13L => PARAM_ANGULAR_DAMPING
+    14L => PARAM_ANGULAR_RESTITUTION
+    15L => PARAM_ANGULAR_FORCE_LIMIT
+    16L => PARAM_ANGULAR_ERP
+    17L => PARAM_ANGULAR_MOTOR_TARGET_VELOCITY
+    18L => PARAM_ANGULAR_MOTOR_FORCE_LIMIT
+    19L => PARAM_ANGULAR_SPRING_STIFFNESS
+    20L => PARAM_ANGULAR_SPRING_DAMPING
+    21L => PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT
+    22L => PARAM_MAX
+    _ => PARAM_LINEAR_LOWER_LIMIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Generic6DOFJoint3DFlag {
   FLAG_ENABLE_LINEAR_LIMIT = 0
@@ -2775,6 +9691,35 @@ pub enum Generic6DOFJoint3DFlag {
 }
 
 ///|
+pub fn Generic6DOFJoint3DFlag::to_int64(self : Generic6DOFJoint3DFlag) -> Int64 {
+  match self {
+    FLAG_ENABLE_LINEAR_LIMIT => 0L
+    FLAG_ENABLE_ANGULAR_LIMIT => 1L
+    FLAG_ENABLE_LINEAR_SPRING => 3L
+    FLAG_ENABLE_ANGULAR_SPRING => 2L
+    FLAG_ENABLE_MOTOR => 4L
+    FLAG_ENABLE_LINEAR_MOTOR => 5L
+    FLAG_MAX => 6L
+  }
+}
+
+///|
+pub fn Generic6DOFJoint3DFlag::from_int64(
+  value : Int64,
+) -> Generic6DOFJoint3DFlag {
+  match value {
+    0L => FLAG_ENABLE_LINEAR_LIMIT
+    1L => FLAG_ENABLE_ANGULAR_LIMIT
+    3L => FLAG_ENABLE_LINEAR_SPRING
+    2L => FLAG_ENABLE_ANGULAR_SPRING
+    4L => FLAG_ENABLE_MOTOR
+    5L => FLAG_ENABLE_LINEAR_MOTOR
+    6L => FLAG_MAX
+    _ => FLAG_ENABLE_LINEAR_LIMIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Geometry2DPolyBooleanOperation {
   OPERATION_UNION = 0
@@ -2784,11 +9729,57 @@ pub enum Geometry2DPolyBooleanOperation {
 }
 
 ///|
+pub fn Geometry2DPolyBooleanOperation::to_int64(
+  self : Geometry2DPolyBooleanOperation,
+) -> Int64 {
+  match self {
+    OPERATION_UNION => 0L
+    OPERATION_DIFFERENCE => 1L
+    OPERATION_INTERSECTION => 2L
+    OPERATION_XOR => 3L
+  }
+}
+
+///|
+pub fn Geometry2DPolyBooleanOperation::from_int64(
+  value : Int64,
+) -> Geometry2DPolyBooleanOperation {
+  match value {
+    0L => OPERATION_UNION
+    1L => OPERATION_DIFFERENCE
+    2L => OPERATION_INTERSECTION
+    3L => OPERATION_XOR
+    _ => OPERATION_UNION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Geometry2DPolyJoinType {
   JOIN_SQUARE = 0
   JOIN_ROUND = 1
   JOIN_MITER = 2
+}
+
+///|
+pub fn Geometry2DPolyJoinType::to_int64(self : Geometry2DPolyJoinType) -> Int64 {
+  match self {
+    JOIN_SQUARE => 0L
+    JOIN_ROUND => 1L
+    JOIN_MITER => 2L
+  }
+}
+
+///|
+pub fn Geometry2DPolyJoinType::from_int64(
+  value : Int64,
+) -> Geometry2DPolyJoinType {
+  match value {
+    0L => JOIN_SQUARE
+    1L => JOIN_ROUND
+    2L => JOIN_MITER
+    _ => JOIN_SQUARE
+  }
 }
 
 ///|
@@ -2802,6 +9793,31 @@ pub enum Geometry2DPolyEndType {
 }
 
 ///|
+pub fn Geometry2DPolyEndType::to_int64(self : Geometry2DPolyEndType) -> Int64 {
+  match self {
+    END_POLYGON => 0L
+    END_JOINED => 1L
+    END_BUTT => 2L
+    END_SQUARE => 3L
+    END_ROUND => 4L
+  }
+}
+
+///|
+pub fn Geometry2DPolyEndType::from_int64(
+  value : Int64,
+) -> Geometry2DPolyEndType {
+  match value {
+    0L => END_POLYGON
+    1L => END_JOINED
+    2L => END_BUTT
+    3L => END_SQUARE
+    4L => END_ROUND
+    _ => END_POLYGON
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GeometryInstance3DShadowCastingSetting {
   SHADOW_CASTING_SETTING_OFF = 0
@@ -2811,11 +9827,59 @@ pub enum GeometryInstance3DShadowCastingSetting {
 }
 
 ///|
+pub fn GeometryInstance3DShadowCastingSetting::to_int64(
+  self : GeometryInstance3DShadowCastingSetting,
+) -> Int64 {
+  match self {
+    SHADOW_CASTING_SETTING_OFF => 0L
+    SHADOW_CASTING_SETTING_ON => 1L
+    SHADOW_CASTING_SETTING_DOUBLE_SIDED => 2L
+    SHADOW_CASTING_SETTING_SHADOWS_ONLY => 3L
+  }
+}
+
+///|
+pub fn GeometryInstance3DShadowCastingSetting::from_int64(
+  value : Int64,
+) -> GeometryInstance3DShadowCastingSetting {
+  match value {
+    0L => SHADOW_CASTING_SETTING_OFF
+    1L => SHADOW_CASTING_SETTING_ON
+    2L => SHADOW_CASTING_SETTING_DOUBLE_SIDED
+    3L => SHADOW_CASTING_SETTING_SHADOWS_ONLY
+    _ => SHADOW_CASTING_SETTING_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GeometryInstance3DGIMode {
   GI_MODE_DISABLED = 0
   GI_MODE_STATIC = 1
   GI_MODE_DYNAMIC = 2
+}
+
+///|
+pub fn GeometryInstance3DGIMode::to_int64(
+  self : GeometryInstance3DGIMode,
+) -> Int64 {
+  match self {
+    GI_MODE_DISABLED => 0L
+    GI_MODE_STATIC => 1L
+    GI_MODE_DYNAMIC => 2L
+  }
+}
+
+///|
+pub fn GeometryInstance3DGIMode::from_int64(
+  value : Int64,
+) -> GeometryInstance3DGIMode {
+  match value {
+    0L => GI_MODE_DISABLED
+    1L => GI_MODE_STATIC
+    2L => GI_MODE_DYNAMIC
+    _ => GI_MODE_DISABLED
+  }
 }
 
 ///|
@@ -2829,11 +9893,61 @@ pub enum GeometryInstance3DLightmapScale {
 }
 
 ///|
+pub fn GeometryInstance3DLightmapScale::to_int64(
+  self : GeometryInstance3DLightmapScale,
+) -> Int64 {
+  match self {
+    LIGHTMAP_SCALE_1X => 0L
+    LIGHTMAP_SCALE_2X => 1L
+    LIGHTMAP_SCALE_4X => 2L
+    LIGHTMAP_SCALE_8X => 3L
+    LIGHTMAP_SCALE_MAX => 4L
+  }
+}
+
+///|
+pub fn GeometryInstance3DLightmapScale::from_int64(
+  value : Int64,
+) -> GeometryInstance3DLightmapScale {
+  match value {
+    0L => LIGHTMAP_SCALE_1X
+    1L => LIGHTMAP_SCALE_2X
+    2L => LIGHTMAP_SCALE_4X
+    3L => LIGHTMAP_SCALE_8X
+    4L => LIGHTMAP_SCALE_MAX
+    _ => LIGHTMAP_SCALE_1X
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GeometryInstance3DVisibilityRangeFadeMode {
   VISIBILITY_RANGE_FADE_DISABLED = 0
   VISIBILITY_RANGE_FADE_SELF = 1
   VISIBILITY_RANGE_FADE_DEPENDENCIES = 2
+}
+
+///|
+pub fn GeometryInstance3DVisibilityRangeFadeMode::to_int64(
+  self : GeometryInstance3DVisibilityRangeFadeMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_RANGE_FADE_DISABLED => 0L
+    VISIBILITY_RANGE_FADE_SELF => 1L
+    VISIBILITY_RANGE_FADE_DEPENDENCIES => 2L
+  }
+}
+
+///|
+pub fn GeometryInstance3DVisibilityRangeFadeMode::from_int64(
+  value : Int64,
+) -> GeometryInstance3DVisibilityRangeFadeMode {
+  match value {
+    0L => VISIBILITY_RANGE_FADE_DISABLED
+    1L => VISIBILITY_RANGE_FADE_SELF
+    2L => VISIBILITY_RANGE_FADE_DEPENDENCIES
+    _ => VISIBILITY_RANGE_FADE_DISABLED
+  }
 }
 
 ///|
@@ -2845,11 +9959,53 @@ pub enum GradientInterpolationMode {
 }
 
 ///|
+pub fn GradientInterpolationMode::to_int64(
+  self : GradientInterpolationMode,
+) -> Int64 {
+  match self {
+    GRADIENT_INTERPOLATE_LINEAR => 0L
+    GRADIENT_INTERPOLATE_CONSTANT => 1L
+    GRADIENT_INTERPOLATE_CUBIC => 2L
+  }
+}
+
+///|
+pub fn GradientInterpolationMode::from_int64(
+  value : Int64,
+) -> GradientInterpolationMode {
+  match value {
+    0L => GRADIENT_INTERPOLATE_LINEAR
+    1L => GRADIENT_INTERPOLATE_CONSTANT
+    2L => GRADIENT_INTERPOLATE_CUBIC
+    _ => GRADIENT_INTERPOLATE_LINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GradientColorSpace {
   GRADIENT_COLOR_SPACE_SRGB = 0
   GRADIENT_COLOR_SPACE_LINEAR_SRGB = 1
   GRADIENT_COLOR_SPACE_OKLAB = 2
+}
+
+///|
+pub fn GradientColorSpace::to_int64(self : GradientColorSpace) -> Int64 {
+  match self {
+    GRADIENT_COLOR_SPACE_SRGB => 0L
+    GRADIENT_COLOR_SPACE_LINEAR_SRGB => 1L
+    GRADIENT_COLOR_SPACE_OKLAB => 2L
+  }
+}
+
+///|
+pub fn GradientColorSpace::from_int64(value : Int64) -> GradientColorSpace {
+  match value {
+    0L => GRADIENT_COLOR_SPACE_SRGB
+    1L => GRADIENT_COLOR_SPACE_LINEAR_SRGB
+    2L => GRADIENT_COLOR_SPACE_OKLAB
+    _ => GRADIENT_COLOR_SPACE_SRGB
+  }
 }
 
 ///|
@@ -2862,11 +10018,57 @@ pub enum GradientTexture2DFill {
 }
 
 ///|
+pub fn GradientTexture2DFill::to_int64(self : GradientTexture2DFill) -> Int64 {
+  match self {
+    FILL_LINEAR => 0L
+    FILL_RADIAL => 1L
+    FILL_SQUARE => 2L
+    FILL_CONIC => 3L
+  }
+}
+
+///|
+pub fn GradientTexture2DFill::from_int64(
+  value : Int64,
+) -> GradientTexture2DFill {
+  match value {
+    0L => FILL_LINEAR
+    1L => FILL_RADIAL
+    2L => FILL_SQUARE
+    3L => FILL_CONIC
+    _ => FILL_LINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GradientTexture2DRepeat {
   REPEAT_NONE = 0
   REPEAT = 1
   REPEAT_MIRROR = 2
+}
+
+///|
+pub fn GradientTexture2DRepeat::to_int64(
+  self : GradientTexture2DRepeat,
+) -> Int64 {
+  match self {
+    REPEAT_NONE => 0L
+    REPEAT => 1L
+    REPEAT_MIRROR => 2L
+  }
+}
+
+///|
+pub fn GradientTexture2DRepeat::from_int64(
+  value : Int64,
+) -> GradientTexture2DRepeat {
+  match value {
+    0L => REPEAT_NONE
+    1L => REPEAT
+    2L => REPEAT_MIRROR
+    _ => REPEAT_NONE
+  }
 }
 
 ///|
@@ -2877,10 +10079,46 @@ pub enum GraphEditPanningScheme {
 }
 
 ///|
+pub fn GraphEditPanningScheme::to_int64(self : GraphEditPanningScheme) -> Int64 {
+  match self {
+    SCROLL_ZOOMS => 0L
+    SCROLL_PANS => 1L
+  }
+}
+
+///|
+pub fn GraphEditPanningScheme::from_int64(
+  value : Int64,
+) -> GraphEditPanningScheme {
+  match value {
+    0L => SCROLL_ZOOMS
+    1L => SCROLL_PANS
+    _ => SCROLL_ZOOMS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum GraphEditGridPattern {
   GRID_PATTERN_LINES = 0
   GRID_PATTERN_DOTS = 1
+}
+
+///|
+pub fn GraphEditGridPattern::to_int64(self : GraphEditGridPattern) -> Int64 {
+  match self {
+    GRID_PATTERN_LINES => 0L
+    GRID_PATTERN_DOTS => 1L
+  }
+}
+
+///|
+pub fn GraphEditGridPattern::from_int64(value : Int64) -> GraphEditGridPattern {
+  match value {
+    0L => GRID_PATTERN_LINES
+    1L => GRID_PATTERN_DOTS
+    _ => GRID_PATTERN_LINES
+  }
 }
 
 ///|
@@ -2889,6 +10127,29 @@ pub enum GridMapDebugVisibilityMode {
   DEBUG_VISIBILITY_MODE_DEFAULT = 0
   DEBUG_VISIBILITY_MODE_FORCE_SHOW = 1
   DEBUG_VISIBILITY_MODE_FORCE_HIDE = 2
+}
+
+///|
+pub fn GridMapDebugVisibilityMode::to_int64(
+  self : GridMapDebugVisibilityMode,
+) -> Int64 {
+  match self {
+    DEBUG_VISIBILITY_MODE_DEFAULT => 0L
+    DEBUG_VISIBILITY_MODE_FORCE_SHOW => 1L
+    DEBUG_VISIBILITY_MODE_FORCE_HIDE => 2L
+  }
+}
+
+///|
+pub fn GridMapDebugVisibilityMode::from_int64(
+  value : Int64,
+) -> GridMapDebugVisibilityMode {
+  match value {
+    0L => DEBUG_VISIBILITY_MODE_DEFAULT
+    1L => DEBUG_VISIBILITY_MODE_FORCE_SHOW
+    2L => DEBUG_VISIBILITY_MODE_FORCE_HIDE
+    _ => DEBUG_VISIBILITY_MODE_DEFAULT
+  }
 }
 
 ///|
@@ -2907,6 +10168,39 @@ pub enum HTTPClientMethod {
 }
 
 ///|
+pub fn HTTPClientMethod::to_int64(self : HTTPClientMethod) -> Int64 {
+  match self {
+    METHOD_GET => 0L
+    METHOD_HEAD => 1L
+    METHOD_POST => 2L
+    METHOD_PUT => 3L
+    METHOD_DELETE => 4L
+    METHOD_OPTIONS => 5L
+    METHOD_TRACE => 6L
+    METHOD_CONNECT => 7L
+    METHOD_PATCH => 8L
+    METHOD_MAX => 9L
+  }
+}
+
+///|
+pub fn HTTPClientMethod::from_int64(value : Int64) -> HTTPClientMethod {
+  match value {
+    0L => METHOD_GET
+    1L => METHOD_HEAD
+    2L => METHOD_POST
+    3L => METHOD_PUT
+    4L => METHOD_DELETE
+    5L => METHOD_OPTIONS
+    6L => METHOD_TRACE
+    7L => METHOD_CONNECT
+    8L => METHOD_PATCH
+    9L => METHOD_MAX
+    _ => METHOD_GET
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum HTTPClientStatus {
   STATUS_DISCONNECTED = 0
@@ -2919,6 +10213,39 @@ pub enum HTTPClientStatus {
   STATUS_BODY = 7
   STATUS_CONNECTION_ERROR = 8
   STATUS_TLS_HANDSHAKE_ERROR = 9
+}
+
+///|
+pub fn HTTPClientStatus::to_int64(self : HTTPClientStatus) -> Int64 {
+  match self {
+    STATUS_DISCONNECTED => 0L
+    STATUS_RESOLVING => 1L
+    STATUS_CANT_RESOLVE => 2L
+    STATUS_CONNECTING => 3L
+    STATUS_CANT_CONNECT => 4L
+    STATUS_CONNECTED => 5L
+    STATUS_REQUESTING => 6L
+    STATUS_BODY => 7L
+    STATUS_CONNECTION_ERROR => 8L
+    STATUS_TLS_HANDSHAKE_ERROR => 9L
+  }
+}
+
+///|
+pub fn HTTPClientStatus::from_int64(value : Int64) -> HTTPClientStatus {
+  match value {
+    0L => STATUS_DISCONNECTED
+    1L => STATUS_RESOLVING
+    2L => STATUS_CANT_RESOLVE
+    3L => STATUS_CONNECTING
+    4L => STATUS_CANT_CONNECT
+    5L => STATUS_CONNECTED
+    6L => STATUS_REQUESTING
+    7L => STATUS_BODY
+    8L => STATUS_CONNECTION_ERROR
+    9L => STATUS_TLS_HANDSHAKE_ERROR
+    _ => STATUS_DISCONNECTED
+  }
 }
 
 ///|
@@ -2988,6 +10315,143 @@ pub enum HTTPClientResponseCode {
 }
 
 ///|
+pub fn HTTPClientResponseCode::to_int64(self : HTTPClientResponseCode) -> Int64 {
+  match self {
+    RESPONSE_CONTINUE => 100L
+    RESPONSE_SWITCHING_PROTOCOLS => 101L
+    RESPONSE_PROCESSING => 102L
+    RESPONSE_OK => 200L
+    RESPONSE_CREATED => 201L
+    RESPONSE_ACCEPTED => 202L
+    RESPONSE_NON_AUTHORITATIVE_INFORMATION => 203L
+    RESPONSE_NO_CONTENT => 204L
+    RESPONSE_RESET_CONTENT => 205L
+    RESPONSE_PARTIAL_CONTENT => 206L
+    RESPONSE_MULTI_STATUS => 207L
+    RESPONSE_ALREADY_REPORTED => 208L
+    RESPONSE_IM_USED => 226L
+    RESPONSE_MULTIPLE_CHOICES => 300L
+    RESPONSE_MOVED_PERMANENTLY => 301L
+    RESPONSE_FOUND => 302L
+    RESPONSE_SEE_OTHER => 303L
+    RESPONSE_NOT_MODIFIED => 304L
+    RESPONSE_USE_PROXY => 305L
+    RESPONSE_SWITCH_PROXY => 306L
+    RESPONSE_TEMPORARY_REDIRECT => 307L
+    RESPONSE_PERMANENT_REDIRECT => 308L
+    RESPONSE_BAD_REQUEST => 400L
+    RESPONSE_UNAUTHORIZED => 401L
+    RESPONSE_PAYMENT_REQUIRED => 402L
+    RESPONSE_FORBIDDEN => 403L
+    RESPONSE_NOT_FOUND => 404L
+    RESPONSE_METHOD_NOT_ALLOWED => 405L
+    RESPONSE_NOT_ACCEPTABLE => 406L
+    RESPONSE_PROXY_AUTHENTICATION_REQUIRED => 407L
+    RESPONSE_REQUEST_TIMEOUT => 408L
+    RESPONSE_CONFLICT => 409L
+    RESPONSE_GONE => 410L
+    RESPONSE_LENGTH_REQUIRED => 411L
+    RESPONSE_PRECONDITION_FAILED => 412L
+    RESPONSE_REQUEST_ENTITY_TOO_LARGE => 413L
+    RESPONSE_REQUEST_URI_TOO_LONG => 414L
+    RESPONSE_UNSUPPORTED_MEDIA_TYPE => 415L
+    RESPONSE_REQUESTED_RANGE_NOT_SATISFIABLE => 416L
+    RESPONSE_EXPECTATION_FAILED => 417L
+    RESPONSE_IM_A_TEAPOT => 418L
+    RESPONSE_MISDIRECTED_REQUEST => 421L
+    RESPONSE_UNPROCESSABLE_ENTITY => 422L
+    RESPONSE_LOCKED => 423L
+    RESPONSE_FAILED_DEPENDENCY => 424L
+    RESPONSE_UPGRADE_REQUIRED => 426L
+    RESPONSE_PRECONDITION_REQUIRED => 428L
+    RESPONSE_TOO_MANY_REQUESTS => 429L
+    RESPONSE_REQUEST_HEADER_FIELDS_TOO_LARGE => 431L
+    RESPONSE_UNAVAILABLE_FOR_LEGAL_REASONS => 451L
+    RESPONSE_INTERNAL_SERVER_ERROR => 500L
+    RESPONSE_NOT_IMPLEMENTED => 501L
+    RESPONSE_BAD_GATEWAY => 502L
+    RESPONSE_SERVICE_UNAVAILABLE => 503L
+    RESPONSE_GATEWAY_TIMEOUT => 504L
+    RESPONSE_HTTP_VERSION_NOT_SUPPORTED => 505L
+    RESPONSE_VARIANT_ALSO_NEGOTIATES => 506L
+    RESPONSE_INSUFFICIENT_STORAGE => 507L
+    RESPONSE_LOOP_DETECTED => 508L
+    RESPONSE_NOT_EXTENDED => 510L
+    RESPONSE_NETWORK_AUTH_REQUIRED => 511L
+  }
+}
+
+///|
+pub fn HTTPClientResponseCode::from_int64(
+  value : Int64,
+) -> HTTPClientResponseCode {
+  match value {
+    100L => RESPONSE_CONTINUE
+    101L => RESPONSE_SWITCHING_PROTOCOLS
+    102L => RESPONSE_PROCESSING
+    200L => RESPONSE_OK
+    201L => RESPONSE_CREATED
+    202L => RESPONSE_ACCEPTED
+    203L => RESPONSE_NON_AUTHORITATIVE_INFORMATION
+    204L => RESPONSE_NO_CONTENT
+    205L => RESPONSE_RESET_CONTENT
+    206L => RESPONSE_PARTIAL_CONTENT
+    207L => RESPONSE_MULTI_STATUS
+    208L => RESPONSE_ALREADY_REPORTED
+    226L => RESPONSE_IM_USED
+    300L => RESPONSE_MULTIPLE_CHOICES
+    301L => RESPONSE_MOVED_PERMANENTLY
+    302L => RESPONSE_FOUND
+    303L => RESPONSE_SEE_OTHER
+    304L => RESPONSE_NOT_MODIFIED
+    305L => RESPONSE_USE_PROXY
+    306L => RESPONSE_SWITCH_PROXY
+    307L => RESPONSE_TEMPORARY_REDIRECT
+    308L => RESPONSE_PERMANENT_REDIRECT
+    400L => RESPONSE_BAD_REQUEST
+    401L => RESPONSE_UNAUTHORIZED
+    402L => RESPONSE_PAYMENT_REQUIRED
+    403L => RESPONSE_FORBIDDEN
+    404L => RESPONSE_NOT_FOUND
+    405L => RESPONSE_METHOD_NOT_ALLOWED
+    406L => RESPONSE_NOT_ACCEPTABLE
+    407L => RESPONSE_PROXY_AUTHENTICATION_REQUIRED
+    408L => RESPONSE_REQUEST_TIMEOUT
+    409L => RESPONSE_CONFLICT
+    410L => RESPONSE_GONE
+    411L => RESPONSE_LENGTH_REQUIRED
+    412L => RESPONSE_PRECONDITION_FAILED
+    413L => RESPONSE_REQUEST_ENTITY_TOO_LARGE
+    414L => RESPONSE_REQUEST_URI_TOO_LONG
+    415L => RESPONSE_UNSUPPORTED_MEDIA_TYPE
+    416L => RESPONSE_REQUESTED_RANGE_NOT_SATISFIABLE
+    417L => RESPONSE_EXPECTATION_FAILED
+    418L => RESPONSE_IM_A_TEAPOT
+    421L => RESPONSE_MISDIRECTED_REQUEST
+    422L => RESPONSE_UNPROCESSABLE_ENTITY
+    423L => RESPONSE_LOCKED
+    424L => RESPONSE_FAILED_DEPENDENCY
+    426L => RESPONSE_UPGRADE_REQUIRED
+    428L => RESPONSE_PRECONDITION_REQUIRED
+    429L => RESPONSE_TOO_MANY_REQUESTS
+    431L => RESPONSE_REQUEST_HEADER_FIELDS_TOO_LARGE
+    451L => RESPONSE_UNAVAILABLE_FOR_LEGAL_REASONS
+    500L => RESPONSE_INTERNAL_SERVER_ERROR
+    501L => RESPONSE_NOT_IMPLEMENTED
+    502L => RESPONSE_BAD_GATEWAY
+    503L => RESPONSE_SERVICE_UNAVAILABLE
+    504L => RESPONSE_GATEWAY_TIMEOUT
+    505L => RESPONSE_HTTP_VERSION_NOT_SUPPORTED
+    506L => RESPONSE_VARIANT_ALSO_NEGOTIATES
+    507L => RESPONSE_INSUFFICIENT_STORAGE
+    508L => RESPONSE_LOOP_DETECTED
+    510L => RESPONSE_NOT_EXTENDED
+    511L => RESPONSE_NETWORK_AUTH_REQUIRED
+    _ => RESPONSE_CONTINUE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum HTTPRequestResult {
   RESULT_SUCCESS = 0
@@ -3007,11 +10471,73 @@ pub enum HTTPRequestResult {
 }
 
 ///|
+pub fn HTTPRequestResult::to_int64(self : HTTPRequestResult) -> Int64 {
+  match self {
+    RESULT_SUCCESS => 0L
+    RESULT_CHUNKED_BODY_SIZE_MISMATCH => 1L
+    RESULT_CANT_CONNECT => 2L
+    RESULT_CANT_RESOLVE => 3L
+    RESULT_CONNECTION_ERROR => 4L
+    RESULT_TLS_HANDSHAKE_ERROR => 5L
+    RESULT_NO_RESPONSE => 6L
+    RESULT_BODY_SIZE_LIMIT_EXCEEDED => 7L
+    RESULT_BODY_DECOMPRESS_FAILED => 8L
+    RESULT_REQUEST_FAILED => 9L
+    RESULT_DOWNLOAD_FILE_CANT_OPEN => 10L
+    RESULT_DOWNLOAD_FILE_WRITE_ERROR => 11L
+    RESULT_REDIRECT_LIMIT_REACHED => 12L
+    RESULT_TIMEOUT => 13L
+  }
+}
+
+///|
+pub fn HTTPRequestResult::from_int64(value : Int64) -> HTTPRequestResult {
+  match value {
+    0L => RESULT_SUCCESS
+    1L => RESULT_CHUNKED_BODY_SIZE_MISMATCH
+    2L => RESULT_CANT_CONNECT
+    3L => RESULT_CANT_RESOLVE
+    4L => RESULT_CONNECTION_ERROR
+    5L => RESULT_TLS_HANDSHAKE_ERROR
+    6L => RESULT_NO_RESPONSE
+    7L => RESULT_BODY_SIZE_LIMIT_EXCEEDED
+    8L => RESULT_BODY_DECOMPRESS_FAILED
+    9L => RESULT_REQUEST_FAILED
+    10L => RESULT_DOWNLOAD_FILE_CANT_OPEN
+    11L => RESULT_DOWNLOAD_FILE_WRITE_ERROR
+    12L => RESULT_REDIRECT_LIMIT_REACHED
+    13L => RESULT_TIMEOUT
+    _ => RESULT_SUCCESS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum HashingContextHashType {
   HASH_MD5 = 0
   HASH_SHA1 = 1
   HASH_SHA256 = 2
+}
+
+///|
+pub fn HashingContextHashType::to_int64(self : HashingContextHashType) -> Int64 {
+  match self {
+    HASH_MD5 => 0L
+    HASH_SHA1 => 1L
+    HASH_SHA256 => 2L
+  }
+}
+
+///|
+pub fn HashingContextHashType::from_int64(
+  value : Int64,
+) -> HashingContextHashType {
+  match value {
+    0L => HASH_MD5
+    1L => HASH_SHA1
+    2L => HASH_SHA256
+    _ => HASH_MD5
+  }
 }
 
 ///|
@@ -3029,11 +10555,61 @@ pub enum HingeJoint3DParam {
 }
 
 ///|
+pub fn HingeJoint3DParam::to_int64(self : HingeJoint3DParam) -> Int64 {
+  match self {
+    PARAM_BIAS => 0L
+    PARAM_LIMIT_UPPER => 1L
+    PARAM_LIMIT_LOWER => 2L
+    PARAM_LIMIT_BIAS => 3L
+    PARAM_LIMIT_SOFTNESS => 4L
+    PARAM_LIMIT_RELAXATION => 5L
+    PARAM_MOTOR_TARGET_VELOCITY => 6L
+    PARAM_MOTOR_MAX_IMPULSE => 7L
+    PARAM_MAX => 8L
+  }
+}
+
+///|
+pub fn HingeJoint3DParam::from_int64(value : Int64) -> HingeJoint3DParam {
+  match value {
+    0L => PARAM_BIAS
+    1L => PARAM_LIMIT_UPPER
+    2L => PARAM_LIMIT_LOWER
+    3L => PARAM_LIMIT_BIAS
+    4L => PARAM_LIMIT_SOFTNESS
+    5L => PARAM_LIMIT_RELAXATION
+    6L => PARAM_MOTOR_TARGET_VELOCITY
+    7L => PARAM_MOTOR_MAX_IMPULSE
+    8L => PARAM_MAX
+    _ => PARAM_BIAS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum HingeJoint3DFlag {
   FLAG_USE_LIMIT = 0
   FLAG_ENABLE_MOTOR = 1
   FLAG_MAX = 2
+}
+
+///|
+pub fn HingeJoint3DFlag::to_int64(self : HingeJoint3DFlag) -> Int64 {
+  match self {
+    FLAG_USE_LIMIT => 0L
+    FLAG_ENABLE_MOTOR => 1L
+    FLAG_MAX => 2L
+  }
+}
+
+///|
+pub fn HingeJoint3DFlag::from_int64(value : Int64) -> HingeJoint3DFlag {
+  match value {
+    0L => FLAG_USE_LIMIT
+    1L => FLAG_ENABLE_MOTOR
+    2L => FLAG_MAX
+    _ => FLAG_USE_LIMIT
+  }
 }
 
 ///|
@@ -3046,12 +10622,54 @@ pub enum IPResolverStatus {
 }
 
 ///|
+pub fn IPResolverStatus::to_int64(self : IPResolverStatus) -> Int64 {
+  match self {
+    RESOLVER_STATUS_NONE => 0L
+    RESOLVER_STATUS_WAITING => 1L
+    RESOLVER_STATUS_DONE => 2L
+    RESOLVER_STATUS_ERROR => 3L
+  }
+}
+
+///|
+pub fn IPResolverStatus::from_int64(value : Int64) -> IPResolverStatus {
+  match value {
+    0L => RESOLVER_STATUS_NONE
+    1L => RESOLVER_STATUS_WAITING
+    2L => RESOLVER_STATUS_DONE
+    3L => RESOLVER_STATUS_ERROR
+    _ => RESOLVER_STATUS_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum IPType {
   TYPE_NONE = 0
   TYPE_IPV4 = 1
   TYPE_IPV6 = 2
   TYPE_ANY = 3
+}
+
+///|
+pub fn IPType::to_int64(self : IPType) -> Int64 {
+  match self {
+    TYPE_NONE => 0L
+    TYPE_IPV4 => 1L
+    TYPE_IPV6 => 2L
+    TYPE_ANY => 3L
+  }
+}
+
+///|
+pub fn IPType::from_int64(value : Int64) -> IPType {
+  match value {
+    0L => TYPE_NONE
+    1L => TYPE_IPV4
+    2L => TYPE_IPV6
+    3L => TYPE_ANY
+    _ => TYPE_NONE
+  }
 }
 
 ///|
@@ -3108,6 +10726,115 @@ pub enum ImageFormat {
 }
 
 ///|
+pub fn ImageFormat::to_int64(self : ImageFormat) -> Int64 {
+  match self {
+    FORMAT_L8 => 0L
+    FORMAT_LA8 => 1L
+    FORMAT_R8 => 2L
+    FORMAT_RG8 => 3L
+    FORMAT_RGB8 => 4L
+    FORMAT_RGBA8 => 5L
+    FORMAT_RGBA4444 => 6L
+    FORMAT_RGB565 => 7L
+    FORMAT_RF => 8L
+    FORMAT_RGF => 9L
+    FORMAT_RGBF => 10L
+    FORMAT_RGBAF => 11L
+    FORMAT_RH => 12L
+    FORMAT_RGH => 13L
+    FORMAT_RGBH => 14L
+    FORMAT_RGBAH => 15L
+    FORMAT_RGBE9995 => 16L
+    FORMAT_DXT1 => 17L
+    FORMAT_DXT3 => 18L
+    FORMAT_DXT5 => 19L
+    FORMAT_RGTC_R => 20L
+    FORMAT_RGTC_RG => 21L
+    FORMAT_BPTC_RGBA => 22L
+    FORMAT_BPTC_RGBF => 23L
+    FORMAT_BPTC_RGBFU => 24L
+    FORMAT_ETC => 25L
+    FORMAT_ETC2_R11 => 26L
+    FORMAT_ETC2_R11S => 27L
+    FORMAT_ETC2_RG11 => 28L
+    FORMAT_ETC2_RG11S => 29L
+    FORMAT_ETC2_RGB8 => 30L
+    FORMAT_ETC2_RGBA8 => 31L
+    FORMAT_ETC2_RGB8A1 => 32L
+    FORMAT_ETC2_RA_AS_RG => 33L
+    FORMAT_DXT5_RA_AS_RG => 34L
+    FORMAT_ASTC_4x4 => 35L
+    FORMAT_ASTC_4x4_HDR => 36L
+    FORMAT_ASTC_8x8 => 37L
+    FORMAT_ASTC_8x8_HDR => 38L
+    FORMAT_R16 => 39L
+    FORMAT_RG16 => 40L
+    FORMAT_RGB16 => 41L
+    FORMAT_RGBA16 => 42L
+    FORMAT_R16I => 43L
+    FORMAT_RG16I => 44L
+    FORMAT_RGB16I => 45L
+    FORMAT_RGBA16I => 46L
+    FORMAT_MAX => 47L
+  }
+}
+
+///|
+pub fn ImageFormat::from_int64(value : Int64) -> ImageFormat {
+  match value {
+    0L => FORMAT_L8
+    1L => FORMAT_LA8
+    2L => FORMAT_R8
+    3L => FORMAT_RG8
+    4L => FORMAT_RGB8
+    5L => FORMAT_RGBA8
+    6L => FORMAT_RGBA4444
+    7L => FORMAT_RGB565
+    8L => FORMAT_RF
+    9L => FORMAT_RGF
+    10L => FORMAT_RGBF
+    11L => FORMAT_RGBAF
+    12L => FORMAT_RH
+    13L => FORMAT_RGH
+    14L => FORMAT_RGBH
+    15L => FORMAT_RGBAH
+    16L => FORMAT_RGBE9995
+    17L => FORMAT_DXT1
+    18L => FORMAT_DXT3
+    19L => FORMAT_DXT5
+    20L => FORMAT_RGTC_R
+    21L => FORMAT_RGTC_RG
+    22L => FORMAT_BPTC_RGBA
+    23L => FORMAT_BPTC_RGBF
+    24L => FORMAT_BPTC_RGBFU
+    25L => FORMAT_ETC
+    26L => FORMAT_ETC2_R11
+    27L => FORMAT_ETC2_R11S
+    28L => FORMAT_ETC2_RG11
+    29L => FORMAT_ETC2_RG11S
+    30L => FORMAT_ETC2_RGB8
+    31L => FORMAT_ETC2_RGBA8
+    32L => FORMAT_ETC2_RGB8A1
+    33L => FORMAT_ETC2_RA_AS_RG
+    34L => FORMAT_DXT5_RA_AS_RG
+    35L => FORMAT_ASTC_4x4
+    36L => FORMAT_ASTC_4x4_HDR
+    37L => FORMAT_ASTC_8x8
+    38L => FORMAT_ASTC_8x8_HDR
+    39L => FORMAT_R16
+    40L => FORMAT_RG16
+    41L => FORMAT_RGB16
+    42L => FORMAT_RGBA16
+    43L => FORMAT_R16I
+    44L => FORMAT_RG16I
+    45L => FORMAT_RGB16I
+    46L => FORMAT_RGBA16I
+    47L => FORMAT_MAX
+    _ => FORMAT_L8
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ImageInterpolation {
   INTERPOLATE_NEAREST = 0
@@ -3118,11 +10845,53 @@ pub enum ImageInterpolation {
 }
 
 ///|
+pub fn ImageInterpolation::to_int64(self : ImageInterpolation) -> Int64 {
+  match self {
+    INTERPOLATE_NEAREST => 0L
+    INTERPOLATE_BILINEAR => 1L
+    INTERPOLATE_CUBIC => 2L
+    INTERPOLATE_TRILINEAR => 3L
+    INTERPOLATE_LANCZOS => 4L
+  }
+}
+
+///|
+pub fn ImageInterpolation::from_int64(value : Int64) -> ImageInterpolation {
+  match value {
+    0L => INTERPOLATE_NEAREST
+    1L => INTERPOLATE_BILINEAR
+    2L => INTERPOLATE_CUBIC
+    3L => INTERPOLATE_TRILINEAR
+    4L => INTERPOLATE_LANCZOS
+    _ => INTERPOLATE_NEAREST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ImageAlphaMode {
   ALPHA_NONE = 0
   ALPHA_BIT = 1
   ALPHA_BLEND = 2
+}
+
+///|
+pub fn ImageAlphaMode::to_int64(self : ImageAlphaMode) -> Int64 {
+  match self {
+    ALPHA_NONE => 0L
+    ALPHA_BIT => 1L
+    ALPHA_BLEND => 2L
+  }
+}
+
+///|
+pub fn ImageAlphaMode::from_int64(value : Int64) -> ImageAlphaMode {
+  match value {
+    0L => ALPHA_NONE
+    1L => ALPHA_BIT
+    2L => ALPHA_BLEND
+    _ => ALPHA_NONE
+  }
 }
 
 ///|
@@ -3137,6 +10906,31 @@ pub enum ImageCompressMode {
 }
 
 ///|
+pub fn ImageCompressMode::to_int64(self : ImageCompressMode) -> Int64 {
+  match self {
+    COMPRESS_S3TC => 0L
+    COMPRESS_ETC => 1L
+    COMPRESS_ETC2 => 2L
+    COMPRESS_BPTC => 3L
+    COMPRESS_ASTC => 4L
+    COMPRESS_MAX => 5L
+  }
+}
+
+///|
+pub fn ImageCompressMode::from_int64(value : Int64) -> ImageCompressMode {
+  match value {
+    0L => COMPRESS_S3TC
+    1L => COMPRESS_ETC
+    2L => COMPRESS_ETC2
+    3L => COMPRESS_BPTC
+    4L => COMPRESS_ASTC
+    5L => COMPRESS_MAX
+    _ => COMPRESS_S3TC
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ImageUsedChannels {
   USED_CHANNELS_L = 0
@@ -3148,6 +10942,31 @@ pub enum ImageUsedChannels {
 }
 
 ///|
+pub fn ImageUsedChannels::to_int64(self : ImageUsedChannels) -> Int64 {
+  match self {
+    USED_CHANNELS_L => 0L
+    USED_CHANNELS_LA => 1L
+    USED_CHANNELS_R => 2L
+    USED_CHANNELS_RG => 3L
+    USED_CHANNELS_RGB => 4L
+    USED_CHANNELS_RGBA => 5L
+  }
+}
+
+///|
+pub fn ImageUsedChannels::from_int64(value : Int64) -> ImageUsedChannels {
+  match value {
+    0L => USED_CHANNELS_L
+    1L => USED_CHANNELS_LA
+    2L => USED_CHANNELS_R
+    3L => USED_CHANNELS_RG
+    4L => USED_CHANNELS_RGB
+    5L => USED_CHANNELS_RGBA
+    _ => USED_CHANNELS_L
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ImageCompressSource {
   COMPRESS_SOURCE_GENERIC = 0
@@ -3156,10 +10975,46 @@ pub enum ImageCompressSource {
 }
 
 ///|
+pub fn ImageCompressSource::to_int64(self : ImageCompressSource) -> Int64 {
+  match self {
+    COMPRESS_SOURCE_GENERIC => 0L
+    COMPRESS_SOURCE_SRGB => 1L
+    COMPRESS_SOURCE_NORMAL => 2L
+  }
+}
+
+///|
+pub fn ImageCompressSource::from_int64(value : Int64) -> ImageCompressSource {
+  match value {
+    0L => COMPRESS_SOURCE_GENERIC
+    1L => COMPRESS_SOURCE_SRGB
+    2L => COMPRESS_SOURCE_NORMAL
+    _ => COMPRESS_SOURCE_GENERIC
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ImageASTCFormat {
   ASTC_FORMAT_4x4 = 0
   ASTC_FORMAT_8x8 = 1
+}
+
+///|
+pub fn ImageASTCFormat::to_int64(self : ImageASTCFormat) -> Int64 {
+  match self {
+    ASTC_FORMAT_4x4 => 0L
+    ASTC_FORMAT_8x8 => 1L
+  }
+}
+
+///|
+pub fn ImageASTCFormat::from_int64(value : Int64) -> ImageASTCFormat {
+  match value {
+    0L => ASTC_FORMAT_4x4
+    1L => ASTC_FORMAT_8x8
+    _ => ASTC_FORMAT_4x4
+  }
 }
 
 ///|
@@ -3171,6 +11026,31 @@ pub enum InputMouseMode {
   MOUSE_MODE_CONFINED = 3
   MOUSE_MODE_CONFINED_HIDDEN = 4
   MOUSE_MODE_MAX = 5
+}
+
+///|
+pub fn InputMouseMode::to_int64(self : InputMouseMode) -> Int64 {
+  match self {
+    MOUSE_MODE_VISIBLE => 0L
+    MOUSE_MODE_HIDDEN => 1L
+    MOUSE_MODE_CAPTURED => 2L
+    MOUSE_MODE_CONFINED => 3L
+    MOUSE_MODE_CONFINED_HIDDEN => 4L
+    MOUSE_MODE_MAX => 5L
+  }
+}
+
+///|
+pub fn InputMouseMode::from_int64(value : Int64) -> InputMouseMode {
+  match value {
+    0L => MOUSE_MODE_VISIBLE
+    1L => MOUSE_MODE_HIDDEN
+    2L => MOUSE_MODE_CAPTURED
+    3L => MOUSE_MODE_CONFINED
+    4L => MOUSE_MODE_CONFINED_HIDDEN
+    5L => MOUSE_MODE_MAX
+    _ => MOUSE_MODE_VISIBLE
+  }
 }
 
 ///|
@@ -3196,10 +11076,74 @@ pub enum InputCursorShape {
 }
 
 ///|
+pub fn InputCursorShape::to_int64(self : InputCursorShape) -> Int64 {
+  match self {
+    CURSOR_ARROW => 0L
+    CURSOR_IBEAM => 1L
+    CURSOR_POINTING_HAND => 2L
+    CURSOR_CROSS => 3L
+    CURSOR_WAIT => 4L
+    CURSOR_BUSY => 5L
+    CURSOR_DRAG => 6L
+    CURSOR_CAN_DROP => 7L
+    CURSOR_FORBIDDEN => 8L
+    CURSOR_VSIZE => 9L
+    CURSOR_HSIZE => 10L
+    CURSOR_BDIAGSIZE => 11L
+    CURSOR_FDIAGSIZE => 12L
+    CURSOR_MOVE => 13L
+    CURSOR_VSPLIT => 14L
+    CURSOR_HSPLIT => 15L
+    CURSOR_HELP => 16L
+  }
+}
+
+///|
+pub fn InputCursorShape::from_int64(value : Int64) -> InputCursorShape {
+  match value {
+    0L => CURSOR_ARROW
+    1L => CURSOR_IBEAM
+    2L => CURSOR_POINTING_HAND
+    3L => CURSOR_CROSS
+    4L => CURSOR_WAIT
+    5L => CURSOR_BUSY
+    6L => CURSOR_DRAG
+    7L => CURSOR_CAN_DROP
+    8L => CURSOR_FORBIDDEN
+    9L => CURSOR_VSIZE
+    10L => CURSOR_HSIZE
+    11L => CURSOR_BDIAGSIZE
+    12L => CURSOR_FDIAGSIZE
+    13L => CURSOR_MOVE
+    14L => CURSOR_VSPLIT
+    15L => CURSOR_HSPLIT
+    16L => CURSOR_HELP
+    _ => CURSOR_ARROW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ItemListIconMode {
   ICON_MODE_TOP = 0
   ICON_MODE_LEFT = 1
+}
+
+///|
+pub fn ItemListIconMode::to_int64(self : ItemListIconMode) -> Int64 {
+  match self {
+    ICON_MODE_TOP => 0L
+    ICON_MODE_LEFT => 1L
+  }
+}
+
+///|
+pub fn ItemListIconMode::from_int64(value : Int64) -> ItemListIconMode {
+  match value {
+    0L => ICON_MODE_TOP
+    1L => ICON_MODE_LEFT
+    _ => ICON_MODE_TOP
+  }
 }
 
 ///|
@@ -3211,12 +11155,54 @@ pub enum ItemListSelectMode {
 }
 
 ///|
+pub fn ItemListSelectMode::to_int64(self : ItemListSelectMode) -> Int64 {
+  match self {
+    SELECT_SINGLE => 0L
+    SELECT_MULTI => 1L
+    SELECT_TOGGLE => 2L
+  }
+}
+
+///|
+pub fn ItemListSelectMode::from_int64(value : Int64) -> ItemListSelectMode {
+  match value {
+    0L => SELECT_SINGLE
+    1L => SELECT_MULTI
+    2L => SELECT_TOGGLE
+    _ => SELECT_SINGLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ItemListScrollHintMode {
   SCROLL_HINT_MODE_DISABLED = 0
   SCROLL_HINT_MODE_BOTH = 1
   SCROLL_HINT_MODE_TOP = 2
   SCROLL_HINT_MODE_BOTTOM = 3
+}
+
+///|
+pub fn ItemListScrollHintMode::to_int64(self : ItemListScrollHintMode) -> Int64 {
+  match self {
+    SCROLL_HINT_MODE_DISABLED => 0L
+    SCROLL_HINT_MODE_BOTH => 1L
+    SCROLL_HINT_MODE_TOP => 2L
+    SCROLL_HINT_MODE_BOTTOM => 3L
+  }
+}
+
+///|
+pub fn ItemListScrollHintMode::from_int64(
+  value : Int64,
+) -> ItemListScrollHintMode {
+  match value {
+    0L => SCROLL_HINT_MODE_DISABLED
+    1L => SCROLL_HINT_MODE_BOTH
+    2L => SCROLL_HINT_MODE_TOP
+    3L => SCROLL_HINT_MODE_BOTTOM
+    _ => SCROLL_HINT_MODE_DISABLED
+  }
 }
 
 ///|
@@ -3230,12 +11216,56 @@ pub enum Label3DDrawFlags {
 }
 
 ///|
+pub fn Label3DDrawFlags::to_int64(self : Label3DDrawFlags) -> Int64 {
+  match self {
+    FLAG_SHADED => 0L
+    FLAG_DOUBLE_SIDED => 1L
+    FLAG_DISABLE_DEPTH_TEST => 2L
+    FLAG_FIXED_SIZE => 3L
+    FLAG_MAX => 4L
+  }
+}
+
+///|
+pub fn Label3DDrawFlags::from_int64(value : Int64) -> Label3DDrawFlags {
+  match value {
+    0L => FLAG_SHADED
+    1L => FLAG_DOUBLE_SIDED
+    2L => FLAG_DISABLE_DEPTH_TEST
+    3L => FLAG_FIXED_SIZE
+    4L => FLAG_MAX
+    _ => FLAG_SHADED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Label3DAlphaCutMode {
   ALPHA_CUT_DISABLED = 0
   ALPHA_CUT_DISCARD = 1
   ALPHA_CUT_OPAQUE_PREPASS = 2
   ALPHA_CUT_HASH = 3
+}
+
+///|
+pub fn Label3DAlphaCutMode::to_int64(self : Label3DAlphaCutMode) -> Int64 {
+  match self {
+    ALPHA_CUT_DISABLED => 0L
+    ALPHA_CUT_DISCARD => 1L
+    ALPHA_CUT_OPAQUE_PREPASS => 2L
+    ALPHA_CUT_HASH => 3L
+  }
+}
+
+///|
+pub fn Label3DAlphaCutMode::from_int64(value : Int64) -> Label3DAlphaCutMode {
+  match value {
+    0L => ALPHA_CUT_DISABLED
+    1L => ALPHA_CUT_DISCARD
+    2L => ALPHA_CUT_OPAQUE_PREPASS
+    3L => ALPHA_CUT_HASH
+    _ => ALPHA_CUT_DISABLED
+  }
 }
 
 ///|
@@ -3247,11 +11277,49 @@ pub enum Light2DShadowFilter {
 }
 
 ///|
+pub fn Light2DShadowFilter::to_int64(self : Light2DShadowFilter) -> Int64 {
+  match self {
+    SHADOW_FILTER_NONE => 0L
+    SHADOW_FILTER_PCF5 => 1L
+    SHADOW_FILTER_PCF13 => 2L
+  }
+}
+
+///|
+pub fn Light2DShadowFilter::from_int64(value : Int64) -> Light2DShadowFilter {
+  match value {
+    0L => SHADOW_FILTER_NONE
+    1L => SHADOW_FILTER_PCF5
+    2L => SHADOW_FILTER_PCF13
+    _ => SHADOW_FILTER_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Light2DBlendMode {
   BLEND_MODE_ADD = 0
   BLEND_MODE_SUB = 1
   BLEND_MODE_MIX = 2
+}
+
+///|
+pub fn Light2DBlendMode::to_int64(self : Light2DBlendMode) -> Int64 {
+  match self {
+    BLEND_MODE_ADD => 0L
+    BLEND_MODE_SUB => 1L
+    BLEND_MODE_MIX => 2L
+  }
+}
+
+///|
+pub fn Light2DBlendMode::from_int64(value : Int64) -> Light2DBlendMode {
+  match value {
+    0L => BLEND_MODE_ADD
+    1L => BLEND_MODE_SUB
+    2L => BLEND_MODE_MIX
+    _ => BLEND_MODE_ADD
+  }
 }
 
 ///|
@@ -3282,11 +11350,87 @@ pub enum Light3DParam {
 }
 
 ///|
+pub fn Light3DParam::to_int64(self : Light3DParam) -> Int64 {
+  match self {
+    PARAM_ENERGY => 0L
+    PARAM_INDIRECT_ENERGY => 1L
+    PARAM_VOLUMETRIC_FOG_ENERGY => 2L
+    PARAM_SPECULAR => 3L
+    PARAM_RANGE => 4L
+    PARAM_SIZE => 5L
+    PARAM_ATTENUATION => 6L
+    PARAM_SPOT_ANGLE => 7L
+    PARAM_SPOT_ATTENUATION => 8L
+    PARAM_SHADOW_MAX_DISTANCE => 9L
+    PARAM_SHADOW_SPLIT_1_OFFSET => 10L
+    PARAM_SHADOW_SPLIT_2_OFFSET => 11L
+    PARAM_SHADOW_SPLIT_3_OFFSET => 12L
+    PARAM_SHADOW_FADE_START => 13L
+    PARAM_SHADOW_NORMAL_BIAS => 14L
+    PARAM_SHADOW_BIAS => 15L
+    PARAM_SHADOW_PANCAKE_SIZE => 16L
+    PARAM_SHADOW_OPACITY => 17L
+    PARAM_SHADOW_BLUR => 18L
+    PARAM_TRANSMITTANCE_BIAS => 19L
+    PARAM_INTENSITY => 20L
+    PARAM_MAX => 21L
+  }
+}
+
+///|
+pub fn Light3DParam::from_int64(value : Int64) -> Light3DParam {
+  match value {
+    0L => PARAM_ENERGY
+    1L => PARAM_INDIRECT_ENERGY
+    2L => PARAM_VOLUMETRIC_FOG_ENERGY
+    3L => PARAM_SPECULAR
+    4L => PARAM_RANGE
+    5L => PARAM_SIZE
+    6L => PARAM_ATTENUATION
+    7L => PARAM_SPOT_ANGLE
+    8L => PARAM_SPOT_ATTENUATION
+    9L => PARAM_SHADOW_MAX_DISTANCE
+    10L => PARAM_SHADOW_SPLIT_1_OFFSET
+    11L => PARAM_SHADOW_SPLIT_2_OFFSET
+    12L => PARAM_SHADOW_SPLIT_3_OFFSET
+    13L => PARAM_SHADOW_FADE_START
+    14L => PARAM_SHADOW_NORMAL_BIAS
+    15L => PARAM_SHADOW_BIAS
+    16L => PARAM_SHADOW_PANCAKE_SIZE
+    17L => PARAM_SHADOW_OPACITY
+    18L => PARAM_SHADOW_BLUR
+    19L => PARAM_TRANSMITTANCE_BIAS
+    20L => PARAM_INTENSITY
+    21L => PARAM_MAX
+    _ => PARAM_ENERGY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Light3DBakeMode {
   BAKE_DISABLED = 0
   BAKE_STATIC = 1
   BAKE_DYNAMIC = 2
+}
+
+///|
+pub fn Light3DBakeMode::to_int64(self : Light3DBakeMode) -> Int64 {
+  match self {
+    BAKE_DISABLED => 0L
+    BAKE_STATIC => 1L
+    BAKE_DYNAMIC => 2L
+  }
+}
+
+///|
+pub fn Light3DBakeMode::from_int64(value : Int64) -> Light3DBakeMode {
+  match value {
+    0L => BAKE_DISABLED
+    1L => BAKE_STATIC
+    2L => BAKE_DYNAMIC
+    _ => BAKE_DISABLED
+  }
 }
 
 ///|
@@ -3299,6 +11443,29 @@ pub enum LightmapGIBakeQuality {
 }
 
 ///|
+pub fn LightmapGIBakeQuality::to_int64(self : LightmapGIBakeQuality) -> Int64 {
+  match self {
+    BAKE_QUALITY_LOW => 0L
+    BAKE_QUALITY_MEDIUM => 1L
+    BAKE_QUALITY_HIGH => 2L
+    BAKE_QUALITY_ULTRA => 3L
+  }
+}
+
+///|
+pub fn LightmapGIBakeQuality::from_int64(
+  value : Int64,
+) -> LightmapGIBakeQuality {
+  match value {
+    0L => BAKE_QUALITY_LOW
+    1L => BAKE_QUALITY_MEDIUM
+    2L => BAKE_QUALITY_HIGH
+    3L => BAKE_QUALITY_ULTRA
+    _ => BAKE_QUALITY_LOW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LightmapGIGenerateProbes {
   GENERATE_PROBES_DISABLED = 0
@@ -3306,6 +11473,33 @@ pub enum LightmapGIGenerateProbes {
   GENERATE_PROBES_SUBDIV_8 = 2
   GENERATE_PROBES_SUBDIV_16 = 3
   GENERATE_PROBES_SUBDIV_32 = 4
+}
+
+///|
+pub fn LightmapGIGenerateProbes::to_int64(
+  self : LightmapGIGenerateProbes,
+) -> Int64 {
+  match self {
+    GENERATE_PROBES_DISABLED => 0L
+    GENERATE_PROBES_SUBDIV_4 => 1L
+    GENERATE_PROBES_SUBDIV_8 => 2L
+    GENERATE_PROBES_SUBDIV_16 => 3L
+    GENERATE_PROBES_SUBDIV_32 => 4L
+  }
+}
+
+///|
+pub fn LightmapGIGenerateProbes::from_int64(
+  value : Int64,
+) -> LightmapGIGenerateProbes {
+  match value {
+    0L => GENERATE_PROBES_DISABLED
+    1L => GENERATE_PROBES_SUBDIV_4
+    2L => GENERATE_PROBES_SUBDIV_8
+    3L => GENERATE_PROBES_SUBDIV_16
+    4L => GENERATE_PROBES_SUBDIV_32
+    _ => GENERATE_PROBES_DISABLED
+  }
 }
 
 ///|
@@ -3326,12 +11520,74 @@ pub enum LightmapGIBakeError {
 }
 
 ///|
+pub fn LightmapGIBakeError::to_int64(self : LightmapGIBakeError) -> Int64 {
+  match self {
+    BAKE_ERROR_OK => 0L
+    BAKE_ERROR_NO_SCENE_ROOT => 1L
+    BAKE_ERROR_FOREIGN_DATA => 2L
+    BAKE_ERROR_NO_LIGHTMAPPER => 3L
+    BAKE_ERROR_NO_SAVE_PATH => 4L
+    BAKE_ERROR_NO_MESHES => 5L
+    BAKE_ERROR_MESHES_INVALID => 6L
+    BAKE_ERROR_CANT_CREATE_IMAGE => 7L
+    BAKE_ERROR_USER_ABORTED => 8L
+    BAKE_ERROR_TEXTURE_SIZE_TOO_SMALL => 9L
+    BAKE_ERROR_LIGHTMAP_TOO_SMALL => 10L
+    BAKE_ERROR_ATLAS_TOO_SMALL => 11L
+  }
+}
+
+///|
+pub fn LightmapGIBakeError::from_int64(value : Int64) -> LightmapGIBakeError {
+  match value {
+    0L => BAKE_ERROR_OK
+    1L => BAKE_ERROR_NO_SCENE_ROOT
+    2L => BAKE_ERROR_FOREIGN_DATA
+    3L => BAKE_ERROR_NO_LIGHTMAPPER
+    4L => BAKE_ERROR_NO_SAVE_PATH
+    5L => BAKE_ERROR_NO_MESHES
+    6L => BAKE_ERROR_MESHES_INVALID
+    7L => BAKE_ERROR_CANT_CREATE_IMAGE
+    8L => BAKE_ERROR_USER_ABORTED
+    9L => BAKE_ERROR_TEXTURE_SIZE_TOO_SMALL
+    10L => BAKE_ERROR_LIGHTMAP_TOO_SMALL
+    11L => BAKE_ERROR_ATLAS_TOO_SMALL
+    _ => BAKE_ERROR_OK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LightmapGIEnvironmentMode {
   ENVIRONMENT_MODE_DISABLED = 0
   ENVIRONMENT_MODE_SCENE = 1
   ENVIRONMENT_MODE_CUSTOM_SKY = 2
   ENVIRONMENT_MODE_CUSTOM_COLOR = 3
+}
+
+///|
+pub fn LightmapGIEnvironmentMode::to_int64(
+  self : LightmapGIEnvironmentMode,
+) -> Int64 {
+  match self {
+    ENVIRONMENT_MODE_DISABLED => 0L
+    ENVIRONMENT_MODE_SCENE => 1L
+    ENVIRONMENT_MODE_CUSTOM_SKY => 2L
+    ENVIRONMENT_MODE_CUSTOM_COLOR => 3L
+  }
+}
+
+///|
+pub fn LightmapGIEnvironmentMode::from_int64(
+  value : Int64,
+) -> LightmapGIEnvironmentMode {
+  match value {
+    0L => ENVIRONMENT_MODE_DISABLED
+    1L => ENVIRONMENT_MODE_SCENE
+    2L => ENVIRONMENT_MODE_CUSTOM_SKY
+    3L => ENVIRONMENT_MODE_CUSTOM_COLOR
+    _ => ENVIRONMENT_MODE_DISABLED
+  }
 }
 
 ///|
@@ -3343,11 +11599,53 @@ pub enum LightmapGIDataShadowmaskMode {
 }
 
 ///|
+pub fn LightmapGIDataShadowmaskMode::to_int64(
+  self : LightmapGIDataShadowmaskMode,
+) -> Int64 {
+  match self {
+    SHADOWMASK_MODE_NONE => 0L
+    SHADOWMASK_MODE_REPLACE => 1L
+    SHADOWMASK_MODE_OVERLAY => 2L
+  }
+}
+
+///|
+pub fn LightmapGIDataShadowmaskMode::from_int64(
+  value : Int64,
+) -> LightmapGIDataShadowmaskMode {
+  match value {
+    0L => SHADOWMASK_MODE_NONE
+    1L => SHADOWMASK_MODE_REPLACE
+    2L => SHADOWMASK_MODE_OVERLAY
+    _ => SHADOWMASK_MODE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Line2DLineJointMode {
   LINE_JOINT_SHARP = 0
   LINE_JOINT_BEVEL = 1
   LINE_JOINT_ROUND = 2
+}
+
+///|
+pub fn Line2DLineJointMode::to_int64(self : Line2DLineJointMode) -> Int64 {
+  match self {
+    LINE_JOINT_SHARP => 0L
+    LINE_JOINT_BEVEL => 1L
+    LINE_JOINT_ROUND => 2L
+  }
+}
+
+///|
+pub fn Line2DLineJointMode::from_int64(value : Int64) -> Line2DLineJointMode {
+  match value {
+    0L => LINE_JOINT_SHARP
+    1L => LINE_JOINT_BEVEL
+    2L => LINE_JOINT_ROUND
+    _ => LINE_JOINT_SHARP
+  }
 }
 
 ///|
@@ -3359,11 +11657,51 @@ pub enum Line2DLineCapMode {
 }
 
 ///|
+pub fn Line2DLineCapMode::to_int64(self : Line2DLineCapMode) -> Int64 {
+  match self {
+    LINE_CAP_NONE => 0L
+    LINE_CAP_BOX => 1L
+    LINE_CAP_ROUND => 2L
+  }
+}
+
+///|
+pub fn Line2DLineCapMode::from_int64(value : Int64) -> Line2DLineCapMode {
+  match value {
+    0L => LINE_CAP_NONE
+    1L => LINE_CAP_BOX
+    2L => LINE_CAP_ROUND
+    _ => LINE_CAP_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Line2DLineTextureMode {
   LINE_TEXTURE_NONE = 0
   LINE_TEXTURE_TILE = 1
   LINE_TEXTURE_STRETCH = 2
+}
+
+///|
+pub fn Line2DLineTextureMode::to_int64(self : Line2DLineTextureMode) -> Int64 {
+  match self {
+    LINE_TEXTURE_NONE => 0L
+    LINE_TEXTURE_TILE => 1L
+    LINE_TEXTURE_STRETCH => 2L
+  }
+}
+
+///|
+pub fn Line2DLineTextureMode::from_int64(
+  value : Int64,
+) -> Line2DLineTextureMode {
+  match value {
+    0L => LINE_TEXTURE_NONE
+    1L => LINE_TEXTURE_TILE
+    2L => LINE_TEXTURE_STRETCH
+    _ => LINE_TEXTURE_NONE
+  }
 }
 
 ///|
@@ -3404,6 +11742,83 @@ pub enum LineEditMenuItems {
 }
 
 ///|
+pub fn LineEditMenuItems::to_int64(self : LineEditMenuItems) -> Int64 {
+  match self {
+    MENU_CUT => 0L
+    MENU_COPY => 1L
+    MENU_PASTE => 2L
+    MENU_CLEAR => 3L
+    MENU_SELECT_ALL => 4L
+    MENU_UNDO => 5L
+    MENU_REDO => 6L
+    MENU_SUBMENU_TEXT_DIR => 7L
+    MENU_DIR_INHERITED => 8L
+    MENU_DIR_AUTO => 9L
+    MENU_DIR_LTR => 10L
+    MENU_DIR_RTL => 11L
+    MENU_DISPLAY_UCC => 12L
+    MENU_SUBMENU_INSERT_UCC => 13L
+    MENU_INSERT_LRM => 14L
+    MENU_INSERT_RLM => 15L
+    MENU_INSERT_LRE => 16L
+    MENU_INSERT_RLE => 17L
+    MENU_INSERT_LRO => 18L
+    MENU_INSERT_RLO => 19L
+    MENU_INSERT_PDF => 20L
+    MENU_INSERT_ALM => 21L
+    MENU_INSERT_LRI => 22L
+    MENU_INSERT_RLI => 23L
+    MENU_INSERT_FSI => 24L
+    MENU_INSERT_PDI => 25L
+    MENU_INSERT_ZWJ => 26L
+    MENU_INSERT_ZWNJ => 27L
+    MENU_INSERT_WJ => 28L
+    MENU_INSERT_SHY => 29L
+    MENU_EMOJI_AND_SYMBOL => 30L
+    MENU_MAX => 31L
+  }
+}
+
+///|
+pub fn LineEditMenuItems::from_int64(value : Int64) -> LineEditMenuItems {
+  match value {
+    0L => MENU_CUT
+    1L => MENU_COPY
+    2L => MENU_PASTE
+    3L => MENU_CLEAR
+    4L => MENU_SELECT_ALL
+    5L => MENU_UNDO
+    6L => MENU_REDO
+    7L => MENU_SUBMENU_TEXT_DIR
+    8L => MENU_DIR_INHERITED
+    9L => MENU_DIR_AUTO
+    10L => MENU_DIR_LTR
+    11L => MENU_DIR_RTL
+    12L => MENU_DISPLAY_UCC
+    13L => MENU_SUBMENU_INSERT_UCC
+    14L => MENU_INSERT_LRM
+    15L => MENU_INSERT_RLM
+    16L => MENU_INSERT_LRE
+    17L => MENU_INSERT_RLE
+    18L => MENU_INSERT_LRO
+    19L => MENU_INSERT_RLO
+    20L => MENU_INSERT_PDF
+    21L => MENU_INSERT_ALM
+    22L => MENU_INSERT_LRI
+    23L => MENU_INSERT_RLI
+    24L => MENU_INSERT_FSI
+    25L => MENU_INSERT_PDI
+    26L => MENU_INSERT_ZWJ
+    27L => MENU_INSERT_ZWNJ
+    28L => MENU_INSERT_WJ
+    29L => MENU_INSERT_SHY
+    30L => MENU_EMOJI_AND_SYMBOL
+    31L => MENU_MAX
+    _ => MENU_CUT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LineEditVirtualKeyboardType {
   KEYBOARD_TYPE_DEFAULT = 0
@@ -3417,6 +11832,39 @@ pub enum LineEditVirtualKeyboardType {
 }
 
 ///|
+pub fn LineEditVirtualKeyboardType::to_int64(
+  self : LineEditVirtualKeyboardType,
+) -> Int64 {
+  match self {
+    KEYBOARD_TYPE_DEFAULT => 0L
+    KEYBOARD_TYPE_MULTILINE => 1L
+    KEYBOARD_TYPE_NUMBER => 2L
+    KEYBOARD_TYPE_NUMBER_DECIMAL => 3L
+    KEYBOARD_TYPE_PHONE => 4L
+    KEYBOARD_TYPE_EMAIL_ADDRESS => 5L
+    KEYBOARD_TYPE_PASSWORD => 6L
+    KEYBOARD_TYPE_URL => 7L
+  }
+}
+
+///|
+pub fn LineEditVirtualKeyboardType::from_int64(
+  value : Int64,
+) -> LineEditVirtualKeyboardType {
+  match value {
+    0L => KEYBOARD_TYPE_DEFAULT
+    1L => KEYBOARD_TYPE_MULTILINE
+    2L => KEYBOARD_TYPE_NUMBER
+    3L => KEYBOARD_TYPE_NUMBER_DECIMAL
+    4L => KEYBOARD_TYPE_PHONE
+    5L => KEYBOARD_TYPE_EMAIL_ADDRESS
+    6L => KEYBOARD_TYPE_PASSWORD
+    7L => KEYBOARD_TYPE_URL
+    _ => KEYBOARD_TYPE_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LineEditExpandMode {
   EXPAND_MODE_ORIGINAL_SIZE = 0
@@ -3425,11 +11873,53 @@ pub enum LineEditExpandMode {
 }
 
 ///|
+pub fn LineEditExpandMode::to_int64(self : LineEditExpandMode) -> Int64 {
+  match self {
+    EXPAND_MODE_ORIGINAL_SIZE => 0L
+    EXPAND_MODE_FIT_TO_TEXT => 1L
+    EXPAND_MODE_FIT_TO_LINE_EDIT => 2L
+  }
+}
+
+///|
+pub fn LineEditExpandMode::from_int64(value : Int64) -> LineEditExpandMode {
+  match value {
+    0L => EXPAND_MODE_ORIGINAL_SIZE
+    1L => EXPAND_MODE_FIT_TO_TEXT
+    2L => EXPAND_MODE_FIT_TO_LINE_EDIT
+    _ => EXPAND_MODE_ORIGINAL_SIZE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LinkButtonUnderlineMode {
   UNDERLINE_MODE_ALWAYS = 0
   UNDERLINE_MODE_ON_HOVER = 1
   UNDERLINE_MODE_NEVER = 2
+}
+
+///|
+pub fn LinkButtonUnderlineMode::to_int64(
+  self : LinkButtonUnderlineMode,
+) -> Int64 {
+  match self {
+    UNDERLINE_MODE_ALWAYS => 0L
+    UNDERLINE_MODE_ON_HOVER => 1L
+    UNDERLINE_MODE_NEVER => 2L
+  }
+}
+
+///|
+pub fn LinkButtonUnderlineMode::from_int64(
+  value : Int64,
+) -> LinkButtonUnderlineMode {
+  match value {
+    0L => UNDERLINE_MODE_ALWAYS
+    1L => UNDERLINE_MODE_ON_HOVER
+    2L => UNDERLINE_MODE_NEVER
+    _ => UNDERLINE_MODE_ALWAYS
+  }
 }
 
 ///|
@@ -3442,11 +11932,55 @@ pub enum LoggerErrorType {
 }
 
 ///|
+pub fn LoggerErrorType::to_int64(self : LoggerErrorType) -> Int64 {
+  match self {
+    ERROR_TYPE_ERROR => 0L
+    ERROR_TYPE_WARNING => 1L
+    ERROR_TYPE_SCRIPT => 2L
+    ERROR_TYPE_SHADER => 3L
+  }
+}
+
+///|
+pub fn LoggerErrorType::from_int64(value : Int64) -> LoggerErrorType {
+  match value {
+    0L => ERROR_TYPE_ERROR
+    1L => ERROR_TYPE_WARNING
+    2L => ERROR_TYPE_SCRIPT
+    3L => ERROR_TYPE_SHADER
+    _ => ERROR_TYPE_ERROR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum LookAtModifier3DOriginFrom {
   ORIGIN_FROM_SELF = 0
   ORIGIN_FROM_SPECIFIC_BONE = 1
   ORIGIN_FROM_EXTERNAL_NODE = 2
+}
+
+///|
+pub fn LookAtModifier3DOriginFrom::to_int64(
+  self : LookAtModifier3DOriginFrom,
+) -> Int64 {
+  match self {
+    ORIGIN_FROM_SELF => 0L
+    ORIGIN_FROM_SPECIFIC_BONE => 1L
+    ORIGIN_FROM_EXTERNAL_NODE => 2L
+  }
+}
+
+///|
+pub fn LookAtModifier3DOriginFrom::from_int64(
+  value : Int64,
+) -> LookAtModifier3DOriginFrom {
+  match value {
+    0L => ORIGIN_FROM_SELF
+    1L => ORIGIN_FROM_SPECIFIC_BONE
+    2L => ORIGIN_FROM_EXTERNAL_NODE
+    _ => ORIGIN_FROM_SELF
+  }
 }
 
 ///|
@@ -3457,6 +11991,29 @@ pub enum MeshPrimitiveType {
   PRIMITIVE_LINE_STRIP = 2
   PRIMITIVE_TRIANGLES = 3
   PRIMITIVE_TRIANGLE_STRIP = 4
+}
+
+///|
+pub fn MeshPrimitiveType::to_int64(self : MeshPrimitiveType) -> Int64 {
+  match self {
+    PRIMITIVE_POINTS => 0L
+    PRIMITIVE_LINES => 1L
+    PRIMITIVE_LINE_STRIP => 2L
+    PRIMITIVE_TRIANGLES => 3L
+    PRIMITIVE_TRIANGLE_STRIP => 4L
+  }
+}
+
+///|
+pub fn MeshPrimitiveType::from_int64(value : Int64) -> MeshPrimitiveType {
+  match value {
+    0L => PRIMITIVE_POINTS
+    1L => PRIMITIVE_LINES
+    2L => PRIMITIVE_LINE_STRIP
+    3L => PRIMITIVE_TRIANGLES
+    4L => PRIMITIVE_TRIANGLE_STRIP
+    _ => PRIMITIVE_POINTS
+  }
 }
 
 ///|
@@ -3479,6 +12036,47 @@ pub enum MeshArrayType {
 }
 
 ///|
+pub fn MeshArrayType::to_int64(self : MeshArrayType) -> Int64 {
+  match self {
+    ARRAY_VERTEX => 0L
+    ARRAY_NORMAL => 1L
+    ARRAY_TANGENT => 2L
+    ARRAY_COLOR => 3L
+    ARRAY_TEX_UV => 4L
+    ARRAY_TEX_UV2 => 5L
+    ARRAY_CUSTOM0 => 6L
+    ARRAY_CUSTOM1 => 7L
+    ARRAY_CUSTOM2 => 8L
+    ARRAY_CUSTOM3 => 9L
+    ARRAY_BONES => 10L
+    ARRAY_WEIGHTS => 11L
+    ARRAY_INDEX => 12L
+    ARRAY_MAX => 13L
+  }
+}
+
+///|
+pub fn MeshArrayType::from_int64(value : Int64) -> MeshArrayType {
+  match value {
+    0L => ARRAY_VERTEX
+    1L => ARRAY_NORMAL
+    2L => ARRAY_TANGENT
+    3L => ARRAY_COLOR
+    4L => ARRAY_TEX_UV
+    5L => ARRAY_TEX_UV2
+    6L => ARRAY_CUSTOM0
+    7L => ARRAY_CUSTOM1
+    8L => ARRAY_CUSTOM2
+    9L => ARRAY_CUSTOM3
+    10L => ARRAY_BONES
+    11L => ARRAY_WEIGHTS
+    12L => ARRAY_INDEX
+    13L => ARRAY_MAX
+    _ => ARRAY_VERTEX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MeshArrayCustomFormat {
   ARRAY_CUSTOM_RGBA8_UNORM = 0
@@ -3493,10 +12091,60 @@ pub enum MeshArrayCustomFormat {
 }
 
 ///|
+pub fn MeshArrayCustomFormat::to_int64(self : MeshArrayCustomFormat) -> Int64 {
+  match self {
+    ARRAY_CUSTOM_RGBA8_UNORM => 0L
+    ARRAY_CUSTOM_RGBA8_SNORM => 1L
+    ARRAY_CUSTOM_RG_HALF => 2L
+    ARRAY_CUSTOM_RGBA_HALF => 3L
+    ARRAY_CUSTOM_R_FLOAT => 4L
+    ARRAY_CUSTOM_RG_FLOAT => 5L
+    ARRAY_CUSTOM_RGB_FLOAT => 6L
+    ARRAY_CUSTOM_RGBA_FLOAT => 7L
+    ARRAY_CUSTOM_MAX => 8L
+  }
+}
+
+///|
+pub fn MeshArrayCustomFormat::from_int64(
+  value : Int64,
+) -> MeshArrayCustomFormat {
+  match value {
+    0L => ARRAY_CUSTOM_RGBA8_UNORM
+    1L => ARRAY_CUSTOM_RGBA8_SNORM
+    2L => ARRAY_CUSTOM_RG_HALF
+    3L => ARRAY_CUSTOM_RGBA_HALF
+    4L => ARRAY_CUSTOM_R_FLOAT
+    5L => ARRAY_CUSTOM_RG_FLOAT
+    6L => ARRAY_CUSTOM_RGB_FLOAT
+    7L => ARRAY_CUSTOM_RGBA_FLOAT
+    8L => ARRAY_CUSTOM_MAX
+    _ => ARRAY_CUSTOM_RGBA8_UNORM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MeshBlendShapeMode {
   BLEND_SHAPE_MODE_NORMALIZED = 0
   BLEND_SHAPE_MODE_RELATIVE = 1
+}
+
+///|
+pub fn MeshBlendShapeMode::to_int64(self : MeshBlendShapeMode) -> Int64 {
+  match self {
+    BLEND_SHAPE_MODE_NORMALIZED => 0L
+    BLEND_SHAPE_MODE_RELATIVE => 1L
+  }
+}
+
+///|
+pub fn MeshBlendShapeMode::from_int64(value : Int64) -> MeshBlendShapeMode {
+  match value {
+    0L => BLEND_SHAPE_MODE_NORMALIZED
+    1L => BLEND_SHAPE_MODE_RELATIVE
+    _ => BLEND_SHAPE_MODE_NORMALIZED
+  }
 }
 
 ///|
@@ -3507,6 +12155,27 @@ pub enum MeshConvexDecompositionSettingsMode {
 }
 
 ///|
+pub fn MeshConvexDecompositionSettingsMode::to_int64(
+  self : MeshConvexDecompositionSettingsMode,
+) -> Int64 {
+  match self {
+    CONVEX_DECOMPOSITION_MODE_VOXEL => 0L
+    CONVEX_DECOMPOSITION_MODE_TETRAHEDRON => 1L
+  }
+}
+
+///|
+pub fn MeshConvexDecompositionSettingsMode::from_int64(
+  value : Int64,
+) -> MeshConvexDecompositionSettingsMode {
+  match value {
+    0L => CONVEX_DECOMPOSITION_MODE_VOXEL
+    1L => CONVEX_DECOMPOSITION_MODE_TETRAHEDRON
+    _ => CONVEX_DECOMPOSITION_MODE_VOXEL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MultiMeshTransformFormat {
   TRANSFORM_2D = 0
@@ -3514,10 +12183,52 @@ pub enum MultiMeshTransformFormat {
 }
 
 ///|
+pub fn MultiMeshTransformFormat::to_int64(
+  self : MultiMeshTransformFormat,
+) -> Int64 {
+  match self {
+    TRANSFORM_2D => 0L
+    TRANSFORM_3D => 1L
+  }
+}
+
+///|
+pub fn MultiMeshTransformFormat::from_int64(
+  value : Int64,
+) -> MultiMeshTransformFormat {
+  match value {
+    0L => TRANSFORM_2D
+    1L => TRANSFORM_3D
+    _ => TRANSFORM_2D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MultiMeshPhysicsInterpolationQuality {
   INTERP_QUALITY_FAST = 0
   INTERP_QUALITY_HIGH = 1
+}
+
+///|
+pub fn MultiMeshPhysicsInterpolationQuality::to_int64(
+  self : MultiMeshPhysicsInterpolationQuality,
+) -> Int64 {
+  match self {
+    INTERP_QUALITY_FAST => 0L
+    INTERP_QUALITY_HIGH => 1L
+  }
+}
+
+///|
+pub fn MultiMeshPhysicsInterpolationQuality::from_int64(
+  value : Int64,
+) -> MultiMeshPhysicsInterpolationQuality {
+  match value {
+    0L => INTERP_QUALITY_FAST
+    1L => INTERP_QUALITY_HIGH
+    _ => INTERP_QUALITY_FAST
+  }
 }
 
 ///|
@@ -3529,11 +12240,55 @@ pub enum MultiplayerAPIRPCMode {
 }
 
 ///|
+pub fn MultiplayerAPIRPCMode::to_int64(self : MultiplayerAPIRPCMode) -> Int64 {
+  match self {
+    RPC_MODE_DISABLED => 0L
+    RPC_MODE_ANY_PEER => 1L
+    RPC_MODE_AUTHORITY => 2L
+  }
+}
+
+///|
+pub fn MultiplayerAPIRPCMode::from_int64(
+  value : Int64,
+) -> MultiplayerAPIRPCMode {
+  match value {
+    0L => RPC_MODE_DISABLED
+    1L => RPC_MODE_ANY_PEER
+    2L => RPC_MODE_AUTHORITY
+    _ => RPC_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MultiplayerPeerConnectionStatus {
   CONNECTION_DISCONNECTED = 0
   CONNECTION_CONNECTING = 1
   CONNECTION_CONNECTED = 2
+}
+
+///|
+pub fn MultiplayerPeerConnectionStatus::to_int64(
+  self : MultiplayerPeerConnectionStatus,
+) -> Int64 {
+  match self {
+    CONNECTION_DISCONNECTED => 0L
+    CONNECTION_CONNECTING => 1L
+    CONNECTION_CONNECTED => 2L
+  }
+}
+
+///|
+pub fn MultiplayerPeerConnectionStatus::from_int64(
+  value : Int64,
+) -> MultiplayerPeerConnectionStatus {
+  match value {
+    0L => CONNECTION_DISCONNECTED
+    1L => CONNECTION_CONNECTING
+    2L => CONNECTION_CONNECTED
+    _ => CONNECTION_DISCONNECTED
+  }
 }
 
 ///|
@@ -3545,11 +12300,57 @@ pub enum MultiplayerPeerTransferMode {
 }
 
 ///|
+pub fn MultiplayerPeerTransferMode::to_int64(
+  self : MultiplayerPeerTransferMode,
+) -> Int64 {
+  match self {
+    TRANSFER_MODE_UNRELIABLE => 0L
+    TRANSFER_MODE_UNRELIABLE_ORDERED => 1L
+    TRANSFER_MODE_RELIABLE => 2L
+  }
+}
+
+///|
+pub fn MultiplayerPeerTransferMode::from_int64(
+  value : Int64,
+) -> MultiplayerPeerTransferMode {
+  match value {
+    0L => TRANSFER_MODE_UNRELIABLE
+    1L => TRANSFER_MODE_UNRELIABLE_ORDERED
+    2L => TRANSFER_MODE_RELIABLE
+    _ => TRANSFER_MODE_UNRELIABLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum MultiplayerSynchronizerVisibilityUpdateMode {
   VISIBILITY_PROCESS_IDLE = 0
   VISIBILITY_PROCESS_PHYSICS = 1
   VISIBILITY_PROCESS_NONE = 2
+}
+
+///|
+pub fn MultiplayerSynchronizerVisibilityUpdateMode::to_int64(
+  self : MultiplayerSynchronizerVisibilityUpdateMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_PROCESS_IDLE => 0L
+    VISIBILITY_PROCESS_PHYSICS => 1L
+    VISIBILITY_PROCESS_NONE => 2L
+  }
+}
+
+///|
+pub fn MultiplayerSynchronizerVisibilityUpdateMode::from_int64(
+  value : Int64,
+) -> MultiplayerSynchronizerVisibilityUpdateMode {
+  match value {
+    0L => VISIBILITY_PROCESS_IDLE
+    1L => VISIBILITY_PROCESS_PHYSICS
+    2L => VISIBILITY_PROCESS_NONE
+    _ => VISIBILITY_PROCESS_IDLE
+  }
 }
 
 ///|
@@ -3560,6 +12361,29 @@ pub enum NativeMenuFeature {
   FEATURE_OPEN_CLOSE_CALLBACK = 2
   FEATURE_HOVER_CALLBACK = 3
   FEATURE_KEY_CALLBACK = 4
+}
+
+///|
+pub fn NativeMenuFeature::to_int64(self : NativeMenuFeature) -> Int64 {
+  match self {
+    FEATURE_GLOBAL_MENU => 0L
+    FEATURE_POPUP_MENU => 1L
+    FEATURE_OPEN_CLOSE_CALLBACK => 2L
+    FEATURE_HOVER_CALLBACK => 3L
+    FEATURE_KEY_CALLBACK => 4L
+  }
+}
+
+///|
+pub fn NativeMenuFeature::from_int64(value : Int64) -> NativeMenuFeature {
+  match value {
+    0L => FEATURE_GLOBAL_MENU
+    1L => FEATURE_POPUP_MENU
+    2L => FEATURE_OPEN_CLOSE_CALLBACK
+    3L => FEATURE_HOVER_CALLBACK
+    4L => FEATURE_KEY_CALLBACK
+    _ => FEATURE_GLOBAL_MENU
+  }
 }
 
 ///|
@@ -3574,12 +12398,64 @@ pub enum NativeMenuSystemMenus {
 }
 
 ///|
+pub fn NativeMenuSystemMenus::to_int64(self : NativeMenuSystemMenus) -> Int64 {
+  match self {
+    INVALID_MENU_ID => 0L
+    MAIN_MENU_ID => 1L
+    APPLICATION_MENU_ID => 2L
+    WINDOW_MENU_ID => 3L
+    HELP_MENU_ID => 4L
+    DOCK_MENU_ID => 5L
+  }
+}
+
+///|
+pub fn NativeMenuSystemMenus::from_int64(
+  value : Int64,
+) -> NativeMenuSystemMenus {
+  match value {
+    0L => INVALID_MENU_ID
+    1L => MAIN_MENU_ID
+    2L => APPLICATION_MENU_ID
+    3L => WINDOW_MENU_ID
+    4L => HELP_MENU_ID
+    5L => DOCK_MENU_ID
+    _ => INVALID_MENU_ID
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationMeshSamplePartitionType {
   SAMPLE_PARTITION_WATERSHED = 0
   SAMPLE_PARTITION_MONOTONE = 1
   SAMPLE_PARTITION_LAYERS = 2
   SAMPLE_PARTITION_MAX = 3
+}
+
+///|
+pub fn NavigationMeshSamplePartitionType::to_int64(
+  self : NavigationMeshSamplePartitionType,
+) -> Int64 {
+  match self {
+    SAMPLE_PARTITION_WATERSHED => 0L
+    SAMPLE_PARTITION_MONOTONE => 1L
+    SAMPLE_PARTITION_LAYERS => 2L
+    SAMPLE_PARTITION_MAX => 3L
+  }
+}
+
+///|
+pub fn NavigationMeshSamplePartitionType::from_int64(
+  value : Int64,
+) -> NavigationMeshSamplePartitionType {
+  match value {
+    0L => SAMPLE_PARTITION_WATERSHED
+    1L => SAMPLE_PARTITION_MONOTONE
+    2L => SAMPLE_PARTITION_LAYERS
+    3L => SAMPLE_PARTITION_MAX
+    _ => SAMPLE_PARTITION_WATERSHED
+  }
 }
 
 ///|
@@ -3592,6 +12468,31 @@ pub enum NavigationMeshParsedGeometryType {
 }
 
 ///|
+pub fn NavigationMeshParsedGeometryType::to_int64(
+  self : NavigationMeshParsedGeometryType,
+) -> Int64 {
+  match self {
+    PARSED_GEOMETRY_MESH_INSTANCES => 0L
+    PARSED_GEOMETRY_STATIC_COLLIDERS => 1L
+    PARSED_GEOMETRY_BOTH => 2L
+    PARSED_GEOMETRY_MAX => 3L
+  }
+}
+
+///|
+pub fn NavigationMeshParsedGeometryType::from_int64(
+  value : Int64,
+) -> NavigationMeshParsedGeometryType {
+  match value {
+    0L => PARSED_GEOMETRY_MESH_INSTANCES
+    1L => PARSED_GEOMETRY_STATIC_COLLIDERS
+    2L => PARSED_GEOMETRY_BOTH
+    3L => PARSED_GEOMETRY_MAX
+    _ => PARSED_GEOMETRY_MESH_INSTANCES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationMeshSourceGeometryMode {
   SOURCE_GEOMETRY_ROOT_NODE_CHILDREN = 0
@@ -3601,9 +12502,53 @@ pub enum NavigationMeshSourceGeometryMode {
 }
 
 ///|
+pub fn NavigationMeshSourceGeometryMode::to_int64(
+  self : NavigationMeshSourceGeometryMode,
+) -> Int64 {
+  match self {
+    SOURCE_GEOMETRY_ROOT_NODE_CHILDREN => 0L
+    SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN => 1L
+    SOURCE_GEOMETRY_GROUPS_EXPLICIT => 2L
+    SOURCE_GEOMETRY_MAX => 3L
+  }
+}
+
+///|
+pub fn NavigationMeshSourceGeometryMode::from_int64(
+  value : Int64,
+) -> NavigationMeshSourceGeometryMode {
+  match value {
+    0L => SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+    1L => SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN
+    2L => SOURCE_GEOMETRY_GROUPS_EXPLICIT
+    3L => SOURCE_GEOMETRY_MAX
+    _ => SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters2DPathfindingAlgorithm {
   PATHFINDING_ALGORITHM_ASTAR = 0
+}
+
+///|
+pub fn NavigationPathQueryParameters2DPathfindingAlgorithm::to_int64(
+  self : NavigationPathQueryParameters2DPathfindingAlgorithm,
+) -> Int64 {
+  match self {
+    PATHFINDING_ALGORITHM_ASTAR => 0L
+  }
+}
+
+///|
+pub fn NavigationPathQueryParameters2DPathfindingAlgorithm::from_int64(
+  value : Int64,
+) -> NavigationPathQueryParameters2DPathfindingAlgorithm {
+  match value {
+    0L => PATHFINDING_ALGORITHM_ASTAR
+    _ => PATHFINDING_ALGORITHM_ASTAR
+  }
 }
 
 ///|
@@ -3615,9 +12560,51 @@ pub enum NavigationPathQueryParameters2DPathPostProcessing {
 }
 
 ///|
+pub fn NavigationPathQueryParameters2DPathPostProcessing::to_int64(
+  self : NavigationPathQueryParameters2DPathPostProcessing,
+) -> Int64 {
+  match self {
+    PATH_POSTPROCESSING_CORRIDORFUNNEL => 0L
+    PATH_POSTPROCESSING_EDGECENTERED => 1L
+    PATH_POSTPROCESSING_NONE => 2L
+  }
+}
+
+///|
+pub fn NavigationPathQueryParameters2DPathPostProcessing::from_int64(
+  value : Int64,
+) -> NavigationPathQueryParameters2DPathPostProcessing {
+  match value {
+    0L => PATH_POSTPROCESSING_CORRIDORFUNNEL
+    1L => PATH_POSTPROCESSING_EDGECENTERED
+    2L => PATH_POSTPROCESSING_NONE
+    _ => PATH_POSTPROCESSING_CORRIDORFUNNEL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationPathQueryParameters3DPathfindingAlgorithm {
   PATHFINDING_ALGORITHM_ASTAR = 0
+}
+
+///|
+pub fn NavigationPathQueryParameters3DPathfindingAlgorithm::to_int64(
+  self : NavigationPathQueryParameters3DPathfindingAlgorithm,
+) -> Int64 {
+  match self {
+    PATHFINDING_ALGORITHM_ASTAR => 0L
+  }
+}
+
+///|
+pub fn NavigationPathQueryParameters3DPathfindingAlgorithm::from_int64(
+  value : Int64,
+) -> NavigationPathQueryParameters3DPathfindingAlgorithm {
+  match value {
+    0L => PATHFINDING_ALGORITHM_ASTAR
+    _ => PATHFINDING_ALGORITHM_ASTAR
+  }
 }
 
 ///|
@@ -3629,10 +12616,54 @@ pub enum NavigationPathQueryParameters3DPathPostProcessing {
 }
 
 ///|
+pub fn NavigationPathQueryParameters3DPathPostProcessing::to_int64(
+  self : NavigationPathQueryParameters3DPathPostProcessing,
+) -> Int64 {
+  match self {
+    PATH_POSTPROCESSING_CORRIDORFUNNEL => 0L
+    PATH_POSTPROCESSING_EDGECENTERED => 1L
+    PATH_POSTPROCESSING_NONE => 2L
+  }
+}
+
+///|
+pub fn NavigationPathQueryParameters3DPathPostProcessing::from_int64(
+  value : Int64,
+) -> NavigationPathQueryParameters3DPathPostProcessing {
+  match value {
+    0L => PATH_POSTPROCESSING_CORRIDORFUNNEL
+    1L => PATH_POSTPROCESSING_EDGECENTERED
+    2L => PATH_POSTPROCESSING_NONE
+    _ => PATH_POSTPROCESSING_CORRIDORFUNNEL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationPathQueryResult2DPathSegmentType {
   PATH_SEGMENT_TYPE_REGION = 0
   PATH_SEGMENT_TYPE_LINK = 1
+}
+
+///|
+pub fn NavigationPathQueryResult2DPathSegmentType::to_int64(
+  self : NavigationPathQueryResult2DPathSegmentType,
+) -> Int64 {
+  match self {
+    PATH_SEGMENT_TYPE_REGION => 0L
+    PATH_SEGMENT_TYPE_LINK => 1L
+  }
+}
+
+///|
+pub fn NavigationPathQueryResult2DPathSegmentType::from_int64(
+  value : Int64,
+) -> NavigationPathQueryResult2DPathSegmentType {
+  match value {
+    0L => PATH_SEGMENT_TYPE_REGION
+    1L => PATH_SEGMENT_TYPE_LINK
+    _ => PATH_SEGMENT_TYPE_REGION
+  }
 }
 
 ///|
@@ -3643,11 +12674,55 @@ pub enum NavigationPathQueryResult3DPathSegmentType {
 }
 
 ///|
+pub fn NavigationPathQueryResult3DPathSegmentType::to_int64(
+  self : NavigationPathQueryResult3DPathSegmentType,
+) -> Int64 {
+  match self {
+    PATH_SEGMENT_TYPE_REGION => 0L
+    PATH_SEGMENT_TYPE_LINK => 1L
+  }
+}
+
+///|
+pub fn NavigationPathQueryResult3DPathSegmentType::from_int64(
+  value : Int64,
+) -> NavigationPathQueryResult3DPathSegmentType {
+  match value {
+    0L => PATH_SEGMENT_TYPE_REGION
+    1L => PATH_SEGMENT_TYPE_LINK
+    _ => PATH_SEGMENT_TYPE_REGION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationPolygonSamplePartitionType {
   SAMPLE_PARTITION_CONVEX_PARTITION = 0
   SAMPLE_PARTITION_TRIANGULATE = 1
   SAMPLE_PARTITION_MAX = 2
+}
+
+///|
+pub fn NavigationPolygonSamplePartitionType::to_int64(
+  self : NavigationPolygonSamplePartitionType,
+) -> Int64 {
+  match self {
+    SAMPLE_PARTITION_CONVEX_PARTITION => 0L
+    SAMPLE_PARTITION_TRIANGULATE => 1L
+    SAMPLE_PARTITION_MAX => 2L
+  }
+}
+
+///|
+pub fn NavigationPolygonSamplePartitionType::from_int64(
+  value : Int64,
+) -> NavigationPolygonSamplePartitionType {
+  match value {
+    0L => SAMPLE_PARTITION_CONVEX_PARTITION
+    1L => SAMPLE_PARTITION_TRIANGULATE
+    2L => SAMPLE_PARTITION_MAX
+    _ => SAMPLE_PARTITION_CONVEX_PARTITION
+  }
 }
 
 ///|
@@ -3660,12 +12735,62 @@ pub enum NavigationPolygonParsedGeometryType {
 }
 
 ///|
+pub fn NavigationPolygonParsedGeometryType::to_int64(
+  self : NavigationPolygonParsedGeometryType,
+) -> Int64 {
+  match self {
+    PARSED_GEOMETRY_MESH_INSTANCES => 0L
+    PARSED_GEOMETRY_STATIC_COLLIDERS => 1L
+    PARSED_GEOMETRY_BOTH => 2L
+    PARSED_GEOMETRY_MAX => 3L
+  }
+}
+
+///|
+pub fn NavigationPolygonParsedGeometryType::from_int64(
+  value : Int64,
+) -> NavigationPolygonParsedGeometryType {
+  match value {
+    0L => PARSED_GEOMETRY_MESH_INSTANCES
+    1L => PARSED_GEOMETRY_STATIC_COLLIDERS
+    2L => PARSED_GEOMETRY_BOTH
+    3L => PARSED_GEOMETRY_MAX
+    _ => PARSED_GEOMETRY_MESH_INSTANCES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationPolygonSourceGeometryMode {
   SOURCE_GEOMETRY_ROOT_NODE_CHILDREN = 0
   SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN = 1
   SOURCE_GEOMETRY_GROUPS_EXPLICIT = 2
   SOURCE_GEOMETRY_MAX = 3
+}
+
+///|
+pub fn NavigationPolygonSourceGeometryMode::to_int64(
+  self : NavigationPolygonSourceGeometryMode,
+) -> Int64 {
+  match self {
+    SOURCE_GEOMETRY_ROOT_NODE_CHILDREN => 0L
+    SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN => 1L
+    SOURCE_GEOMETRY_GROUPS_EXPLICIT => 2L
+    SOURCE_GEOMETRY_MAX => 3L
+  }
+}
+
+///|
+pub fn NavigationPolygonSourceGeometryMode::from_int64(
+  value : Int64,
+) -> NavigationPolygonSourceGeometryMode {
+  match value {
+    0L => SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+    1L => SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN
+    2L => SOURCE_GEOMETRY_GROUPS_EXPLICIT
+    3L => SOURCE_GEOMETRY_MAX
+    _ => SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+  }
 }
 
 ///|
@@ -3684,6 +12809,43 @@ pub enum NavigationServer2DProcessInfo {
 }
 
 ///|
+pub fn NavigationServer2DProcessInfo::to_int64(
+  self : NavigationServer2DProcessInfo,
+) -> Int64 {
+  match self {
+    INFO_ACTIVE_MAPS => 0L
+    INFO_REGION_COUNT => 1L
+    INFO_AGENT_COUNT => 2L
+    INFO_LINK_COUNT => 3L
+    INFO_POLYGON_COUNT => 4L
+    INFO_EDGE_COUNT => 5L
+    INFO_EDGE_MERGE_COUNT => 6L
+    INFO_EDGE_CONNECTION_COUNT => 7L
+    INFO_EDGE_FREE_COUNT => 8L
+    INFO_OBSTACLE_COUNT => 9L
+  }
+}
+
+///|
+pub fn NavigationServer2DProcessInfo::from_int64(
+  value : Int64,
+) -> NavigationServer2DProcessInfo {
+  match value {
+    0L => INFO_ACTIVE_MAPS
+    1L => INFO_REGION_COUNT
+    2L => INFO_AGENT_COUNT
+    3L => INFO_LINK_COUNT
+    4L => INFO_POLYGON_COUNT
+    5L => INFO_EDGE_COUNT
+    6L => INFO_EDGE_MERGE_COUNT
+    7L => INFO_EDGE_CONNECTION_COUNT
+    8L => INFO_EDGE_FREE_COUNT
+    9L => INFO_OBSTACLE_COUNT
+    _ => INFO_ACTIVE_MAPS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NavigationServer3DProcessInfo {
   INFO_ACTIVE_MAPS = 0
@@ -3699,11 +12861,71 @@ pub enum NavigationServer3DProcessInfo {
 }
 
 ///|
+pub fn NavigationServer3DProcessInfo::to_int64(
+  self : NavigationServer3DProcessInfo,
+) -> Int64 {
+  match self {
+    INFO_ACTIVE_MAPS => 0L
+    INFO_REGION_COUNT => 1L
+    INFO_AGENT_COUNT => 2L
+    INFO_LINK_COUNT => 3L
+    INFO_POLYGON_COUNT => 4L
+    INFO_EDGE_COUNT => 5L
+    INFO_EDGE_MERGE_COUNT => 6L
+    INFO_EDGE_CONNECTION_COUNT => 7L
+    INFO_EDGE_FREE_COUNT => 8L
+    INFO_OBSTACLE_COUNT => 9L
+  }
+}
+
+///|
+pub fn NavigationServer3DProcessInfo::from_int64(
+  value : Int64,
+) -> NavigationServer3DProcessInfo {
+  match value {
+    0L => INFO_ACTIVE_MAPS
+    1L => INFO_REGION_COUNT
+    2L => INFO_AGENT_COUNT
+    3L => INFO_LINK_COUNT
+    4L => INFO_POLYGON_COUNT
+    5L => INFO_EDGE_COUNT
+    6L => INFO_EDGE_MERGE_COUNT
+    7L => INFO_EDGE_CONNECTION_COUNT
+    8L => INFO_EDGE_FREE_COUNT
+    9L => INFO_OBSTACLE_COUNT
+    _ => INFO_ACTIVE_MAPS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NinePatchRectAxisStretchMode {
   AXIS_STRETCH_MODE_STRETCH = 0
   AXIS_STRETCH_MODE_TILE = 1
   AXIS_STRETCH_MODE_TILE_FIT = 2
+}
+
+///|
+pub fn NinePatchRectAxisStretchMode::to_int64(
+  self : NinePatchRectAxisStretchMode,
+) -> Int64 {
+  match self {
+    AXIS_STRETCH_MODE_STRETCH => 0L
+    AXIS_STRETCH_MODE_TILE => 1L
+    AXIS_STRETCH_MODE_TILE_FIT => 2L
+  }
+}
+
+///|
+pub fn NinePatchRectAxisStretchMode::from_int64(
+  value : Int64,
+) -> NinePatchRectAxisStretchMode {
+  match value {
+    0L => AXIS_STRETCH_MODE_STRETCH
+    1L => AXIS_STRETCH_MODE_TILE
+    2L => AXIS_STRETCH_MODE_TILE_FIT
+    _ => AXIS_STRETCH_MODE_STRETCH
+  }
 }
 
 ///|
@@ -3717,6 +12939,29 @@ pub enum NodeProcessMode {
 }
 
 ///|
+pub fn NodeProcessMode::to_int64(self : NodeProcessMode) -> Int64 {
+  match self {
+    PROCESS_MODE_INHERIT => 0L
+    PROCESS_MODE_PAUSABLE => 1L
+    PROCESS_MODE_WHEN_PAUSED => 2L
+    PROCESS_MODE_ALWAYS => 3L
+    PROCESS_MODE_DISABLED => 4L
+  }
+}
+
+///|
+pub fn NodeProcessMode::from_int64(value : Int64) -> NodeProcessMode {
+  match value {
+    0L => PROCESS_MODE_INHERIT
+    1L => PROCESS_MODE_PAUSABLE
+    2L => PROCESS_MODE_WHEN_PAUSED
+    3L => PROCESS_MODE_ALWAYS
+    4L => PROCESS_MODE_DISABLED
+    _ => PROCESS_MODE_INHERIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NodeProcessThreadGroup {
   PROCESS_THREAD_GROUP_INHERIT = 0
@@ -3725,11 +12970,55 @@ pub enum NodeProcessThreadGroup {
 }
 
 ///|
+pub fn NodeProcessThreadGroup::to_int64(self : NodeProcessThreadGroup) -> Int64 {
+  match self {
+    PROCESS_THREAD_GROUP_INHERIT => 0L
+    PROCESS_THREAD_GROUP_MAIN_THREAD => 1L
+    PROCESS_THREAD_GROUP_SUB_THREAD => 2L
+  }
+}
+
+///|
+pub fn NodeProcessThreadGroup::from_int64(
+  value : Int64,
+) -> NodeProcessThreadGroup {
+  match value {
+    0L => PROCESS_THREAD_GROUP_INHERIT
+    1L => PROCESS_THREAD_GROUP_MAIN_THREAD
+    2L => PROCESS_THREAD_GROUP_SUB_THREAD
+    _ => PROCESS_THREAD_GROUP_INHERIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NodePhysicsInterpolationMode {
   PHYSICS_INTERPOLATION_MODE_INHERIT = 0
   PHYSICS_INTERPOLATION_MODE_ON = 1
   PHYSICS_INTERPOLATION_MODE_OFF = 2
+}
+
+///|
+pub fn NodePhysicsInterpolationMode::to_int64(
+  self : NodePhysicsInterpolationMode,
+) -> Int64 {
+  match self {
+    PHYSICS_INTERPOLATION_MODE_INHERIT => 0L
+    PHYSICS_INTERPOLATION_MODE_ON => 1L
+    PHYSICS_INTERPOLATION_MODE_OFF => 2L
+  }
+}
+
+///|
+pub fn NodePhysicsInterpolationMode::from_int64(
+  value : Int64,
+) -> NodePhysicsInterpolationMode {
+  match value {
+    0L => PHYSICS_INTERPOLATION_MODE_INHERIT
+    1L => PHYSICS_INTERPOLATION_MODE_ON
+    2L => PHYSICS_INTERPOLATION_MODE_OFF
+    _ => PHYSICS_INTERPOLATION_MODE_INHERIT
+  }
 }
 
 ///|
@@ -3744,11 +13033,55 @@ pub enum NodeDuplicateFlags {
 }
 
 ///|
+pub fn NodeDuplicateFlags::to_int64(self : NodeDuplicateFlags) -> Int64 {
+  match self {
+    DUPLICATE_SIGNALS => 1L
+    DUPLICATE_GROUPS => 2L
+    DUPLICATE_SCRIPTS => 4L
+    DUPLICATE_USE_INSTANTIATION => 8L
+    DUPLICATE_INTERNAL_STATE => 16L
+    DUPLICATE_DEFAULT => 15L
+  }
+}
+
+///|
+pub fn NodeDuplicateFlags::from_int64(value : Int64) -> NodeDuplicateFlags {
+  match value {
+    1L => DUPLICATE_SIGNALS
+    2L => DUPLICATE_GROUPS
+    4L => DUPLICATE_SCRIPTS
+    8L => DUPLICATE_USE_INSTANTIATION
+    16L => DUPLICATE_INTERNAL_STATE
+    15L => DUPLICATE_DEFAULT
+    _ => DUPLICATE_SIGNALS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum NodeInternalMode {
   INTERNAL_MODE_DISABLED = 0
   INTERNAL_MODE_FRONT = 1
   INTERNAL_MODE_BACK = 2
+}
+
+///|
+pub fn NodeInternalMode::to_int64(self : NodeInternalMode) -> Int64 {
+  match self {
+    INTERNAL_MODE_DISABLED => 0L
+    INTERNAL_MODE_FRONT => 1L
+    INTERNAL_MODE_BACK => 2L
+  }
+}
+
+///|
+pub fn NodeInternalMode::from_int64(value : Int64) -> NodeInternalMode {
+  match value {
+    0L => INTERNAL_MODE_DISABLED
+    1L => INTERNAL_MODE_FRONT
+    2L => INTERNAL_MODE_BACK
+    _ => INTERNAL_MODE_DISABLED
+  }
 }
 
 ///|
@@ -3760,11 +13093,53 @@ pub enum NodeAutoTranslateMode {
 }
 
 ///|
+pub fn NodeAutoTranslateMode::to_int64(self : NodeAutoTranslateMode) -> Int64 {
+  match self {
+    AUTO_TRANSLATE_MODE_INHERIT => 0L
+    AUTO_TRANSLATE_MODE_ALWAYS => 1L
+    AUTO_TRANSLATE_MODE_DISABLED => 2L
+  }
+}
+
+///|
+pub fn NodeAutoTranslateMode::from_int64(
+  value : Int64,
+) -> NodeAutoTranslateMode {
+  match value {
+    0L => AUTO_TRANSLATE_MODE_INHERIT
+    1L => AUTO_TRANSLATE_MODE_ALWAYS
+    2L => AUTO_TRANSLATE_MODE_DISABLED
+    _ => AUTO_TRANSLATE_MODE_INHERIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Node3DRotationEditMode {
   ROTATION_EDIT_MODE_EULER = 0
   ROTATION_EDIT_MODE_QUATERNION = 1
   ROTATION_EDIT_MODE_BASIS = 2
+}
+
+///|
+pub fn Node3DRotationEditMode::to_int64(self : Node3DRotationEditMode) -> Int64 {
+  match self {
+    ROTATION_EDIT_MODE_EULER => 0L
+    ROTATION_EDIT_MODE_QUATERNION => 1L
+    ROTATION_EDIT_MODE_BASIS => 2L
+  }
+}
+
+///|
+pub fn Node3DRotationEditMode::from_int64(
+  value : Int64,
+) -> Node3DRotationEditMode {
+  match value {
+    0L => ROTATION_EDIT_MODE_EULER
+    1L => ROTATION_EDIT_MODE_QUATERNION
+    2L => ROTATION_EDIT_MODE_BASIS
+    _ => ROTATION_EDIT_MODE_EULER
+  }
 }
 
 ///|
@@ -3774,6 +13149,27 @@ pub enum OSRenderingDriver {
   RENDERING_DRIVER_OPENGL3 = 1
   RENDERING_DRIVER_D3D12 = 2
   RENDERING_DRIVER_METAL = 3
+}
+
+///|
+pub fn OSRenderingDriver::to_int64(self : OSRenderingDriver) -> Int64 {
+  match self {
+    RENDERING_DRIVER_VULKAN => 0L
+    RENDERING_DRIVER_OPENGL3 => 1L
+    RENDERING_DRIVER_D3D12 => 2L
+    RENDERING_DRIVER_METAL => 3L
+  }
+}
+
+///|
+pub fn OSRenderingDriver::from_int64(value : Int64) -> OSRenderingDriver {
+  match value {
+    0L => RENDERING_DRIVER_VULKAN
+    1L => RENDERING_DRIVER_OPENGL3
+    2L => RENDERING_DRIVER_D3D12
+    3L => RENDERING_DRIVER_METAL
+    _ => RENDERING_DRIVER_VULKAN
+  }
 }
 
 ///|
@@ -3790,6 +13186,35 @@ pub enum OSSystemDir {
 }
 
 ///|
+pub fn OSSystemDir::to_int64(self : OSSystemDir) -> Int64 {
+  match self {
+    SYSTEM_DIR_DESKTOP => 0L
+    SYSTEM_DIR_DCIM => 1L
+    SYSTEM_DIR_DOCUMENTS => 2L
+    SYSTEM_DIR_DOWNLOADS => 3L
+    SYSTEM_DIR_MOVIES => 4L
+    SYSTEM_DIR_MUSIC => 5L
+    SYSTEM_DIR_PICTURES => 6L
+    SYSTEM_DIR_RINGTONES => 7L
+  }
+}
+
+///|
+pub fn OSSystemDir::from_int64(value : Int64) -> OSSystemDir {
+  match value {
+    0L => SYSTEM_DIR_DESKTOP
+    1L => SYSTEM_DIR_DCIM
+    2L => SYSTEM_DIR_DOCUMENTS
+    3L => SYSTEM_DIR_DOWNLOADS
+    4L => SYSTEM_DIR_MOVIES
+    5L => SYSTEM_DIR_MUSIC
+    6L => SYSTEM_DIR_PICTURES
+    7L => SYSTEM_DIR_RINGTONES
+    _ => SYSTEM_DIR_DESKTOP
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OSStdHandleType {
   STD_HANDLE_INVALID = 0
@@ -3797,6 +13222,29 @@ pub enum OSStdHandleType {
   STD_HANDLE_FILE = 2
   STD_HANDLE_PIPE = 3
   STD_HANDLE_UNKNOWN = 4
+}
+
+///|
+pub fn OSStdHandleType::to_int64(self : OSStdHandleType) -> Int64 {
+  match self {
+    STD_HANDLE_INVALID => 0L
+    STD_HANDLE_CONSOLE => 1L
+    STD_HANDLE_FILE => 2L
+    STD_HANDLE_PIPE => 3L
+    STD_HANDLE_UNKNOWN => 4L
+  }
+}
+
+///|
+pub fn OSStdHandleType::from_int64(value : Int64) -> OSStdHandleType {
+  match value {
+    0L => STD_HANDLE_INVALID
+    1L => STD_HANDLE_CONSOLE
+    2L => STD_HANDLE_FILE
+    3L => STD_HANDLE_PIPE
+    4L => STD_HANDLE_UNKNOWN
+    _ => STD_HANDLE_INVALID
+  }
 }
 
 ///|
@@ -3808,10 +13256,52 @@ pub enum OccluderPolygon2DCullMode {
 }
 
 ///|
+pub fn OccluderPolygon2DCullMode::to_int64(
+  self : OccluderPolygon2DCullMode,
+) -> Int64 {
+  match self {
+    CULL_DISABLED => 0L
+    CULL_CLOCKWISE => 1L
+    CULL_COUNTER_CLOCKWISE => 2L
+  }
+}
+
+///|
+pub fn OccluderPolygon2DCullMode::from_int64(
+  value : Int64,
+) -> OccluderPolygon2DCullMode {
+  match value {
+    0L => CULL_DISABLED
+    1L => CULL_CLOCKWISE
+    2L => CULL_COUNTER_CLOCKWISE
+    _ => CULL_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OmniLight3DShadowMode {
   SHADOW_DUAL_PARABOLOID = 0
   SHADOW_CUBE = 1
+}
+
+///|
+pub fn OmniLight3DShadowMode::to_int64(self : OmniLight3DShadowMode) -> Int64 {
+  match self {
+    SHADOW_DUAL_PARABOLOID => 0L
+    SHADOW_CUBE => 1L
+  }
+}
+
+///|
+pub fn OmniLight3DShadowMode::from_int64(
+  value : Int64,
+) -> OmniLight3DShadowMode {
+  match value {
+    0L => SHADOW_DUAL_PARABOLOID
+    1L => SHADOW_CUBE
+    _ => SHADOW_DUAL_PARABOLOID
+  }
 }
 
 ///|
@@ -3820,6 +13310,29 @@ pub enum OpenXRAPIExtensionOpenXRAlphaBlendModeSupport {
   OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE = 0
   OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL = 1
   OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING = 2
+}
+
+///|
+pub fn OpenXRAPIExtensionOpenXRAlphaBlendModeSupport::to_int64(
+  self : OpenXRAPIExtensionOpenXRAlphaBlendModeSupport,
+) -> Int64 {
+  match self {
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE => 0L
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL => 1L
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING => 2L
+  }
+}
+
+///|
+pub fn OpenXRAPIExtensionOpenXRAlphaBlendModeSupport::from_int64(
+  value : Int64,
+) -> OpenXRAPIExtensionOpenXRAlphaBlendModeSupport {
+  match value {
+    0L => OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE
+    1L => OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL
+    2L => OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING
+    _ => OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE
+  }
 }
 
 ///|
@@ -3832,12 +13345,60 @@ pub enum OpenXRActionActionType {
 }
 
 ///|
+pub fn OpenXRActionActionType::to_int64(self : OpenXRActionActionType) -> Int64 {
+  match self {
+    OPENXR_ACTION_BOOL => 0L
+    OPENXR_ACTION_FLOAT => 1L
+    OPENXR_ACTION_VECTOR2 => 2L
+    OPENXR_ACTION_POSE => 3L
+  }
+}
+
+///|
+pub fn OpenXRActionActionType::from_int64(
+  value : Int64,
+) -> OpenXRActionActionType {
+  match value {
+    0L => OPENXR_ACTION_BOOL
+    1L => OPENXR_ACTION_FLOAT
+    2L => OPENXR_ACTION_VECTOR2
+    3L => OPENXR_ACTION_POSE
+    _ => OPENXR_ACTION_BOOL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRAndroidThreadSettingsExtensionThreadType {
   THREAD_TYPE_APPLICATION_MAIN = 0
   THREAD_TYPE_APPLICATION_WORKER = 1
   THREAD_TYPE_RENDERER_MAIN = 2
   THREAD_TYPE_RENDERER_WORKER = 3
+}
+
+///|
+pub fn OpenXRAndroidThreadSettingsExtensionThreadType::to_int64(
+  self : OpenXRAndroidThreadSettingsExtensionThreadType,
+) -> Int64 {
+  match self {
+    THREAD_TYPE_APPLICATION_MAIN => 0L
+    THREAD_TYPE_APPLICATION_WORKER => 1L
+    THREAD_TYPE_RENDERER_MAIN => 2L
+    THREAD_TYPE_RENDERER_WORKER => 3L
+  }
+}
+
+///|
+pub fn OpenXRAndroidThreadSettingsExtensionThreadType::from_int64(
+  value : Int64,
+) -> OpenXRAndroidThreadSettingsExtensionThreadType {
+  match value {
+    0L => THREAD_TYPE_APPLICATION_MAIN
+    1L => THREAD_TYPE_APPLICATION_WORKER
+    2L => THREAD_TYPE_RENDERER_MAIN
+    3L => THREAD_TYPE_RENDERER_WORKER
+    _ => THREAD_TYPE_APPLICATION_MAIN
+  }
 }
 
 ///|
@@ -3849,11 +13410,57 @@ pub enum OpenXRCompositionLayerFilter {
 }
 
 ///|
+pub fn OpenXRCompositionLayerFilter::to_int64(
+  self : OpenXRCompositionLayerFilter,
+) -> Int64 {
+  match self {
+    FILTER_NEAREST => 0L
+    FILTER_LINEAR => 1L
+    FILTER_CUBIC => 2L
+  }
+}
+
+///|
+pub fn OpenXRCompositionLayerFilter::from_int64(
+  value : Int64,
+) -> OpenXRCompositionLayerFilter {
+  match value {
+    0L => FILTER_NEAREST
+    1L => FILTER_LINEAR
+    2L => FILTER_CUBIC
+    _ => FILTER_NEAREST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerMipmapMode {
   MIPMAP_MODE_DISABLED = 0
   MIPMAP_MODE_NEAREST = 1
   MIPMAP_MODE_LINEAR = 2
+}
+
+///|
+pub fn OpenXRCompositionLayerMipmapMode::to_int64(
+  self : OpenXRCompositionLayerMipmapMode,
+) -> Int64 {
+  match self {
+    MIPMAP_MODE_DISABLED => 0L
+    MIPMAP_MODE_NEAREST => 1L
+    MIPMAP_MODE_LINEAR => 2L
+  }
+}
+
+///|
+pub fn OpenXRCompositionLayerMipmapMode::from_int64(
+  value : Int64,
+) -> OpenXRCompositionLayerMipmapMode {
+  match value {
+    0L => MIPMAP_MODE_DISABLED
+    1L => MIPMAP_MODE_NEAREST
+    2L => MIPMAP_MODE_LINEAR
+    _ => MIPMAP_MODE_DISABLED
+  }
 }
 
 ///|
@@ -3864,6 +13471,33 @@ pub enum OpenXRCompositionLayerWrap {
   WRAP_REPEAT = 2
   WRAP_MIRRORED_REPEAT = 3
   WRAP_MIRROR_CLAMP_TO_EDGE = 4
+}
+
+///|
+pub fn OpenXRCompositionLayerWrap::to_int64(
+  self : OpenXRCompositionLayerWrap,
+) -> Int64 {
+  match self {
+    WRAP_CLAMP_TO_BORDER => 0L
+    WRAP_CLAMP_TO_EDGE => 1L
+    WRAP_REPEAT => 2L
+    WRAP_MIRRORED_REPEAT => 3L
+    WRAP_MIRROR_CLAMP_TO_EDGE => 4L
+  }
+}
+
+///|
+pub fn OpenXRCompositionLayerWrap::from_int64(
+  value : Int64,
+) -> OpenXRCompositionLayerWrap {
+  match value {
+    0L => WRAP_CLAMP_TO_BORDER
+    1L => WRAP_CLAMP_TO_EDGE
+    2L => WRAP_REPEAT
+    3L => WRAP_MIRRORED_REPEAT
+    4L => WRAP_MIRROR_CLAMP_TO_EDGE
+    _ => WRAP_CLAMP_TO_BORDER
+  }
 }
 
 ///|
@@ -3878,11 +13512,63 @@ pub enum OpenXRCompositionLayerSwizzle {
 }
 
 ///|
+pub fn OpenXRCompositionLayerSwizzle::to_int64(
+  self : OpenXRCompositionLayerSwizzle,
+) -> Int64 {
+  match self {
+    SWIZZLE_RED => 0L
+    SWIZZLE_GREEN => 1L
+    SWIZZLE_BLUE => 2L
+    SWIZZLE_ALPHA => 3L
+    SWIZZLE_ZERO => 4L
+    SWIZZLE_ONE => 5L
+  }
+}
+
+///|
+pub fn OpenXRCompositionLayerSwizzle::from_int64(
+  value : Int64,
+) -> OpenXRCompositionLayerSwizzle {
+  match value {
+    0L => SWIZZLE_RED
+    1L => SWIZZLE_GREEN
+    2L => SWIZZLE_BLUE
+    3L => SWIZZLE_ALPHA
+    4L => SWIZZLE_ZERO
+    5L => SWIZZLE_ONE
+    _ => SWIZZLE_RED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRCompositionLayerEyeVisibility {
   EYE_VISIBILITY_BOTH = 0
   EYE_VISIBILITY_LEFT = 1
   EYE_VISIBILITY_RIGHT = 2
+}
+
+///|
+pub fn OpenXRCompositionLayerEyeVisibility::to_int64(
+  self : OpenXRCompositionLayerEyeVisibility,
+) -> Int64 {
+  match self {
+    EYE_VISIBILITY_BOTH => 0L
+    EYE_VISIBILITY_LEFT => 1L
+    EYE_VISIBILITY_RIGHT => 2L
+  }
+}
+
+///|
+pub fn OpenXRCompositionLayerEyeVisibility::from_int64(
+  value : Int64,
+) -> OpenXRCompositionLayerEyeVisibility {
+  match value {
+    0L => EYE_VISIBILITY_BOTH
+    1L => EYE_VISIBILITY_LEFT
+    2L => EYE_VISIBILITY_RIGHT
+    _ => EYE_VISIBILITY_BOTH
+  }
 }
 
 ///|
@@ -3894,11 +13580,53 @@ pub enum OpenXRFutureResultResultStatus {
 }
 
 ///|
+pub fn OpenXRFutureResultResultStatus::to_int64(
+  self : OpenXRFutureResultResultStatus,
+) -> Int64 {
+  match self {
+    RESULT_RUNNING => 0L
+    RESULT_FINISHED => 1L
+    RESULT_CANCELLED => 2L
+  }
+}
+
+///|
+pub fn OpenXRFutureResultResultStatus::from_int64(
+  value : Int64,
+) -> OpenXRFutureResultResultStatus {
+  match value {
+    0L => RESULT_RUNNING
+    1L => RESULT_FINISHED
+    2L => RESULT_CANCELLED
+    _ => RESULT_RUNNING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRHandHands {
   HAND_LEFT = 0
   HAND_RIGHT = 1
   HAND_MAX = 2
+}
+
+///|
+pub fn OpenXRHandHands::to_int64(self : OpenXRHandHands) -> Int64 {
+  match self {
+    HAND_LEFT => 0L
+    HAND_RIGHT => 1L
+    HAND_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRHandHands::from_int64(value : Int64) -> OpenXRHandHands {
+  match value {
+    0L => HAND_LEFT
+    1L => HAND_RIGHT
+    2L => HAND_MAX
+    _ => HAND_LEFT
+  }
 }
 
 ///|
@@ -3910,6 +13638,27 @@ pub enum OpenXRHandMotionRange {
 }
 
 ///|
+pub fn OpenXRHandMotionRange::to_int64(self : OpenXRHandMotionRange) -> Int64 {
+  match self {
+    MOTION_RANGE_UNOBSTRUCTED => 0L
+    MOTION_RANGE_CONFORM_TO_CONTROLLER => 1L
+    MOTION_RANGE_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRHandMotionRange::from_int64(
+  value : Int64,
+) -> OpenXRHandMotionRange {
+  match value {
+    0L => MOTION_RANGE_UNOBSTRUCTED
+    1L => MOTION_RANGE_CONFORM_TO_CONTROLLER
+    2L => MOTION_RANGE_MAX
+    _ => MOTION_RANGE_UNOBSTRUCTED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRHandSkeletonRig {
   SKELETON_RIG_OPENXR = 0
@@ -3918,11 +13667,51 @@ pub enum OpenXRHandSkeletonRig {
 }
 
 ///|
+pub fn OpenXRHandSkeletonRig::to_int64(self : OpenXRHandSkeletonRig) -> Int64 {
+  match self {
+    SKELETON_RIG_OPENXR => 0L
+    SKELETON_RIG_HUMANOID => 1L
+    SKELETON_RIG_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRHandSkeletonRig::from_int64(
+  value : Int64,
+) -> OpenXRHandSkeletonRig {
+  match value {
+    0L => SKELETON_RIG_OPENXR
+    1L => SKELETON_RIG_HUMANOID
+    2L => SKELETON_RIG_MAX
+    _ => SKELETON_RIG_OPENXR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRHandBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
   BONE_UPDATE_MAX = 2
+}
+
+///|
+pub fn OpenXRHandBoneUpdate::to_int64(self : OpenXRHandBoneUpdate) -> Int64 {
+  match self {
+    BONE_UPDATE_FULL => 0L
+    BONE_UPDATE_ROTATION_ONLY => 1L
+    BONE_UPDATE_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRHandBoneUpdate::from_int64(value : Int64) -> OpenXRHandBoneUpdate {
+  match value {
+    0L => BONE_UPDATE_FULL
+    1L => BONE_UPDATE_ROTATION_ONLY
+    2L => BONE_UPDATE_MAX
+    _ => BONE_UPDATE_FULL
+  }
 }
 
 ///|
@@ -3940,11 +13729,65 @@ pub enum OpenXRInterfaceSessionState {
 }
 
 ///|
+pub fn OpenXRInterfaceSessionState::to_int64(
+  self : OpenXRInterfaceSessionState,
+) -> Int64 {
+  match self {
+    SESSION_STATE_UNKNOWN => 0L
+    SESSION_STATE_IDLE => 1L
+    SESSION_STATE_READY => 2L
+    SESSION_STATE_SYNCHRONIZED => 3L
+    SESSION_STATE_VISIBLE => 4L
+    SESSION_STATE_FOCUSED => 5L
+    SESSION_STATE_STOPPING => 6L
+    SESSION_STATE_LOSS_PENDING => 7L
+    SESSION_STATE_EXITING => 8L
+  }
+}
+
+///|
+pub fn OpenXRInterfaceSessionState::from_int64(
+  value : Int64,
+) -> OpenXRInterfaceSessionState {
+  match value {
+    0L => SESSION_STATE_UNKNOWN
+    1L => SESSION_STATE_IDLE
+    2L => SESSION_STATE_READY
+    3L => SESSION_STATE_SYNCHRONIZED
+    4L => SESSION_STATE_VISIBLE
+    5L => SESSION_STATE_FOCUSED
+    6L => SESSION_STATE_STOPPING
+    7L => SESSION_STATE_LOSS_PENDING
+    8L => SESSION_STATE_EXITING
+    _ => SESSION_STATE_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRInterfaceHand {
   HAND_LEFT = 0
   HAND_RIGHT = 1
   HAND_MAX = 2
+}
+
+///|
+pub fn OpenXRInterfaceHand::to_int64(self : OpenXRInterfaceHand) -> Int64 {
+  match self {
+    HAND_LEFT => 0L
+    HAND_RIGHT => 1L
+    HAND_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRInterfaceHand::from_int64(value : Int64) -> OpenXRInterfaceHand {
+  match value {
+    0L => HAND_LEFT
+    1L => HAND_RIGHT
+    2L => HAND_MAX
+    _ => HAND_LEFT
+  }
 }
 
 ///|
@@ -3956,12 +13799,60 @@ pub enum OpenXRInterfaceHandMotionRange {
 }
 
 ///|
+pub fn OpenXRInterfaceHandMotionRange::to_int64(
+  self : OpenXRInterfaceHandMotionRange,
+) -> Int64 {
+  match self {
+    HAND_MOTION_RANGE_UNOBSTRUCTED => 0L
+    HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER => 1L
+    HAND_MOTION_RANGE_MAX => 2L
+  }
+}
+
+///|
+pub fn OpenXRInterfaceHandMotionRange::from_int64(
+  value : Int64,
+) -> OpenXRInterfaceHandMotionRange {
+  match value {
+    0L => HAND_MOTION_RANGE_UNOBSTRUCTED
+    1L => HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER
+    2L => HAND_MOTION_RANGE_MAX
+    _ => HAND_MOTION_RANGE_UNOBSTRUCTED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRInterfaceHandTrackedSource {
   HAND_TRACKED_SOURCE_UNKNOWN = 0
   HAND_TRACKED_SOURCE_UNOBSTRUCTED = 1
   HAND_TRACKED_SOURCE_CONTROLLER = 2
   HAND_TRACKED_SOURCE_MAX = 3
+}
+
+///|
+pub fn OpenXRInterfaceHandTrackedSource::to_int64(
+  self : OpenXRInterfaceHandTrackedSource,
+) -> Int64 {
+  match self {
+    HAND_TRACKED_SOURCE_UNKNOWN => 0L
+    HAND_TRACKED_SOURCE_UNOBSTRUCTED => 1L
+    HAND_TRACKED_SOURCE_CONTROLLER => 2L
+    HAND_TRACKED_SOURCE_MAX => 3L
+  }
+}
+
+///|
+pub fn OpenXRInterfaceHandTrackedSource::from_int64(
+  value : Int64,
+) -> OpenXRInterfaceHandTrackedSource {
+  match value {
+    0L => HAND_TRACKED_SOURCE_UNKNOWN
+    1L => HAND_TRACKED_SOURCE_UNOBSTRUCTED
+    2L => HAND_TRACKED_SOURCE_CONTROLLER
+    3L => HAND_TRACKED_SOURCE_MAX
+    _ => HAND_TRACKED_SOURCE_UNKNOWN
+  }
 }
 
 ///|
@@ -3997,12 +13888,108 @@ pub enum OpenXRInterfaceHandJoints {
 }
 
 ///|
+pub fn OpenXRInterfaceHandJoints::to_int64(
+  self : OpenXRInterfaceHandJoints,
+) -> Int64 {
+  match self {
+    HAND_JOINT_PALM => 0L
+    HAND_JOINT_WRIST => 1L
+    HAND_JOINT_THUMB_METACARPAL => 2L
+    HAND_JOINT_THUMB_PROXIMAL => 3L
+    HAND_JOINT_THUMB_DISTAL => 4L
+    HAND_JOINT_THUMB_TIP => 5L
+    HAND_JOINT_INDEX_METACARPAL => 6L
+    HAND_JOINT_INDEX_PROXIMAL => 7L
+    HAND_JOINT_INDEX_INTERMEDIATE => 8L
+    HAND_JOINT_INDEX_DISTAL => 9L
+    HAND_JOINT_INDEX_TIP => 10L
+    HAND_JOINT_MIDDLE_METACARPAL => 11L
+    HAND_JOINT_MIDDLE_PROXIMAL => 12L
+    HAND_JOINT_MIDDLE_INTERMEDIATE => 13L
+    HAND_JOINT_MIDDLE_DISTAL => 14L
+    HAND_JOINT_MIDDLE_TIP => 15L
+    HAND_JOINT_RING_METACARPAL => 16L
+    HAND_JOINT_RING_PROXIMAL => 17L
+    HAND_JOINT_RING_INTERMEDIATE => 18L
+    HAND_JOINT_RING_DISTAL => 19L
+    HAND_JOINT_RING_TIP => 20L
+    HAND_JOINT_LITTLE_METACARPAL => 21L
+    HAND_JOINT_LITTLE_PROXIMAL => 22L
+    HAND_JOINT_LITTLE_INTERMEDIATE => 23L
+    HAND_JOINT_LITTLE_DISTAL => 24L
+    HAND_JOINT_LITTLE_TIP => 25L
+    HAND_JOINT_MAX => 26L
+  }
+}
+
+///|
+pub fn OpenXRInterfaceHandJoints::from_int64(
+  value : Int64,
+) -> OpenXRInterfaceHandJoints {
+  match value {
+    0L => HAND_JOINT_PALM
+    1L => HAND_JOINT_WRIST
+    2L => HAND_JOINT_THUMB_METACARPAL
+    3L => HAND_JOINT_THUMB_PROXIMAL
+    4L => HAND_JOINT_THUMB_DISTAL
+    5L => HAND_JOINT_THUMB_TIP
+    6L => HAND_JOINT_INDEX_METACARPAL
+    7L => HAND_JOINT_INDEX_PROXIMAL
+    8L => HAND_JOINT_INDEX_INTERMEDIATE
+    9L => HAND_JOINT_INDEX_DISTAL
+    10L => HAND_JOINT_INDEX_TIP
+    11L => HAND_JOINT_MIDDLE_METACARPAL
+    12L => HAND_JOINT_MIDDLE_PROXIMAL
+    13L => HAND_JOINT_MIDDLE_INTERMEDIATE
+    14L => HAND_JOINT_MIDDLE_DISTAL
+    15L => HAND_JOINT_MIDDLE_TIP
+    16L => HAND_JOINT_RING_METACARPAL
+    17L => HAND_JOINT_RING_PROXIMAL
+    18L => HAND_JOINT_RING_INTERMEDIATE
+    19L => HAND_JOINT_RING_DISTAL
+    20L => HAND_JOINT_RING_TIP
+    21L => HAND_JOINT_LITTLE_METACARPAL
+    22L => HAND_JOINT_LITTLE_PROXIMAL
+    23L => HAND_JOINT_LITTLE_INTERMEDIATE
+    24L => HAND_JOINT_LITTLE_DISTAL
+    25L => HAND_JOINT_LITTLE_TIP
+    26L => HAND_JOINT_MAX
+    _ => HAND_JOINT_PALM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRInterfacePerfSettingsLevel {
   PERF_SETTINGS_LEVEL_POWER_SAVINGS = 0
   PERF_SETTINGS_LEVEL_SUSTAINED_LOW = 1
   PERF_SETTINGS_LEVEL_SUSTAINED_HIGH = 2
   PERF_SETTINGS_LEVEL_BOOST = 3
+}
+
+///|
+pub fn OpenXRInterfacePerfSettingsLevel::to_int64(
+  self : OpenXRInterfacePerfSettingsLevel,
+) -> Int64 {
+  match self {
+    PERF_SETTINGS_LEVEL_POWER_SAVINGS => 0L
+    PERF_SETTINGS_LEVEL_SUSTAINED_LOW => 1L
+    PERF_SETTINGS_LEVEL_SUSTAINED_HIGH => 2L
+    PERF_SETTINGS_LEVEL_BOOST => 3L
+  }
+}
+
+///|
+pub fn OpenXRInterfacePerfSettingsLevel::from_int64(
+  value : Int64,
+) -> OpenXRInterfacePerfSettingsLevel {
+  match value {
+    0L => PERF_SETTINGS_LEVEL_POWER_SAVINGS
+    1L => PERF_SETTINGS_LEVEL_SUSTAINED_LOW
+    2L => PERF_SETTINGS_LEVEL_SUSTAINED_HIGH
+    3L => PERF_SETTINGS_LEVEL_BOOST
+    _ => PERF_SETTINGS_LEVEL_POWER_SAVINGS
+  }
 }
 
 ///|
@@ -4014,11 +14001,57 @@ pub enum OpenXRInterfacePerfSettingsSubDomain {
 }
 
 ///|
+pub fn OpenXRInterfacePerfSettingsSubDomain::to_int64(
+  self : OpenXRInterfacePerfSettingsSubDomain,
+) -> Int64 {
+  match self {
+    PERF_SETTINGS_SUB_DOMAIN_COMPOSITING => 0L
+    PERF_SETTINGS_SUB_DOMAIN_RENDERING => 1L
+    PERF_SETTINGS_SUB_DOMAIN_THERMAL => 2L
+  }
+}
+
+///|
+pub fn OpenXRInterfacePerfSettingsSubDomain::from_int64(
+  value : Int64,
+) -> OpenXRInterfacePerfSettingsSubDomain {
+  match value {
+    0L => PERF_SETTINGS_SUB_DOMAIN_COMPOSITING
+    1L => PERF_SETTINGS_SUB_DOMAIN_RENDERING
+    2L => PERF_SETTINGS_SUB_DOMAIN_THERMAL
+    _ => PERF_SETTINGS_SUB_DOMAIN_COMPOSITING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRInterfacePerfSettingsNotificationLevel {
   PERF_SETTINGS_NOTIF_LEVEL_NORMAL = 0
   PERF_SETTINGS_NOTIF_LEVEL_WARNING = 1
   PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED = 2
+}
+
+///|
+pub fn OpenXRInterfacePerfSettingsNotificationLevel::to_int64(
+  self : OpenXRInterfacePerfSettingsNotificationLevel,
+) -> Int64 {
+  match self {
+    PERF_SETTINGS_NOTIF_LEVEL_NORMAL => 0L
+    PERF_SETTINGS_NOTIF_LEVEL_WARNING => 1L
+    PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED => 2L
+  }
+}
+
+///|
+pub fn OpenXRInterfacePerfSettingsNotificationLevel::from_int64(
+  value : Int64,
+) -> OpenXRInterfacePerfSettingsNotificationLevel {
+  match value {
+    0L => PERF_SETTINGS_NOTIF_LEVEL_NORMAL
+    1L => PERF_SETTINGS_NOTIF_LEVEL_WARNING
+    2L => PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED
+    _ => PERF_SETTINGS_NOTIF_LEVEL_NORMAL
+  }
 }
 
 ///|
@@ -4031,10 +14064,56 @@ pub enum OpenXRRenderModelManagerRenderModelTracker {
 }
 
 ///|
+pub fn OpenXRRenderModelManagerRenderModelTracker::to_int64(
+  self : OpenXRRenderModelManagerRenderModelTracker,
+) -> Int64 {
+  match self {
+    RENDER_MODEL_TRACKER_ANY => 0L
+    RENDER_MODEL_TRACKER_NONE_SET => 1L
+    RENDER_MODEL_TRACKER_LEFT_HAND => 2L
+    RENDER_MODEL_TRACKER_RIGHT_HAND => 3L
+  }
+}
+
+///|
+pub fn OpenXRRenderModelManagerRenderModelTracker::from_int64(
+  value : Int64,
+) -> OpenXRRenderModelManagerRenderModelTracker {
+  match value {
+    0L => RENDER_MODEL_TRACKER_ANY
+    1L => RENDER_MODEL_TRACKER_NONE_SET
+    2L => RENDER_MODEL_TRACKER_LEFT_HAND
+    3L => RENDER_MODEL_TRACKER_RIGHT_HAND
+    _ => RENDER_MODEL_TRACKER_ANY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRSpatialAnchorCapabilityPersistenceScope {
   PERSISTENCE_SCOPE_SYSTEM_MANAGED = 1
   PERSISTENCE_SCOPE_LOCAL_ANCHORS = 1000781000
+}
+
+///|
+pub fn OpenXRSpatialAnchorCapabilityPersistenceScope::to_int64(
+  self : OpenXRSpatialAnchorCapabilityPersistenceScope,
+) -> Int64 {
+  match self {
+    PERSISTENCE_SCOPE_SYSTEM_MANAGED => 1L
+    PERSISTENCE_SCOPE_LOCAL_ANCHORS => 1000781000L
+  }
+}
+
+///|
+pub fn OpenXRSpatialAnchorCapabilityPersistenceScope::from_int64(
+  value : Int64,
+) -> OpenXRSpatialAnchorCapabilityPersistenceScope {
+  match value {
+    1L => PERSISTENCE_SCOPE_SYSTEM_MANAGED
+    1000781000L => PERSISTENCE_SCOPE_LOCAL_ANCHORS
+    _ => PERSISTENCE_SCOPE_SYSTEM_MANAGED
+  }
 }
 
 ///|
@@ -4044,6 +14123,31 @@ pub enum OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
   APRIL_TAG_DICT_25H9 = 2
   APRIL_TAG_DICT_36H10 = 3
   APRIL_TAG_DICT_36H11 = 4
+}
+
+///|
+pub fn OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict::to_int64(
+  self : OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict,
+) -> Int64 {
+  match self {
+    APRIL_TAG_DICT_16H5 => 1L
+    APRIL_TAG_DICT_25H9 => 2L
+    APRIL_TAG_DICT_36H10 => 3L
+    APRIL_TAG_DICT_36H11 => 4L
+  }
+}
+
+///|
+pub fn OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict::from_int64(
+  value : Int64,
+) -> OpenXRSpatialCapabilityConfigurationAprilTagAprilTagDict {
+  match value {
+    1L => APRIL_TAG_DICT_16H5
+    2L => APRIL_TAG_DICT_25H9
+    3L => APRIL_TAG_DICT_36H10
+    4L => APRIL_TAG_DICT_36H11
+    _ => APRIL_TAG_DICT_16H5
+  }
 }
 
 ///|
@@ -4068,6 +14172,55 @@ pub enum OpenXRSpatialCapabilityConfigurationArucoArucoDict {
 }
 
 ///|
+pub fn OpenXRSpatialCapabilityConfigurationArucoArucoDict::to_int64(
+  self : OpenXRSpatialCapabilityConfigurationArucoArucoDict,
+) -> Int64 {
+  match self {
+    ARUCO_DICT_4X4_50 => 1L
+    ARUCO_DICT_4X4_100 => 2L
+    ARUCO_DICT_4X4_250 => 3L
+    ARUCO_DICT_4X4_1000 => 4L
+    ARUCO_DICT_5X5_50 => 5L
+    ARUCO_DICT_5X5_100 => 6L
+    ARUCO_DICT_5X5_250 => 7L
+    ARUCO_DICT_5X5_1000 => 8L
+    ARUCO_DICT_6X6_50 => 9L
+    ARUCO_DICT_6X6_100 => 10L
+    ARUCO_DICT_6X6_250 => 11L
+    ARUCO_DICT_6X6_1000 => 12L
+    ARUCO_DICT_7X7_50 => 13L
+    ARUCO_DICT_7X7_100 => 14L
+    ARUCO_DICT_7X7_250 => 15L
+    ARUCO_DICT_7X7_1000 => 16L
+  }
+}
+
+///|
+pub fn OpenXRSpatialCapabilityConfigurationArucoArucoDict::from_int64(
+  value : Int64,
+) -> OpenXRSpatialCapabilityConfigurationArucoArucoDict {
+  match value {
+    1L => ARUCO_DICT_4X4_50
+    2L => ARUCO_DICT_4X4_100
+    3L => ARUCO_DICT_4X4_250
+    4L => ARUCO_DICT_4X4_1000
+    5L => ARUCO_DICT_5X5_50
+    6L => ARUCO_DICT_5X5_100
+    7L => ARUCO_DICT_5X5_250
+    8L => ARUCO_DICT_5X5_1000
+    9L => ARUCO_DICT_6X6_50
+    10L => ARUCO_DICT_6X6_100
+    11L => ARUCO_DICT_6X6_250
+    12L => ARUCO_DICT_6X6_1000
+    13L => ARUCO_DICT_7X7_50
+    14L => ARUCO_DICT_7X7_100
+    15L => ARUCO_DICT_7X7_250
+    16L => ARUCO_DICT_7X7_1000
+    _ => ARUCO_DICT_4X4_50
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRSpatialComponentMarkerListMarkerType {
   MARKER_TYPE_UNKNOWN = 0
@@ -4079,12 +14232,66 @@ pub enum OpenXRSpatialComponentMarkerListMarkerType {
 }
 
 ///|
+pub fn OpenXRSpatialComponentMarkerListMarkerType::to_int64(
+  self : OpenXRSpatialComponentMarkerListMarkerType,
+) -> Int64 {
+  match self {
+    MARKER_TYPE_UNKNOWN => 0L
+    MARKER_TYPE_QRCODE => 1L
+    MARKER_TYPE_MICRO_QRCODE => 2L
+    MARKER_TYPE_ARUCO => 3L
+    MARKER_TYPE_APRIL_TAG => 4L
+    MARKER_TYPE_MAX => 5L
+  }
+}
+
+///|
+pub fn OpenXRSpatialComponentMarkerListMarkerType::from_int64(
+  value : Int64,
+) -> OpenXRSpatialComponentMarkerListMarkerType {
+  match value {
+    0L => MARKER_TYPE_UNKNOWN
+    1L => MARKER_TYPE_QRCODE
+    2L => MARKER_TYPE_MICRO_QRCODE
+    3L => MARKER_TYPE_ARUCO
+    4L => MARKER_TYPE_APRIL_TAG
+    5L => MARKER_TYPE_MAX
+    _ => MARKER_TYPE_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
   PLANE_ALIGNMENT_HORIZONTAL_UPWARD = 0
   PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD = 1
   PLANE_ALIGNMENT_VERTICAL = 2
   PLANE_ALIGNMENT_ARBITRARY = 3
+}
+
+///|
+pub fn OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment::to_int64(
+  self : OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment,
+) -> Int64 {
+  match self {
+    PLANE_ALIGNMENT_HORIZONTAL_UPWARD => 0L
+    PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD => 1L
+    PLANE_ALIGNMENT_VERTICAL => 2L
+    PLANE_ALIGNMENT_ARBITRARY => 3L
+  }
+}
+
+///|
+pub fn OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment::from_int64(
+  value : Int64,
+) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment {
+  match value {
+    0L => PLANE_ALIGNMENT_HORIZONTAL_UPWARD
+    1L => PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD
+    2L => PLANE_ALIGNMENT_VERTICAL
+    3L => PLANE_ALIGNMENT_ARBITRARY
+    _ => PLANE_ALIGNMENT_HORIZONTAL_UPWARD
+  }
 }
 
 ///|
@@ -4098,6 +14305,33 @@ pub enum OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel {
 }
 
 ///|
+pub fn OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel::to_int64(
+  self : OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel,
+) -> Int64 {
+  match self {
+    PLANE_SEMANTIC_LABEL_UNCATEGORIZED => 1L
+    PLANE_SEMANTIC_LABEL_FLOOR => 2L
+    PLANE_SEMANTIC_LABEL_WALL => 3L
+    PLANE_SEMANTIC_LABEL_CEILING => 4L
+    PLANE_SEMANTIC_LABEL_TABLE => 5L
+  }
+}
+
+///|
+pub fn OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel::from_int64(
+  value : Int64,
+) -> OpenXRSpatialComponentPlaneSemanticLabelListPlaneSemanticLabel {
+  match value {
+    1L => PLANE_SEMANTIC_LABEL_UNCATEGORIZED
+    2L => PLANE_SEMANTIC_LABEL_FLOOR
+    3L => PLANE_SEMANTIC_LABEL_WALL
+    4L => PLANE_SEMANTIC_LABEL_CEILING
+    5L => PLANE_SEMANTIC_LABEL_TABLE
+    _ => PLANE_SEMANTIC_LABEL_UNCATEGORIZED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRSpatialEntityExtensionCapability {
   CAPABILITY_PLANE_TRACKING = 1000741000
@@ -4106,6 +14340,35 @@ pub enum OpenXRSpatialEntityExtensionCapability {
   CAPABILITY_MARKER_TRACKING_ARUCO_MARKER = 1000743002
   CAPABILITY_MARKER_TRACKING_APRIL_TAG = 1000743003
   CAPABILITY_ANCHOR = 1000762000
+}
+
+///|
+pub fn OpenXRSpatialEntityExtensionCapability::to_int64(
+  self : OpenXRSpatialEntityExtensionCapability,
+) -> Int64 {
+  match self {
+    CAPABILITY_PLANE_TRACKING => 1000741000L
+    CAPABILITY_MARKER_TRACKING_QR_CODE => 1000743000L
+    CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE => 1000743001L
+    CAPABILITY_MARKER_TRACKING_ARUCO_MARKER => 1000743002L
+    CAPABILITY_MARKER_TRACKING_APRIL_TAG => 1000743003L
+    CAPABILITY_ANCHOR => 1000762000L
+  }
+}
+
+///|
+pub fn OpenXRSpatialEntityExtensionCapability::from_int64(
+  value : Int64,
+) -> OpenXRSpatialEntityExtensionCapability {
+  match value {
+    1000741000L => CAPABILITY_PLANE_TRACKING
+    1000743000L => CAPABILITY_MARKER_TRACKING_QR_CODE
+    1000743001L => CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE
+    1000743002L => CAPABILITY_MARKER_TRACKING_ARUCO_MARKER
+    1000743003L => CAPABILITY_MARKER_TRACKING_APRIL_TAG
+    1000762000L => CAPABILITY_ANCHOR
+    _ => CAPABILITY_PLANE_TRACKING
+  }
 }
 
 ///|
@@ -4125,11 +14388,73 @@ pub enum OpenXRSpatialEntityExtensionComponentType {
 }
 
 ///|
+pub fn OpenXRSpatialEntityExtensionComponentType::to_int64(
+  self : OpenXRSpatialEntityExtensionComponentType,
+) -> Int64 {
+  match self {
+    COMPONENT_TYPE_BOUNDED_2D => 1L
+    COMPONENT_TYPE_BOUNDED_3D => 2L
+    COMPONENT_TYPE_PARENT => 3L
+    COMPONENT_TYPE_MESH_3D => 4L
+    COMPONENT_TYPE_PLANE_ALIGNMENT => 1000741000L
+    COMPONENT_TYPE_MESH_2D => 1000741001L
+    COMPONENT_TYPE_POLYGON_2D => 1000741002L
+    COMPONENT_TYPE_PLANE_SEMANTIC_LABEL => 1000741003L
+    COMPONENT_TYPE_MARKER => 1000743000L
+    COMPONENT_TYPE_ANCHOR => 1000762000L
+    COMPONENT_TYPE_PERSISTENCE => 1000763000L
+  }
+}
+
+///|
+pub fn OpenXRSpatialEntityExtensionComponentType::from_int64(
+  value : Int64,
+) -> OpenXRSpatialEntityExtensionComponentType {
+  match value {
+    1L => COMPONENT_TYPE_BOUNDED_2D
+    2L => COMPONENT_TYPE_BOUNDED_3D
+    3L => COMPONENT_TYPE_PARENT
+    4L => COMPONENT_TYPE_MESH_3D
+    1000741000L => COMPONENT_TYPE_PLANE_ALIGNMENT
+    1000741001L => COMPONENT_TYPE_MESH_2D
+    1000741002L => COMPONENT_TYPE_POLYGON_2D
+    1000741003L => COMPONENT_TYPE_PLANE_SEMANTIC_LABEL
+    1000743000L => COMPONENT_TYPE_MARKER
+    1000762000L => COMPONENT_TYPE_ANCHOR
+    1000763000L => COMPONENT_TYPE_PERSISTENCE
+    _ => COMPONENT_TYPE_BOUNDED_2D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum OpenXRSpatialEntityTrackerEntityTrackingState {
   ENTITY_TRACKING_STATE_STOPPED = 1
   ENTITY_TRACKING_STATE_PAUSED = 2
   ENTITY_TRACKING_STATE_TRACKING = 3
+}
+
+///|
+pub fn OpenXRSpatialEntityTrackerEntityTrackingState::to_int64(
+  self : OpenXRSpatialEntityTrackerEntityTrackingState,
+) -> Int64 {
+  match self {
+    ENTITY_TRACKING_STATE_STOPPED => 1L
+    ENTITY_TRACKING_STATE_PAUSED => 2L
+    ENTITY_TRACKING_STATE_TRACKING => 3L
+  }
+}
+
+///|
+pub fn OpenXRSpatialEntityTrackerEntityTrackingState::from_int64(
+  value : Int64,
+) -> OpenXRSpatialEntityTrackerEntityTrackingState {
+  match value {
+    1L => ENTITY_TRACKING_STATE_STOPPED
+    2L => ENTITY_TRACKING_STATE_PAUSED
+    3L => ENTITY_TRACKING_STATE_TRACKING
+    _ => ENTITY_TRACKING_STATE_STOPPED
+  }
 }
 
 ///|
@@ -4142,6 +14467,31 @@ pub enum PackedSceneGenEditState {
 }
 
 ///|
+pub fn PackedSceneGenEditState::to_int64(
+  self : PackedSceneGenEditState,
+) -> Int64 {
+  match self {
+    GEN_EDIT_STATE_DISABLED => 0L
+    GEN_EDIT_STATE_INSTANCE => 1L
+    GEN_EDIT_STATE_MAIN => 2L
+    GEN_EDIT_STATE_MAIN_INHERITED => 3L
+  }
+}
+
+///|
+pub fn PackedSceneGenEditState::from_int64(
+  value : Int64,
+) -> PackedSceneGenEditState {
+  match value {
+    0L => GEN_EDIT_STATE_DISABLED
+    1L => GEN_EDIT_STATE_INSTANCE
+    2L => GEN_EDIT_STATE_MAIN
+    3L => GEN_EDIT_STATE_MAIN_INHERITED
+    _ => GEN_EDIT_STATE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PacketPeerDTLSStatus {
   STATUS_DISCONNECTED = 0
@@ -4149,6 +14499,29 @@ pub enum PacketPeerDTLSStatus {
   STATUS_CONNECTED = 2
   STATUS_ERROR = 3
   STATUS_ERROR_HOSTNAME_MISMATCH = 4
+}
+
+///|
+pub fn PacketPeerDTLSStatus::to_int64(self : PacketPeerDTLSStatus) -> Int64 {
+  match self {
+    STATUS_DISCONNECTED => 0L
+    STATUS_HANDSHAKING => 1L
+    STATUS_CONNECTED => 2L
+    STATUS_ERROR => 3L
+    STATUS_ERROR_HOSTNAME_MISMATCH => 4L
+  }
+}
+
+///|
+pub fn PacketPeerDTLSStatus::from_int64(value : Int64) -> PacketPeerDTLSStatus {
+  match value {
+    0L => STATUS_DISCONNECTED
+    1L => STATUS_HANDSHAKING
+    2L => STATUS_CONNECTED
+    3L => STATUS_ERROR
+    4L => STATUS_ERROR_HOSTNAME_MISMATCH
+    _ => STATUS_DISCONNECTED
+  }
 }
 
 ///|
@@ -4176,6 +14549,61 @@ pub enum ParticleProcessMaterialParameter {
 }
 
 ///|
+pub fn ParticleProcessMaterialParameter::to_int64(
+  self : ParticleProcessMaterialParameter,
+) -> Int64 {
+  match self {
+    PARAM_INITIAL_LINEAR_VELOCITY => 0L
+    PARAM_ANGULAR_VELOCITY => 1L
+    PARAM_ORBIT_VELOCITY => 2L
+    PARAM_LINEAR_ACCEL => 3L
+    PARAM_RADIAL_ACCEL => 4L
+    PARAM_TANGENTIAL_ACCEL => 5L
+    PARAM_DAMPING => 6L
+    PARAM_ANGLE => 7L
+    PARAM_SCALE => 8L
+    PARAM_HUE_VARIATION => 9L
+    PARAM_ANIM_SPEED => 10L
+    PARAM_ANIM_OFFSET => 11L
+    PARAM_RADIAL_VELOCITY => 15L
+    PARAM_DIRECTIONAL_VELOCITY => 16L
+    PARAM_SCALE_OVER_VELOCITY => 17L
+    PARAM_MAX => 18L
+    PARAM_TURB_VEL_INFLUENCE => 13L
+    PARAM_TURB_INIT_DISPLACEMENT => 14L
+    PARAM_TURB_INFLUENCE_OVER_LIFE => 12L
+  }
+}
+
+///|
+pub fn ParticleProcessMaterialParameter::from_int64(
+  value : Int64,
+) -> ParticleProcessMaterialParameter {
+  match value {
+    0L => PARAM_INITIAL_LINEAR_VELOCITY
+    1L => PARAM_ANGULAR_VELOCITY
+    2L => PARAM_ORBIT_VELOCITY
+    3L => PARAM_LINEAR_ACCEL
+    4L => PARAM_RADIAL_ACCEL
+    5L => PARAM_TANGENTIAL_ACCEL
+    6L => PARAM_DAMPING
+    7L => PARAM_ANGLE
+    8L => PARAM_SCALE
+    9L => PARAM_HUE_VARIATION
+    10L => PARAM_ANIM_SPEED
+    11L => PARAM_ANIM_OFFSET
+    15L => PARAM_RADIAL_VELOCITY
+    16L => PARAM_DIRECTIONAL_VELOCITY
+    17L => PARAM_SCALE_OVER_VELOCITY
+    18L => PARAM_MAX
+    13L => PARAM_TURB_VEL_INFLUENCE
+    14L => PARAM_TURB_INIT_DISPLACEMENT
+    12L => PARAM_TURB_INFLUENCE_OVER_LIFE
+    _ => PARAM_INITIAL_LINEAR_VELOCITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ParticleProcessMaterialParticleFlags {
   PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0
@@ -4184,6 +14612,35 @@ pub enum ParticleProcessMaterialParticleFlags {
   PARTICLE_FLAG_DAMPING_AS_FRICTION = 3
   PARTICLE_FLAG_INHERIT_EMITTER_SCALE = 4
   PARTICLE_FLAG_MAX = 5
+}
+
+///|
+pub fn ParticleProcessMaterialParticleFlags::to_int64(
+  self : ParticleProcessMaterialParticleFlags,
+) -> Int64 {
+  match self {
+    PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY => 0L
+    PARTICLE_FLAG_ROTATE_Y => 1L
+    PARTICLE_FLAG_DISABLE_Z => 2L
+    PARTICLE_FLAG_DAMPING_AS_FRICTION => 3L
+    PARTICLE_FLAG_INHERIT_EMITTER_SCALE => 4L
+    PARTICLE_FLAG_MAX => 5L
+  }
+}
+
+///|
+pub fn ParticleProcessMaterialParticleFlags::from_int64(
+  value : Int64,
+) -> ParticleProcessMaterialParticleFlags {
+  match value {
+    0L => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+    1L => PARTICLE_FLAG_ROTATE_Y
+    2L => PARTICLE_FLAG_DISABLE_Z
+    3L => PARTICLE_FLAG_DAMPING_AS_FRICTION
+    4L => PARTICLE_FLAG_INHERIT_EMITTER_SCALE
+    5L => PARTICLE_FLAG_MAX
+    _ => PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY
+  }
 }
 
 ///|
@@ -4200,6 +14657,39 @@ pub enum ParticleProcessMaterialEmissionShape {
 }
 
 ///|
+pub fn ParticleProcessMaterialEmissionShape::to_int64(
+  self : ParticleProcessMaterialEmissionShape,
+) -> Int64 {
+  match self {
+    EMISSION_SHAPE_POINT => 0L
+    EMISSION_SHAPE_SPHERE => 1L
+    EMISSION_SHAPE_SPHERE_SURFACE => 2L
+    EMISSION_SHAPE_BOX => 3L
+    EMISSION_SHAPE_POINTS => 4L
+    EMISSION_SHAPE_DIRECTED_POINTS => 5L
+    EMISSION_SHAPE_RING => 6L
+    EMISSION_SHAPE_MAX => 7L
+  }
+}
+
+///|
+pub fn ParticleProcessMaterialEmissionShape::from_int64(
+  value : Int64,
+) -> ParticleProcessMaterialEmissionShape {
+  match value {
+    0L => EMISSION_SHAPE_POINT
+    1L => EMISSION_SHAPE_SPHERE
+    2L => EMISSION_SHAPE_SPHERE_SURFACE
+    3L => EMISSION_SHAPE_BOX
+    4L => EMISSION_SHAPE_POINTS
+    5L => EMISSION_SHAPE_DIRECTED_POINTS
+    6L => EMISSION_SHAPE_RING
+    7L => EMISSION_SHAPE_MAX
+    _ => EMISSION_SHAPE_POINT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ParticleProcessMaterialSubEmitterMode {
   SUB_EMITTER_DISABLED = 0
@@ -4208,6 +14698,35 @@ pub enum ParticleProcessMaterialSubEmitterMode {
   SUB_EMITTER_AT_COLLISION = 3
   SUB_EMITTER_AT_START = 4
   SUB_EMITTER_MAX = 5
+}
+
+///|
+pub fn ParticleProcessMaterialSubEmitterMode::to_int64(
+  self : ParticleProcessMaterialSubEmitterMode,
+) -> Int64 {
+  match self {
+    SUB_EMITTER_DISABLED => 0L
+    SUB_EMITTER_CONSTANT => 1L
+    SUB_EMITTER_AT_END => 2L
+    SUB_EMITTER_AT_COLLISION => 3L
+    SUB_EMITTER_AT_START => 4L
+    SUB_EMITTER_MAX => 5L
+  }
+}
+
+///|
+pub fn ParticleProcessMaterialSubEmitterMode::from_int64(
+  value : Int64,
+) -> ParticleProcessMaterialSubEmitterMode {
+  match value {
+    0L => SUB_EMITTER_DISABLED
+    1L => SUB_EMITTER_CONSTANT
+    2L => SUB_EMITTER_AT_END
+    3L => SUB_EMITTER_AT_COLLISION
+    4L => SUB_EMITTER_AT_START
+    5L => SUB_EMITTER_MAX
+    _ => SUB_EMITTER_DISABLED
+  }
 }
 
 ///|
@@ -4220,6 +14739,31 @@ pub enum ParticleProcessMaterialCollisionMode {
 }
 
 ///|
+pub fn ParticleProcessMaterialCollisionMode::to_int64(
+  self : ParticleProcessMaterialCollisionMode,
+) -> Int64 {
+  match self {
+    COLLISION_DISABLED => 0L
+    COLLISION_RIGID => 1L
+    COLLISION_HIDE_ON_CONTACT => 2L
+    COLLISION_MAX => 3L
+  }
+}
+
+///|
+pub fn ParticleProcessMaterialCollisionMode::from_int64(
+  value : Int64,
+) -> ParticleProcessMaterialCollisionMode {
+  match value {
+    0L => COLLISION_DISABLED
+    1L => COLLISION_RIGID
+    2L => COLLISION_HIDE_ON_CONTACT
+    3L => COLLISION_MAX
+    _ => COLLISION_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PathFollow3DRotationMode {
   ROTATION_NONE = 0
@@ -4227,6 +14771,33 @@ pub enum PathFollow3DRotationMode {
   ROTATION_XY = 2
   ROTATION_XYZ = 3
   ROTATION_ORIENTED = 4
+}
+
+///|
+pub fn PathFollow3DRotationMode::to_int64(
+  self : PathFollow3DRotationMode,
+) -> Int64 {
+  match self {
+    ROTATION_NONE => 0L
+    ROTATION_Y => 1L
+    ROTATION_XY => 2L
+    ROTATION_XYZ => 3L
+    ROTATION_ORIENTED => 4L
+  }
+}
+
+///|
+pub fn PathFollow3DRotationMode::from_int64(
+  value : Int64,
+) -> PathFollow3DRotationMode {
+  match value {
+    0L => ROTATION_NONE
+    1L => ROTATION_Y
+    2L => ROTATION_XY
+    3L => ROTATION_XYZ
+    4L => ROTATION_ORIENTED
+    _ => ROTATION_NONE
+  }
 }
 
 ///|
@@ -4295,6 +14866,139 @@ pub enum PerformanceMonitor {
 }
 
 ///|
+pub fn PerformanceMonitor::to_int64(self : PerformanceMonitor) -> Int64 {
+  match self {
+    TIME_FPS => 0L
+    TIME_PROCESS => 1L
+    TIME_PHYSICS_PROCESS => 2L
+    TIME_NAVIGATION_PROCESS => 3L
+    MEMORY_STATIC => 4L
+    MEMORY_STATIC_MAX => 5L
+    MEMORY_MESSAGE_BUFFER_MAX => 6L
+    OBJECT_COUNT => 7L
+    OBJECT_RESOURCE_COUNT => 8L
+    OBJECT_NODE_COUNT => 9L
+    OBJECT_ORPHAN_NODE_COUNT => 10L
+    RENDER_TOTAL_OBJECTS_IN_FRAME => 11L
+    RENDER_TOTAL_PRIMITIVES_IN_FRAME => 12L
+    RENDER_TOTAL_DRAW_CALLS_IN_FRAME => 13L
+    RENDER_VIDEO_MEM_USED => 14L
+    RENDER_TEXTURE_MEM_USED => 15L
+    RENDER_BUFFER_MEM_USED => 16L
+    PHYSICS_2D_ACTIVE_OBJECTS => 17L
+    PHYSICS_2D_COLLISION_PAIRS => 18L
+    PHYSICS_2D_ISLAND_COUNT => 19L
+    PHYSICS_3D_ACTIVE_OBJECTS => 20L
+    PHYSICS_3D_COLLISION_PAIRS => 21L
+    PHYSICS_3D_ISLAND_COUNT => 22L
+    AUDIO_OUTPUT_LATENCY => 23L
+    NAVIGATION_ACTIVE_MAPS => 24L
+    NAVIGATION_REGION_COUNT => 25L
+    NAVIGATION_AGENT_COUNT => 26L
+    NAVIGATION_LINK_COUNT => 27L
+    NAVIGATION_POLYGON_COUNT => 28L
+    NAVIGATION_EDGE_COUNT => 29L
+    NAVIGATION_EDGE_MERGE_COUNT => 30L
+    NAVIGATION_EDGE_CONNECTION_COUNT => 31L
+    NAVIGATION_EDGE_FREE_COUNT => 32L
+    NAVIGATION_OBSTACLE_COUNT => 33L
+    PIPELINE_COMPILATIONS_CANVAS => 34L
+    PIPELINE_COMPILATIONS_MESH => 35L
+    PIPELINE_COMPILATIONS_SURFACE => 36L
+    PIPELINE_COMPILATIONS_DRAW => 37L
+    PIPELINE_COMPILATIONS_SPECIALIZATION => 38L
+    NAVIGATION_2D_ACTIVE_MAPS => 39L
+    NAVIGATION_2D_REGION_COUNT => 40L
+    NAVIGATION_2D_AGENT_COUNT => 41L
+    NAVIGATION_2D_LINK_COUNT => 42L
+    NAVIGATION_2D_POLYGON_COUNT => 43L
+    NAVIGATION_2D_EDGE_COUNT => 44L
+    NAVIGATION_2D_EDGE_MERGE_COUNT => 45L
+    NAVIGATION_2D_EDGE_CONNECTION_COUNT => 46L
+    NAVIGATION_2D_EDGE_FREE_COUNT => 47L
+    NAVIGATION_2D_OBSTACLE_COUNT => 48L
+    NAVIGATION_3D_ACTIVE_MAPS => 49L
+    NAVIGATION_3D_REGION_COUNT => 50L
+    NAVIGATION_3D_AGENT_COUNT => 51L
+    NAVIGATION_3D_LINK_COUNT => 52L
+    NAVIGATION_3D_POLYGON_COUNT => 53L
+    NAVIGATION_3D_EDGE_COUNT => 54L
+    NAVIGATION_3D_EDGE_MERGE_COUNT => 55L
+    NAVIGATION_3D_EDGE_CONNECTION_COUNT => 56L
+    NAVIGATION_3D_EDGE_FREE_COUNT => 57L
+    NAVIGATION_3D_OBSTACLE_COUNT => 58L
+    MONITOR_MAX => 59L
+  }
+}
+
+///|
+pub fn PerformanceMonitor::from_int64(value : Int64) -> PerformanceMonitor {
+  match value {
+    0L => TIME_FPS
+    1L => TIME_PROCESS
+    2L => TIME_PHYSICS_PROCESS
+    3L => TIME_NAVIGATION_PROCESS
+    4L => MEMORY_STATIC
+    5L => MEMORY_STATIC_MAX
+    6L => MEMORY_MESSAGE_BUFFER_MAX
+    7L => OBJECT_COUNT
+    8L => OBJECT_RESOURCE_COUNT
+    9L => OBJECT_NODE_COUNT
+    10L => OBJECT_ORPHAN_NODE_COUNT
+    11L => RENDER_TOTAL_OBJECTS_IN_FRAME
+    12L => RENDER_TOTAL_PRIMITIVES_IN_FRAME
+    13L => RENDER_TOTAL_DRAW_CALLS_IN_FRAME
+    14L => RENDER_VIDEO_MEM_USED
+    15L => RENDER_TEXTURE_MEM_USED
+    16L => RENDER_BUFFER_MEM_USED
+    17L => PHYSICS_2D_ACTIVE_OBJECTS
+    18L => PHYSICS_2D_COLLISION_PAIRS
+    19L => PHYSICS_2D_ISLAND_COUNT
+    20L => PHYSICS_3D_ACTIVE_OBJECTS
+    21L => PHYSICS_3D_COLLISION_PAIRS
+    22L => PHYSICS_3D_ISLAND_COUNT
+    23L => AUDIO_OUTPUT_LATENCY
+    24L => NAVIGATION_ACTIVE_MAPS
+    25L => NAVIGATION_REGION_COUNT
+    26L => NAVIGATION_AGENT_COUNT
+    27L => NAVIGATION_LINK_COUNT
+    28L => NAVIGATION_POLYGON_COUNT
+    29L => NAVIGATION_EDGE_COUNT
+    30L => NAVIGATION_EDGE_MERGE_COUNT
+    31L => NAVIGATION_EDGE_CONNECTION_COUNT
+    32L => NAVIGATION_EDGE_FREE_COUNT
+    33L => NAVIGATION_OBSTACLE_COUNT
+    34L => PIPELINE_COMPILATIONS_CANVAS
+    35L => PIPELINE_COMPILATIONS_MESH
+    36L => PIPELINE_COMPILATIONS_SURFACE
+    37L => PIPELINE_COMPILATIONS_DRAW
+    38L => PIPELINE_COMPILATIONS_SPECIALIZATION
+    39L => NAVIGATION_2D_ACTIVE_MAPS
+    40L => NAVIGATION_2D_REGION_COUNT
+    41L => NAVIGATION_2D_AGENT_COUNT
+    42L => NAVIGATION_2D_LINK_COUNT
+    43L => NAVIGATION_2D_POLYGON_COUNT
+    44L => NAVIGATION_2D_EDGE_COUNT
+    45L => NAVIGATION_2D_EDGE_MERGE_COUNT
+    46L => NAVIGATION_2D_EDGE_CONNECTION_COUNT
+    47L => NAVIGATION_2D_EDGE_FREE_COUNT
+    48L => NAVIGATION_2D_OBSTACLE_COUNT
+    49L => NAVIGATION_3D_ACTIVE_MAPS
+    50L => NAVIGATION_3D_REGION_COUNT
+    51L => NAVIGATION_3D_AGENT_COUNT
+    52L => NAVIGATION_3D_LINK_COUNT
+    53L => NAVIGATION_3D_POLYGON_COUNT
+    54L => NAVIGATION_3D_EDGE_COUNT
+    55L => NAVIGATION_3D_EDGE_MERGE_COUNT
+    56L => NAVIGATION_3D_EDGE_CONNECTION_COUNT
+    57L => NAVIGATION_3D_EDGE_FREE_COUNT
+    58L => NAVIGATION_3D_OBSTACLE_COUNT
+    59L => MONITOR_MAX
+    _ => TIME_FPS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PerformanceMonitorType {
   MONITOR_TYPE_QUANTITY = 0
@@ -4304,10 +15008,52 @@ pub enum PerformanceMonitorType {
 }
 
 ///|
+pub fn PerformanceMonitorType::to_int64(self : PerformanceMonitorType) -> Int64 {
+  match self {
+    MONITOR_TYPE_QUANTITY => 0L
+    MONITOR_TYPE_MEMORY => 1L
+    MONITOR_TYPE_TIME => 2L
+    MONITOR_TYPE_PERCENTAGE => 3L
+  }
+}
+
+///|
+pub fn PerformanceMonitorType::from_int64(
+  value : Int64,
+) -> PerformanceMonitorType {
+  match value {
+    0L => MONITOR_TYPE_QUANTITY
+    1L => MONITOR_TYPE_MEMORY
+    2L => MONITOR_TYPE_TIME
+    3L => MONITOR_TYPE_PERCENTAGE
+    _ => MONITOR_TYPE_QUANTITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicalBone3DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
+}
+
+///|
+pub fn PhysicalBone3DDampMode::to_int64(self : PhysicalBone3DDampMode) -> Int64 {
+  match self {
+    DAMP_MODE_COMBINE => 0L
+    DAMP_MODE_REPLACE => 1L
+  }
+}
+
+///|
+pub fn PhysicalBone3DDampMode::from_int64(
+  value : Int64,
+) -> PhysicalBone3DDampMode {
+  match value {
+    0L => DAMP_MODE_COMBINE
+    1L => DAMP_MODE_REPLACE
+    _ => DAMP_MODE_COMBINE
+  }
 }
 
 ///|
@@ -4319,6 +15065,35 @@ pub enum PhysicalBone3DJointType {
   JOINT_TYPE_HINGE = 3
   JOINT_TYPE_SLIDER = 4
   JOINT_TYPE_6DOF = 5
+}
+
+///|
+pub fn PhysicalBone3DJointType::to_int64(
+  self : PhysicalBone3DJointType,
+) -> Int64 {
+  match self {
+    JOINT_TYPE_NONE => 0L
+    JOINT_TYPE_PIN => 1L
+    JOINT_TYPE_CONE => 2L
+    JOINT_TYPE_HINGE => 3L
+    JOINT_TYPE_SLIDER => 4L
+    JOINT_TYPE_6DOF => 5L
+  }
+}
+
+///|
+pub fn PhysicalBone3DJointType::from_int64(
+  value : Int64,
+) -> PhysicalBone3DJointType {
+  match value {
+    0L => JOINT_TYPE_NONE
+    1L => JOINT_TYPE_PIN
+    2L => JOINT_TYPE_CONE
+    3L => JOINT_TYPE_HINGE
+    4L => JOINT_TYPE_SLIDER
+    5L => JOINT_TYPE_6DOF
+    _ => JOINT_TYPE_NONE
+  }
 }
 
 ///|
@@ -4336,6 +15111,41 @@ pub enum PhysicsServer2DSpaceParameter {
 }
 
 ///|
+pub fn PhysicsServer2DSpaceParameter::to_int64(
+  self : PhysicsServer2DSpaceParameter,
+) -> Int64 {
+  match self {
+    SPACE_PARAM_CONTACT_RECYCLE_RADIUS => 0L
+    SPACE_PARAM_CONTACT_MAX_SEPARATION => 1L
+    SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION => 2L
+    SPACE_PARAM_CONTACT_DEFAULT_BIAS => 3L
+    SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD => 4L
+    SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD => 5L
+    SPACE_PARAM_BODY_TIME_TO_SLEEP => 6L
+    SPACE_PARAM_CONSTRAINT_DEFAULT_BIAS => 7L
+    SPACE_PARAM_SOLVER_ITERATIONS => 8L
+  }
+}
+
+///|
+pub fn PhysicsServer2DSpaceParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer2DSpaceParameter {
+  match value {
+    0L => SPACE_PARAM_CONTACT_RECYCLE_RADIUS
+    1L => SPACE_PARAM_CONTACT_MAX_SEPARATION
+    2L => SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION
+    3L => SPACE_PARAM_CONTACT_DEFAULT_BIAS
+    4L => SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD
+    5L => SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD
+    6L => SPACE_PARAM_BODY_TIME_TO_SLEEP
+    7L => SPACE_PARAM_CONSTRAINT_DEFAULT_BIAS
+    8L => SPACE_PARAM_SOLVER_ITERATIONS
+    _ => SPACE_PARAM_CONTACT_RECYCLE_RADIUS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DShapeType {
   SHAPE_WORLD_BOUNDARY = 0
@@ -4347,6 +15157,41 @@ pub enum PhysicsServer2DShapeType {
   SHAPE_CONVEX_POLYGON = 6
   SHAPE_CONCAVE_POLYGON = 7
   SHAPE_CUSTOM = 8
+}
+
+///|
+pub fn PhysicsServer2DShapeType::to_int64(
+  self : PhysicsServer2DShapeType,
+) -> Int64 {
+  match self {
+    SHAPE_WORLD_BOUNDARY => 0L
+    SHAPE_SEPARATION_RAY => 1L
+    SHAPE_SEGMENT => 2L
+    SHAPE_CIRCLE => 3L
+    SHAPE_RECTANGLE => 4L
+    SHAPE_CAPSULE => 5L
+    SHAPE_CONVEX_POLYGON => 6L
+    SHAPE_CONCAVE_POLYGON => 7L
+    SHAPE_CUSTOM => 8L
+  }
+}
+
+///|
+pub fn PhysicsServer2DShapeType::from_int64(
+  value : Int64,
+) -> PhysicsServer2DShapeType {
+  match value {
+    0L => SHAPE_WORLD_BOUNDARY
+    1L => SHAPE_SEPARATION_RAY
+    2L => SHAPE_SEGMENT
+    3L => SHAPE_CIRCLE
+    4L => SHAPE_RECTANGLE
+    5L => SHAPE_CAPSULE
+    6L => SHAPE_CONVEX_POLYGON
+    7L => SHAPE_CONCAVE_POLYGON
+    8L => SHAPE_CUSTOM
+    _ => SHAPE_WORLD_BOUNDARY
+  }
 }
 
 ///|
@@ -4365,6 +15210,43 @@ pub enum PhysicsServer2DAreaParameter {
 }
 
 ///|
+pub fn PhysicsServer2DAreaParameter::to_int64(
+  self : PhysicsServer2DAreaParameter,
+) -> Int64 {
+  match self {
+    AREA_PARAM_GRAVITY_OVERRIDE_MODE => 0L
+    AREA_PARAM_GRAVITY => 1L
+    AREA_PARAM_GRAVITY_VECTOR => 2L
+    AREA_PARAM_GRAVITY_IS_POINT => 3L
+    AREA_PARAM_GRAVITY_POINT_UNIT_DISTANCE => 4L
+    AREA_PARAM_LINEAR_DAMP_OVERRIDE_MODE => 5L
+    AREA_PARAM_LINEAR_DAMP => 6L
+    AREA_PARAM_ANGULAR_DAMP_OVERRIDE_MODE => 7L
+    AREA_PARAM_ANGULAR_DAMP => 8L
+    AREA_PARAM_PRIORITY => 9L
+  }
+}
+
+///|
+pub fn PhysicsServer2DAreaParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer2DAreaParameter {
+  match value {
+    0L => AREA_PARAM_GRAVITY_OVERRIDE_MODE
+    1L => AREA_PARAM_GRAVITY
+    2L => AREA_PARAM_GRAVITY_VECTOR
+    3L => AREA_PARAM_GRAVITY_IS_POINT
+    4L => AREA_PARAM_GRAVITY_POINT_UNIT_DISTANCE
+    5L => AREA_PARAM_LINEAR_DAMP_OVERRIDE_MODE
+    6L => AREA_PARAM_LINEAR_DAMP
+    7L => AREA_PARAM_ANGULAR_DAMP_OVERRIDE_MODE
+    8L => AREA_PARAM_ANGULAR_DAMP
+    9L => AREA_PARAM_PRIORITY
+    _ => AREA_PARAM_GRAVITY_OVERRIDE_MODE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DAreaSpaceOverrideMode {
   AREA_SPACE_OVERRIDE_DISABLED = 0
@@ -4375,12 +15257,64 @@ pub enum PhysicsServer2DAreaSpaceOverrideMode {
 }
 
 ///|
+pub fn PhysicsServer2DAreaSpaceOverrideMode::to_int64(
+  self : PhysicsServer2DAreaSpaceOverrideMode,
+) -> Int64 {
+  match self {
+    AREA_SPACE_OVERRIDE_DISABLED => 0L
+    AREA_SPACE_OVERRIDE_COMBINE => 1L
+    AREA_SPACE_OVERRIDE_COMBINE_REPLACE => 2L
+    AREA_SPACE_OVERRIDE_REPLACE => 3L
+    AREA_SPACE_OVERRIDE_REPLACE_COMBINE => 4L
+  }
+}
+
+///|
+pub fn PhysicsServer2DAreaSpaceOverrideMode::from_int64(
+  value : Int64,
+) -> PhysicsServer2DAreaSpaceOverrideMode {
+  match value {
+    0L => AREA_SPACE_OVERRIDE_DISABLED
+    1L => AREA_SPACE_OVERRIDE_COMBINE
+    2L => AREA_SPACE_OVERRIDE_COMBINE_REPLACE
+    3L => AREA_SPACE_OVERRIDE_REPLACE
+    4L => AREA_SPACE_OVERRIDE_REPLACE_COMBINE
+    _ => AREA_SPACE_OVERRIDE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyMode {
   BODY_MODE_STATIC = 0
   BODY_MODE_KINEMATIC = 1
   BODY_MODE_RIGID = 2
   BODY_MODE_RIGID_LINEAR = 3
+}
+
+///|
+pub fn PhysicsServer2DBodyMode::to_int64(
+  self : PhysicsServer2DBodyMode,
+) -> Int64 {
+  match self {
+    BODY_MODE_STATIC => 0L
+    BODY_MODE_KINEMATIC => 1L
+    BODY_MODE_RIGID => 2L
+    BODY_MODE_RIGID_LINEAR => 3L
+  }
+}
+
+///|
+pub fn PhysicsServer2DBodyMode::from_int64(
+  value : Int64,
+) -> PhysicsServer2DBodyMode {
+  match value {
+    0L => BODY_MODE_STATIC
+    1L => BODY_MODE_KINEMATIC
+    2L => BODY_MODE_RIGID
+    3L => BODY_MODE_RIGID_LINEAR
+    _ => BODY_MODE_STATIC
+  }
 }
 
 ///|
@@ -4400,10 +15334,70 @@ pub enum PhysicsServer2DBodyParameter {
 }
 
 ///|
+pub fn PhysicsServer2DBodyParameter::to_int64(
+  self : PhysicsServer2DBodyParameter,
+) -> Int64 {
+  match self {
+    BODY_PARAM_BOUNCE => 0L
+    BODY_PARAM_FRICTION => 1L
+    BODY_PARAM_MASS => 2L
+    BODY_PARAM_INERTIA => 3L
+    BODY_PARAM_CENTER_OF_MASS => 4L
+    BODY_PARAM_GRAVITY_SCALE => 5L
+    BODY_PARAM_LINEAR_DAMP_MODE => 6L
+    BODY_PARAM_ANGULAR_DAMP_MODE => 7L
+    BODY_PARAM_LINEAR_DAMP => 8L
+    BODY_PARAM_ANGULAR_DAMP => 9L
+    BODY_PARAM_MAX => 10L
+  }
+}
+
+///|
+pub fn PhysicsServer2DBodyParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer2DBodyParameter {
+  match value {
+    0L => BODY_PARAM_BOUNCE
+    1L => BODY_PARAM_FRICTION
+    2L => BODY_PARAM_MASS
+    3L => BODY_PARAM_INERTIA
+    4L => BODY_PARAM_CENTER_OF_MASS
+    5L => BODY_PARAM_GRAVITY_SCALE
+    6L => BODY_PARAM_LINEAR_DAMP_MODE
+    7L => BODY_PARAM_ANGULAR_DAMP_MODE
+    8L => BODY_PARAM_LINEAR_DAMP
+    9L => BODY_PARAM_ANGULAR_DAMP
+    10L => BODY_PARAM_MAX
+    _ => BODY_PARAM_BOUNCE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DBodyDampMode {
   BODY_DAMP_MODE_COMBINE = 0
   BODY_DAMP_MODE_REPLACE = 1
+}
+
+///|
+pub fn PhysicsServer2DBodyDampMode::to_int64(
+  self : PhysicsServer2DBodyDampMode,
+) -> Int64 {
+  match self {
+    BODY_DAMP_MODE_COMBINE => 0L
+    BODY_DAMP_MODE_REPLACE => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer2DBodyDampMode::from_int64(
+  value : Int64,
+) -> PhysicsServer2DBodyDampMode {
+  match value {
+    0L => BODY_DAMP_MODE_COMBINE
+    1L => BODY_DAMP_MODE_REPLACE
+    _ => BODY_DAMP_MODE_COMBINE
+  }
 }
 
 ///|
@@ -4417,6 +15411,33 @@ pub enum PhysicsServer2DBodyState {
 }
 
 ///|
+pub fn PhysicsServer2DBodyState::to_int64(
+  self : PhysicsServer2DBodyState,
+) -> Int64 {
+  match self {
+    BODY_STATE_TRANSFORM => 0L
+    BODY_STATE_LINEAR_VELOCITY => 1L
+    BODY_STATE_ANGULAR_VELOCITY => 2L
+    BODY_STATE_SLEEPING => 3L
+    BODY_STATE_CAN_SLEEP => 4L
+  }
+}
+
+///|
+pub fn PhysicsServer2DBodyState::from_int64(
+  value : Int64,
+) -> PhysicsServer2DBodyState {
+  match value {
+    0L => BODY_STATE_TRANSFORM
+    1L => BODY_STATE_LINEAR_VELOCITY
+    2L => BODY_STATE_ANGULAR_VELOCITY
+    3L => BODY_STATE_SLEEPING
+    4L => BODY_STATE_CAN_SLEEP
+    _ => BODY_STATE_TRANSFORM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DJointType {
   JOINT_TYPE_PIN = 0
@@ -4426,11 +15447,59 @@ pub enum PhysicsServer2DJointType {
 }
 
 ///|
+pub fn PhysicsServer2DJointType::to_int64(
+  self : PhysicsServer2DJointType,
+) -> Int64 {
+  match self {
+    JOINT_TYPE_PIN => 0L
+    JOINT_TYPE_GROOVE => 1L
+    JOINT_TYPE_DAMPED_SPRING => 2L
+    JOINT_TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn PhysicsServer2DJointType::from_int64(
+  value : Int64,
+) -> PhysicsServer2DJointType {
+  match value {
+    0L => JOINT_TYPE_PIN
+    1L => JOINT_TYPE_GROOVE
+    2L => JOINT_TYPE_DAMPED_SPRING
+    3L => JOINT_TYPE_MAX
+    _ => JOINT_TYPE_PIN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DJointParam {
   JOINT_PARAM_BIAS = 0
   JOINT_PARAM_MAX_BIAS = 1
   JOINT_PARAM_MAX_FORCE = 2
+}
+
+///|
+pub fn PhysicsServer2DJointParam::to_int64(
+  self : PhysicsServer2DJointParam,
+) -> Int64 {
+  match self {
+    JOINT_PARAM_BIAS => 0L
+    JOINT_PARAM_MAX_BIAS => 1L
+    JOINT_PARAM_MAX_FORCE => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer2DJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer2DJointParam {
+  match value {
+    0L => JOINT_PARAM_BIAS
+    1L => JOINT_PARAM_MAX_BIAS
+    2L => JOINT_PARAM_MAX_FORCE
+    _ => JOINT_PARAM_BIAS
+  }
 }
 
 ///|
@@ -4443,10 +15512,56 @@ pub enum PhysicsServer2DPinJointParam {
 }
 
 ///|
+pub fn PhysicsServer2DPinJointParam::to_int64(
+  self : PhysicsServer2DPinJointParam,
+) -> Int64 {
+  match self {
+    PIN_JOINT_SOFTNESS => 0L
+    PIN_JOINT_LIMIT_UPPER => 1L
+    PIN_JOINT_LIMIT_LOWER => 2L
+    PIN_JOINT_MOTOR_TARGET_VELOCITY => 3L
+  }
+}
+
+///|
+pub fn PhysicsServer2DPinJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer2DPinJointParam {
+  match value {
+    0L => PIN_JOINT_SOFTNESS
+    1L => PIN_JOINT_LIMIT_UPPER
+    2L => PIN_JOINT_LIMIT_LOWER
+    3L => PIN_JOINT_MOTOR_TARGET_VELOCITY
+    _ => PIN_JOINT_SOFTNESS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DPinJointFlag {
   PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED = 0
   PIN_JOINT_FLAG_MOTOR_ENABLED = 1
+}
+
+///|
+pub fn PhysicsServer2DPinJointFlag::to_int64(
+  self : PhysicsServer2DPinJointFlag,
+) -> Int64 {
+  match self {
+    PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED => 0L
+    PIN_JOINT_FLAG_MOTOR_ENABLED => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer2DPinJointFlag::from_int64(
+  value : Int64,
+) -> PhysicsServer2DPinJointFlag {
+  match value {
+    0L => PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED
+    1L => PIN_JOINT_FLAG_MOTOR_ENABLED
+    _ => PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED
+  }
 }
 
 ///|
@@ -4458,11 +15573,55 @@ pub enum PhysicsServer2DDampedSpringParam {
 }
 
 ///|
+pub fn PhysicsServer2DDampedSpringParam::to_int64(
+  self : PhysicsServer2DDampedSpringParam,
+) -> Int64 {
+  match self {
+    DAMPED_SPRING_REST_LENGTH => 0L
+    DAMPED_SPRING_STIFFNESS => 1L
+    DAMPED_SPRING_DAMPING => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer2DDampedSpringParam::from_int64(
+  value : Int64,
+) -> PhysicsServer2DDampedSpringParam {
+  match value {
+    0L => DAMPED_SPRING_REST_LENGTH
+    1L => DAMPED_SPRING_STIFFNESS
+    2L => DAMPED_SPRING_DAMPING
+    _ => DAMPED_SPRING_REST_LENGTH
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DCCDMode {
   CCD_MODE_DISABLED = 0
   CCD_MODE_CAST_RAY = 1
   CCD_MODE_CAST_SHAPE = 2
+}
+
+///|
+pub fn PhysicsServer2DCCDMode::to_int64(self : PhysicsServer2DCCDMode) -> Int64 {
+  match self {
+    CCD_MODE_DISABLED => 0L
+    CCD_MODE_CAST_RAY => 1L
+    CCD_MODE_CAST_SHAPE => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer2DCCDMode::from_int64(
+  value : Int64,
+) -> PhysicsServer2DCCDMode {
+  match value {
+    0L => CCD_MODE_DISABLED
+    1L => CCD_MODE_CAST_RAY
+    2L => CCD_MODE_CAST_SHAPE
+    _ => CCD_MODE_DISABLED
+  }
 }
 
 ///|
@@ -4473,11 +15632,55 @@ pub enum PhysicsServer2DAreaBodyStatus {
 }
 
 ///|
+pub fn PhysicsServer2DAreaBodyStatus::to_int64(
+  self : PhysicsServer2DAreaBodyStatus,
+) -> Int64 {
+  match self {
+    AREA_BODY_ADDED => 0L
+    AREA_BODY_REMOVED => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer2DAreaBodyStatus::from_int64(
+  value : Int64,
+) -> PhysicsServer2DAreaBodyStatus {
+  match value {
+    0L => AREA_BODY_ADDED
+    1L => AREA_BODY_REMOVED
+    _ => AREA_BODY_ADDED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer2DProcessInfo {
   INFO_ACTIVE_OBJECTS = 0
   INFO_COLLISION_PAIRS = 1
   INFO_ISLAND_COUNT = 2
+}
+
+///|
+pub fn PhysicsServer2DProcessInfo::to_int64(
+  self : PhysicsServer2DProcessInfo,
+) -> Int64 {
+  match self {
+    INFO_ACTIVE_OBJECTS => 0L
+    INFO_COLLISION_PAIRS => 1L
+    INFO_ISLAND_COUNT => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer2DProcessInfo::from_int64(
+  value : Int64,
+) -> PhysicsServer2DProcessInfo {
+  match value {
+    0L => INFO_ACTIVE_OBJECTS
+    1L => INFO_COLLISION_PAIRS
+    2L => INFO_ISLAND_COUNT
+    _ => INFO_ACTIVE_OBJECTS
+  }
 }
 
 ///|
@@ -4492,11 +15695,63 @@ pub enum PhysicsServer3DJointType {
 }
 
 ///|
+pub fn PhysicsServer3DJointType::to_int64(
+  self : PhysicsServer3DJointType,
+) -> Int64 {
+  match self {
+    JOINT_TYPE_PIN => 0L
+    JOINT_TYPE_HINGE => 1L
+    JOINT_TYPE_SLIDER => 2L
+    JOINT_TYPE_CONE_TWIST => 3L
+    JOINT_TYPE_6DOF => 4L
+    JOINT_TYPE_MAX => 5L
+  }
+}
+
+///|
+pub fn PhysicsServer3DJointType::from_int64(
+  value : Int64,
+) -> PhysicsServer3DJointType {
+  match value {
+    0L => JOINT_TYPE_PIN
+    1L => JOINT_TYPE_HINGE
+    2L => JOINT_TYPE_SLIDER
+    3L => JOINT_TYPE_CONE_TWIST
+    4L => JOINT_TYPE_6DOF
+    5L => JOINT_TYPE_MAX
+    _ => JOINT_TYPE_PIN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DPinJointParam {
   PIN_JOINT_BIAS = 0
   PIN_JOINT_DAMPING = 1
   PIN_JOINT_IMPULSE_CLAMP = 2
+}
+
+///|
+pub fn PhysicsServer3DPinJointParam::to_int64(
+  self : PhysicsServer3DPinJointParam,
+) -> Int64 {
+  match self {
+    PIN_JOINT_BIAS => 0L
+    PIN_JOINT_DAMPING => 1L
+    PIN_JOINT_IMPULSE_CLAMP => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer3DPinJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer3DPinJointParam {
+  match value {
+    0L => PIN_JOINT_BIAS
+    1L => PIN_JOINT_DAMPING
+    2L => PIN_JOINT_IMPULSE_CLAMP
+    _ => PIN_JOINT_BIAS
+  }
 }
 
 ///|
@@ -4513,10 +15768,64 @@ pub enum PhysicsServer3DHingeJointParam {
 }
 
 ///|
+pub fn PhysicsServer3DHingeJointParam::to_int64(
+  self : PhysicsServer3DHingeJointParam,
+) -> Int64 {
+  match self {
+    HINGE_JOINT_BIAS => 0L
+    HINGE_JOINT_LIMIT_UPPER => 1L
+    HINGE_JOINT_LIMIT_LOWER => 2L
+    HINGE_JOINT_LIMIT_BIAS => 3L
+    HINGE_JOINT_LIMIT_SOFTNESS => 4L
+    HINGE_JOINT_LIMIT_RELAXATION => 5L
+    HINGE_JOINT_MOTOR_TARGET_VELOCITY => 6L
+    HINGE_JOINT_MOTOR_MAX_IMPULSE => 7L
+  }
+}
+
+///|
+pub fn PhysicsServer3DHingeJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer3DHingeJointParam {
+  match value {
+    0L => HINGE_JOINT_BIAS
+    1L => HINGE_JOINT_LIMIT_UPPER
+    2L => HINGE_JOINT_LIMIT_LOWER
+    3L => HINGE_JOINT_LIMIT_BIAS
+    4L => HINGE_JOINT_LIMIT_SOFTNESS
+    5L => HINGE_JOINT_LIMIT_RELAXATION
+    6L => HINGE_JOINT_MOTOR_TARGET_VELOCITY
+    7L => HINGE_JOINT_MOTOR_MAX_IMPULSE
+    _ => HINGE_JOINT_BIAS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DHingeJointFlag {
   HINGE_JOINT_FLAG_USE_LIMIT = 0
   HINGE_JOINT_FLAG_ENABLE_MOTOR = 1
+}
+
+///|
+pub fn PhysicsServer3DHingeJointFlag::to_int64(
+  self : PhysicsServer3DHingeJointFlag,
+) -> Int64 {
+  match self {
+    HINGE_JOINT_FLAG_USE_LIMIT => 0L
+    HINGE_JOINT_FLAG_ENABLE_MOTOR => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer3DHingeJointFlag::from_int64(
+  value : Int64,
+) -> PhysicsServer3DHingeJointFlag {
+  match value {
+    0L => HINGE_JOINT_FLAG_USE_LIMIT
+    1L => HINGE_JOINT_FLAG_ENABLE_MOTOR
+    _ => HINGE_JOINT_FLAG_USE_LIMIT
+  }
 }
 
 ///|
@@ -4548,6 +15857,69 @@ pub enum PhysicsServer3DSliderJointParam {
 }
 
 ///|
+pub fn PhysicsServer3DSliderJointParam::to_int64(
+  self : PhysicsServer3DSliderJointParam,
+) -> Int64 {
+  match self {
+    SLIDER_JOINT_LINEAR_LIMIT_UPPER => 0L
+    SLIDER_JOINT_LINEAR_LIMIT_LOWER => 1L
+    SLIDER_JOINT_LINEAR_LIMIT_SOFTNESS => 2L
+    SLIDER_JOINT_LINEAR_LIMIT_RESTITUTION => 3L
+    SLIDER_JOINT_LINEAR_LIMIT_DAMPING => 4L
+    SLIDER_JOINT_LINEAR_MOTION_SOFTNESS => 5L
+    SLIDER_JOINT_LINEAR_MOTION_RESTITUTION => 6L
+    SLIDER_JOINT_LINEAR_MOTION_DAMPING => 7L
+    SLIDER_JOINT_LINEAR_ORTHOGONAL_SOFTNESS => 8L
+    SLIDER_JOINT_LINEAR_ORTHOGONAL_RESTITUTION => 9L
+    SLIDER_JOINT_LINEAR_ORTHOGONAL_DAMPING => 10L
+    SLIDER_JOINT_ANGULAR_LIMIT_UPPER => 11L
+    SLIDER_JOINT_ANGULAR_LIMIT_LOWER => 12L
+    SLIDER_JOINT_ANGULAR_LIMIT_SOFTNESS => 13L
+    SLIDER_JOINT_ANGULAR_LIMIT_RESTITUTION => 14L
+    SLIDER_JOINT_ANGULAR_LIMIT_DAMPING => 15L
+    SLIDER_JOINT_ANGULAR_MOTION_SOFTNESS => 16L
+    SLIDER_JOINT_ANGULAR_MOTION_RESTITUTION => 17L
+    SLIDER_JOINT_ANGULAR_MOTION_DAMPING => 18L
+    SLIDER_JOINT_ANGULAR_ORTHOGONAL_SOFTNESS => 19L
+    SLIDER_JOINT_ANGULAR_ORTHOGONAL_RESTITUTION => 20L
+    SLIDER_JOINT_ANGULAR_ORTHOGONAL_DAMPING => 21L
+    SLIDER_JOINT_MAX => 22L
+  }
+}
+
+///|
+pub fn PhysicsServer3DSliderJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer3DSliderJointParam {
+  match value {
+    0L => SLIDER_JOINT_LINEAR_LIMIT_UPPER
+    1L => SLIDER_JOINT_LINEAR_LIMIT_LOWER
+    2L => SLIDER_JOINT_LINEAR_LIMIT_SOFTNESS
+    3L => SLIDER_JOINT_LINEAR_LIMIT_RESTITUTION
+    4L => SLIDER_JOINT_LINEAR_LIMIT_DAMPING
+    5L => SLIDER_JOINT_LINEAR_MOTION_SOFTNESS
+    6L => SLIDER_JOINT_LINEAR_MOTION_RESTITUTION
+    7L => SLIDER_JOINT_LINEAR_MOTION_DAMPING
+    8L => SLIDER_JOINT_LINEAR_ORTHOGONAL_SOFTNESS
+    9L => SLIDER_JOINT_LINEAR_ORTHOGONAL_RESTITUTION
+    10L => SLIDER_JOINT_LINEAR_ORTHOGONAL_DAMPING
+    11L => SLIDER_JOINT_ANGULAR_LIMIT_UPPER
+    12L => SLIDER_JOINT_ANGULAR_LIMIT_LOWER
+    13L => SLIDER_JOINT_ANGULAR_LIMIT_SOFTNESS
+    14L => SLIDER_JOINT_ANGULAR_LIMIT_RESTITUTION
+    15L => SLIDER_JOINT_ANGULAR_LIMIT_DAMPING
+    16L => SLIDER_JOINT_ANGULAR_MOTION_SOFTNESS
+    17L => SLIDER_JOINT_ANGULAR_MOTION_RESTITUTION
+    18L => SLIDER_JOINT_ANGULAR_MOTION_DAMPING
+    19L => SLIDER_JOINT_ANGULAR_ORTHOGONAL_SOFTNESS
+    20L => SLIDER_JOINT_ANGULAR_ORTHOGONAL_RESTITUTION
+    21L => SLIDER_JOINT_ANGULAR_ORTHOGONAL_DAMPING
+    22L => SLIDER_JOINT_MAX
+    _ => SLIDER_JOINT_LINEAR_LIMIT_UPPER
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DConeTwistJointParam {
   CONE_TWIST_JOINT_SWING_SPAN = 0
@@ -4555,6 +15927,33 @@ pub enum PhysicsServer3DConeTwistJointParam {
   CONE_TWIST_JOINT_BIAS = 2
   CONE_TWIST_JOINT_SOFTNESS = 3
   CONE_TWIST_JOINT_RELAXATION = 4
+}
+
+///|
+pub fn PhysicsServer3DConeTwistJointParam::to_int64(
+  self : PhysicsServer3DConeTwistJointParam,
+) -> Int64 {
+  match self {
+    CONE_TWIST_JOINT_SWING_SPAN => 0L
+    CONE_TWIST_JOINT_TWIST_SPAN => 1L
+    CONE_TWIST_JOINT_BIAS => 2L
+    CONE_TWIST_JOINT_SOFTNESS => 3L
+    CONE_TWIST_JOINT_RELAXATION => 4L
+  }
+}
+
+///|
+pub fn PhysicsServer3DConeTwistJointParam::from_int64(
+  value : Int64,
+) -> PhysicsServer3DConeTwistJointParam {
+  match value {
+    0L => CONE_TWIST_JOINT_SWING_SPAN
+    1L => CONE_TWIST_JOINT_TWIST_SPAN
+    2L => CONE_TWIST_JOINT_BIAS
+    3L => CONE_TWIST_JOINT_SOFTNESS
+    4L => CONE_TWIST_JOINT_RELAXATION
+    _ => CONE_TWIST_JOINT_SWING_SPAN
+  }
 }
 
 ///|
@@ -4586,6 +15985,69 @@ pub enum PhysicsServer3DG6DOFJointAxisParam {
 }
 
 ///|
+pub fn PhysicsServer3DG6DOFJointAxisParam::to_int64(
+  self : PhysicsServer3DG6DOFJointAxisParam,
+) -> Int64 {
+  match self {
+    G6DOF_JOINT_LINEAR_LOWER_LIMIT => 0L
+    G6DOF_JOINT_LINEAR_UPPER_LIMIT => 1L
+    G6DOF_JOINT_LINEAR_LIMIT_SOFTNESS => 2L
+    G6DOF_JOINT_LINEAR_RESTITUTION => 3L
+    G6DOF_JOINT_LINEAR_DAMPING => 4L
+    G6DOF_JOINT_LINEAR_MOTOR_TARGET_VELOCITY => 5L
+    G6DOF_JOINT_LINEAR_MOTOR_FORCE_LIMIT => 6L
+    G6DOF_JOINT_LINEAR_SPRING_STIFFNESS => 7L
+    G6DOF_JOINT_LINEAR_SPRING_DAMPING => 8L
+    G6DOF_JOINT_LINEAR_SPRING_EQUILIBRIUM_POINT => 9L
+    G6DOF_JOINT_ANGULAR_LOWER_LIMIT => 10L
+    G6DOF_JOINT_ANGULAR_UPPER_LIMIT => 11L
+    G6DOF_JOINT_ANGULAR_LIMIT_SOFTNESS => 12L
+    G6DOF_JOINT_ANGULAR_DAMPING => 13L
+    G6DOF_JOINT_ANGULAR_RESTITUTION => 14L
+    G6DOF_JOINT_ANGULAR_FORCE_LIMIT => 15L
+    G6DOF_JOINT_ANGULAR_ERP => 16L
+    G6DOF_JOINT_ANGULAR_MOTOR_TARGET_VELOCITY => 17L
+    G6DOF_JOINT_ANGULAR_MOTOR_FORCE_LIMIT => 18L
+    G6DOF_JOINT_ANGULAR_SPRING_STIFFNESS => 19L
+    G6DOF_JOINT_ANGULAR_SPRING_DAMPING => 20L
+    G6DOF_JOINT_ANGULAR_SPRING_EQUILIBRIUM_POINT => 21L
+    G6DOF_JOINT_MAX => 22L
+  }
+}
+
+///|
+pub fn PhysicsServer3DG6DOFJointAxisParam::from_int64(
+  value : Int64,
+) -> PhysicsServer3DG6DOFJointAxisParam {
+  match value {
+    0L => G6DOF_JOINT_LINEAR_LOWER_LIMIT
+    1L => G6DOF_JOINT_LINEAR_UPPER_LIMIT
+    2L => G6DOF_JOINT_LINEAR_LIMIT_SOFTNESS
+    3L => G6DOF_JOINT_LINEAR_RESTITUTION
+    4L => G6DOF_JOINT_LINEAR_DAMPING
+    5L => G6DOF_JOINT_LINEAR_MOTOR_TARGET_VELOCITY
+    6L => G6DOF_JOINT_LINEAR_MOTOR_FORCE_LIMIT
+    7L => G6DOF_JOINT_LINEAR_SPRING_STIFFNESS
+    8L => G6DOF_JOINT_LINEAR_SPRING_DAMPING
+    9L => G6DOF_JOINT_LINEAR_SPRING_EQUILIBRIUM_POINT
+    10L => G6DOF_JOINT_ANGULAR_LOWER_LIMIT
+    11L => G6DOF_JOINT_ANGULAR_UPPER_LIMIT
+    12L => G6DOF_JOINT_ANGULAR_LIMIT_SOFTNESS
+    13L => G6DOF_JOINT_ANGULAR_DAMPING
+    14L => G6DOF_JOINT_ANGULAR_RESTITUTION
+    15L => G6DOF_JOINT_ANGULAR_FORCE_LIMIT
+    16L => G6DOF_JOINT_ANGULAR_ERP
+    17L => G6DOF_JOINT_ANGULAR_MOTOR_TARGET_VELOCITY
+    18L => G6DOF_JOINT_ANGULAR_MOTOR_FORCE_LIMIT
+    19L => G6DOF_JOINT_ANGULAR_SPRING_STIFFNESS
+    20L => G6DOF_JOINT_ANGULAR_SPRING_DAMPING
+    21L => G6DOF_JOINT_ANGULAR_SPRING_EQUILIBRIUM_POINT
+    22L => G6DOF_JOINT_MAX
+    _ => G6DOF_JOINT_LINEAR_LOWER_LIMIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DG6DOFJointAxisFlag {
   G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT = 0
@@ -4595,6 +16057,37 @@ pub enum PhysicsServer3DG6DOFJointAxisFlag {
   G6DOF_JOINT_FLAG_ENABLE_MOTOR = 4
   G6DOF_JOINT_FLAG_ENABLE_LINEAR_MOTOR = 5
   G6DOF_JOINT_FLAG_MAX = 6
+}
+
+///|
+pub fn PhysicsServer3DG6DOFJointAxisFlag::to_int64(
+  self : PhysicsServer3DG6DOFJointAxisFlag,
+) -> Int64 {
+  match self {
+    G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT => 0L
+    G6DOF_JOINT_FLAG_ENABLE_ANGULAR_LIMIT => 1L
+    G6DOF_JOINT_FLAG_ENABLE_ANGULAR_SPRING => 2L
+    G6DOF_JOINT_FLAG_ENABLE_LINEAR_SPRING => 3L
+    G6DOF_JOINT_FLAG_ENABLE_MOTOR => 4L
+    G6DOF_JOINT_FLAG_ENABLE_LINEAR_MOTOR => 5L
+    G6DOF_JOINT_FLAG_MAX => 6L
+  }
+}
+
+///|
+pub fn PhysicsServer3DG6DOFJointAxisFlag::from_int64(
+  value : Int64,
+) -> PhysicsServer3DG6DOFJointAxisFlag {
+  match value {
+    0L => G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT
+    1L => G6DOF_JOINT_FLAG_ENABLE_ANGULAR_LIMIT
+    2L => G6DOF_JOINT_FLAG_ENABLE_ANGULAR_SPRING
+    3L => G6DOF_JOINT_FLAG_ENABLE_LINEAR_SPRING
+    4L => G6DOF_JOINT_FLAG_ENABLE_MOTOR
+    5L => G6DOF_JOINT_FLAG_ENABLE_LINEAR_MOTOR
+    6L => G6DOF_JOINT_FLAG_MAX
+    _ => G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT
+  }
 }
 
 ///|
@@ -4611,6 +16104,45 @@ pub enum PhysicsServer3DShapeType {
   SHAPE_HEIGHTMAP = 8
   SHAPE_SOFT_BODY = 9
   SHAPE_CUSTOM = 10
+}
+
+///|
+pub fn PhysicsServer3DShapeType::to_int64(
+  self : PhysicsServer3DShapeType,
+) -> Int64 {
+  match self {
+    SHAPE_WORLD_BOUNDARY => 0L
+    SHAPE_SEPARATION_RAY => 1L
+    SHAPE_SPHERE => 2L
+    SHAPE_BOX => 3L
+    SHAPE_CAPSULE => 4L
+    SHAPE_CYLINDER => 5L
+    SHAPE_CONVEX_POLYGON => 6L
+    SHAPE_CONCAVE_POLYGON => 7L
+    SHAPE_HEIGHTMAP => 8L
+    SHAPE_SOFT_BODY => 9L
+    SHAPE_CUSTOM => 10L
+  }
+}
+
+///|
+pub fn PhysicsServer3DShapeType::from_int64(
+  value : Int64,
+) -> PhysicsServer3DShapeType {
+  match value {
+    0L => SHAPE_WORLD_BOUNDARY
+    1L => SHAPE_SEPARATION_RAY
+    2L => SHAPE_SPHERE
+    3L => SHAPE_BOX
+    4L => SHAPE_CAPSULE
+    5L => SHAPE_CYLINDER
+    6L => SHAPE_CONVEX_POLYGON
+    7L => SHAPE_CONCAVE_POLYGON
+    8L => SHAPE_HEIGHTMAP
+    9L => SHAPE_SOFT_BODY
+    10L => SHAPE_CUSTOM
+    _ => SHAPE_WORLD_BOUNDARY
+  }
 }
 
 ///|
@@ -4633,6 +16165,51 @@ pub enum PhysicsServer3DAreaParameter {
 }
 
 ///|
+pub fn PhysicsServer3DAreaParameter::to_int64(
+  self : PhysicsServer3DAreaParameter,
+) -> Int64 {
+  match self {
+    AREA_PARAM_GRAVITY_OVERRIDE_MODE => 0L
+    AREA_PARAM_GRAVITY => 1L
+    AREA_PARAM_GRAVITY_VECTOR => 2L
+    AREA_PARAM_GRAVITY_IS_POINT => 3L
+    AREA_PARAM_GRAVITY_POINT_UNIT_DISTANCE => 4L
+    AREA_PARAM_LINEAR_DAMP_OVERRIDE_MODE => 5L
+    AREA_PARAM_LINEAR_DAMP => 6L
+    AREA_PARAM_ANGULAR_DAMP_OVERRIDE_MODE => 7L
+    AREA_PARAM_ANGULAR_DAMP => 8L
+    AREA_PARAM_PRIORITY => 9L
+    AREA_PARAM_WIND_FORCE_MAGNITUDE => 10L
+    AREA_PARAM_WIND_SOURCE => 11L
+    AREA_PARAM_WIND_DIRECTION => 12L
+    AREA_PARAM_WIND_ATTENUATION_FACTOR => 13L
+  }
+}
+
+///|
+pub fn PhysicsServer3DAreaParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer3DAreaParameter {
+  match value {
+    0L => AREA_PARAM_GRAVITY_OVERRIDE_MODE
+    1L => AREA_PARAM_GRAVITY
+    2L => AREA_PARAM_GRAVITY_VECTOR
+    3L => AREA_PARAM_GRAVITY_IS_POINT
+    4L => AREA_PARAM_GRAVITY_POINT_UNIT_DISTANCE
+    5L => AREA_PARAM_LINEAR_DAMP_OVERRIDE_MODE
+    6L => AREA_PARAM_LINEAR_DAMP
+    7L => AREA_PARAM_ANGULAR_DAMP_OVERRIDE_MODE
+    8L => AREA_PARAM_ANGULAR_DAMP
+    9L => AREA_PARAM_PRIORITY
+    10L => AREA_PARAM_WIND_FORCE_MAGNITUDE
+    11L => AREA_PARAM_WIND_SOURCE
+    12L => AREA_PARAM_WIND_DIRECTION
+    13L => AREA_PARAM_WIND_ATTENUATION_FACTOR
+    _ => AREA_PARAM_GRAVITY_OVERRIDE_MODE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DAreaSpaceOverrideMode {
   AREA_SPACE_OVERRIDE_DISABLED = 0
@@ -4643,12 +16220,64 @@ pub enum PhysicsServer3DAreaSpaceOverrideMode {
 }
 
 ///|
+pub fn PhysicsServer3DAreaSpaceOverrideMode::to_int64(
+  self : PhysicsServer3DAreaSpaceOverrideMode,
+) -> Int64 {
+  match self {
+    AREA_SPACE_OVERRIDE_DISABLED => 0L
+    AREA_SPACE_OVERRIDE_COMBINE => 1L
+    AREA_SPACE_OVERRIDE_COMBINE_REPLACE => 2L
+    AREA_SPACE_OVERRIDE_REPLACE => 3L
+    AREA_SPACE_OVERRIDE_REPLACE_COMBINE => 4L
+  }
+}
+
+///|
+pub fn PhysicsServer3DAreaSpaceOverrideMode::from_int64(
+  value : Int64,
+) -> PhysicsServer3DAreaSpaceOverrideMode {
+  match value {
+    0L => AREA_SPACE_OVERRIDE_DISABLED
+    1L => AREA_SPACE_OVERRIDE_COMBINE
+    2L => AREA_SPACE_OVERRIDE_COMBINE_REPLACE
+    3L => AREA_SPACE_OVERRIDE_REPLACE
+    4L => AREA_SPACE_OVERRIDE_REPLACE_COMBINE
+    _ => AREA_SPACE_OVERRIDE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyMode {
   BODY_MODE_STATIC = 0
   BODY_MODE_KINEMATIC = 1
   BODY_MODE_RIGID = 2
   BODY_MODE_RIGID_LINEAR = 3
+}
+
+///|
+pub fn PhysicsServer3DBodyMode::to_int64(
+  self : PhysicsServer3DBodyMode,
+) -> Int64 {
+  match self {
+    BODY_MODE_STATIC => 0L
+    BODY_MODE_KINEMATIC => 1L
+    BODY_MODE_RIGID => 2L
+    BODY_MODE_RIGID_LINEAR => 3L
+  }
+}
+
+///|
+pub fn PhysicsServer3DBodyMode::from_int64(
+  value : Int64,
+) -> PhysicsServer3DBodyMode {
+  match value {
+    0L => BODY_MODE_STATIC
+    1L => BODY_MODE_KINEMATIC
+    2L => BODY_MODE_RIGID
+    3L => BODY_MODE_RIGID_LINEAR
+    _ => BODY_MODE_STATIC
+  }
 }
 
 ///|
@@ -4668,10 +16297,70 @@ pub enum PhysicsServer3DBodyParameter {
 }
 
 ///|
+pub fn PhysicsServer3DBodyParameter::to_int64(
+  self : PhysicsServer3DBodyParameter,
+) -> Int64 {
+  match self {
+    BODY_PARAM_BOUNCE => 0L
+    BODY_PARAM_FRICTION => 1L
+    BODY_PARAM_MASS => 2L
+    BODY_PARAM_INERTIA => 3L
+    BODY_PARAM_CENTER_OF_MASS => 4L
+    BODY_PARAM_GRAVITY_SCALE => 5L
+    BODY_PARAM_LINEAR_DAMP_MODE => 6L
+    BODY_PARAM_ANGULAR_DAMP_MODE => 7L
+    BODY_PARAM_LINEAR_DAMP => 8L
+    BODY_PARAM_ANGULAR_DAMP => 9L
+    BODY_PARAM_MAX => 10L
+  }
+}
+
+///|
+pub fn PhysicsServer3DBodyParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer3DBodyParameter {
+  match value {
+    0L => BODY_PARAM_BOUNCE
+    1L => BODY_PARAM_FRICTION
+    2L => BODY_PARAM_MASS
+    3L => BODY_PARAM_INERTIA
+    4L => BODY_PARAM_CENTER_OF_MASS
+    5L => BODY_PARAM_GRAVITY_SCALE
+    6L => BODY_PARAM_LINEAR_DAMP_MODE
+    7L => BODY_PARAM_ANGULAR_DAMP_MODE
+    8L => BODY_PARAM_LINEAR_DAMP
+    9L => BODY_PARAM_ANGULAR_DAMP
+    10L => BODY_PARAM_MAX
+    _ => BODY_PARAM_BOUNCE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyDampMode {
   BODY_DAMP_MODE_COMBINE = 0
   BODY_DAMP_MODE_REPLACE = 1
+}
+
+///|
+pub fn PhysicsServer3DBodyDampMode::to_int64(
+  self : PhysicsServer3DBodyDampMode,
+) -> Int64 {
+  match self {
+    BODY_DAMP_MODE_COMBINE => 0L
+    BODY_DAMP_MODE_REPLACE => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer3DBodyDampMode::from_int64(
+  value : Int64,
+) -> PhysicsServer3DBodyDampMode {
+  match value {
+    0L => BODY_DAMP_MODE_COMBINE
+    1L => BODY_DAMP_MODE_REPLACE
+    _ => BODY_DAMP_MODE_COMBINE
+  }
 }
 
 ///|
@@ -4685,10 +16374,58 @@ pub enum PhysicsServer3DBodyState {
 }
 
 ///|
+pub fn PhysicsServer3DBodyState::to_int64(
+  self : PhysicsServer3DBodyState,
+) -> Int64 {
+  match self {
+    BODY_STATE_TRANSFORM => 0L
+    BODY_STATE_LINEAR_VELOCITY => 1L
+    BODY_STATE_ANGULAR_VELOCITY => 2L
+    BODY_STATE_SLEEPING => 3L
+    BODY_STATE_CAN_SLEEP => 4L
+  }
+}
+
+///|
+pub fn PhysicsServer3DBodyState::from_int64(
+  value : Int64,
+) -> PhysicsServer3DBodyState {
+  match value {
+    0L => BODY_STATE_TRANSFORM
+    1L => BODY_STATE_LINEAR_VELOCITY
+    2L => BODY_STATE_ANGULAR_VELOCITY
+    3L => BODY_STATE_SLEEPING
+    4L => BODY_STATE_CAN_SLEEP
+    _ => BODY_STATE_TRANSFORM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DAreaBodyStatus {
   AREA_BODY_ADDED = 0
   AREA_BODY_REMOVED = 1
+}
+
+///|
+pub fn PhysicsServer3DAreaBodyStatus::to_int64(
+  self : PhysicsServer3DAreaBodyStatus,
+) -> Int64 {
+  match self {
+    AREA_BODY_ADDED => 0L
+    AREA_BODY_REMOVED => 1L
+  }
+}
+
+///|
+pub fn PhysicsServer3DAreaBodyStatus::from_int64(
+  value : Int64,
+) -> PhysicsServer3DAreaBodyStatus {
+  match value {
+    0L => AREA_BODY_ADDED
+    1L => AREA_BODY_REMOVED
+    _ => AREA_BODY_ADDED
+  }
 }
 
 ///|
@@ -4697,6 +16434,29 @@ pub enum PhysicsServer3DProcessInfo {
   INFO_ACTIVE_OBJECTS = 0
   INFO_COLLISION_PAIRS = 1
   INFO_ISLAND_COUNT = 2
+}
+
+///|
+pub fn PhysicsServer3DProcessInfo::to_int64(
+  self : PhysicsServer3DProcessInfo,
+) -> Int64 {
+  match self {
+    INFO_ACTIVE_OBJECTS => 0L
+    INFO_COLLISION_PAIRS => 1L
+    INFO_ISLAND_COUNT => 2L
+  }
+}
+
+///|
+pub fn PhysicsServer3DProcessInfo::from_int64(
+  value : Int64,
+) -> PhysicsServer3DProcessInfo {
+  match value {
+    0L => INFO_ACTIVE_OBJECTS
+    1L => INFO_COLLISION_PAIRS
+    2L => INFO_ISLAND_COUNT
+    _ => INFO_ACTIVE_OBJECTS
+  }
 }
 
 ///|
@@ -4713,6 +16473,39 @@ pub enum PhysicsServer3DSpaceParameter {
 }
 
 ///|
+pub fn PhysicsServer3DSpaceParameter::to_int64(
+  self : PhysicsServer3DSpaceParameter,
+) -> Int64 {
+  match self {
+    SPACE_PARAM_CONTACT_RECYCLE_RADIUS => 0L
+    SPACE_PARAM_CONTACT_MAX_SEPARATION => 1L
+    SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION => 2L
+    SPACE_PARAM_CONTACT_DEFAULT_BIAS => 3L
+    SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD => 4L
+    SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD => 5L
+    SPACE_PARAM_BODY_TIME_TO_SLEEP => 6L
+    SPACE_PARAM_SOLVER_ITERATIONS => 7L
+  }
+}
+
+///|
+pub fn PhysicsServer3DSpaceParameter::from_int64(
+  value : Int64,
+) -> PhysicsServer3DSpaceParameter {
+  match value {
+    0L => SPACE_PARAM_CONTACT_RECYCLE_RADIUS
+    1L => SPACE_PARAM_CONTACT_MAX_SEPARATION
+    2L => SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION
+    3L => SPACE_PARAM_CONTACT_DEFAULT_BIAS
+    4L => SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD
+    5L => SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD
+    6L => SPACE_PARAM_BODY_TIME_TO_SLEEP
+    7L => SPACE_PARAM_SOLVER_ITERATIONS
+    _ => SPACE_PARAM_CONTACT_RECYCLE_RADIUS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PhysicsServer3DBodyAxis {
   BODY_AXIS_LINEAR_X = 1
@@ -4724,6 +16517,35 @@ pub enum PhysicsServer3DBodyAxis {
 }
 
 ///|
+pub fn PhysicsServer3DBodyAxis::to_int64(
+  self : PhysicsServer3DBodyAxis,
+) -> Int64 {
+  match self {
+    BODY_AXIS_LINEAR_X => 1L
+    BODY_AXIS_LINEAR_Y => 2L
+    BODY_AXIS_LINEAR_Z => 4L
+    BODY_AXIS_ANGULAR_X => 8L
+    BODY_AXIS_ANGULAR_Y => 16L
+    BODY_AXIS_ANGULAR_Z => 32L
+  }
+}
+
+///|
+pub fn PhysicsServer3DBodyAxis::from_int64(
+  value : Int64,
+) -> PhysicsServer3DBodyAxis {
+  match value {
+    1L => BODY_AXIS_LINEAR_X
+    2L => BODY_AXIS_LINEAR_Y
+    4L => BODY_AXIS_LINEAR_Z
+    8L => BODY_AXIS_ANGULAR_X
+    16L => BODY_AXIS_ANGULAR_Y
+    32L => BODY_AXIS_ANGULAR_Z
+    _ => BODY_AXIS_LINEAR_X
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PinJoint3DParam {
   PARAM_BIAS = 0
@@ -4732,11 +16554,49 @@ pub enum PinJoint3DParam {
 }
 
 ///|
+pub fn PinJoint3DParam::to_int64(self : PinJoint3DParam) -> Int64 {
+  match self {
+    PARAM_BIAS => 0L
+    PARAM_DAMPING => 1L
+    PARAM_IMPULSE_CLAMP => 2L
+  }
+}
+
+///|
+pub fn PinJoint3DParam::from_int64(value : Int64) -> PinJoint3DParam {
+  match value {
+    0L => PARAM_BIAS
+    1L => PARAM_DAMPING
+    2L => PARAM_IMPULSE_CLAMP
+    _ => PARAM_BIAS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum PlaneMeshOrientation {
   FACE_X = 0
   FACE_Y = 1
   FACE_Z = 2
+}
+
+///|
+pub fn PlaneMeshOrientation::to_int64(self : PlaneMeshOrientation) -> Int64 {
+  match self {
+    FACE_X => 0L
+    FACE_Y => 1L
+    FACE_Z => 2L
+  }
+}
+
+///|
+pub fn PlaneMeshOrientation::from_int64(value : Int64) -> PlaneMeshOrientation {
+  match value {
+    0L => FACE_X
+    1L => FACE_Y
+    2L => FACE_Z
+    _ => FACE_X
+  }
 }
 
 ///|
@@ -4752,6 +16612,37 @@ pub enum PortableCompressedTexture2DCompressionMode {
 }
 
 ///|
+pub fn PortableCompressedTexture2DCompressionMode::to_int64(
+  self : PortableCompressedTexture2DCompressionMode,
+) -> Int64 {
+  match self {
+    COMPRESSION_MODE_LOSSLESS => 0L
+    COMPRESSION_MODE_LOSSY => 1L
+    COMPRESSION_MODE_BASIS_UNIVERSAL => 2L
+    COMPRESSION_MODE_S3TC => 3L
+    COMPRESSION_MODE_ETC2 => 4L
+    COMPRESSION_MODE_BPTC => 5L
+    COMPRESSION_MODE_ASTC => 6L
+  }
+}
+
+///|
+pub fn PortableCompressedTexture2DCompressionMode::from_int64(
+  value : Int64,
+) -> PortableCompressedTexture2DCompressionMode {
+  match value {
+    0L => COMPRESSION_MODE_LOSSLESS
+    1L => COMPRESSION_MODE_LOSSY
+    2L => COMPRESSION_MODE_BASIS_UNIVERSAL
+    3L => COMPRESSION_MODE_S3TC
+    4L => COMPRESSION_MODE_ETC2
+    5L => COMPRESSION_MODE_BPTC
+    6L => COMPRESSION_MODE_ASTC
+    _ => COMPRESSION_MODE_LOSSLESS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ProgressBarFillMode {
   FILL_BEGIN_TO_END = 0
@@ -4761,10 +16652,52 @@ pub enum ProgressBarFillMode {
 }
 
 ///|
+pub fn ProgressBarFillMode::to_int64(self : ProgressBarFillMode) -> Int64 {
+  match self {
+    FILL_BEGIN_TO_END => 0L
+    FILL_END_TO_BEGIN => 1L
+    FILL_TOP_TO_BOTTOM => 2L
+    FILL_BOTTOM_TO_TOP => 3L
+  }
+}
+
+///|
+pub fn ProgressBarFillMode::from_int64(value : Int64) -> ProgressBarFillMode {
+  match value {
+    0L => FILL_BEGIN_TO_END
+    1L => FILL_END_TO_BEGIN
+    2L => FILL_TOP_TO_BOTTOM
+    3L => FILL_BOTTOM_TO_TOP
+    _ => FILL_BEGIN_TO_END
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ReflectionProbeUpdateMode {
   UPDATE_ONCE = 0
   UPDATE_ALWAYS = 1
+}
+
+///|
+pub fn ReflectionProbeUpdateMode::to_int64(
+  self : ReflectionProbeUpdateMode,
+) -> Int64 {
+  match self {
+    UPDATE_ONCE => 0L
+    UPDATE_ALWAYS => 1L
+  }
+}
+
+///|
+pub fn ReflectionProbeUpdateMode::from_int64(
+  value : Int64,
+) -> ReflectionProbeUpdateMode {
+  match value {
+    0L => UPDATE_ONCE
+    1L => UPDATE_ALWAYS
+    _ => UPDATE_ONCE
+  }
 }
 
 ///|
@@ -4776,6 +16709,29 @@ pub enum ReflectionProbeAmbientMode {
 }
 
 ///|
+pub fn ReflectionProbeAmbientMode::to_int64(
+  self : ReflectionProbeAmbientMode,
+) -> Int64 {
+  match self {
+    AMBIENT_DISABLED => 0L
+    AMBIENT_ENVIRONMENT => 1L
+    AMBIENT_COLOR => 2L
+  }
+}
+
+///|
+pub fn ReflectionProbeAmbientMode::from_int64(
+  value : Int64,
+) -> ReflectionProbeAmbientMode {
+  match value {
+    0L => AMBIENT_DISABLED
+    1L => AMBIENT_ENVIRONMENT
+    2L => AMBIENT_COLOR
+    _ => AMBIENT_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceDeviceType {
   DEVICE_TYPE_OTHER = 0
@@ -4784,6 +16740,35 @@ pub enum RenderingDeviceDeviceType {
   DEVICE_TYPE_VIRTUAL_GPU = 3
   DEVICE_TYPE_CPU = 4
   DEVICE_TYPE_MAX = 5
+}
+
+///|
+pub fn RenderingDeviceDeviceType::to_int64(
+  self : RenderingDeviceDeviceType,
+) -> Int64 {
+  match self {
+    DEVICE_TYPE_OTHER => 0L
+    DEVICE_TYPE_INTEGRATED_GPU => 1L
+    DEVICE_TYPE_DISCRETE_GPU => 2L
+    DEVICE_TYPE_VIRTUAL_GPU => 3L
+    DEVICE_TYPE_CPU => 4L
+    DEVICE_TYPE_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingDeviceDeviceType::from_int64(
+  value : Int64,
+) -> RenderingDeviceDeviceType {
+  match value {
+    0L => DEVICE_TYPE_OTHER
+    1L => DEVICE_TYPE_INTEGRATED_GPU
+    2L => DEVICE_TYPE_DISCRETE_GPU
+    3L => DEVICE_TYPE_VIRTUAL_GPU
+    4L => DEVICE_TYPE_CPU
+    5L => DEVICE_TYPE_MAX
+    _ => DEVICE_TYPE_OTHER
+  }
 }
 
 ///|
@@ -5025,6 +17010,489 @@ pub enum RenderingDeviceDataFormat {
 }
 
 ///|
+pub fn RenderingDeviceDataFormat::to_int64(
+  self : RenderingDeviceDataFormat,
+) -> Int64 {
+  match self {
+    DATA_FORMAT_R4G4_UNORM_PACK8 => 0L
+    DATA_FORMAT_R4G4B4A4_UNORM_PACK16 => 1L
+    DATA_FORMAT_B4G4R4A4_UNORM_PACK16 => 2L
+    DATA_FORMAT_R5G6B5_UNORM_PACK16 => 3L
+    DATA_FORMAT_B5G6R5_UNORM_PACK16 => 4L
+    DATA_FORMAT_R5G5B5A1_UNORM_PACK16 => 5L
+    DATA_FORMAT_B5G5R5A1_UNORM_PACK16 => 6L
+    DATA_FORMAT_A1R5G5B5_UNORM_PACK16 => 7L
+    DATA_FORMAT_R8_UNORM => 8L
+    DATA_FORMAT_R8_SNORM => 9L
+    DATA_FORMAT_R8_USCALED => 10L
+    DATA_FORMAT_R8_SSCALED => 11L
+    DATA_FORMAT_R8_UINT => 12L
+    DATA_FORMAT_R8_SINT => 13L
+    DATA_FORMAT_R8_SRGB => 14L
+    DATA_FORMAT_R8G8_UNORM => 15L
+    DATA_FORMAT_R8G8_SNORM => 16L
+    DATA_FORMAT_R8G8_USCALED => 17L
+    DATA_FORMAT_R8G8_SSCALED => 18L
+    DATA_FORMAT_R8G8_UINT => 19L
+    DATA_FORMAT_R8G8_SINT => 20L
+    DATA_FORMAT_R8G8_SRGB => 21L
+    DATA_FORMAT_R8G8B8_UNORM => 22L
+    DATA_FORMAT_R8G8B8_SNORM => 23L
+    DATA_FORMAT_R8G8B8_USCALED => 24L
+    DATA_FORMAT_R8G8B8_SSCALED => 25L
+    DATA_FORMAT_R8G8B8_UINT => 26L
+    DATA_FORMAT_R8G8B8_SINT => 27L
+    DATA_FORMAT_R8G8B8_SRGB => 28L
+    DATA_FORMAT_B8G8R8_UNORM => 29L
+    DATA_FORMAT_B8G8R8_SNORM => 30L
+    DATA_FORMAT_B8G8R8_USCALED => 31L
+    DATA_FORMAT_B8G8R8_SSCALED => 32L
+    DATA_FORMAT_B8G8R8_UINT => 33L
+    DATA_FORMAT_B8G8R8_SINT => 34L
+    DATA_FORMAT_B8G8R8_SRGB => 35L
+    DATA_FORMAT_R8G8B8A8_UNORM => 36L
+    DATA_FORMAT_R8G8B8A8_SNORM => 37L
+    DATA_FORMAT_R8G8B8A8_USCALED => 38L
+    DATA_FORMAT_R8G8B8A8_SSCALED => 39L
+    DATA_FORMAT_R8G8B8A8_UINT => 40L
+    DATA_FORMAT_R8G8B8A8_SINT => 41L
+    DATA_FORMAT_R8G8B8A8_SRGB => 42L
+    DATA_FORMAT_B8G8R8A8_UNORM => 43L
+    DATA_FORMAT_B8G8R8A8_SNORM => 44L
+    DATA_FORMAT_B8G8R8A8_USCALED => 45L
+    DATA_FORMAT_B8G8R8A8_SSCALED => 46L
+    DATA_FORMAT_B8G8R8A8_UINT => 47L
+    DATA_FORMAT_B8G8R8A8_SINT => 48L
+    DATA_FORMAT_B8G8R8A8_SRGB => 49L
+    DATA_FORMAT_A8B8G8R8_UNORM_PACK32 => 50L
+    DATA_FORMAT_A8B8G8R8_SNORM_PACK32 => 51L
+    DATA_FORMAT_A8B8G8R8_USCALED_PACK32 => 52L
+    DATA_FORMAT_A8B8G8R8_SSCALED_PACK32 => 53L
+    DATA_FORMAT_A8B8G8R8_UINT_PACK32 => 54L
+    DATA_FORMAT_A8B8G8R8_SINT_PACK32 => 55L
+    DATA_FORMAT_A8B8G8R8_SRGB_PACK32 => 56L
+    DATA_FORMAT_A2R10G10B10_UNORM_PACK32 => 57L
+    DATA_FORMAT_A2R10G10B10_SNORM_PACK32 => 58L
+    DATA_FORMAT_A2R10G10B10_USCALED_PACK32 => 59L
+    DATA_FORMAT_A2R10G10B10_SSCALED_PACK32 => 60L
+    DATA_FORMAT_A2R10G10B10_UINT_PACK32 => 61L
+    DATA_FORMAT_A2R10G10B10_SINT_PACK32 => 62L
+    DATA_FORMAT_A2B10G10R10_UNORM_PACK32 => 63L
+    DATA_FORMAT_A2B10G10R10_SNORM_PACK32 => 64L
+    DATA_FORMAT_A2B10G10R10_USCALED_PACK32 => 65L
+    DATA_FORMAT_A2B10G10R10_SSCALED_PACK32 => 66L
+    DATA_FORMAT_A2B10G10R10_UINT_PACK32 => 67L
+    DATA_FORMAT_A2B10G10R10_SINT_PACK32 => 68L
+    DATA_FORMAT_R16_UNORM => 69L
+    DATA_FORMAT_R16_SNORM => 70L
+    DATA_FORMAT_R16_USCALED => 71L
+    DATA_FORMAT_R16_SSCALED => 72L
+    DATA_FORMAT_R16_UINT => 73L
+    DATA_FORMAT_R16_SINT => 74L
+    DATA_FORMAT_R16_SFLOAT => 75L
+    DATA_FORMAT_R16G16_UNORM => 76L
+    DATA_FORMAT_R16G16_SNORM => 77L
+    DATA_FORMAT_R16G16_USCALED => 78L
+    DATA_FORMAT_R16G16_SSCALED => 79L
+    DATA_FORMAT_R16G16_UINT => 80L
+    DATA_FORMAT_R16G16_SINT => 81L
+    DATA_FORMAT_R16G16_SFLOAT => 82L
+    DATA_FORMAT_R16G16B16_UNORM => 83L
+    DATA_FORMAT_R16G16B16_SNORM => 84L
+    DATA_FORMAT_R16G16B16_USCALED => 85L
+    DATA_FORMAT_R16G16B16_SSCALED => 86L
+    DATA_FORMAT_R16G16B16_UINT => 87L
+    DATA_FORMAT_R16G16B16_SINT => 88L
+    DATA_FORMAT_R16G16B16_SFLOAT => 89L
+    DATA_FORMAT_R16G16B16A16_UNORM => 90L
+    DATA_FORMAT_R16G16B16A16_SNORM => 91L
+    DATA_FORMAT_R16G16B16A16_USCALED => 92L
+    DATA_FORMAT_R16G16B16A16_SSCALED => 93L
+    DATA_FORMAT_R16G16B16A16_UINT => 94L
+    DATA_FORMAT_R16G16B16A16_SINT => 95L
+    DATA_FORMAT_R16G16B16A16_SFLOAT => 96L
+    DATA_FORMAT_R32_UINT => 97L
+    DATA_FORMAT_R32_SINT => 98L
+    DATA_FORMAT_R32_SFLOAT => 99L
+    DATA_FORMAT_R32G32_UINT => 100L
+    DATA_FORMAT_R32G32_SINT => 101L
+    DATA_FORMAT_R32G32_SFLOAT => 102L
+    DATA_FORMAT_R32G32B32_UINT => 103L
+    DATA_FORMAT_R32G32B32_SINT => 104L
+    DATA_FORMAT_R32G32B32_SFLOAT => 105L
+    DATA_FORMAT_R32G32B32A32_UINT => 106L
+    DATA_FORMAT_R32G32B32A32_SINT => 107L
+    DATA_FORMAT_R32G32B32A32_SFLOAT => 108L
+    DATA_FORMAT_R64_UINT => 109L
+    DATA_FORMAT_R64_SINT => 110L
+    DATA_FORMAT_R64_SFLOAT => 111L
+    DATA_FORMAT_R64G64_UINT => 112L
+    DATA_FORMAT_R64G64_SINT => 113L
+    DATA_FORMAT_R64G64_SFLOAT => 114L
+    DATA_FORMAT_R64G64B64_UINT => 115L
+    DATA_FORMAT_R64G64B64_SINT => 116L
+    DATA_FORMAT_R64G64B64_SFLOAT => 117L
+    DATA_FORMAT_R64G64B64A64_UINT => 118L
+    DATA_FORMAT_R64G64B64A64_SINT => 119L
+    DATA_FORMAT_R64G64B64A64_SFLOAT => 120L
+    DATA_FORMAT_B10G11R11_UFLOAT_PACK32 => 121L
+    DATA_FORMAT_E5B9G9R9_UFLOAT_PACK32 => 122L
+    DATA_FORMAT_D16_UNORM => 123L
+    DATA_FORMAT_X8_D24_UNORM_PACK32 => 124L
+    DATA_FORMAT_D32_SFLOAT => 125L
+    DATA_FORMAT_S8_UINT => 126L
+    DATA_FORMAT_D16_UNORM_S8_UINT => 127L
+    DATA_FORMAT_D24_UNORM_S8_UINT => 128L
+    DATA_FORMAT_D32_SFLOAT_S8_UINT => 129L
+    DATA_FORMAT_BC1_RGB_UNORM_BLOCK => 130L
+    DATA_FORMAT_BC1_RGB_SRGB_BLOCK => 131L
+    DATA_FORMAT_BC1_RGBA_UNORM_BLOCK => 132L
+    DATA_FORMAT_BC1_RGBA_SRGB_BLOCK => 133L
+    DATA_FORMAT_BC2_UNORM_BLOCK => 134L
+    DATA_FORMAT_BC2_SRGB_BLOCK => 135L
+    DATA_FORMAT_BC3_UNORM_BLOCK => 136L
+    DATA_FORMAT_BC3_SRGB_BLOCK => 137L
+    DATA_FORMAT_BC4_UNORM_BLOCK => 138L
+    DATA_FORMAT_BC4_SNORM_BLOCK => 139L
+    DATA_FORMAT_BC5_UNORM_BLOCK => 140L
+    DATA_FORMAT_BC5_SNORM_BLOCK => 141L
+    DATA_FORMAT_BC6H_UFLOAT_BLOCK => 142L
+    DATA_FORMAT_BC6H_SFLOAT_BLOCK => 143L
+    DATA_FORMAT_BC7_UNORM_BLOCK => 144L
+    DATA_FORMAT_BC7_SRGB_BLOCK => 145L
+    DATA_FORMAT_ETC2_R8G8B8_UNORM_BLOCK => 146L
+    DATA_FORMAT_ETC2_R8G8B8_SRGB_BLOCK => 147L
+    DATA_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK => 148L
+    DATA_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK => 149L
+    DATA_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK => 150L
+    DATA_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK => 151L
+    DATA_FORMAT_EAC_R11_UNORM_BLOCK => 152L
+    DATA_FORMAT_EAC_R11_SNORM_BLOCK => 153L
+    DATA_FORMAT_EAC_R11G11_UNORM_BLOCK => 154L
+    DATA_FORMAT_EAC_R11G11_SNORM_BLOCK => 155L
+    DATA_FORMAT_ASTC_4x4_UNORM_BLOCK => 156L
+    DATA_FORMAT_ASTC_4x4_SRGB_BLOCK => 157L
+    DATA_FORMAT_ASTC_5x4_UNORM_BLOCK => 158L
+    DATA_FORMAT_ASTC_5x4_SRGB_BLOCK => 159L
+    DATA_FORMAT_ASTC_5x5_UNORM_BLOCK => 160L
+    DATA_FORMAT_ASTC_5x5_SRGB_BLOCK => 161L
+    DATA_FORMAT_ASTC_6x5_UNORM_BLOCK => 162L
+    DATA_FORMAT_ASTC_6x5_SRGB_BLOCK => 163L
+    DATA_FORMAT_ASTC_6x6_UNORM_BLOCK => 164L
+    DATA_FORMAT_ASTC_6x6_SRGB_BLOCK => 165L
+    DATA_FORMAT_ASTC_8x5_UNORM_BLOCK => 166L
+    DATA_FORMAT_ASTC_8x5_SRGB_BLOCK => 167L
+    DATA_FORMAT_ASTC_8x6_UNORM_BLOCK => 168L
+    DATA_FORMAT_ASTC_8x6_SRGB_BLOCK => 169L
+    DATA_FORMAT_ASTC_8x8_UNORM_BLOCK => 170L
+    DATA_FORMAT_ASTC_8x8_SRGB_BLOCK => 171L
+    DATA_FORMAT_ASTC_10x5_UNORM_BLOCK => 172L
+    DATA_FORMAT_ASTC_10x5_SRGB_BLOCK => 173L
+    DATA_FORMAT_ASTC_10x6_UNORM_BLOCK => 174L
+    DATA_FORMAT_ASTC_10x6_SRGB_BLOCK => 175L
+    DATA_FORMAT_ASTC_10x8_UNORM_BLOCK => 176L
+    DATA_FORMAT_ASTC_10x8_SRGB_BLOCK => 177L
+    DATA_FORMAT_ASTC_10x10_UNORM_BLOCK => 178L
+    DATA_FORMAT_ASTC_10x10_SRGB_BLOCK => 179L
+    DATA_FORMAT_ASTC_12x10_UNORM_BLOCK => 180L
+    DATA_FORMAT_ASTC_12x10_SRGB_BLOCK => 181L
+    DATA_FORMAT_ASTC_12x12_UNORM_BLOCK => 182L
+    DATA_FORMAT_ASTC_12x12_SRGB_BLOCK => 183L
+    DATA_FORMAT_G8B8G8R8_422_UNORM => 184L
+    DATA_FORMAT_B8G8R8G8_422_UNORM => 185L
+    DATA_FORMAT_G8_B8_R8_3PLANE_420_UNORM => 186L
+    DATA_FORMAT_G8_B8R8_2PLANE_420_UNORM => 187L
+    DATA_FORMAT_G8_B8_R8_3PLANE_422_UNORM => 188L
+    DATA_FORMAT_G8_B8R8_2PLANE_422_UNORM => 189L
+    DATA_FORMAT_G8_B8_R8_3PLANE_444_UNORM => 190L
+    DATA_FORMAT_R10X6_UNORM_PACK16 => 191L
+    DATA_FORMAT_R10X6G10X6_UNORM_2PACK16 => 192L
+    DATA_FORMAT_R10X6G10X6B10X6A10X6_UNORM_4PACK16 => 193L
+    DATA_FORMAT_G10X6B10X6G10X6R10X6_422_UNORM_4PACK16 => 194L
+    DATA_FORMAT_B10X6G10X6R10X6G10X6_422_UNORM_4PACK16 => 195L
+    DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16 => 196L
+    DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 => 197L
+    DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16 => 198L
+    DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 => 199L
+    DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16 => 200L
+    DATA_FORMAT_R12X4_UNORM_PACK16 => 201L
+    DATA_FORMAT_R12X4G12X4_UNORM_2PACK16 => 202L
+    DATA_FORMAT_R12X4G12X4B12X4A12X4_UNORM_4PACK16 => 203L
+    DATA_FORMAT_G12X4B12X4G12X4R12X4_422_UNORM_4PACK16 => 204L
+    DATA_FORMAT_B12X4G12X4R12X4G12X4_422_UNORM_4PACK16 => 205L
+    DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16 => 206L
+    DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16 => 207L
+    DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16 => 208L
+    DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16 => 209L
+    DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16 => 210L
+    DATA_FORMAT_G16B16G16R16_422_UNORM => 211L
+    DATA_FORMAT_B16G16R16G16_422_UNORM => 212L
+    DATA_FORMAT_G16_B16_R16_3PLANE_420_UNORM => 213L
+    DATA_FORMAT_G16_B16R16_2PLANE_420_UNORM => 214L
+    DATA_FORMAT_G16_B16_R16_3PLANE_422_UNORM => 215L
+    DATA_FORMAT_G16_B16R16_2PLANE_422_UNORM => 216L
+    DATA_FORMAT_G16_B16_R16_3PLANE_444_UNORM => 217L
+    DATA_FORMAT_ASTC_4x4_SFLOAT_BLOCK => 218L
+    DATA_FORMAT_ASTC_5x4_SFLOAT_BLOCK => 219L
+    DATA_FORMAT_ASTC_5x5_SFLOAT_BLOCK => 220L
+    DATA_FORMAT_ASTC_6x5_SFLOAT_BLOCK => 221L
+    DATA_FORMAT_ASTC_6x6_SFLOAT_BLOCK => 222L
+    DATA_FORMAT_ASTC_8x5_SFLOAT_BLOCK => 223L
+    DATA_FORMAT_ASTC_8x6_SFLOAT_BLOCK => 224L
+    DATA_FORMAT_ASTC_8x8_SFLOAT_BLOCK => 225L
+    DATA_FORMAT_ASTC_10x5_SFLOAT_BLOCK => 226L
+    DATA_FORMAT_ASTC_10x6_SFLOAT_BLOCK => 227L
+    DATA_FORMAT_ASTC_10x8_SFLOAT_BLOCK => 228L
+    DATA_FORMAT_ASTC_10x10_SFLOAT_BLOCK => 229L
+    DATA_FORMAT_ASTC_12x10_SFLOAT_BLOCK => 230L
+    DATA_FORMAT_ASTC_12x12_SFLOAT_BLOCK => 231L
+    DATA_FORMAT_MAX => 232L
+  }
+}
+
+///|
+pub fn RenderingDeviceDataFormat::from_int64(
+  value : Int64,
+) -> RenderingDeviceDataFormat {
+  match value {
+    0L => DATA_FORMAT_R4G4_UNORM_PACK8
+    1L => DATA_FORMAT_R4G4B4A4_UNORM_PACK16
+    2L => DATA_FORMAT_B4G4R4A4_UNORM_PACK16
+    3L => DATA_FORMAT_R5G6B5_UNORM_PACK16
+    4L => DATA_FORMAT_B5G6R5_UNORM_PACK16
+    5L => DATA_FORMAT_R5G5B5A1_UNORM_PACK16
+    6L => DATA_FORMAT_B5G5R5A1_UNORM_PACK16
+    7L => DATA_FORMAT_A1R5G5B5_UNORM_PACK16
+    8L => DATA_FORMAT_R8_UNORM
+    9L => DATA_FORMAT_R8_SNORM
+    10L => DATA_FORMAT_R8_USCALED
+    11L => DATA_FORMAT_R8_SSCALED
+    12L => DATA_FORMAT_R8_UINT
+    13L => DATA_FORMAT_R8_SINT
+    14L => DATA_FORMAT_R8_SRGB
+    15L => DATA_FORMAT_R8G8_UNORM
+    16L => DATA_FORMAT_R8G8_SNORM
+    17L => DATA_FORMAT_R8G8_USCALED
+    18L => DATA_FORMAT_R8G8_SSCALED
+    19L => DATA_FORMAT_R8G8_UINT
+    20L => DATA_FORMAT_R8G8_SINT
+    21L => DATA_FORMAT_R8G8_SRGB
+    22L => DATA_FORMAT_R8G8B8_UNORM
+    23L => DATA_FORMAT_R8G8B8_SNORM
+    24L => DATA_FORMAT_R8G8B8_USCALED
+    25L => DATA_FORMAT_R8G8B8_SSCALED
+    26L => DATA_FORMAT_R8G8B8_UINT
+    27L => DATA_FORMAT_R8G8B8_SINT
+    28L => DATA_FORMAT_R8G8B8_SRGB
+    29L => DATA_FORMAT_B8G8R8_UNORM
+    30L => DATA_FORMAT_B8G8R8_SNORM
+    31L => DATA_FORMAT_B8G8R8_USCALED
+    32L => DATA_FORMAT_B8G8R8_SSCALED
+    33L => DATA_FORMAT_B8G8R8_UINT
+    34L => DATA_FORMAT_B8G8R8_SINT
+    35L => DATA_FORMAT_B8G8R8_SRGB
+    36L => DATA_FORMAT_R8G8B8A8_UNORM
+    37L => DATA_FORMAT_R8G8B8A8_SNORM
+    38L => DATA_FORMAT_R8G8B8A8_USCALED
+    39L => DATA_FORMAT_R8G8B8A8_SSCALED
+    40L => DATA_FORMAT_R8G8B8A8_UINT
+    41L => DATA_FORMAT_R8G8B8A8_SINT
+    42L => DATA_FORMAT_R8G8B8A8_SRGB
+    43L => DATA_FORMAT_B8G8R8A8_UNORM
+    44L => DATA_FORMAT_B8G8R8A8_SNORM
+    45L => DATA_FORMAT_B8G8R8A8_USCALED
+    46L => DATA_FORMAT_B8G8R8A8_SSCALED
+    47L => DATA_FORMAT_B8G8R8A8_UINT
+    48L => DATA_FORMAT_B8G8R8A8_SINT
+    49L => DATA_FORMAT_B8G8R8A8_SRGB
+    50L => DATA_FORMAT_A8B8G8R8_UNORM_PACK32
+    51L => DATA_FORMAT_A8B8G8R8_SNORM_PACK32
+    52L => DATA_FORMAT_A8B8G8R8_USCALED_PACK32
+    53L => DATA_FORMAT_A8B8G8R8_SSCALED_PACK32
+    54L => DATA_FORMAT_A8B8G8R8_UINT_PACK32
+    55L => DATA_FORMAT_A8B8G8R8_SINT_PACK32
+    56L => DATA_FORMAT_A8B8G8R8_SRGB_PACK32
+    57L => DATA_FORMAT_A2R10G10B10_UNORM_PACK32
+    58L => DATA_FORMAT_A2R10G10B10_SNORM_PACK32
+    59L => DATA_FORMAT_A2R10G10B10_USCALED_PACK32
+    60L => DATA_FORMAT_A2R10G10B10_SSCALED_PACK32
+    61L => DATA_FORMAT_A2R10G10B10_UINT_PACK32
+    62L => DATA_FORMAT_A2R10G10B10_SINT_PACK32
+    63L => DATA_FORMAT_A2B10G10R10_UNORM_PACK32
+    64L => DATA_FORMAT_A2B10G10R10_SNORM_PACK32
+    65L => DATA_FORMAT_A2B10G10R10_USCALED_PACK32
+    66L => DATA_FORMAT_A2B10G10R10_SSCALED_PACK32
+    67L => DATA_FORMAT_A2B10G10R10_UINT_PACK32
+    68L => DATA_FORMAT_A2B10G10R10_SINT_PACK32
+    69L => DATA_FORMAT_R16_UNORM
+    70L => DATA_FORMAT_R16_SNORM
+    71L => DATA_FORMAT_R16_USCALED
+    72L => DATA_FORMAT_R16_SSCALED
+    73L => DATA_FORMAT_R16_UINT
+    74L => DATA_FORMAT_R16_SINT
+    75L => DATA_FORMAT_R16_SFLOAT
+    76L => DATA_FORMAT_R16G16_UNORM
+    77L => DATA_FORMAT_R16G16_SNORM
+    78L => DATA_FORMAT_R16G16_USCALED
+    79L => DATA_FORMAT_R16G16_SSCALED
+    80L => DATA_FORMAT_R16G16_UINT
+    81L => DATA_FORMAT_R16G16_SINT
+    82L => DATA_FORMAT_R16G16_SFLOAT
+    83L => DATA_FORMAT_R16G16B16_UNORM
+    84L => DATA_FORMAT_R16G16B16_SNORM
+    85L => DATA_FORMAT_R16G16B16_USCALED
+    86L => DATA_FORMAT_R16G16B16_SSCALED
+    87L => DATA_FORMAT_R16G16B16_UINT
+    88L => DATA_FORMAT_R16G16B16_SINT
+    89L => DATA_FORMAT_R16G16B16_SFLOAT
+    90L => DATA_FORMAT_R16G16B16A16_UNORM
+    91L => DATA_FORMAT_R16G16B16A16_SNORM
+    92L => DATA_FORMAT_R16G16B16A16_USCALED
+    93L => DATA_FORMAT_R16G16B16A16_SSCALED
+    94L => DATA_FORMAT_R16G16B16A16_UINT
+    95L => DATA_FORMAT_R16G16B16A16_SINT
+    96L => DATA_FORMAT_R16G16B16A16_SFLOAT
+    97L => DATA_FORMAT_R32_UINT
+    98L => DATA_FORMAT_R32_SINT
+    99L => DATA_FORMAT_R32_SFLOAT
+    100L => DATA_FORMAT_R32G32_UINT
+    101L => DATA_FORMAT_R32G32_SINT
+    102L => DATA_FORMAT_R32G32_SFLOAT
+    103L => DATA_FORMAT_R32G32B32_UINT
+    104L => DATA_FORMAT_R32G32B32_SINT
+    105L => DATA_FORMAT_R32G32B32_SFLOAT
+    106L => DATA_FORMAT_R32G32B32A32_UINT
+    107L => DATA_FORMAT_R32G32B32A32_SINT
+    108L => DATA_FORMAT_R32G32B32A32_SFLOAT
+    109L => DATA_FORMAT_R64_UINT
+    110L => DATA_FORMAT_R64_SINT
+    111L => DATA_FORMAT_R64_SFLOAT
+    112L => DATA_FORMAT_R64G64_UINT
+    113L => DATA_FORMAT_R64G64_SINT
+    114L => DATA_FORMAT_R64G64_SFLOAT
+    115L => DATA_FORMAT_R64G64B64_UINT
+    116L => DATA_FORMAT_R64G64B64_SINT
+    117L => DATA_FORMAT_R64G64B64_SFLOAT
+    118L => DATA_FORMAT_R64G64B64A64_UINT
+    119L => DATA_FORMAT_R64G64B64A64_SINT
+    120L => DATA_FORMAT_R64G64B64A64_SFLOAT
+    121L => DATA_FORMAT_B10G11R11_UFLOAT_PACK32
+    122L => DATA_FORMAT_E5B9G9R9_UFLOAT_PACK32
+    123L => DATA_FORMAT_D16_UNORM
+    124L => DATA_FORMAT_X8_D24_UNORM_PACK32
+    125L => DATA_FORMAT_D32_SFLOAT
+    126L => DATA_FORMAT_S8_UINT
+    127L => DATA_FORMAT_D16_UNORM_S8_UINT
+    128L => DATA_FORMAT_D24_UNORM_S8_UINT
+    129L => DATA_FORMAT_D32_SFLOAT_S8_UINT
+    130L => DATA_FORMAT_BC1_RGB_UNORM_BLOCK
+    131L => DATA_FORMAT_BC1_RGB_SRGB_BLOCK
+    132L => DATA_FORMAT_BC1_RGBA_UNORM_BLOCK
+    133L => DATA_FORMAT_BC1_RGBA_SRGB_BLOCK
+    134L => DATA_FORMAT_BC2_UNORM_BLOCK
+    135L => DATA_FORMAT_BC2_SRGB_BLOCK
+    136L => DATA_FORMAT_BC3_UNORM_BLOCK
+    137L => DATA_FORMAT_BC3_SRGB_BLOCK
+    138L => DATA_FORMAT_BC4_UNORM_BLOCK
+    139L => DATA_FORMAT_BC4_SNORM_BLOCK
+    140L => DATA_FORMAT_BC5_UNORM_BLOCK
+    141L => DATA_FORMAT_BC5_SNORM_BLOCK
+    142L => DATA_FORMAT_BC6H_UFLOAT_BLOCK
+    143L => DATA_FORMAT_BC6H_SFLOAT_BLOCK
+    144L => DATA_FORMAT_BC7_UNORM_BLOCK
+    145L => DATA_FORMAT_BC7_SRGB_BLOCK
+    146L => DATA_FORMAT_ETC2_R8G8B8_UNORM_BLOCK
+    147L => DATA_FORMAT_ETC2_R8G8B8_SRGB_BLOCK
+    148L => DATA_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK
+    149L => DATA_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK
+    150L => DATA_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK
+    151L => DATA_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK
+    152L => DATA_FORMAT_EAC_R11_UNORM_BLOCK
+    153L => DATA_FORMAT_EAC_R11_SNORM_BLOCK
+    154L => DATA_FORMAT_EAC_R11G11_UNORM_BLOCK
+    155L => DATA_FORMAT_EAC_R11G11_SNORM_BLOCK
+    156L => DATA_FORMAT_ASTC_4x4_UNORM_BLOCK
+    157L => DATA_FORMAT_ASTC_4x4_SRGB_BLOCK
+    158L => DATA_FORMAT_ASTC_5x4_UNORM_BLOCK
+    159L => DATA_FORMAT_ASTC_5x4_SRGB_BLOCK
+    160L => DATA_FORMAT_ASTC_5x5_UNORM_BLOCK
+    161L => DATA_FORMAT_ASTC_5x5_SRGB_BLOCK
+    162L => DATA_FORMAT_ASTC_6x5_UNORM_BLOCK
+    163L => DATA_FORMAT_ASTC_6x5_SRGB_BLOCK
+    164L => DATA_FORMAT_ASTC_6x6_UNORM_BLOCK
+    165L => DATA_FORMAT_ASTC_6x6_SRGB_BLOCK
+    166L => DATA_FORMAT_ASTC_8x5_UNORM_BLOCK
+    167L => DATA_FORMAT_ASTC_8x5_SRGB_BLOCK
+    168L => DATA_FORMAT_ASTC_8x6_UNORM_BLOCK
+    169L => DATA_FORMAT_ASTC_8x6_SRGB_BLOCK
+    170L => DATA_FORMAT_ASTC_8x8_UNORM_BLOCK
+    171L => DATA_FORMAT_ASTC_8x8_SRGB_BLOCK
+    172L => DATA_FORMAT_ASTC_10x5_UNORM_BLOCK
+    173L => DATA_FORMAT_ASTC_10x5_SRGB_BLOCK
+    174L => DATA_FORMAT_ASTC_10x6_UNORM_BLOCK
+    175L => DATA_FORMAT_ASTC_10x6_SRGB_BLOCK
+    176L => DATA_FORMAT_ASTC_10x8_UNORM_BLOCK
+    177L => DATA_FORMAT_ASTC_10x8_SRGB_BLOCK
+    178L => DATA_FORMAT_ASTC_10x10_UNORM_BLOCK
+    179L => DATA_FORMAT_ASTC_10x10_SRGB_BLOCK
+    180L => DATA_FORMAT_ASTC_12x10_UNORM_BLOCK
+    181L => DATA_FORMAT_ASTC_12x10_SRGB_BLOCK
+    182L => DATA_FORMAT_ASTC_12x12_UNORM_BLOCK
+    183L => DATA_FORMAT_ASTC_12x12_SRGB_BLOCK
+    184L => DATA_FORMAT_G8B8G8R8_422_UNORM
+    185L => DATA_FORMAT_B8G8R8G8_422_UNORM
+    186L => DATA_FORMAT_G8_B8_R8_3PLANE_420_UNORM
+    187L => DATA_FORMAT_G8_B8R8_2PLANE_420_UNORM
+    188L => DATA_FORMAT_G8_B8_R8_3PLANE_422_UNORM
+    189L => DATA_FORMAT_G8_B8R8_2PLANE_422_UNORM
+    190L => DATA_FORMAT_G8_B8_R8_3PLANE_444_UNORM
+    191L => DATA_FORMAT_R10X6_UNORM_PACK16
+    192L => DATA_FORMAT_R10X6G10X6_UNORM_2PACK16
+    193L => DATA_FORMAT_R10X6G10X6B10X6A10X6_UNORM_4PACK16
+    194L => DATA_FORMAT_G10X6B10X6G10X6R10X6_422_UNORM_4PACK16
+    195L => DATA_FORMAT_B10X6G10X6R10X6G10X6_422_UNORM_4PACK16
+    196L => DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16
+    197L => DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16
+    198L => DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16
+    199L => DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16
+    200L => DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16
+    201L => DATA_FORMAT_R12X4_UNORM_PACK16
+    202L => DATA_FORMAT_R12X4G12X4_UNORM_2PACK16
+    203L => DATA_FORMAT_R12X4G12X4B12X4A12X4_UNORM_4PACK16
+    204L => DATA_FORMAT_G12X4B12X4G12X4R12X4_422_UNORM_4PACK16
+    205L => DATA_FORMAT_B12X4G12X4R12X4G12X4_422_UNORM_4PACK16
+    206L => DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16
+    207L => DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16
+    208L => DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16
+    209L => DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16
+    210L => DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16
+    211L => DATA_FORMAT_G16B16G16R16_422_UNORM
+    212L => DATA_FORMAT_B16G16R16G16_422_UNORM
+    213L => DATA_FORMAT_G16_B16_R16_3PLANE_420_UNORM
+    214L => DATA_FORMAT_G16_B16R16_2PLANE_420_UNORM
+    215L => DATA_FORMAT_G16_B16_R16_3PLANE_422_UNORM
+    216L => DATA_FORMAT_G16_B16R16_2PLANE_422_UNORM
+    217L => DATA_FORMAT_G16_B16_R16_3PLANE_444_UNORM
+    218L => DATA_FORMAT_ASTC_4x4_SFLOAT_BLOCK
+    219L => DATA_FORMAT_ASTC_5x4_SFLOAT_BLOCK
+    220L => DATA_FORMAT_ASTC_5x5_SFLOAT_BLOCK
+    221L => DATA_FORMAT_ASTC_6x5_SFLOAT_BLOCK
+    222L => DATA_FORMAT_ASTC_6x6_SFLOAT_BLOCK
+    223L => DATA_FORMAT_ASTC_8x5_SFLOAT_BLOCK
+    224L => DATA_FORMAT_ASTC_8x6_SFLOAT_BLOCK
+    225L => DATA_FORMAT_ASTC_8x8_SFLOAT_BLOCK
+    226L => DATA_FORMAT_ASTC_10x5_SFLOAT_BLOCK
+    227L => DATA_FORMAT_ASTC_10x6_SFLOAT_BLOCK
+    228L => DATA_FORMAT_ASTC_10x8_SFLOAT_BLOCK
+    229L => DATA_FORMAT_ASTC_10x10_SFLOAT_BLOCK
+    230L => DATA_FORMAT_ASTC_12x10_SFLOAT_BLOCK
+    231L => DATA_FORMAT_ASTC_12x12_SFLOAT_BLOCK
+    232L => DATA_FORMAT_MAX
+    _ => DATA_FORMAT_R4G4_UNORM_PACK8
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceTextureType {
   TEXTURE_TYPE_1D = 0
@@ -5035,6 +17503,39 @@ pub enum RenderingDeviceTextureType {
   TEXTURE_TYPE_2D_ARRAY = 5
   TEXTURE_TYPE_CUBE_ARRAY = 6
   TEXTURE_TYPE_MAX = 7
+}
+
+///|
+pub fn RenderingDeviceTextureType::to_int64(
+  self : RenderingDeviceTextureType,
+) -> Int64 {
+  match self {
+    TEXTURE_TYPE_1D => 0L
+    TEXTURE_TYPE_2D => 1L
+    TEXTURE_TYPE_3D => 2L
+    TEXTURE_TYPE_CUBE => 3L
+    TEXTURE_TYPE_1D_ARRAY => 4L
+    TEXTURE_TYPE_2D_ARRAY => 5L
+    TEXTURE_TYPE_CUBE_ARRAY => 6L
+    TEXTURE_TYPE_MAX => 7L
+  }
+}
+
+///|
+pub fn RenderingDeviceTextureType::from_int64(
+  value : Int64,
+) -> RenderingDeviceTextureType {
+  match value {
+    0L => TEXTURE_TYPE_1D
+    1L => TEXTURE_TYPE_2D
+    2L => TEXTURE_TYPE_3D
+    3L => TEXTURE_TYPE_CUBE
+    4L => TEXTURE_TYPE_1D_ARRAY
+    5L => TEXTURE_TYPE_2D_ARRAY
+    6L => TEXTURE_TYPE_CUBE_ARRAY
+    7L => TEXTURE_TYPE_MAX
+    _ => TEXTURE_TYPE_1D
+  }
 }
 
 ///|
@@ -5051,6 +17552,39 @@ pub enum RenderingDeviceTextureSamples {
 }
 
 ///|
+pub fn RenderingDeviceTextureSamples::to_int64(
+  self : RenderingDeviceTextureSamples,
+) -> Int64 {
+  match self {
+    TEXTURE_SAMPLES_1 => 0L
+    TEXTURE_SAMPLES_2 => 1L
+    TEXTURE_SAMPLES_4 => 2L
+    TEXTURE_SAMPLES_8 => 3L
+    TEXTURE_SAMPLES_16 => 4L
+    TEXTURE_SAMPLES_32 => 5L
+    TEXTURE_SAMPLES_64 => 6L
+    TEXTURE_SAMPLES_MAX => 7L
+  }
+}
+
+///|
+pub fn RenderingDeviceTextureSamples::from_int64(
+  value : Int64,
+) -> RenderingDeviceTextureSamples {
+  match value {
+    0L => TEXTURE_SAMPLES_1
+    1L => TEXTURE_SAMPLES_2
+    2L => TEXTURE_SAMPLES_4
+    3L => TEXTURE_SAMPLES_8
+    4L => TEXTURE_SAMPLES_16
+    5L => TEXTURE_SAMPLES_32
+    6L => TEXTURE_SAMPLES_64
+    7L => TEXTURE_SAMPLES_MAX
+    _ => TEXTURE_SAMPLES_1
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceTextureSwizzle {
   TEXTURE_SWIZZLE_IDENTITY = 0
@@ -5064,6 +17598,39 @@ pub enum RenderingDeviceTextureSwizzle {
 }
 
 ///|
+pub fn RenderingDeviceTextureSwizzle::to_int64(
+  self : RenderingDeviceTextureSwizzle,
+) -> Int64 {
+  match self {
+    TEXTURE_SWIZZLE_IDENTITY => 0L
+    TEXTURE_SWIZZLE_ZERO => 1L
+    TEXTURE_SWIZZLE_ONE => 2L
+    TEXTURE_SWIZZLE_R => 3L
+    TEXTURE_SWIZZLE_G => 4L
+    TEXTURE_SWIZZLE_B => 5L
+    TEXTURE_SWIZZLE_A => 6L
+    TEXTURE_SWIZZLE_MAX => 7L
+  }
+}
+
+///|
+pub fn RenderingDeviceTextureSwizzle::from_int64(
+  value : Int64,
+) -> RenderingDeviceTextureSwizzle {
+  match value {
+    0L => TEXTURE_SWIZZLE_IDENTITY
+    1L => TEXTURE_SWIZZLE_ZERO
+    2L => TEXTURE_SWIZZLE_ONE
+    3L => TEXTURE_SWIZZLE_R
+    4L => TEXTURE_SWIZZLE_G
+    5L => TEXTURE_SWIZZLE_B
+    6L => TEXTURE_SWIZZLE_A
+    7L => TEXTURE_SWIZZLE_MAX
+    _ => TEXTURE_SWIZZLE_IDENTITY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceTextureSliceType {
   TEXTURE_SLICE_2D = 0
@@ -5072,10 +17639,54 @@ pub enum RenderingDeviceTextureSliceType {
 }
 
 ///|
+pub fn RenderingDeviceTextureSliceType::to_int64(
+  self : RenderingDeviceTextureSliceType,
+) -> Int64 {
+  match self {
+    TEXTURE_SLICE_2D => 0L
+    TEXTURE_SLICE_CUBEMAP => 1L
+    TEXTURE_SLICE_3D => 2L
+  }
+}
+
+///|
+pub fn RenderingDeviceTextureSliceType::from_int64(
+  value : Int64,
+) -> RenderingDeviceTextureSliceType {
+  match value {
+    0L => TEXTURE_SLICE_2D
+    1L => TEXTURE_SLICE_CUBEMAP
+    2L => TEXTURE_SLICE_3D
+    _ => TEXTURE_SLICE_2D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceSamplerFilter {
   SAMPLER_FILTER_NEAREST = 0
   SAMPLER_FILTER_LINEAR = 1
+}
+
+///|
+pub fn RenderingDeviceSamplerFilter::to_int64(
+  self : RenderingDeviceSamplerFilter,
+) -> Int64 {
+  match self {
+    SAMPLER_FILTER_NEAREST => 0L
+    SAMPLER_FILTER_LINEAR => 1L
+  }
+}
+
+///|
+pub fn RenderingDeviceSamplerFilter::from_int64(
+  value : Int64,
+) -> RenderingDeviceSamplerFilter {
+  match value {
+    0L => SAMPLER_FILTER_NEAREST
+    1L => SAMPLER_FILTER_LINEAR
+    _ => SAMPLER_FILTER_NEAREST
+  }
 }
 
 ///|
@@ -5087,6 +17698,35 @@ pub enum RenderingDeviceSamplerRepeatMode {
   SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER = 3
   SAMPLER_REPEAT_MODE_MIRROR_CLAMP_TO_EDGE = 4
   SAMPLER_REPEAT_MODE_MAX = 5
+}
+
+///|
+pub fn RenderingDeviceSamplerRepeatMode::to_int64(
+  self : RenderingDeviceSamplerRepeatMode,
+) -> Int64 {
+  match self {
+    SAMPLER_REPEAT_MODE_REPEAT => 0L
+    SAMPLER_REPEAT_MODE_MIRRORED_REPEAT => 1L
+    SAMPLER_REPEAT_MODE_CLAMP_TO_EDGE => 2L
+    SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER => 3L
+    SAMPLER_REPEAT_MODE_MIRROR_CLAMP_TO_EDGE => 4L
+    SAMPLER_REPEAT_MODE_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingDeviceSamplerRepeatMode::from_int64(
+  value : Int64,
+) -> RenderingDeviceSamplerRepeatMode {
+  match value {
+    0L => SAMPLER_REPEAT_MODE_REPEAT
+    1L => SAMPLER_REPEAT_MODE_MIRRORED_REPEAT
+    2L => SAMPLER_REPEAT_MODE_CLAMP_TO_EDGE
+    3L => SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER
+    4L => SAMPLER_REPEAT_MODE_MIRROR_CLAMP_TO_EDGE
+    5L => SAMPLER_REPEAT_MODE_MAX
+    _ => SAMPLER_REPEAT_MODE_REPEAT
+  }
 }
 
 ///|
@@ -5102,6 +17742,37 @@ pub enum RenderingDeviceSamplerBorderColor {
 }
 
 ///|
+pub fn RenderingDeviceSamplerBorderColor::to_int64(
+  self : RenderingDeviceSamplerBorderColor,
+) -> Int64 {
+  match self {
+    SAMPLER_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK => 0L
+    SAMPLER_BORDER_COLOR_INT_TRANSPARENT_BLACK => 1L
+    SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_BLACK => 2L
+    SAMPLER_BORDER_COLOR_INT_OPAQUE_BLACK => 3L
+    SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_WHITE => 4L
+    SAMPLER_BORDER_COLOR_INT_OPAQUE_WHITE => 5L
+    SAMPLER_BORDER_COLOR_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingDeviceSamplerBorderColor::from_int64(
+  value : Int64,
+) -> RenderingDeviceSamplerBorderColor {
+  match value {
+    0L => SAMPLER_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK
+    1L => SAMPLER_BORDER_COLOR_INT_TRANSPARENT_BLACK
+    2L => SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_BLACK
+    3L => SAMPLER_BORDER_COLOR_INT_OPAQUE_BLACK
+    4L => SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_WHITE
+    5L => SAMPLER_BORDER_COLOR_INT_OPAQUE_WHITE
+    6L => SAMPLER_BORDER_COLOR_MAX
+    _ => SAMPLER_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceVertexFrequency {
   VERTEX_FREQUENCY_VERTEX = 0
@@ -5109,10 +17780,52 @@ pub enum RenderingDeviceVertexFrequency {
 }
 
 ///|
+pub fn RenderingDeviceVertexFrequency::to_int64(
+  self : RenderingDeviceVertexFrequency,
+) -> Int64 {
+  match self {
+    VERTEX_FREQUENCY_VERTEX => 0L
+    VERTEX_FREQUENCY_INSTANCE => 1L
+  }
+}
+
+///|
+pub fn RenderingDeviceVertexFrequency::from_int64(
+  value : Int64,
+) -> RenderingDeviceVertexFrequency {
+  match value {
+    0L => VERTEX_FREQUENCY_VERTEX
+    1L => VERTEX_FREQUENCY_INSTANCE
+    _ => VERTEX_FREQUENCY_VERTEX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceIndexBufferFormat {
   INDEX_BUFFER_FORMAT_UINT16 = 0
   INDEX_BUFFER_FORMAT_UINT32 = 1
+}
+
+///|
+pub fn RenderingDeviceIndexBufferFormat::to_int64(
+  self : RenderingDeviceIndexBufferFormat,
+) -> Int64 {
+  match self {
+    INDEX_BUFFER_FORMAT_UINT16 => 0L
+    INDEX_BUFFER_FORMAT_UINT32 => 1L
+  }
+}
+
+///|
+pub fn RenderingDeviceIndexBufferFormat::from_int64(
+  value : Int64,
+) -> RenderingDeviceIndexBufferFormat {
+  match value {
+    0L => INDEX_BUFFER_FORMAT_UINT16
+    1L => INDEX_BUFFER_FORMAT_UINT32
+    _ => INDEX_BUFFER_FORMAT_UINT16
+  }
 }
 
 ///|
@@ -5135,6 +17848,51 @@ pub enum RenderingDeviceUniformType {
 }
 
 ///|
+pub fn RenderingDeviceUniformType::to_int64(
+  self : RenderingDeviceUniformType,
+) -> Int64 {
+  match self {
+    UNIFORM_TYPE_SAMPLER => 0L
+    UNIFORM_TYPE_SAMPLER_WITH_TEXTURE => 1L
+    UNIFORM_TYPE_TEXTURE => 2L
+    UNIFORM_TYPE_IMAGE => 3L
+    UNIFORM_TYPE_TEXTURE_BUFFER => 4L
+    UNIFORM_TYPE_SAMPLER_WITH_TEXTURE_BUFFER => 5L
+    UNIFORM_TYPE_IMAGE_BUFFER => 6L
+    UNIFORM_TYPE_UNIFORM_BUFFER => 7L
+    UNIFORM_TYPE_STORAGE_BUFFER => 8L
+    UNIFORM_TYPE_INPUT_ATTACHMENT => 9L
+    UNIFORM_TYPE_UNIFORM_BUFFER_DYNAMIC => 10L
+    UNIFORM_TYPE_STORAGE_BUFFER_DYNAMIC => 11L
+    UNIFORM_TYPE_ACCELERATION_STRUCTURE => 12L
+    UNIFORM_TYPE_MAX => 13L
+  }
+}
+
+///|
+pub fn RenderingDeviceUniformType::from_int64(
+  value : Int64,
+) -> RenderingDeviceUniformType {
+  match value {
+    0L => UNIFORM_TYPE_SAMPLER
+    1L => UNIFORM_TYPE_SAMPLER_WITH_TEXTURE
+    2L => UNIFORM_TYPE_TEXTURE
+    3L => UNIFORM_TYPE_IMAGE
+    4L => UNIFORM_TYPE_TEXTURE_BUFFER
+    5L => UNIFORM_TYPE_SAMPLER_WITH_TEXTURE_BUFFER
+    6L => UNIFORM_TYPE_IMAGE_BUFFER
+    7L => UNIFORM_TYPE_UNIFORM_BUFFER
+    8L => UNIFORM_TYPE_STORAGE_BUFFER
+    9L => UNIFORM_TYPE_INPUT_ATTACHMENT
+    10L => UNIFORM_TYPE_UNIFORM_BUFFER_DYNAMIC
+    11L => UNIFORM_TYPE_STORAGE_BUFFER_DYNAMIC
+    12L => UNIFORM_TYPE_ACCELERATION_STRUCTURE
+    13L => UNIFORM_TYPE_MAX
+    _ => UNIFORM_TYPE_SAMPLER
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceRenderPrimitive {
   RENDER_PRIMITIVE_POINTS = 0
@@ -5152,6 +17910,47 @@ pub enum RenderingDeviceRenderPrimitive {
 }
 
 ///|
+pub fn RenderingDeviceRenderPrimitive::to_int64(
+  self : RenderingDeviceRenderPrimitive,
+) -> Int64 {
+  match self {
+    RENDER_PRIMITIVE_POINTS => 0L
+    RENDER_PRIMITIVE_LINES => 1L
+    RENDER_PRIMITIVE_LINES_WITH_ADJACENCY => 2L
+    RENDER_PRIMITIVE_LINESTRIPS => 3L
+    RENDER_PRIMITIVE_LINESTRIPS_WITH_ADJACENCY => 4L
+    RENDER_PRIMITIVE_TRIANGLES => 5L
+    RENDER_PRIMITIVE_TRIANGLES_WITH_ADJACENCY => 6L
+    RENDER_PRIMITIVE_TRIANGLE_STRIPS => 7L
+    RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_AJACENCY => 8L
+    RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_RESTART_INDEX => 9L
+    RENDER_PRIMITIVE_TESSELATION_PATCH => 10L
+    RENDER_PRIMITIVE_MAX => 11L
+  }
+}
+
+///|
+pub fn RenderingDeviceRenderPrimitive::from_int64(
+  value : Int64,
+) -> RenderingDeviceRenderPrimitive {
+  match value {
+    0L => RENDER_PRIMITIVE_POINTS
+    1L => RENDER_PRIMITIVE_LINES
+    2L => RENDER_PRIMITIVE_LINES_WITH_ADJACENCY
+    3L => RENDER_PRIMITIVE_LINESTRIPS
+    4L => RENDER_PRIMITIVE_LINESTRIPS_WITH_ADJACENCY
+    5L => RENDER_PRIMITIVE_TRIANGLES
+    6L => RENDER_PRIMITIVE_TRIANGLES_WITH_ADJACENCY
+    7L => RENDER_PRIMITIVE_TRIANGLE_STRIPS
+    8L => RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_AJACENCY
+    9L => RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_RESTART_INDEX
+    10L => RENDER_PRIMITIVE_TESSELATION_PATCH
+    11L => RENDER_PRIMITIVE_MAX
+    _ => RENDER_PRIMITIVE_POINTS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDevicePolygonCullMode {
   POLYGON_CULL_DISABLED = 0
@@ -5160,10 +17959,54 @@ pub enum RenderingDevicePolygonCullMode {
 }
 
 ///|
+pub fn RenderingDevicePolygonCullMode::to_int64(
+  self : RenderingDevicePolygonCullMode,
+) -> Int64 {
+  match self {
+    POLYGON_CULL_DISABLED => 0L
+    POLYGON_CULL_FRONT => 1L
+    POLYGON_CULL_BACK => 2L
+  }
+}
+
+///|
+pub fn RenderingDevicePolygonCullMode::from_int64(
+  value : Int64,
+) -> RenderingDevicePolygonCullMode {
+  match value {
+    0L => POLYGON_CULL_DISABLED
+    1L => POLYGON_CULL_FRONT
+    2L => POLYGON_CULL_BACK
+    _ => POLYGON_CULL_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDevicePolygonFrontFace {
   POLYGON_FRONT_FACE_CLOCKWISE = 0
   POLYGON_FRONT_FACE_COUNTER_CLOCKWISE = 1
+}
+
+///|
+pub fn RenderingDevicePolygonFrontFace::to_int64(
+  self : RenderingDevicePolygonFrontFace,
+) -> Int64 {
+  match self {
+    POLYGON_FRONT_FACE_CLOCKWISE => 0L
+    POLYGON_FRONT_FACE_COUNTER_CLOCKWISE => 1L
+  }
+}
+
+///|
+pub fn RenderingDevicePolygonFrontFace::from_int64(
+  value : Int64,
+) -> RenderingDevicePolygonFrontFace {
+  match value {
+    0L => POLYGON_FRONT_FACE_CLOCKWISE
+    1L => POLYGON_FRONT_FACE_COUNTER_CLOCKWISE
+    _ => POLYGON_FRONT_FACE_CLOCKWISE
+  }
 }
 
 ///|
@@ -5181,6 +18024,41 @@ pub enum RenderingDeviceStencilOperation {
 }
 
 ///|
+pub fn RenderingDeviceStencilOperation::to_int64(
+  self : RenderingDeviceStencilOperation,
+) -> Int64 {
+  match self {
+    STENCIL_OP_KEEP => 0L
+    STENCIL_OP_ZERO => 1L
+    STENCIL_OP_REPLACE => 2L
+    STENCIL_OP_INCREMENT_AND_CLAMP => 3L
+    STENCIL_OP_DECREMENT_AND_CLAMP => 4L
+    STENCIL_OP_INVERT => 5L
+    STENCIL_OP_INCREMENT_AND_WRAP => 6L
+    STENCIL_OP_DECREMENT_AND_WRAP => 7L
+    STENCIL_OP_MAX => 8L
+  }
+}
+
+///|
+pub fn RenderingDeviceStencilOperation::from_int64(
+  value : Int64,
+) -> RenderingDeviceStencilOperation {
+  match value {
+    0L => STENCIL_OP_KEEP
+    1L => STENCIL_OP_ZERO
+    2L => STENCIL_OP_REPLACE
+    3L => STENCIL_OP_INCREMENT_AND_CLAMP
+    4L => STENCIL_OP_DECREMENT_AND_CLAMP
+    5L => STENCIL_OP_INVERT
+    6L => STENCIL_OP_INCREMENT_AND_WRAP
+    7L => STENCIL_OP_DECREMENT_AND_WRAP
+    8L => STENCIL_OP_MAX
+    _ => STENCIL_OP_KEEP
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceCompareOperator {
   COMPARE_OP_NEVER = 0
@@ -5192,6 +18070,41 @@ pub enum RenderingDeviceCompareOperator {
   COMPARE_OP_GREATER_OR_EQUAL = 6
   COMPARE_OP_ALWAYS = 7
   COMPARE_OP_MAX = 8
+}
+
+///|
+pub fn RenderingDeviceCompareOperator::to_int64(
+  self : RenderingDeviceCompareOperator,
+) -> Int64 {
+  match self {
+    COMPARE_OP_NEVER => 0L
+    COMPARE_OP_LESS => 1L
+    COMPARE_OP_EQUAL => 2L
+    COMPARE_OP_LESS_OR_EQUAL => 3L
+    COMPARE_OP_GREATER => 4L
+    COMPARE_OP_NOT_EQUAL => 5L
+    COMPARE_OP_GREATER_OR_EQUAL => 6L
+    COMPARE_OP_ALWAYS => 7L
+    COMPARE_OP_MAX => 8L
+  }
+}
+
+///|
+pub fn RenderingDeviceCompareOperator::from_int64(
+  value : Int64,
+) -> RenderingDeviceCompareOperator {
+  match value {
+    0L => COMPARE_OP_NEVER
+    1L => COMPARE_OP_LESS
+    2L => COMPARE_OP_EQUAL
+    3L => COMPARE_OP_LESS_OR_EQUAL
+    4L => COMPARE_OP_GREATER
+    5L => COMPARE_OP_NOT_EQUAL
+    6L => COMPARE_OP_GREATER_OR_EQUAL
+    7L => COMPARE_OP_ALWAYS
+    8L => COMPARE_OP_MAX
+    _ => COMPARE_OP_NEVER
+  }
 }
 
 ///|
@@ -5214,6 +18127,57 @@ pub enum RenderingDeviceLogicOperation {
   LOGIC_OP_NAND = 14
   LOGIC_OP_SET = 15
   LOGIC_OP_MAX = 16
+}
+
+///|
+pub fn RenderingDeviceLogicOperation::to_int64(
+  self : RenderingDeviceLogicOperation,
+) -> Int64 {
+  match self {
+    LOGIC_OP_CLEAR => 0L
+    LOGIC_OP_AND => 1L
+    LOGIC_OP_AND_REVERSE => 2L
+    LOGIC_OP_COPY => 3L
+    LOGIC_OP_AND_INVERTED => 4L
+    LOGIC_OP_NO_OP => 5L
+    LOGIC_OP_XOR => 6L
+    LOGIC_OP_OR => 7L
+    LOGIC_OP_NOR => 8L
+    LOGIC_OP_EQUIVALENT => 9L
+    LOGIC_OP_INVERT => 10L
+    LOGIC_OP_OR_REVERSE => 11L
+    LOGIC_OP_COPY_INVERTED => 12L
+    LOGIC_OP_OR_INVERTED => 13L
+    LOGIC_OP_NAND => 14L
+    LOGIC_OP_SET => 15L
+    LOGIC_OP_MAX => 16L
+  }
+}
+
+///|
+pub fn RenderingDeviceLogicOperation::from_int64(
+  value : Int64,
+) -> RenderingDeviceLogicOperation {
+  match value {
+    0L => LOGIC_OP_CLEAR
+    1L => LOGIC_OP_AND
+    2L => LOGIC_OP_AND_REVERSE
+    3L => LOGIC_OP_COPY
+    4L => LOGIC_OP_AND_INVERTED
+    5L => LOGIC_OP_NO_OP
+    6L => LOGIC_OP_XOR
+    7L => LOGIC_OP_OR
+    8L => LOGIC_OP_NOR
+    9L => LOGIC_OP_EQUIVALENT
+    10L => LOGIC_OP_INVERT
+    11L => LOGIC_OP_OR_REVERSE
+    12L => LOGIC_OP_COPY_INVERTED
+    13L => LOGIC_OP_OR_INVERTED
+    14L => LOGIC_OP_NAND
+    15L => LOGIC_OP_SET
+    16L => LOGIC_OP_MAX
+    _ => LOGIC_OP_CLEAR
+  }
 }
 
 ///|
@@ -5242,6 +18206,63 @@ pub enum RenderingDeviceBlendFactor {
 }
 
 ///|
+pub fn RenderingDeviceBlendFactor::to_int64(
+  self : RenderingDeviceBlendFactor,
+) -> Int64 {
+  match self {
+    BLEND_FACTOR_ZERO => 0L
+    BLEND_FACTOR_ONE => 1L
+    BLEND_FACTOR_SRC_COLOR => 2L
+    BLEND_FACTOR_ONE_MINUS_SRC_COLOR => 3L
+    BLEND_FACTOR_DST_COLOR => 4L
+    BLEND_FACTOR_ONE_MINUS_DST_COLOR => 5L
+    BLEND_FACTOR_SRC_ALPHA => 6L
+    BLEND_FACTOR_ONE_MINUS_SRC_ALPHA => 7L
+    BLEND_FACTOR_DST_ALPHA => 8L
+    BLEND_FACTOR_ONE_MINUS_DST_ALPHA => 9L
+    BLEND_FACTOR_CONSTANT_COLOR => 10L
+    BLEND_FACTOR_ONE_MINUS_CONSTANT_COLOR => 11L
+    BLEND_FACTOR_CONSTANT_ALPHA => 12L
+    BLEND_FACTOR_ONE_MINUS_CONSTANT_ALPHA => 13L
+    BLEND_FACTOR_SRC_ALPHA_SATURATE => 14L
+    BLEND_FACTOR_SRC1_COLOR => 15L
+    BLEND_FACTOR_ONE_MINUS_SRC1_COLOR => 16L
+    BLEND_FACTOR_SRC1_ALPHA => 17L
+    BLEND_FACTOR_ONE_MINUS_SRC1_ALPHA => 18L
+    BLEND_FACTOR_MAX => 19L
+  }
+}
+
+///|
+pub fn RenderingDeviceBlendFactor::from_int64(
+  value : Int64,
+) -> RenderingDeviceBlendFactor {
+  match value {
+    0L => BLEND_FACTOR_ZERO
+    1L => BLEND_FACTOR_ONE
+    2L => BLEND_FACTOR_SRC_COLOR
+    3L => BLEND_FACTOR_ONE_MINUS_SRC_COLOR
+    4L => BLEND_FACTOR_DST_COLOR
+    5L => BLEND_FACTOR_ONE_MINUS_DST_COLOR
+    6L => BLEND_FACTOR_SRC_ALPHA
+    7L => BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
+    8L => BLEND_FACTOR_DST_ALPHA
+    9L => BLEND_FACTOR_ONE_MINUS_DST_ALPHA
+    10L => BLEND_FACTOR_CONSTANT_COLOR
+    11L => BLEND_FACTOR_ONE_MINUS_CONSTANT_COLOR
+    12L => BLEND_FACTOR_CONSTANT_ALPHA
+    13L => BLEND_FACTOR_ONE_MINUS_CONSTANT_ALPHA
+    14L => BLEND_FACTOR_SRC_ALPHA_SATURATE
+    15L => BLEND_FACTOR_SRC1_COLOR
+    16L => BLEND_FACTOR_ONE_MINUS_SRC1_COLOR
+    17L => BLEND_FACTOR_SRC1_ALPHA
+    18L => BLEND_FACTOR_ONE_MINUS_SRC1_ALPHA
+    19L => BLEND_FACTOR_MAX
+    _ => BLEND_FACTOR_ZERO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceBlendOperation {
   BLEND_OP_ADD = 0
@@ -5253,10 +18274,60 @@ pub enum RenderingDeviceBlendOperation {
 }
 
 ///|
+pub fn RenderingDeviceBlendOperation::to_int64(
+  self : RenderingDeviceBlendOperation,
+) -> Int64 {
+  match self {
+    BLEND_OP_ADD => 0L
+    BLEND_OP_SUBTRACT => 1L
+    BLEND_OP_REVERSE_SUBTRACT => 2L
+    BLEND_OP_MINIMUM => 3L
+    BLEND_OP_MAXIMUM => 4L
+    BLEND_OP_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingDeviceBlendOperation::from_int64(
+  value : Int64,
+) -> RenderingDeviceBlendOperation {
+  match value {
+    0L => BLEND_OP_ADD
+    1L => BLEND_OP_SUBTRACT
+    2L => BLEND_OP_REVERSE_SUBTRACT
+    3L => BLEND_OP_MINIMUM
+    4L => BLEND_OP_MAXIMUM
+    5L => BLEND_OP_MAX
+    _ => BLEND_OP_ADD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceShaderLanguage {
   SHADER_LANGUAGE_GLSL = 0
   SHADER_LANGUAGE_HLSL = 1
+}
+
+///|
+pub fn RenderingDeviceShaderLanguage::to_int64(
+  self : RenderingDeviceShaderLanguage,
+) -> Int64 {
+  match self {
+    SHADER_LANGUAGE_GLSL => 0L
+    SHADER_LANGUAGE_HLSL => 1L
+  }
+}
+
+///|
+pub fn RenderingDeviceShaderLanguage::from_int64(
+  value : Int64,
+) -> RenderingDeviceShaderLanguage {
+  match value {
+    0L => SHADER_LANGUAGE_GLSL
+    1L => SHADER_LANGUAGE_HLSL
+    _ => SHADER_LANGUAGE_GLSL
+  }
 }
 
 ///|
@@ -5265,6 +18336,29 @@ pub enum RenderingDevicePipelineSpecializationConstantType {
   PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL = 0
   PIPELINE_SPECIALIZATION_CONSTANT_TYPE_INT = 1
   PIPELINE_SPECIALIZATION_CONSTANT_TYPE_FLOAT = 2
+}
+
+///|
+pub fn RenderingDevicePipelineSpecializationConstantType::to_int64(
+  self : RenderingDevicePipelineSpecializationConstantType,
+) -> Int64 {
+  match self {
+    PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL => 0L
+    PIPELINE_SPECIALIZATION_CONSTANT_TYPE_INT => 1L
+    PIPELINE_SPECIALIZATION_CONSTANT_TYPE_FLOAT => 2L
+  }
+}
+
+///|
+pub fn RenderingDevicePipelineSpecializationConstantType::from_int64(
+  value : Int64,
+) -> RenderingDevicePipelineSpecializationConstantType {
+  match value {
+    0L => PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL
+    1L => PIPELINE_SPECIALIZATION_CONSTANT_TYPE_INT
+    2L => PIPELINE_SPECIALIZATION_CONSTANT_TYPE_FLOAT
+    _ => PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL
+  }
 }
 
 ///|
@@ -5277,6 +18371,37 @@ pub enum RenderingDeviceFeatures {
   SUPPORTS_RAY_QUERY = 11
   SUPPORTS_RAYTRACING_PIPELINE = 12
   SUPPORTS_HDR_OUTPUT = 13
+}
+
+///|
+pub fn RenderingDeviceFeatures::to_int64(
+  self : RenderingDeviceFeatures,
+) -> Int64 {
+  match self {
+    SUPPORTS_METALFX_SPATIAL => 3L
+    SUPPORTS_METALFX_TEMPORAL => 4L
+    SUPPORTS_BUFFER_DEVICE_ADDRESS => 6L
+    SUPPORTS_IMAGE_ATOMIC_32_BIT => 7L
+    SUPPORTS_RAY_QUERY => 11L
+    SUPPORTS_RAYTRACING_PIPELINE => 12L
+    SUPPORTS_HDR_OUTPUT => 13L
+  }
+}
+
+///|
+pub fn RenderingDeviceFeatures::from_int64(
+  value : Int64,
+) -> RenderingDeviceFeatures {
+  match value {
+    3L => SUPPORTS_METALFX_SPATIAL
+    4L => SUPPORTS_METALFX_TEMPORAL
+    6L => SUPPORTS_BUFFER_DEVICE_ADDRESS
+    7L => SUPPORTS_IMAGE_ATOMIC_32_BIT
+    11L => SUPPORTS_RAY_QUERY
+    12L => SUPPORTS_RAYTRACING_PIPELINE
+    13L => SUPPORTS_HDR_OUTPUT
+    _ => SUPPORTS_METALFX_SPATIAL
+  }
 }
 
 ///|
@@ -5324,11 +18449,125 @@ pub enum RenderingDeviceLimit {
 }
 
 ///|
+pub fn RenderingDeviceLimit::to_int64(self : RenderingDeviceLimit) -> Int64 {
+  match self {
+    LIMIT_MAX_BOUND_UNIFORM_SETS => 0L
+    LIMIT_MAX_FRAMEBUFFER_COLOR_ATTACHMENTS => 1L
+    LIMIT_MAX_TEXTURES_PER_UNIFORM_SET => 2L
+    LIMIT_MAX_SAMPLERS_PER_UNIFORM_SET => 3L
+    LIMIT_MAX_STORAGE_BUFFERS_PER_UNIFORM_SET => 4L
+    LIMIT_MAX_STORAGE_IMAGES_PER_UNIFORM_SET => 5L
+    LIMIT_MAX_UNIFORM_BUFFERS_PER_UNIFORM_SET => 6L
+    LIMIT_MAX_DRAW_INDEXED_INDEX => 7L
+    LIMIT_MAX_FRAMEBUFFER_HEIGHT => 8L
+    LIMIT_MAX_FRAMEBUFFER_WIDTH => 9L
+    LIMIT_MAX_TEXTURE_ARRAY_LAYERS => 10L
+    LIMIT_MAX_TEXTURE_SIZE_1D => 11L
+    LIMIT_MAX_TEXTURE_SIZE_2D => 12L
+    LIMIT_MAX_TEXTURE_SIZE_3D => 13L
+    LIMIT_MAX_TEXTURE_SIZE_CUBE => 14L
+    LIMIT_MAX_TEXTURES_PER_SHADER_STAGE => 15L
+    LIMIT_MAX_SAMPLERS_PER_SHADER_STAGE => 16L
+    LIMIT_MAX_STORAGE_BUFFERS_PER_SHADER_STAGE => 17L
+    LIMIT_MAX_STORAGE_IMAGES_PER_SHADER_STAGE => 18L
+    LIMIT_MAX_UNIFORM_BUFFERS_PER_SHADER_STAGE => 19L
+    LIMIT_MAX_PUSH_CONSTANT_SIZE => 20L
+    LIMIT_MAX_UNIFORM_BUFFER_SIZE => 21L
+    LIMIT_MAX_VERTEX_INPUT_ATTRIBUTE_OFFSET => 22L
+    LIMIT_MAX_VERTEX_INPUT_ATTRIBUTES => 23L
+    LIMIT_MAX_VERTEX_INPUT_BINDINGS => 24L
+    LIMIT_MAX_VERTEX_INPUT_BINDING_STRIDE => 25L
+    LIMIT_MIN_UNIFORM_BUFFER_OFFSET_ALIGNMENT => 26L
+    LIMIT_MAX_COMPUTE_SHARED_MEMORY_SIZE => 27L
+    LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_X => 28L
+    LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Y => 29L
+    LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Z => 30L
+    LIMIT_MAX_COMPUTE_WORKGROUP_INVOCATIONS => 31L
+    LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_X => 32L
+    LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Y => 33L
+    LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Z => 34L
+    LIMIT_MAX_VIEWPORT_DIMENSIONS_X => 35L
+    LIMIT_MAX_VIEWPORT_DIMENSIONS_Y => 36L
+    LIMIT_METALFX_TEMPORAL_SCALER_MIN_SCALE => 46L
+    LIMIT_METALFX_TEMPORAL_SCALER_MAX_SCALE => 47L
+  }
+}
+
+///|
+pub fn RenderingDeviceLimit::from_int64(value : Int64) -> RenderingDeviceLimit {
+  match value {
+    0L => LIMIT_MAX_BOUND_UNIFORM_SETS
+    1L => LIMIT_MAX_FRAMEBUFFER_COLOR_ATTACHMENTS
+    2L => LIMIT_MAX_TEXTURES_PER_UNIFORM_SET
+    3L => LIMIT_MAX_SAMPLERS_PER_UNIFORM_SET
+    4L => LIMIT_MAX_STORAGE_BUFFERS_PER_UNIFORM_SET
+    5L => LIMIT_MAX_STORAGE_IMAGES_PER_UNIFORM_SET
+    6L => LIMIT_MAX_UNIFORM_BUFFERS_PER_UNIFORM_SET
+    7L => LIMIT_MAX_DRAW_INDEXED_INDEX
+    8L => LIMIT_MAX_FRAMEBUFFER_HEIGHT
+    9L => LIMIT_MAX_FRAMEBUFFER_WIDTH
+    10L => LIMIT_MAX_TEXTURE_ARRAY_LAYERS
+    11L => LIMIT_MAX_TEXTURE_SIZE_1D
+    12L => LIMIT_MAX_TEXTURE_SIZE_2D
+    13L => LIMIT_MAX_TEXTURE_SIZE_3D
+    14L => LIMIT_MAX_TEXTURE_SIZE_CUBE
+    15L => LIMIT_MAX_TEXTURES_PER_SHADER_STAGE
+    16L => LIMIT_MAX_SAMPLERS_PER_SHADER_STAGE
+    17L => LIMIT_MAX_STORAGE_BUFFERS_PER_SHADER_STAGE
+    18L => LIMIT_MAX_STORAGE_IMAGES_PER_SHADER_STAGE
+    19L => LIMIT_MAX_UNIFORM_BUFFERS_PER_SHADER_STAGE
+    20L => LIMIT_MAX_PUSH_CONSTANT_SIZE
+    21L => LIMIT_MAX_UNIFORM_BUFFER_SIZE
+    22L => LIMIT_MAX_VERTEX_INPUT_ATTRIBUTE_OFFSET
+    23L => LIMIT_MAX_VERTEX_INPUT_ATTRIBUTES
+    24L => LIMIT_MAX_VERTEX_INPUT_BINDINGS
+    25L => LIMIT_MAX_VERTEX_INPUT_BINDING_STRIDE
+    26L => LIMIT_MIN_UNIFORM_BUFFER_OFFSET_ALIGNMENT
+    27L => LIMIT_MAX_COMPUTE_SHARED_MEMORY_SIZE
+    28L => LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_X
+    29L => LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Y
+    30L => LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Z
+    31L => LIMIT_MAX_COMPUTE_WORKGROUP_INVOCATIONS
+    32L => LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_X
+    33L => LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Y
+    34L => LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Z
+    35L => LIMIT_MAX_VIEWPORT_DIMENSIONS_X
+    36L => LIMIT_MAX_VIEWPORT_DIMENSIONS_Y
+    46L => LIMIT_METALFX_TEMPORAL_SCALER_MIN_SCALE
+    47L => LIMIT_METALFX_TEMPORAL_SCALER_MAX_SCALE
+    _ => LIMIT_MAX_BOUND_UNIFORM_SETS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingDeviceMemoryType {
   MEMORY_TEXTURES = 0
   MEMORY_BUFFERS = 1
   MEMORY_TOTAL = 2
+}
+
+///|
+pub fn RenderingDeviceMemoryType::to_int64(
+  self : RenderingDeviceMemoryType,
+) -> Int64 {
+  match self {
+    MEMORY_TEXTURES => 0L
+    MEMORY_BUFFERS => 1L
+    MEMORY_TOTAL => 2L
+  }
+}
+
+///|
+pub fn RenderingDeviceMemoryType::from_int64(
+  value : Int64,
+) -> RenderingDeviceMemoryType {
+  match value {
+    0L => MEMORY_TEXTURES
+    1L => MEMORY_BUFFERS
+    2L => MEMORY_TOTAL
+    _ => MEMORY_TEXTURES
+  }
 }
 
 ///|
@@ -5350,6 +18589,49 @@ pub enum RenderingDeviceBreadcrumbMarker {
 }
 
 ///|
+pub fn RenderingDeviceBreadcrumbMarker::to_int64(
+  self : RenderingDeviceBreadcrumbMarker,
+) -> Int64 {
+  match self {
+    NONE => 0L
+    REFLECTION_PROBES => 65536L
+    SKY_PASS => 131072L
+    LIGHTMAPPER_PASS => 196608L
+    SHADOW_PASS_DIRECTIONAL => 262144L
+    SHADOW_PASS_CUBE => 327680L
+    OPAQUE_PASS => 393216L
+    ALPHA_PASS => 458752L
+    TRANSPARENT_PASS => 524288L
+    POST_PROCESSING_PASS => 589824L
+    BLIT_PASS => 655360L
+    UI_PASS => 720896L
+    DEBUG_PASS => 786432L
+  }
+}
+
+///|
+pub fn RenderingDeviceBreadcrumbMarker::from_int64(
+  value : Int64,
+) -> RenderingDeviceBreadcrumbMarker {
+  match value {
+    0L => NONE
+    65536L => REFLECTION_PROBES
+    131072L => SKY_PASS
+    196608L => LIGHTMAPPER_PASS
+    262144L => SHADOW_PASS_DIRECTIONAL
+    327680L => SHADOW_PASS_CUBE
+    393216L => OPAQUE_PASS
+    458752L => ALPHA_PASS
+    524288L => TRANSPARENT_PASS
+    589824L => POST_PROCESSING_PASS
+    655360L => BLIT_PASS
+    720896L => UI_PASS
+    786432L => DEBUG_PASS
+    _ => NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerTextureType {
   TEXTURE_TYPE_2D = 0
@@ -5358,11 +18640,57 @@ pub enum RenderingServerTextureType {
 }
 
 ///|
+pub fn RenderingServerTextureType::to_int64(
+  self : RenderingServerTextureType,
+) -> Int64 {
+  match self {
+    TEXTURE_TYPE_2D => 0L
+    TEXTURE_TYPE_LAYERED => 1L
+    TEXTURE_TYPE_3D => 2L
+  }
+}
+
+///|
+pub fn RenderingServerTextureType::from_int64(
+  value : Int64,
+) -> RenderingServerTextureType {
+  match value {
+    0L => TEXTURE_TYPE_2D
+    1L => TEXTURE_TYPE_LAYERED
+    2L => TEXTURE_TYPE_3D
+    _ => TEXTURE_TYPE_2D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerTextureLayeredType {
   TEXTURE_LAYERED_2D_ARRAY = 0
   TEXTURE_LAYERED_CUBEMAP = 1
   TEXTURE_LAYERED_CUBEMAP_ARRAY = 2
+}
+
+///|
+pub fn RenderingServerTextureLayeredType::to_int64(
+  self : RenderingServerTextureLayeredType,
+) -> Int64 {
+  match self {
+    TEXTURE_LAYERED_2D_ARRAY => 0L
+    TEXTURE_LAYERED_CUBEMAP => 1L
+    TEXTURE_LAYERED_CUBEMAP_ARRAY => 2L
+  }
+}
+
+///|
+pub fn RenderingServerTextureLayeredType::from_int64(
+  value : Int64,
+) -> RenderingServerTextureLayeredType {
+  match value {
+    0L => TEXTURE_LAYERED_2D_ARRAY
+    1L => TEXTURE_LAYERED_CUBEMAP
+    2L => TEXTURE_LAYERED_CUBEMAP_ARRAY
+    _ => TEXTURE_LAYERED_2D_ARRAY
+  }
 }
 
 ///|
@@ -5377,12 +18705,66 @@ pub enum RenderingServerCubeMapLayer {
 }
 
 ///|
+pub fn RenderingServerCubeMapLayer::to_int64(
+  self : RenderingServerCubeMapLayer,
+) -> Int64 {
+  match self {
+    CUBEMAP_LAYER_LEFT => 0L
+    CUBEMAP_LAYER_RIGHT => 1L
+    CUBEMAP_LAYER_BOTTOM => 2L
+    CUBEMAP_LAYER_TOP => 3L
+    CUBEMAP_LAYER_FRONT => 4L
+    CUBEMAP_LAYER_BACK => 5L
+  }
+}
+
+///|
+pub fn RenderingServerCubeMapLayer::from_int64(
+  value : Int64,
+) -> RenderingServerCubeMapLayer {
+  match value {
+    0L => CUBEMAP_LAYER_LEFT
+    1L => CUBEMAP_LAYER_RIGHT
+    2L => CUBEMAP_LAYER_BOTTOM
+    3L => CUBEMAP_LAYER_TOP
+    4L => CUBEMAP_LAYER_FRONT
+    5L => CUBEMAP_LAYER_BACK
+    _ => CUBEMAP_LAYER_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerTextureDrawableFormat {
   TEXTURE_DRAWABLE_FORMAT_RGBA8 = 0
   TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB = 1
   TEXTURE_DRAWABLE_FORMAT_RGBAH = 2
   TEXTURE_DRAWABLE_FORMAT_RGBAF = 3
+}
+
+///|
+pub fn RenderingServerTextureDrawableFormat::to_int64(
+  self : RenderingServerTextureDrawableFormat,
+) -> Int64 {
+  match self {
+    TEXTURE_DRAWABLE_FORMAT_RGBA8 => 0L
+    TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB => 1L
+    TEXTURE_DRAWABLE_FORMAT_RGBAH => 2L
+    TEXTURE_DRAWABLE_FORMAT_RGBAF => 3L
+  }
+}
+
+///|
+pub fn RenderingServerTextureDrawableFormat::from_int64(
+  value : Int64,
+) -> RenderingServerTextureDrawableFormat {
+  match value {
+    0L => TEXTURE_DRAWABLE_FORMAT_RGBA8
+    1L => TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB
+    2L => TEXTURE_DRAWABLE_FORMAT_RGBAH
+    3L => TEXTURE_DRAWABLE_FORMAT_RGBAF
+    _ => TEXTURE_DRAWABLE_FORMAT_RGBA8
+  }
 }
 
 ///|
@@ -5395,6 +18777,37 @@ pub enum RenderingServerShaderMode {
   SHADER_FOG = 4
   SHADER_TEXTURE_BLIT = 5
   SHADER_MAX = 6
+}
+
+///|
+pub fn RenderingServerShaderMode::to_int64(
+  self : RenderingServerShaderMode,
+) -> Int64 {
+  match self {
+    SHADER_SPATIAL => 0L
+    SHADER_CANVAS_ITEM => 1L
+    SHADER_PARTICLES => 2L
+    SHADER_SKY => 3L
+    SHADER_FOG => 4L
+    SHADER_TEXTURE_BLIT => 5L
+    SHADER_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerShaderMode::from_int64(
+  value : Int64,
+) -> RenderingServerShaderMode {
+  match value {
+    0L => SHADER_SPATIAL
+    1L => SHADER_CANVAS_ITEM
+    2L => SHADER_PARTICLES
+    3L => SHADER_SKY
+    4L => SHADER_FOG
+    5L => SHADER_TEXTURE_BLIT
+    6L => SHADER_MAX
+    _ => SHADER_SPATIAL
+  }
 }
 
 ///|
@@ -5417,6 +18830,51 @@ pub enum RenderingServerArrayType {
 }
 
 ///|
+pub fn RenderingServerArrayType::to_int64(
+  self : RenderingServerArrayType,
+) -> Int64 {
+  match self {
+    ARRAY_VERTEX => 0L
+    ARRAY_NORMAL => 1L
+    ARRAY_TANGENT => 2L
+    ARRAY_COLOR => 3L
+    ARRAY_TEX_UV => 4L
+    ARRAY_TEX_UV2 => 5L
+    ARRAY_CUSTOM0 => 6L
+    ARRAY_CUSTOM1 => 7L
+    ARRAY_CUSTOM2 => 8L
+    ARRAY_CUSTOM3 => 9L
+    ARRAY_BONES => 10L
+    ARRAY_WEIGHTS => 11L
+    ARRAY_INDEX => 12L
+    ARRAY_MAX => 13L
+  }
+}
+
+///|
+pub fn RenderingServerArrayType::from_int64(
+  value : Int64,
+) -> RenderingServerArrayType {
+  match value {
+    0L => ARRAY_VERTEX
+    1L => ARRAY_NORMAL
+    2L => ARRAY_TANGENT
+    3L => ARRAY_COLOR
+    4L => ARRAY_TEX_UV
+    5L => ARRAY_TEX_UV2
+    6L => ARRAY_CUSTOM0
+    7L => ARRAY_CUSTOM1
+    8L => ARRAY_CUSTOM2
+    9L => ARRAY_CUSTOM3
+    10L => ARRAY_BONES
+    11L => ARRAY_WEIGHTS
+    12L => ARRAY_INDEX
+    13L => ARRAY_MAX
+    _ => ARRAY_VERTEX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerArrayCustomFormat {
   ARRAY_CUSTOM_RGBA8_UNORM = 0
@@ -5431,6 +18889,41 @@ pub enum RenderingServerArrayCustomFormat {
 }
 
 ///|
+pub fn RenderingServerArrayCustomFormat::to_int64(
+  self : RenderingServerArrayCustomFormat,
+) -> Int64 {
+  match self {
+    ARRAY_CUSTOM_RGBA8_UNORM => 0L
+    ARRAY_CUSTOM_RGBA8_SNORM => 1L
+    ARRAY_CUSTOM_RG_HALF => 2L
+    ARRAY_CUSTOM_RGBA_HALF => 3L
+    ARRAY_CUSTOM_R_FLOAT => 4L
+    ARRAY_CUSTOM_RG_FLOAT => 5L
+    ARRAY_CUSTOM_RGB_FLOAT => 6L
+    ARRAY_CUSTOM_RGBA_FLOAT => 7L
+    ARRAY_CUSTOM_MAX => 8L
+  }
+}
+
+///|
+pub fn RenderingServerArrayCustomFormat::from_int64(
+  value : Int64,
+) -> RenderingServerArrayCustomFormat {
+  match value {
+    0L => ARRAY_CUSTOM_RGBA8_UNORM
+    1L => ARRAY_CUSTOM_RGBA8_SNORM
+    2L => ARRAY_CUSTOM_RG_HALF
+    3L => ARRAY_CUSTOM_RGBA_HALF
+    4L => ARRAY_CUSTOM_R_FLOAT
+    5L => ARRAY_CUSTOM_RG_FLOAT
+    6L => ARRAY_CUSTOM_RGB_FLOAT
+    7L => ARRAY_CUSTOM_RGBA_FLOAT
+    8L => ARRAY_CUSTOM_MAX
+    _ => ARRAY_CUSTOM_RGBA8_UNORM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerPrimitiveType {
   PRIMITIVE_POINTS = 0
@@ -5442,10 +18935,60 @@ pub enum RenderingServerPrimitiveType {
 }
 
 ///|
+pub fn RenderingServerPrimitiveType::to_int64(
+  self : RenderingServerPrimitiveType,
+) -> Int64 {
+  match self {
+    PRIMITIVE_POINTS => 0L
+    PRIMITIVE_LINES => 1L
+    PRIMITIVE_LINE_STRIP => 2L
+    PRIMITIVE_TRIANGLES => 3L
+    PRIMITIVE_TRIANGLE_STRIP => 4L
+    PRIMITIVE_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingServerPrimitiveType::from_int64(
+  value : Int64,
+) -> RenderingServerPrimitiveType {
+  match value {
+    0L => PRIMITIVE_POINTS
+    1L => PRIMITIVE_LINES
+    2L => PRIMITIVE_LINE_STRIP
+    3L => PRIMITIVE_TRIANGLES
+    4L => PRIMITIVE_TRIANGLE_STRIP
+    5L => PRIMITIVE_MAX
+    _ => PRIMITIVE_POINTS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerBlendShapeMode {
   BLEND_SHAPE_MODE_NORMALIZED = 0
   BLEND_SHAPE_MODE_RELATIVE = 1
+}
+
+///|
+pub fn RenderingServerBlendShapeMode::to_int64(
+  self : RenderingServerBlendShapeMode,
+) -> Int64 {
+  match self {
+    BLEND_SHAPE_MODE_NORMALIZED => 0L
+    BLEND_SHAPE_MODE_RELATIVE => 1L
+  }
+}
+
+///|
+pub fn RenderingServerBlendShapeMode::from_int64(
+  value : Int64,
+) -> RenderingServerBlendShapeMode {
+  match value {
+    0L => BLEND_SHAPE_MODE_NORMALIZED
+    1L => BLEND_SHAPE_MODE_RELATIVE
+    _ => BLEND_SHAPE_MODE_NORMALIZED
+  }
 }
 
 ///|
@@ -5456,10 +18999,52 @@ pub enum RenderingServerMultimeshTransformFormat {
 }
 
 ///|
+pub fn RenderingServerMultimeshTransformFormat::to_int64(
+  self : RenderingServerMultimeshTransformFormat,
+) -> Int64 {
+  match self {
+    MULTIMESH_TRANSFORM_2D => 0L
+    MULTIMESH_TRANSFORM_3D => 1L
+  }
+}
+
+///|
+pub fn RenderingServerMultimeshTransformFormat::from_int64(
+  value : Int64,
+) -> RenderingServerMultimeshTransformFormat {
+  match value {
+    0L => MULTIMESH_TRANSFORM_2D
+    1L => MULTIMESH_TRANSFORM_3D
+    _ => MULTIMESH_TRANSFORM_2D
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerMultimeshPhysicsInterpolationQuality {
   MULTIMESH_INTERP_QUALITY_FAST = 0
   MULTIMESH_INTERP_QUALITY_HIGH = 1
+}
+
+///|
+pub fn RenderingServerMultimeshPhysicsInterpolationQuality::to_int64(
+  self : RenderingServerMultimeshPhysicsInterpolationQuality,
+) -> Int64 {
+  match self {
+    MULTIMESH_INTERP_QUALITY_FAST => 0L
+    MULTIMESH_INTERP_QUALITY_HIGH => 1L
+  }
+}
+
+///|
+pub fn RenderingServerMultimeshPhysicsInterpolationQuality::from_int64(
+  value : Int64,
+) -> RenderingServerMultimeshPhysicsInterpolationQuality {
+  match value {
+    0L => MULTIMESH_INTERP_QUALITY_FAST
+    1L => MULTIMESH_INTERP_QUALITY_HIGH
+    _ => MULTIMESH_INTERP_QUALITY_FAST
+  }
 }
 
 ///|
@@ -5474,12 +19059,66 @@ pub enum RenderingServerLightProjectorFilter {
 }
 
 ///|
+pub fn RenderingServerLightProjectorFilter::to_int64(
+  self : RenderingServerLightProjectorFilter,
+) -> Int64 {
+  match self {
+    LIGHT_PROJECTOR_FILTER_NEAREST => 0L
+    LIGHT_PROJECTOR_FILTER_LINEAR => 1L
+    LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS => 2L
+    LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS => 3L
+    LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS_ANISOTROPIC => 4L
+    LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS_ANISOTROPIC => 5L
+  }
+}
+
+///|
+pub fn RenderingServerLightProjectorFilter::from_int64(
+  value : Int64,
+) -> RenderingServerLightProjectorFilter {
+  match value {
+    0L => LIGHT_PROJECTOR_FILTER_NEAREST
+    1L => LIGHT_PROJECTOR_FILTER_LINEAR
+    2L => LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS
+    3L => LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS
+    4L => LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS_ANISOTROPIC
+    5L => LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS_ANISOTROPIC
+    _ => LIGHT_PROJECTOR_FILTER_NEAREST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerLightType {
   LIGHT_DIRECTIONAL = 0
   LIGHT_OMNI = 1
   LIGHT_SPOT = 2
   LIGHT_AREA = 3
+}
+
+///|
+pub fn RenderingServerLightType::to_int64(
+  self : RenderingServerLightType,
+) -> Int64 {
+  match self {
+    LIGHT_DIRECTIONAL => 0L
+    LIGHT_OMNI => 1L
+    LIGHT_SPOT => 2L
+    LIGHT_AREA => 3L
+  }
+}
+
+///|
+pub fn RenderingServerLightType::from_int64(
+  value : Int64,
+) -> RenderingServerLightType {
+  match value {
+    0L => LIGHT_DIRECTIONAL
+    1L => LIGHT_OMNI
+    2L => LIGHT_SPOT
+    3L => LIGHT_AREA
+    _ => LIGHT_DIRECTIONAL
+  }
 }
 
 ///|
@@ -5510,6 +19149,67 @@ pub enum RenderingServerLightParam {
 }
 
 ///|
+pub fn RenderingServerLightParam::to_int64(
+  self : RenderingServerLightParam,
+) -> Int64 {
+  match self {
+    LIGHT_PARAM_ENERGY => 0L
+    LIGHT_PARAM_INDIRECT_ENERGY => 1L
+    LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY => 2L
+    LIGHT_PARAM_SPECULAR => 3L
+    LIGHT_PARAM_RANGE => 4L
+    LIGHT_PARAM_SIZE => 5L
+    LIGHT_PARAM_ATTENUATION => 6L
+    LIGHT_PARAM_SPOT_ANGLE => 7L
+    LIGHT_PARAM_SPOT_ATTENUATION => 8L
+    LIGHT_PARAM_SHADOW_MAX_DISTANCE => 9L
+    LIGHT_PARAM_SHADOW_SPLIT_1_OFFSET => 10L
+    LIGHT_PARAM_SHADOW_SPLIT_2_OFFSET => 11L
+    LIGHT_PARAM_SHADOW_SPLIT_3_OFFSET => 12L
+    LIGHT_PARAM_SHADOW_FADE_START => 13L
+    LIGHT_PARAM_SHADOW_NORMAL_BIAS => 14L
+    LIGHT_PARAM_SHADOW_BIAS => 15L
+    LIGHT_PARAM_SHADOW_PANCAKE_SIZE => 16L
+    LIGHT_PARAM_SHADOW_OPACITY => 17L
+    LIGHT_PARAM_SHADOW_BLUR => 18L
+    LIGHT_PARAM_TRANSMITTANCE_BIAS => 19L
+    LIGHT_PARAM_INTENSITY => 20L
+    LIGHT_PARAM_MAX => 21L
+  }
+}
+
+///|
+pub fn RenderingServerLightParam::from_int64(
+  value : Int64,
+) -> RenderingServerLightParam {
+  match value {
+    0L => LIGHT_PARAM_ENERGY
+    1L => LIGHT_PARAM_INDIRECT_ENERGY
+    2L => LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY
+    3L => LIGHT_PARAM_SPECULAR
+    4L => LIGHT_PARAM_RANGE
+    5L => LIGHT_PARAM_SIZE
+    6L => LIGHT_PARAM_ATTENUATION
+    7L => LIGHT_PARAM_SPOT_ANGLE
+    8L => LIGHT_PARAM_SPOT_ATTENUATION
+    9L => LIGHT_PARAM_SHADOW_MAX_DISTANCE
+    10L => LIGHT_PARAM_SHADOW_SPLIT_1_OFFSET
+    11L => LIGHT_PARAM_SHADOW_SPLIT_2_OFFSET
+    12L => LIGHT_PARAM_SHADOW_SPLIT_3_OFFSET
+    13L => LIGHT_PARAM_SHADOW_FADE_START
+    14L => LIGHT_PARAM_SHADOW_NORMAL_BIAS
+    15L => LIGHT_PARAM_SHADOW_BIAS
+    16L => LIGHT_PARAM_SHADOW_PANCAKE_SIZE
+    17L => LIGHT_PARAM_SHADOW_OPACITY
+    18L => LIGHT_PARAM_SHADOW_BLUR
+    19L => LIGHT_PARAM_TRANSMITTANCE_BIAS
+    20L => LIGHT_PARAM_INTENSITY
+    21L => LIGHT_PARAM_MAX
+    _ => LIGHT_PARAM_ENERGY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerLightBakeMode {
   LIGHT_BAKE_DISABLED = 0
@@ -5518,10 +19218,54 @@ pub enum RenderingServerLightBakeMode {
 }
 
 ///|
+pub fn RenderingServerLightBakeMode::to_int64(
+  self : RenderingServerLightBakeMode,
+) -> Int64 {
+  match self {
+    LIGHT_BAKE_DISABLED => 0L
+    LIGHT_BAKE_STATIC => 1L
+    LIGHT_BAKE_DYNAMIC => 2L
+  }
+}
+
+///|
+pub fn RenderingServerLightBakeMode::from_int64(
+  value : Int64,
+) -> RenderingServerLightBakeMode {
+  match value {
+    0L => LIGHT_BAKE_DISABLED
+    1L => LIGHT_BAKE_STATIC
+    2L => LIGHT_BAKE_DYNAMIC
+    _ => LIGHT_BAKE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerLightOmniShadowMode {
   LIGHT_OMNI_SHADOW_DUAL_PARABOLOID = 0
   LIGHT_OMNI_SHADOW_CUBE = 1
+}
+
+///|
+pub fn RenderingServerLightOmniShadowMode::to_int64(
+  self : RenderingServerLightOmniShadowMode,
+) -> Int64 {
+  match self {
+    LIGHT_OMNI_SHADOW_DUAL_PARABOLOID => 0L
+    LIGHT_OMNI_SHADOW_CUBE => 1L
+  }
+}
+
+///|
+pub fn RenderingServerLightOmniShadowMode::from_int64(
+  value : Int64,
+) -> RenderingServerLightOmniShadowMode {
+  match value {
+    0L => LIGHT_OMNI_SHADOW_DUAL_PARABOLOID
+    1L => LIGHT_OMNI_SHADOW_CUBE
+    _ => LIGHT_OMNI_SHADOW_DUAL_PARABOLOID
+  }
 }
 
 ///|
@@ -5533,11 +19277,57 @@ pub enum RenderingServerLightDirectionalShadowMode {
 }
 
 ///|
+pub fn RenderingServerLightDirectionalShadowMode::to_int64(
+  self : RenderingServerLightDirectionalShadowMode,
+) -> Int64 {
+  match self {
+    LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL => 0L
+    LIGHT_DIRECTIONAL_SHADOW_PARALLEL_2_SPLITS => 1L
+    LIGHT_DIRECTIONAL_SHADOW_PARALLEL_4_SPLITS => 2L
+  }
+}
+
+///|
+pub fn RenderingServerLightDirectionalShadowMode::from_int64(
+  value : Int64,
+) -> RenderingServerLightDirectionalShadowMode {
+  match value {
+    0L => LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL
+    1L => LIGHT_DIRECTIONAL_SHADOW_PARALLEL_2_SPLITS
+    2L => LIGHT_DIRECTIONAL_SHADOW_PARALLEL_4_SPLITS
+    _ => LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerLightDirectionalSkyMode {
   LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY = 0
   LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY = 1
   LIGHT_DIRECTIONAL_SKY_MODE_SKY_ONLY = 2
+}
+
+///|
+pub fn RenderingServerLightDirectionalSkyMode::to_int64(
+  self : RenderingServerLightDirectionalSkyMode,
+) -> Int64 {
+  match self {
+    LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY => 0L
+    LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY => 1L
+    LIGHT_DIRECTIONAL_SKY_MODE_SKY_ONLY => 2L
+  }
+}
+
+///|
+pub fn RenderingServerLightDirectionalSkyMode::from_int64(
+  value : Int64,
+) -> RenderingServerLightDirectionalSkyMode {
+  match value {
+    0L => LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY
+    1L => LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY
+    2L => LIGHT_DIRECTIONAL_SKY_MODE_SKY_ONLY
+    _ => LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY
+  }
 }
 
 ///|
@@ -5553,10 +19343,62 @@ pub enum RenderingServerShadowQuality {
 }
 
 ///|
+pub fn RenderingServerShadowQuality::to_int64(
+  self : RenderingServerShadowQuality,
+) -> Int64 {
+  match self {
+    SHADOW_QUALITY_HARD => 0L
+    SHADOW_QUALITY_SOFT_VERY_LOW => 1L
+    SHADOW_QUALITY_SOFT_LOW => 2L
+    SHADOW_QUALITY_SOFT_MEDIUM => 3L
+    SHADOW_QUALITY_SOFT_HIGH => 4L
+    SHADOW_QUALITY_SOFT_ULTRA => 5L
+    SHADOW_QUALITY_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerShadowQuality::from_int64(
+  value : Int64,
+) -> RenderingServerShadowQuality {
+  match value {
+    0L => SHADOW_QUALITY_HARD
+    1L => SHADOW_QUALITY_SOFT_VERY_LOW
+    2L => SHADOW_QUALITY_SOFT_LOW
+    3L => SHADOW_QUALITY_SOFT_MEDIUM
+    4L => SHADOW_QUALITY_SOFT_HIGH
+    5L => SHADOW_QUALITY_SOFT_ULTRA
+    6L => SHADOW_QUALITY_MAX
+    _ => SHADOW_QUALITY_HARD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerReflectionProbeUpdateMode {
   REFLECTION_PROBE_UPDATE_ONCE = 0
   REFLECTION_PROBE_UPDATE_ALWAYS = 1
+}
+
+///|
+pub fn RenderingServerReflectionProbeUpdateMode::to_int64(
+  self : RenderingServerReflectionProbeUpdateMode,
+) -> Int64 {
+  match self {
+    REFLECTION_PROBE_UPDATE_ONCE => 0L
+    REFLECTION_PROBE_UPDATE_ALWAYS => 1L
+  }
+}
+
+///|
+pub fn RenderingServerReflectionProbeUpdateMode::from_int64(
+  value : Int64,
+) -> RenderingServerReflectionProbeUpdateMode {
+  match value {
+    0L => REFLECTION_PROBE_UPDATE_ONCE
+    1L => REFLECTION_PROBE_UPDATE_ALWAYS
+    _ => REFLECTION_PROBE_UPDATE_ONCE
+  }
 }
 
 ///|
@@ -5568,6 +19410,29 @@ pub enum RenderingServerReflectionProbeAmbientMode {
 }
 
 ///|
+pub fn RenderingServerReflectionProbeAmbientMode::to_int64(
+  self : RenderingServerReflectionProbeAmbientMode,
+) -> Int64 {
+  match self {
+    REFLECTION_PROBE_AMBIENT_DISABLED => 0L
+    REFLECTION_PROBE_AMBIENT_ENVIRONMENT => 1L
+    REFLECTION_PROBE_AMBIENT_COLOR => 2L
+  }
+}
+
+///|
+pub fn RenderingServerReflectionProbeAmbientMode::from_int64(
+  value : Int64,
+) -> RenderingServerReflectionProbeAmbientMode {
+  match value {
+    0L => REFLECTION_PROBE_AMBIENT_DISABLED
+    1L => REFLECTION_PROBE_AMBIENT_ENVIRONMENT
+    2L => REFLECTION_PROBE_AMBIENT_COLOR
+    _ => REFLECTION_PROBE_AMBIENT_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerDecalTexture {
   DECAL_TEXTURE_ALBEDO = 0
@@ -5575,6 +19440,33 @@ pub enum RenderingServerDecalTexture {
   DECAL_TEXTURE_ORM = 2
   DECAL_TEXTURE_EMISSION = 3
   DECAL_TEXTURE_MAX = 4
+}
+
+///|
+pub fn RenderingServerDecalTexture::to_int64(
+  self : RenderingServerDecalTexture,
+) -> Int64 {
+  match self {
+    DECAL_TEXTURE_ALBEDO => 0L
+    DECAL_TEXTURE_NORMAL => 1L
+    DECAL_TEXTURE_ORM => 2L
+    DECAL_TEXTURE_EMISSION => 3L
+    DECAL_TEXTURE_MAX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerDecalTexture::from_int64(
+  value : Int64,
+) -> RenderingServerDecalTexture {
+  match value {
+    0L => DECAL_TEXTURE_ALBEDO
+    1L => DECAL_TEXTURE_NORMAL
+    2L => DECAL_TEXTURE_ORM
+    3L => DECAL_TEXTURE_EMISSION
+    4L => DECAL_TEXTURE_MAX
+    _ => DECAL_TEXTURE_ALBEDO
+  }
 }
 
 ///|
@@ -5589,6 +19481,35 @@ pub enum RenderingServerDecalFilter {
 }
 
 ///|
+pub fn RenderingServerDecalFilter::to_int64(
+  self : RenderingServerDecalFilter,
+) -> Int64 {
+  match self {
+    DECAL_FILTER_NEAREST => 0L
+    DECAL_FILTER_LINEAR => 1L
+    DECAL_FILTER_NEAREST_MIPMAPS => 2L
+    DECAL_FILTER_LINEAR_MIPMAPS => 3L
+    DECAL_FILTER_NEAREST_MIPMAPS_ANISOTROPIC => 4L
+    DECAL_FILTER_LINEAR_MIPMAPS_ANISOTROPIC => 5L
+  }
+}
+
+///|
+pub fn RenderingServerDecalFilter::from_int64(
+  value : Int64,
+) -> RenderingServerDecalFilter {
+  match value {
+    0L => DECAL_FILTER_NEAREST
+    1L => DECAL_FILTER_LINEAR
+    2L => DECAL_FILTER_NEAREST_MIPMAPS
+    3L => DECAL_FILTER_LINEAR_MIPMAPS
+    4L => DECAL_FILTER_NEAREST_MIPMAPS_ANISOTROPIC
+    5L => DECAL_FILTER_LINEAR_MIPMAPS_ANISOTROPIC
+    _ => DECAL_FILTER_NEAREST
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerVoxelGIQuality {
   VOXEL_GI_QUALITY_LOW = 0
@@ -5596,10 +19517,52 @@ pub enum RenderingServerVoxelGIQuality {
 }
 
 ///|
+pub fn RenderingServerVoxelGIQuality::to_int64(
+  self : RenderingServerVoxelGIQuality,
+) -> Int64 {
+  match self {
+    VOXEL_GI_QUALITY_LOW => 0L
+    VOXEL_GI_QUALITY_HIGH => 1L
+  }
+}
+
+///|
+pub fn RenderingServerVoxelGIQuality::from_int64(
+  value : Int64,
+) -> RenderingServerVoxelGIQuality {
+  match value {
+    0L => VOXEL_GI_QUALITY_LOW
+    1L => VOXEL_GI_QUALITY_HIGH
+    _ => VOXEL_GI_QUALITY_LOW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerParticlesMode {
   PARTICLES_MODE_2D = 0
   PARTICLES_MODE_3D = 1
+}
+
+///|
+pub fn RenderingServerParticlesMode::to_int64(
+  self : RenderingServerParticlesMode,
+) -> Int64 {
+  match self {
+    PARTICLES_MODE_2D => 0L
+    PARTICLES_MODE_3D => 1L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesMode::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesMode {
+  match value {
+    0L => PARTICLES_MODE_2D
+    1L => PARTICLES_MODE_3D
+    _ => PARTICLES_MODE_2D
+  }
 }
 
 ///|
@@ -5613,6 +19576,33 @@ pub enum RenderingServerParticlesTransformAlign {
 }
 
 ///|
+pub fn RenderingServerParticlesTransformAlign::to_int64(
+  self : RenderingServerParticlesTransformAlign,
+) -> Int64 {
+  match self {
+    PARTICLES_TRANSFORM_ALIGN_DISABLED => 0L
+    PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD => 1L
+    PARTICLES_TRANSFORM_ALIGN_Y_TO_VELOCITY => 2L
+    PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY => 3L
+    PARTICLES_TRANSFORM_ALIGN_LOCAL_BILLBOARD => 4L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesTransformAlign::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesTransformAlign {
+  match value {
+    0L => PARTICLES_TRANSFORM_ALIGN_DISABLED
+    1L => PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD
+    2L => PARTICLES_TRANSFORM_ALIGN_Y_TO_VELOCITY
+    3L => PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
+    4L => PARTICLES_TRANSFORM_ALIGN_LOCAL_BILLBOARD
+    _ => PARTICLES_TRANSFORM_ALIGN_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerParticlesTransformAlignCustomSrc {
   PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED = 0
@@ -5623,10 +19613,58 @@ pub enum RenderingServerParticlesTransformAlignCustomSrc {
 }
 
 ///|
+pub fn RenderingServerParticlesTransformAlignCustomSrc::to_int64(
+  self : RenderingServerParticlesTransformAlignCustomSrc,
+) -> Int64 {
+  match self {
+    PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED => 0L
+    PARTICLES_ALIGN_CHANNEL_FILTER_X => 1L
+    PARTICLES_ALIGN_CHANNEL_FILTER_Y => 2L
+    PARTICLES_ALIGN_CHANNEL_FILTER_Z => 3L
+    PARTICLES_ALIGN_CHANNEL_FILTER_W => 4L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesTransformAlignCustomSrc::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesTransformAlignCustomSrc {
+  match value {
+    0L => PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED
+    1L => PARTICLES_ALIGN_CHANNEL_FILTER_X
+    2L => PARTICLES_ALIGN_CHANNEL_FILTER_Y
+    3L => PARTICLES_ALIGN_CHANNEL_FILTER_Z
+    4L => PARTICLES_ALIGN_CHANNEL_FILTER_W
+    _ => PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerParticlesTransformAlignAxis {
   PARTICLES_ALIGN_AXIS_X = 0
   PARTICLES_ALIGN_AXIS_Y = 1
+}
+
+///|
+pub fn RenderingServerParticlesTransformAlignAxis::to_int64(
+  self : RenderingServerParticlesTransformAlignAxis,
+) -> Int64 {
+  match self {
+    PARTICLES_ALIGN_AXIS_X => 0L
+    PARTICLES_ALIGN_AXIS_Y => 1L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesTransformAlignAxis::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesTransformAlignAxis {
+  match value {
+    0L => PARTICLES_ALIGN_AXIS_X
+    1L => PARTICLES_ALIGN_AXIS_Y
+    _ => PARTICLES_ALIGN_AXIS_X
+  }
 }
 
 ///|
@@ -5636,6 +19674,31 @@ pub enum RenderingServerParticlesDrawOrder {
   PARTICLES_DRAW_ORDER_LIFETIME = 1
   PARTICLES_DRAW_ORDER_REVERSE_LIFETIME = 2
   PARTICLES_DRAW_ORDER_VIEW_DEPTH = 3
+}
+
+///|
+pub fn RenderingServerParticlesDrawOrder::to_int64(
+  self : RenderingServerParticlesDrawOrder,
+) -> Int64 {
+  match self {
+    PARTICLES_DRAW_ORDER_INDEX => 0L
+    PARTICLES_DRAW_ORDER_LIFETIME => 1L
+    PARTICLES_DRAW_ORDER_REVERSE_LIFETIME => 2L
+    PARTICLES_DRAW_ORDER_VIEW_DEPTH => 3L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesDrawOrder::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesDrawOrder {
+  match value {
+    0L => PARTICLES_DRAW_ORDER_INDEX
+    1L => PARTICLES_DRAW_ORDER_LIFETIME
+    2L => PARTICLES_DRAW_ORDER_REVERSE_LIFETIME
+    3L => PARTICLES_DRAW_ORDER_VIEW_DEPTH
+    _ => PARTICLES_DRAW_ORDER_INDEX
+  }
 }
 
 ///|
@@ -5651,6 +19714,37 @@ pub enum RenderingServerParticlesCollisionType {
 }
 
 ///|
+pub fn RenderingServerParticlesCollisionType::to_int64(
+  self : RenderingServerParticlesCollisionType,
+) -> Int64 {
+  match self {
+    PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT => 0L
+    PARTICLES_COLLISION_TYPE_BOX_ATTRACT => 1L
+    PARTICLES_COLLISION_TYPE_VECTOR_FIELD_ATTRACT => 2L
+    PARTICLES_COLLISION_TYPE_SPHERE_COLLIDE => 3L
+    PARTICLES_COLLISION_TYPE_BOX_COLLIDE => 4L
+    PARTICLES_COLLISION_TYPE_SDF_COLLIDE => 5L
+    PARTICLES_COLLISION_TYPE_HEIGHTFIELD_COLLIDE => 6L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesCollisionType::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesCollisionType {
+  match value {
+    0L => PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT
+    1L => PARTICLES_COLLISION_TYPE_BOX_ATTRACT
+    2L => PARTICLES_COLLISION_TYPE_VECTOR_FIELD_ATTRACT
+    3L => PARTICLES_COLLISION_TYPE_SPHERE_COLLIDE
+    4L => PARTICLES_COLLISION_TYPE_BOX_COLLIDE
+    5L => PARTICLES_COLLISION_TYPE_SDF_COLLIDE
+    6L => PARTICLES_COLLISION_TYPE_HEIGHTFIELD_COLLIDE
+    _ => PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerParticlesCollisionHeightfieldResolution {
   PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256 = 0
@@ -5663,6 +19757,37 @@ pub enum RenderingServerParticlesCollisionHeightfieldResolution {
 }
 
 ///|
+pub fn RenderingServerParticlesCollisionHeightfieldResolution::to_int64(
+  self : RenderingServerParticlesCollisionHeightfieldResolution,
+) -> Int64 {
+  match self {
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256 => 0L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_512 => 1L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_1024 => 2L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_2048 => 3L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_4096 => 4L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_8192 => 5L
+    PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerParticlesCollisionHeightfieldResolution::from_int64(
+  value : Int64,
+) -> RenderingServerParticlesCollisionHeightfieldResolution {
+  match value {
+    0L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256
+    1L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_512
+    2L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_1024
+    3L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_2048
+    4L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_4096
+    5L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_8192
+    6L => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_MAX
+    _ => PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerFogVolumeShape {
   FOG_VOLUME_SHAPE_ELLIPSOID = 0
@@ -5671,6 +19796,35 @@ pub enum RenderingServerFogVolumeShape {
   FOG_VOLUME_SHAPE_BOX = 3
   FOG_VOLUME_SHAPE_WORLD = 4
   FOG_VOLUME_SHAPE_MAX = 5
+}
+
+///|
+pub fn RenderingServerFogVolumeShape::to_int64(
+  self : RenderingServerFogVolumeShape,
+) -> Int64 {
+  match self {
+    FOG_VOLUME_SHAPE_ELLIPSOID => 0L
+    FOG_VOLUME_SHAPE_CONE => 1L
+    FOG_VOLUME_SHAPE_CYLINDER => 2L
+    FOG_VOLUME_SHAPE_BOX => 3L
+    FOG_VOLUME_SHAPE_WORLD => 4L
+    FOG_VOLUME_SHAPE_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingServerFogVolumeShape::from_int64(
+  value : Int64,
+) -> RenderingServerFogVolumeShape {
+  match value {
+    0L => FOG_VOLUME_SHAPE_ELLIPSOID
+    1L => FOG_VOLUME_SHAPE_CONE
+    2L => FOG_VOLUME_SHAPE_CYLINDER
+    3L => FOG_VOLUME_SHAPE_BOX
+    4L => FOG_VOLUME_SHAPE_WORLD
+    5L => FOG_VOLUME_SHAPE_MAX
+    _ => FOG_VOLUME_SHAPE_ELLIPSOID
+  }
 }
 
 ///|
@@ -5686,6 +19840,37 @@ pub enum RenderingServerViewportScaling3DMode {
 }
 
 ///|
+pub fn RenderingServerViewportScaling3DMode::to_int64(
+  self : RenderingServerViewportScaling3DMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_SCALING_3D_MODE_BILINEAR => 0L
+    VIEWPORT_SCALING_3D_MODE_FSR => 1L
+    VIEWPORT_SCALING_3D_MODE_FSR2 => 2L
+    VIEWPORT_SCALING_3D_MODE_METALFX_SPATIAL => 3L
+    VIEWPORT_SCALING_3D_MODE_METALFX_TEMPORAL => 4L
+    VIEWPORT_SCALING_3D_MODE_NEAREST => 5L
+    VIEWPORT_SCALING_3D_MODE_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerViewportScaling3DMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportScaling3DMode {
+  match value {
+    0L => VIEWPORT_SCALING_3D_MODE_BILINEAR
+    1L => VIEWPORT_SCALING_3D_MODE_FSR
+    2L => VIEWPORT_SCALING_3D_MODE_FSR2
+    3L => VIEWPORT_SCALING_3D_MODE_METALFX_SPATIAL
+    4L => VIEWPORT_SCALING_3D_MODE_METALFX_TEMPORAL
+    5L => VIEWPORT_SCALING_3D_MODE_NEAREST
+    6L => VIEWPORT_SCALING_3D_MODE_MAX
+    _ => VIEWPORT_SCALING_3D_MODE_BILINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportUpdateMode {
   VIEWPORT_UPDATE_DISABLED = 0
@@ -5693,6 +19878,33 @@ pub enum RenderingServerViewportUpdateMode {
   VIEWPORT_UPDATE_WHEN_VISIBLE = 2
   VIEWPORT_UPDATE_WHEN_PARENT_VISIBLE = 3
   VIEWPORT_UPDATE_ALWAYS = 4
+}
+
+///|
+pub fn RenderingServerViewportUpdateMode::to_int64(
+  self : RenderingServerViewportUpdateMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_UPDATE_DISABLED => 0L
+    VIEWPORT_UPDATE_ONCE => 1L
+    VIEWPORT_UPDATE_WHEN_VISIBLE => 2L
+    VIEWPORT_UPDATE_WHEN_PARENT_VISIBLE => 3L
+    VIEWPORT_UPDATE_ALWAYS => 4L
+  }
+}
+
+///|
+pub fn RenderingServerViewportUpdateMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportUpdateMode {
+  match value {
+    0L => VIEWPORT_UPDATE_DISABLED
+    1L => VIEWPORT_UPDATE_ONCE
+    2L => VIEWPORT_UPDATE_WHEN_VISIBLE
+    3L => VIEWPORT_UPDATE_WHEN_PARENT_VISIBLE
+    4L => VIEWPORT_UPDATE_ALWAYS
+    _ => VIEWPORT_UPDATE_DISABLED
+  }
 }
 
 ///|
@@ -5704,12 +19916,60 @@ pub enum RenderingServerViewportClearMode {
 }
 
 ///|
+pub fn RenderingServerViewportClearMode::to_int64(
+  self : RenderingServerViewportClearMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_CLEAR_ALWAYS => 0L
+    VIEWPORT_CLEAR_NEVER => 1L
+    VIEWPORT_CLEAR_ONLY_NEXT_FRAME => 2L
+  }
+}
+
+///|
+pub fn RenderingServerViewportClearMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportClearMode {
+  match value {
+    0L => VIEWPORT_CLEAR_ALWAYS
+    1L => VIEWPORT_CLEAR_NEVER
+    2L => VIEWPORT_CLEAR_ONLY_NEXT_FRAME
+    _ => VIEWPORT_CLEAR_ALWAYS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportEnvironmentMode {
   VIEWPORT_ENVIRONMENT_DISABLED = 0
   VIEWPORT_ENVIRONMENT_ENABLED = 1
   VIEWPORT_ENVIRONMENT_INHERIT = 2
   VIEWPORT_ENVIRONMENT_MAX = 3
+}
+
+///|
+pub fn RenderingServerViewportEnvironmentMode::to_int64(
+  self : RenderingServerViewportEnvironmentMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_ENVIRONMENT_DISABLED => 0L
+    VIEWPORT_ENVIRONMENT_ENABLED => 1L
+    VIEWPORT_ENVIRONMENT_INHERIT => 2L
+    VIEWPORT_ENVIRONMENT_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportEnvironmentMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportEnvironmentMode {
+  match value {
+    0L => VIEWPORT_ENVIRONMENT_DISABLED
+    1L => VIEWPORT_ENVIRONMENT_ENABLED
+    2L => VIEWPORT_ENVIRONMENT_INHERIT
+    3L => VIEWPORT_ENVIRONMENT_MAX
+    _ => VIEWPORT_ENVIRONMENT_DISABLED
+  }
 }
 
 ///|
@@ -5723,12 +19983,64 @@ pub enum RenderingServerViewportSDFOversize {
 }
 
 ///|
+pub fn RenderingServerViewportSDFOversize::to_int64(
+  self : RenderingServerViewportSDFOversize,
+) -> Int64 {
+  match self {
+    VIEWPORT_SDF_OVERSIZE_100_PERCENT => 0L
+    VIEWPORT_SDF_OVERSIZE_120_PERCENT => 1L
+    VIEWPORT_SDF_OVERSIZE_150_PERCENT => 2L
+    VIEWPORT_SDF_OVERSIZE_200_PERCENT => 3L
+    VIEWPORT_SDF_OVERSIZE_MAX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerViewportSDFOversize::from_int64(
+  value : Int64,
+) -> RenderingServerViewportSDFOversize {
+  match value {
+    0L => VIEWPORT_SDF_OVERSIZE_100_PERCENT
+    1L => VIEWPORT_SDF_OVERSIZE_120_PERCENT
+    2L => VIEWPORT_SDF_OVERSIZE_150_PERCENT
+    3L => VIEWPORT_SDF_OVERSIZE_200_PERCENT
+    4L => VIEWPORT_SDF_OVERSIZE_MAX
+    _ => VIEWPORT_SDF_OVERSIZE_100_PERCENT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportSDFScale {
   VIEWPORT_SDF_SCALE_100_PERCENT = 0
   VIEWPORT_SDF_SCALE_50_PERCENT = 1
   VIEWPORT_SDF_SCALE_25_PERCENT = 2
   VIEWPORT_SDF_SCALE_MAX = 3
+}
+
+///|
+pub fn RenderingServerViewportSDFScale::to_int64(
+  self : RenderingServerViewportSDFScale,
+) -> Int64 {
+  match self {
+    VIEWPORT_SDF_SCALE_100_PERCENT => 0L
+    VIEWPORT_SDF_SCALE_50_PERCENT => 1L
+    VIEWPORT_SDF_SCALE_25_PERCENT => 2L
+    VIEWPORT_SDF_SCALE_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportSDFScale::from_int64(
+  value : Int64,
+) -> RenderingServerViewportSDFScale {
+  match value {
+    0L => VIEWPORT_SDF_SCALE_100_PERCENT
+    1L => VIEWPORT_SDF_SCALE_50_PERCENT
+    2L => VIEWPORT_SDF_SCALE_25_PERCENT
+    3L => VIEWPORT_SDF_SCALE_MAX
+    _ => VIEWPORT_SDF_SCALE_100_PERCENT
+  }
 }
 
 ///|
@@ -5739,6 +20051,33 @@ pub enum RenderingServerViewportMSAA {
   VIEWPORT_MSAA_4X = 2
   VIEWPORT_MSAA_8X = 3
   VIEWPORT_MSAA_MAX = 4
+}
+
+///|
+pub fn RenderingServerViewportMSAA::to_int64(
+  self : RenderingServerViewportMSAA,
+) -> Int64 {
+  match self {
+    VIEWPORT_MSAA_DISABLED => 0L
+    VIEWPORT_MSAA_2X => 1L
+    VIEWPORT_MSAA_4X => 2L
+    VIEWPORT_MSAA_8X => 3L
+    VIEWPORT_MSAA_MAX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerViewportMSAA::from_int64(
+  value : Int64,
+) -> RenderingServerViewportMSAA {
+  match value {
+    0L => VIEWPORT_MSAA_DISABLED
+    1L => VIEWPORT_MSAA_2X
+    2L => VIEWPORT_MSAA_4X
+    3L => VIEWPORT_MSAA_8X
+    4L => VIEWPORT_MSAA_MAX
+    _ => VIEWPORT_MSAA_DISABLED
+  }
 }
 
 ///|
@@ -5753,6 +20092,35 @@ pub enum RenderingServerViewportAnisotropicFiltering {
 }
 
 ///|
+pub fn RenderingServerViewportAnisotropicFiltering::to_int64(
+  self : RenderingServerViewportAnisotropicFiltering,
+) -> Int64 {
+  match self {
+    VIEWPORT_ANISOTROPY_DISABLED => 0L
+    VIEWPORT_ANISOTROPY_2X => 1L
+    VIEWPORT_ANISOTROPY_4X => 2L
+    VIEWPORT_ANISOTROPY_8X => 3L
+    VIEWPORT_ANISOTROPY_16X => 4L
+    VIEWPORT_ANISOTROPY_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingServerViewportAnisotropicFiltering::from_int64(
+  value : Int64,
+) -> RenderingServerViewportAnisotropicFiltering {
+  match value {
+    0L => VIEWPORT_ANISOTROPY_DISABLED
+    1L => VIEWPORT_ANISOTROPY_2X
+    2L => VIEWPORT_ANISOTROPY_4X
+    3L => VIEWPORT_ANISOTROPY_8X
+    4L => VIEWPORT_ANISOTROPY_16X
+    5L => VIEWPORT_ANISOTROPY_MAX
+    _ => VIEWPORT_ANISOTROPY_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportScreenSpaceAA {
   VIEWPORT_SCREEN_SPACE_AA_DISABLED = 0
@@ -5762,11 +20130,59 @@ pub enum RenderingServerViewportScreenSpaceAA {
 }
 
 ///|
+pub fn RenderingServerViewportScreenSpaceAA::to_int64(
+  self : RenderingServerViewportScreenSpaceAA,
+) -> Int64 {
+  match self {
+    VIEWPORT_SCREEN_SPACE_AA_DISABLED => 0L
+    VIEWPORT_SCREEN_SPACE_AA_FXAA => 1L
+    VIEWPORT_SCREEN_SPACE_AA_SMAA => 2L
+    VIEWPORT_SCREEN_SPACE_AA_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportScreenSpaceAA::from_int64(
+  value : Int64,
+) -> RenderingServerViewportScreenSpaceAA {
+  match value {
+    0L => VIEWPORT_SCREEN_SPACE_AA_DISABLED
+    1L => VIEWPORT_SCREEN_SPACE_AA_FXAA
+    2L => VIEWPORT_SCREEN_SPACE_AA_SMAA
+    3L => VIEWPORT_SCREEN_SPACE_AA_MAX
+    _ => VIEWPORT_SCREEN_SPACE_AA_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportOcclusionCullingBuildQuality {
   VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW = 0
   VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM = 1
   VIEWPORT_OCCLUSION_BUILD_QUALITY_HIGH = 2
+}
+
+///|
+pub fn RenderingServerViewportOcclusionCullingBuildQuality::to_int64(
+  self : RenderingServerViewportOcclusionCullingBuildQuality,
+) -> Int64 {
+  match self {
+    VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW => 0L
+    VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM => 1L
+    VIEWPORT_OCCLUSION_BUILD_QUALITY_HIGH => 2L
+  }
+}
+
+///|
+pub fn RenderingServerViewportOcclusionCullingBuildQuality::from_int64(
+  value : Int64,
+) -> RenderingServerViewportOcclusionCullingBuildQuality {
+  match value {
+    0L => VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW
+    1L => VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM
+    2L => VIEWPORT_OCCLUSION_BUILD_QUALITY_HIGH
+    _ => VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW
+  }
 }
 
 ///|
@@ -5779,12 +20195,62 @@ pub enum RenderingServerViewportRenderInfo {
 }
 
 ///|
+pub fn RenderingServerViewportRenderInfo::to_int64(
+  self : RenderingServerViewportRenderInfo,
+) -> Int64 {
+  match self {
+    VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME => 0L
+    VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME => 1L
+    VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME => 2L
+    VIEWPORT_RENDER_INFO_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportRenderInfo::from_int64(
+  value : Int64,
+) -> RenderingServerViewportRenderInfo {
+  match value {
+    0L => VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME
+    1L => VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME
+    2L => VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME
+    3L => VIEWPORT_RENDER_INFO_MAX
+    _ => VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportRenderInfoType {
   VIEWPORT_RENDER_INFO_TYPE_VISIBLE = 0
   VIEWPORT_RENDER_INFO_TYPE_SHADOW = 1
   VIEWPORT_RENDER_INFO_TYPE_CANVAS = 2
   VIEWPORT_RENDER_INFO_TYPE_MAX = 3
+}
+
+///|
+pub fn RenderingServerViewportRenderInfoType::to_int64(
+  self : RenderingServerViewportRenderInfoType,
+) -> Int64 {
+  match self {
+    VIEWPORT_RENDER_INFO_TYPE_VISIBLE => 0L
+    VIEWPORT_RENDER_INFO_TYPE_SHADOW => 1L
+    VIEWPORT_RENDER_INFO_TYPE_CANVAS => 2L
+    VIEWPORT_RENDER_INFO_TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportRenderInfoType::from_int64(
+  value : Int64,
+) -> RenderingServerViewportRenderInfoType {
+  match value {
+    0L => VIEWPORT_RENDER_INFO_TYPE_VISIBLE
+    1L => VIEWPORT_RENDER_INFO_TYPE_SHADOW
+    2L => VIEWPORT_RENDER_INFO_TYPE_CANVAS
+    3L => VIEWPORT_RENDER_INFO_TYPE_MAX
+    _ => VIEWPORT_RENDER_INFO_TYPE_VISIBLE
+  }
 }
 
 ///|
@@ -5820,12 +20286,108 @@ pub enum RenderingServerViewportDebugDraw {
 }
 
 ///|
+pub fn RenderingServerViewportDebugDraw::to_int64(
+  self : RenderingServerViewportDebugDraw,
+) -> Int64 {
+  match self {
+    VIEWPORT_DEBUG_DRAW_DISABLED => 0L
+    VIEWPORT_DEBUG_DRAW_UNSHADED => 1L
+    VIEWPORT_DEBUG_DRAW_LIGHTING => 2L
+    VIEWPORT_DEBUG_DRAW_OVERDRAW => 3L
+    VIEWPORT_DEBUG_DRAW_WIREFRAME => 4L
+    VIEWPORT_DEBUG_DRAW_NORMAL_BUFFER => 5L
+    VIEWPORT_DEBUG_DRAW_VOXEL_GI_ALBEDO => 6L
+    VIEWPORT_DEBUG_DRAW_VOXEL_GI_LIGHTING => 7L
+    VIEWPORT_DEBUG_DRAW_VOXEL_GI_EMISSION => 8L
+    VIEWPORT_DEBUG_DRAW_SHADOW_ATLAS => 9L
+    VIEWPORT_DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS => 10L
+    VIEWPORT_DEBUG_DRAW_SCENE_LUMINANCE => 11L
+    VIEWPORT_DEBUG_DRAW_SSAO => 12L
+    VIEWPORT_DEBUG_DRAW_SSIL => 13L
+    VIEWPORT_DEBUG_DRAW_PSSM_SPLITS => 14L
+    VIEWPORT_DEBUG_DRAW_DECAL_ATLAS => 15L
+    VIEWPORT_DEBUG_DRAW_SDFGI => 16L
+    VIEWPORT_DEBUG_DRAW_SDFGI_PROBES => 17L
+    VIEWPORT_DEBUG_DRAW_GI_BUFFER => 18L
+    VIEWPORT_DEBUG_DRAW_DISABLE_LOD => 19L
+    VIEWPORT_DEBUG_DRAW_CLUSTER_OMNI_LIGHTS => 20L
+    VIEWPORT_DEBUG_DRAW_CLUSTER_SPOT_LIGHTS => 21L
+    VIEWPORT_DEBUG_DRAW_CLUSTER_DECALS => 22L
+    VIEWPORT_DEBUG_DRAW_CLUSTER_REFLECTION_PROBES => 23L
+    VIEWPORT_DEBUG_DRAW_OCCLUDERS => 24L
+    VIEWPORT_DEBUG_DRAW_MOTION_VECTORS => 25L
+    VIEWPORT_DEBUG_DRAW_INTERNAL_BUFFER => 26L
+  }
+}
+
+///|
+pub fn RenderingServerViewportDebugDraw::from_int64(
+  value : Int64,
+) -> RenderingServerViewportDebugDraw {
+  match value {
+    0L => VIEWPORT_DEBUG_DRAW_DISABLED
+    1L => VIEWPORT_DEBUG_DRAW_UNSHADED
+    2L => VIEWPORT_DEBUG_DRAW_LIGHTING
+    3L => VIEWPORT_DEBUG_DRAW_OVERDRAW
+    4L => VIEWPORT_DEBUG_DRAW_WIREFRAME
+    5L => VIEWPORT_DEBUG_DRAW_NORMAL_BUFFER
+    6L => VIEWPORT_DEBUG_DRAW_VOXEL_GI_ALBEDO
+    7L => VIEWPORT_DEBUG_DRAW_VOXEL_GI_LIGHTING
+    8L => VIEWPORT_DEBUG_DRAW_VOXEL_GI_EMISSION
+    9L => VIEWPORT_DEBUG_DRAW_SHADOW_ATLAS
+    10L => VIEWPORT_DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS
+    11L => VIEWPORT_DEBUG_DRAW_SCENE_LUMINANCE
+    12L => VIEWPORT_DEBUG_DRAW_SSAO
+    13L => VIEWPORT_DEBUG_DRAW_SSIL
+    14L => VIEWPORT_DEBUG_DRAW_PSSM_SPLITS
+    15L => VIEWPORT_DEBUG_DRAW_DECAL_ATLAS
+    16L => VIEWPORT_DEBUG_DRAW_SDFGI
+    17L => VIEWPORT_DEBUG_DRAW_SDFGI_PROBES
+    18L => VIEWPORT_DEBUG_DRAW_GI_BUFFER
+    19L => VIEWPORT_DEBUG_DRAW_DISABLE_LOD
+    20L => VIEWPORT_DEBUG_DRAW_CLUSTER_OMNI_LIGHTS
+    21L => VIEWPORT_DEBUG_DRAW_CLUSTER_SPOT_LIGHTS
+    22L => VIEWPORT_DEBUG_DRAW_CLUSTER_DECALS
+    23L => VIEWPORT_DEBUG_DRAW_CLUSTER_REFLECTION_PROBES
+    24L => VIEWPORT_DEBUG_DRAW_OCCLUDERS
+    25L => VIEWPORT_DEBUG_DRAW_MOTION_VECTORS
+    26L => VIEWPORT_DEBUG_DRAW_INTERNAL_BUFFER
+    _ => VIEWPORT_DEBUG_DRAW_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerViewportVRSMode {
   VIEWPORT_VRS_DISABLED = 0
   VIEWPORT_VRS_TEXTURE = 1
   VIEWPORT_VRS_XR = 2
   VIEWPORT_VRS_MAX = 3
+}
+
+///|
+pub fn RenderingServerViewportVRSMode::to_int64(
+  self : RenderingServerViewportVRSMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_VRS_DISABLED => 0L
+    VIEWPORT_VRS_TEXTURE => 1L
+    VIEWPORT_VRS_XR => 2L
+    VIEWPORT_VRS_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportVRSMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportVRSMode {
+  match value {
+    0L => VIEWPORT_VRS_DISABLED
+    1L => VIEWPORT_VRS_TEXTURE
+    2L => VIEWPORT_VRS_XR
+    3L => VIEWPORT_VRS_MAX
+    _ => VIEWPORT_VRS_DISABLED
+  }
 }
 
 ///|
@@ -5838,12 +20400,60 @@ pub enum RenderingServerViewportVRSUpdateMode {
 }
 
 ///|
+pub fn RenderingServerViewportVRSUpdateMode::to_int64(
+  self : RenderingServerViewportVRSUpdateMode,
+) -> Int64 {
+  match self {
+    VIEWPORT_VRS_UPDATE_DISABLED => 0L
+    VIEWPORT_VRS_UPDATE_ONCE => 1L
+    VIEWPORT_VRS_UPDATE_ALWAYS => 2L
+    VIEWPORT_VRS_UPDATE_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerViewportVRSUpdateMode::from_int64(
+  value : Int64,
+) -> RenderingServerViewportVRSUpdateMode {
+  match value {
+    0L => VIEWPORT_VRS_UPDATE_DISABLED
+    1L => VIEWPORT_VRS_UPDATE_ONCE
+    2L => VIEWPORT_VRS_UPDATE_ALWAYS
+    3L => VIEWPORT_VRS_UPDATE_MAX
+    _ => VIEWPORT_VRS_UPDATE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerSkyMode {
   SKY_MODE_AUTOMATIC = 0
   SKY_MODE_QUALITY = 1
   SKY_MODE_INCREMENTAL = 2
   SKY_MODE_REALTIME = 3
+}
+
+///|
+pub fn RenderingServerSkyMode::to_int64(self : RenderingServerSkyMode) -> Int64 {
+  match self {
+    SKY_MODE_AUTOMATIC => 0L
+    SKY_MODE_QUALITY => 1L
+    SKY_MODE_INCREMENTAL => 2L
+    SKY_MODE_REALTIME => 3L
+  }
+}
+
+///|
+pub fn RenderingServerSkyMode::from_int64(
+  value : Int64,
+) -> RenderingServerSkyMode {
+  match value {
+    0L => SKY_MODE_AUTOMATIC
+    1L => SKY_MODE_QUALITY
+    2L => SKY_MODE_INCREMENTAL
+    3L => SKY_MODE_REALTIME
+    _ => SKY_MODE_AUTOMATIC
+  }
 }
 
 ///|
@@ -5854,6 +20464,33 @@ pub enum RenderingServerCompositorEffectFlags {
   COMPOSITOR_EFFECT_FLAG_NEEDS_MOTION_VECTORS = 4
   COMPOSITOR_EFFECT_FLAG_NEEDS_ROUGHNESS = 8
   COMPOSITOR_EFFECT_FLAG_NEEDS_SEPARATE_SPECULAR = 16
+}
+
+///|
+pub fn RenderingServerCompositorEffectFlags::to_int64(
+  self : RenderingServerCompositorEffectFlags,
+) -> Int64 {
+  match self {
+    COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR => 1L
+    COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_DEPTH => 2L
+    COMPOSITOR_EFFECT_FLAG_NEEDS_MOTION_VECTORS => 4L
+    COMPOSITOR_EFFECT_FLAG_NEEDS_ROUGHNESS => 8L
+    COMPOSITOR_EFFECT_FLAG_NEEDS_SEPARATE_SPECULAR => 16L
+  }
+}
+
+///|
+pub fn RenderingServerCompositorEffectFlags::from_int64(
+  value : Int64,
+) -> RenderingServerCompositorEffectFlags {
+  match value {
+    1L => COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR
+    2L => COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_DEPTH
+    4L => COMPOSITOR_EFFECT_FLAG_NEEDS_MOTION_VECTORS
+    8L => COMPOSITOR_EFFECT_FLAG_NEEDS_ROUGHNESS
+    16L => COMPOSITOR_EFFECT_FLAG_NEEDS_SEPARATE_SPECULAR
+    _ => COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR
+  }
 }
 
 ///|
@@ -5869,6 +20506,37 @@ pub enum RenderingServerEnvironmentBG {
 }
 
 ///|
+pub fn RenderingServerEnvironmentBG::to_int64(
+  self : RenderingServerEnvironmentBG,
+) -> Int64 {
+  match self {
+    ENV_BG_CLEAR_COLOR => 0L
+    ENV_BG_COLOR => 1L
+    ENV_BG_SKY => 2L
+    ENV_BG_CANVAS => 3L
+    ENV_BG_KEEP => 4L
+    ENV_BG_CAMERA_FEED => 5L
+    ENV_BG_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentBG::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentBG {
+  match value {
+    0L => ENV_BG_CLEAR_COLOR
+    1L => ENV_BG_COLOR
+    2L => ENV_BG_SKY
+    3L => ENV_BG_CANVAS
+    4L => ENV_BG_KEEP
+    5L => ENV_BG_CAMERA_FEED
+    6L => ENV_BG_MAX
+    _ => ENV_BG_CLEAR_COLOR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentAmbientSource {
   ENV_AMBIENT_SOURCE_BG = 0
@@ -5878,11 +20546,59 @@ pub enum RenderingServerEnvironmentAmbientSource {
 }
 
 ///|
+pub fn RenderingServerEnvironmentAmbientSource::to_int64(
+  self : RenderingServerEnvironmentAmbientSource,
+) -> Int64 {
+  match self {
+    ENV_AMBIENT_SOURCE_BG => 0L
+    ENV_AMBIENT_SOURCE_DISABLED => 1L
+    ENV_AMBIENT_SOURCE_COLOR => 2L
+    ENV_AMBIENT_SOURCE_SKY => 3L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentAmbientSource::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentAmbientSource {
+  match value {
+    0L => ENV_AMBIENT_SOURCE_BG
+    1L => ENV_AMBIENT_SOURCE_DISABLED
+    2L => ENV_AMBIENT_SOURCE_COLOR
+    3L => ENV_AMBIENT_SOURCE_SKY
+    _ => ENV_AMBIENT_SOURCE_BG
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentReflectionSource {
   ENV_REFLECTION_SOURCE_BG = 0
   ENV_REFLECTION_SOURCE_DISABLED = 1
   ENV_REFLECTION_SOURCE_SKY = 2
+}
+
+///|
+pub fn RenderingServerEnvironmentReflectionSource::to_int64(
+  self : RenderingServerEnvironmentReflectionSource,
+) -> Int64 {
+  match self {
+    ENV_REFLECTION_SOURCE_BG => 0L
+    ENV_REFLECTION_SOURCE_DISABLED => 1L
+    ENV_REFLECTION_SOURCE_SKY => 2L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentReflectionSource::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentReflectionSource {
+  match value {
+    0L => ENV_REFLECTION_SOURCE_BG
+    1L => ENV_REFLECTION_SOURCE_DISABLED
+    2L => ENV_REFLECTION_SOURCE_SKY
+    _ => ENV_REFLECTION_SOURCE_BG
+  }
 }
 
 ///|
@@ -5896,10 +20612,58 @@ pub enum RenderingServerEnvironmentGlowBlendMode {
 }
 
 ///|
+pub fn RenderingServerEnvironmentGlowBlendMode::to_int64(
+  self : RenderingServerEnvironmentGlowBlendMode,
+) -> Int64 {
+  match self {
+    ENV_GLOW_BLEND_MODE_ADDITIVE => 0L
+    ENV_GLOW_BLEND_MODE_SCREEN => 1L
+    ENV_GLOW_BLEND_MODE_SOFTLIGHT => 2L
+    ENV_GLOW_BLEND_MODE_REPLACE => 3L
+    ENV_GLOW_BLEND_MODE_MIX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentGlowBlendMode::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentGlowBlendMode {
+  match value {
+    0L => ENV_GLOW_BLEND_MODE_ADDITIVE
+    1L => ENV_GLOW_BLEND_MODE_SCREEN
+    2L => ENV_GLOW_BLEND_MODE_SOFTLIGHT
+    3L => ENV_GLOW_BLEND_MODE_REPLACE
+    4L => ENV_GLOW_BLEND_MODE_MIX
+    _ => ENV_GLOW_BLEND_MODE_ADDITIVE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentFogMode {
   ENV_FOG_MODE_EXPONENTIAL = 0
   ENV_FOG_MODE_DEPTH = 1
+}
+
+///|
+pub fn RenderingServerEnvironmentFogMode::to_int64(
+  self : RenderingServerEnvironmentFogMode,
+) -> Int64 {
+  match self {
+    ENV_FOG_MODE_EXPONENTIAL => 0L
+    ENV_FOG_MODE_DEPTH => 1L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentFogMode::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentFogMode {
+  match value {
+    0L => ENV_FOG_MODE_EXPONENTIAL
+    1L => ENV_FOG_MODE_DEPTH
+    _ => ENV_FOG_MODE_EXPONENTIAL
+  }
 }
 
 ///|
@@ -5913,12 +20677,64 @@ pub enum RenderingServerEnvironmentToneMapper {
 }
 
 ///|
+pub fn RenderingServerEnvironmentToneMapper::to_int64(
+  self : RenderingServerEnvironmentToneMapper,
+) -> Int64 {
+  match self {
+    ENV_TONE_MAPPER_LINEAR => 0L
+    ENV_TONE_MAPPER_REINHARD => 1L
+    ENV_TONE_MAPPER_FILMIC => 2L
+    ENV_TONE_MAPPER_ACES => 3L
+    ENV_TONE_MAPPER_AGX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentToneMapper::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentToneMapper {
+  match value {
+    0L => ENV_TONE_MAPPER_LINEAR
+    1L => ENV_TONE_MAPPER_REINHARD
+    2L => ENV_TONE_MAPPER_FILMIC
+    3L => ENV_TONE_MAPPER_ACES
+    4L => ENV_TONE_MAPPER_AGX
+    _ => ENV_TONE_MAPPER_LINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSSRRoughnessQuality {
   ENV_SSR_ROUGHNESS_QUALITY_DISABLED = 0
   ENV_SSR_ROUGHNESS_QUALITY_LOW = 1
   ENV_SSR_ROUGHNESS_QUALITY_MEDIUM = 2
   ENV_SSR_ROUGHNESS_QUALITY_HIGH = 3
+}
+
+///|
+pub fn RenderingServerEnvironmentSSRRoughnessQuality::to_int64(
+  self : RenderingServerEnvironmentSSRRoughnessQuality,
+) -> Int64 {
+  match self {
+    ENV_SSR_ROUGHNESS_QUALITY_DISABLED => 0L
+    ENV_SSR_ROUGHNESS_QUALITY_LOW => 1L
+    ENV_SSR_ROUGHNESS_QUALITY_MEDIUM => 2L
+    ENV_SSR_ROUGHNESS_QUALITY_HIGH => 3L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSSRRoughnessQuality::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSSRRoughnessQuality {
+  match value {
+    0L => ENV_SSR_ROUGHNESS_QUALITY_DISABLED
+    1L => ENV_SSR_ROUGHNESS_QUALITY_LOW
+    2L => ENV_SSR_ROUGHNESS_QUALITY_MEDIUM
+    3L => ENV_SSR_ROUGHNESS_QUALITY_HIGH
+    _ => ENV_SSR_ROUGHNESS_QUALITY_DISABLED
+  }
 }
 
 ///|
@@ -5932,6 +20748,33 @@ pub enum RenderingServerEnvironmentSSAOQuality {
 }
 
 ///|
+pub fn RenderingServerEnvironmentSSAOQuality::to_int64(
+  self : RenderingServerEnvironmentSSAOQuality,
+) -> Int64 {
+  match self {
+    ENV_SSAO_QUALITY_VERY_LOW => 0L
+    ENV_SSAO_QUALITY_LOW => 1L
+    ENV_SSAO_QUALITY_MEDIUM => 2L
+    ENV_SSAO_QUALITY_HIGH => 3L
+    ENV_SSAO_QUALITY_ULTRA => 4L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSSAOQuality::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSSAOQuality {
+  match value {
+    0L => ENV_SSAO_QUALITY_VERY_LOW
+    1L => ENV_SSAO_QUALITY_LOW
+    2L => ENV_SSAO_QUALITY_MEDIUM
+    3L => ENV_SSAO_QUALITY_HIGH
+    4L => ENV_SSAO_QUALITY_ULTRA
+    _ => ENV_SSAO_QUALITY_VERY_LOW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSSILQuality {
   ENV_SSIL_QUALITY_VERY_LOW = 0
@@ -5942,11 +20785,61 @@ pub enum RenderingServerEnvironmentSSILQuality {
 }
 
 ///|
+pub fn RenderingServerEnvironmentSSILQuality::to_int64(
+  self : RenderingServerEnvironmentSSILQuality,
+) -> Int64 {
+  match self {
+    ENV_SSIL_QUALITY_VERY_LOW => 0L
+    ENV_SSIL_QUALITY_LOW => 1L
+    ENV_SSIL_QUALITY_MEDIUM => 2L
+    ENV_SSIL_QUALITY_HIGH => 3L
+    ENV_SSIL_QUALITY_ULTRA => 4L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSSILQuality::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSSILQuality {
+  match value {
+    0L => ENV_SSIL_QUALITY_VERY_LOW
+    1L => ENV_SSIL_QUALITY_LOW
+    2L => ENV_SSIL_QUALITY_MEDIUM
+    3L => ENV_SSIL_QUALITY_HIGH
+    4L => ENV_SSIL_QUALITY_ULTRA
+    _ => ENV_SSIL_QUALITY_VERY_LOW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIYScale {
   ENV_SDFGI_Y_SCALE_50_PERCENT = 0
   ENV_SDFGI_Y_SCALE_75_PERCENT = 1
   ENV_SDFGI_Y_SCALE_100_PERCENT = 2
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIYScale::to_int64(
+  self : RenderingServerEnvironmentSDFGIYScale,
+) -> Int64 {
+  match self {
+    ENV_SDFGI_Y_SCALE_50_PERCENT => 0L
+    ENV_SDFGI_Y_SCALE_75_PERCENT => 1L
+    ENV_SDFGI_Y_SCALE_100_PERCENT => 2L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIYScale::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSDFGIYScale {
+  match value {
+    0L => ENV_SDFGI_Y_SCALE_50_PERCENT
+    1L => ENV_SDFGI_Y_SCALE_75_PERCENT
+    2L => ENV_SDFGI_Y_SCALE_100_PERCENT
+    _ => ENV_SDFGI_Y_SCALE_50_PERCENT
+  }
 }
 
 ///|
@@ -5963,6 +20856,39 @@ pub enum RenderingServerEnvironmentSDFGIRayCount {
 }
 
 ///|
+pub fn RenderingServerEnvironmentSDFGIRayCount::to_int64(
+  self : RenderingServerEnvironmentSDFGIRayCount,
+) -> Int64 {
+  match self {
+    ENV_SDFGI_RAY_COUNT_4 => 0L
+    ENV_SDFGI_RAY_COUNT_8 => 1L
+    ENV_SDFGI_RAY_COUNT_16 => 2L
+    ENV_SDFGI_RAY_COUNT_32 => 3L
+    ENV_SDFGI_RAY_COUNT_64 => 4L
+    ENV_SDFGI_RAY_COUNT_96 => 5L
+    ENV_SDFGI_RAY_COUNT_128 => 6L
+    ENV_SDFGI_RAY_COUNT_MAX => 7L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIRayCount::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSDFGIRayCount {
+  match value {
+    0L => ENV_SDFGI_RAY_COUNT_4
+    1L => ENV_SDFGI_RAY_COUNT_8
+    2L => ENV_SDFGI_RAY_COUNT_16
+    3L => ENV_SDFGI_RAY_COUNT_32
+    4L => ENV_SDFGI_RAY_COUNT_64
+    5L => ENV_SDFGI_RAY_COUNT_96
+    6L => ENV_SDFGI_RAY_COUNT_128
+    7L => ENV_SDFGI_RAY_COUNT_MAX
+    _ => ENV_SDFGI_RAY_COUNT_4
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerEnvironmentSDFGIFramesToConverge {
   ENV_SDFGI_CONVERGE_IN_5_FRAMES = 0
@@ -5972,6 +20898,37 @@ pub enum RenderingServerEnvironmentSDFGIFramesToConverge {
   ENV_SDFGI_CONVERGE_IN_25_FRAMES = 4
   ENV_SDFGI_CONVERGE_IN_30_FRAMES = 5
   ENV_SDFGI_CONVERGE_MAX = 6
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIFramesToConverge::to_int64(
+  self : RenderingServerEnvironmentSDFGIFramesToConverge,
+) -> Int64 {
+  match self {
+    ENV_SDFGI_CONVERGE_IN_5_FRAMES => 0L
+    ENV_SDFGI_CONVERGE_IN_10_FRAMES => 1L
+    ENV_SDFGI_CONVERGE_IN_15_FRAMES => 2L
+    ENV_SDFGI_CONVERGE_IN_20_FRAMES => 3L
+    ENV_SDFGI_CONVERGE_IN_25_FRAMES => 4L
+    ENV_SDFGI_CONVERGE_IN_30_FRAMES => 5L
+    ENV_SDFGI_CONVERGE_MAX => 6L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIFramesToConverge::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSDFGIFramesToConverge {
+  match value {
+    0L => ENV_SDFGI_CONVERGE_IN_5_FRAMES
+    1L => ENV_SDFGI_CONVERGE_IN_10_FRAMES
+    2L => ENV_SDFGI_CONVERGE_IN_15_FRAMES
+    3L => ENV_SDFGI_CONVERGE_IN_20_FRAMES
+    4L => ENV_SDFGI_CONVERGE_IN_25_FRAMES
+    5L => ENV_SDFGI_CONVERGE_IN_30_FRAMES
+    6L => ENV_SDFGI_CONVERGE_MAX
+    _ => ENV_SDFGI_CONVERGE_IN_5_FRAMES
+  }
 }
 
 ///|
@@ -5986,12 +20943,66 @@ pub enum RenderingServerEnvironmentSDFGIFramesToUpdateLight {
 }
 
 ///|
+pub fn RenderingServerEnvironmentSDFGIFramesToUpdateLight::to_int64(
+  self : RenderingServerEnvironmentSDFGIFramesToUpdateLight,
+) -> Int64 {
+  match self {
+    ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME => 0L
+    ENV_SDFGI_UPDATE_LIGHT_IN_2_FRAMES => 1L
+    ENV_SDFGI_UPDATE_LIGHT_IN_4_FRAMES => 2L
+    ENV_SDFGI_UPDATE_LIGHT_IN_8_FRAMES => 3L
+    ENV_SDFGI_UPDATE_LIGHT_IN_16_FRAMES => 4L
+    ENV_SDFGI_UPDATE_LIGHT_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingServerEnvironmentSDFGIFramesToUpdateLight::from_int64(
+  value : Int64,
+) -> RenderingServerEnvironmentSDFGIFramesToUpdateLight {
+  match value {
+    0L => ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME
+    1L => ENV_SDFGI_UPDATE_LIGHT_IN_2_FRAMES
+    2L => ENV_SDFGI_UPDATE_LIGHT_IN_4_FRAMES
+    3L => ENV_SDFGI_UPDATE_LIGHT_IN_8_FRAMES
+    4L => ENV_SDFGI_UPDATE_LIGHT_IN_16_FRAMES
+    5L => ENV_SDFGI_UPDATE_LIGHT_MAX
+    _ => ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerSubSurfaceScatteringQuality {
   SUB_SURFACE_SCATTERING_QUALITY_DISABLED = 0
   SUB_SURFACE_SCATTERING_QUALITY_LOW = 1
   SUB_SURFACE_SCATTERING_QUALITY_MEDIUM = 2
   SUB_SURFACE_SCATTERING_QUALITY_HIGH = 3
+}
+
+///|
+pub fn RenderingServerSubSurfaceScatteringQuality::to_int64(
+  self : RenderingServerSubSurfaceScatteringQuality,
+) -> Int64 {
+  match self {
+    SUB_SURFACE_SCATTERING_QUALITY_DISABLED => 0L
+    SUB_SURFACE_SCATTERING_QUALITY_LOW => 1L
+    SUB_SURFACE_SCATTERING_QUALITY_MEDIUM => 2L
+    SUB_SURFACE_SCATTERING_QUALITY_HIGH => 3L
+  }
+}
+
+///|
+pub fn RenderingServerSubSurfaceScatteringQuality::from_int64(
+  value : Int64,
+) -> RenderingServerSubSurfaceScatteringQuality {
+  match value {
+    0L => SUB_SURFACE_SCATTERING_QUALITY_DISABLED
+    1L => SUB_SURFACE_SCATTERING_QUALITY_LOW
+    2L => SUB_SURFACE_SCATTERING_QUALITY_MEDIUM
+    3L => SUB_SURFACE_SCATTERING_QUALITY_HIGH
+    _ => SUB_SURFACE_SCATTERING_QUALITY_DISABLED
+  }
 }
 
 ///|
@@ -6003,12 +21014,60 @@ pub enum RenderingServerDOFBokehShape {
 }
 
 ///|
+pub fn RenderingServerDOFBokehShape::to_int64(
+  self : RenderingServerDOFBokehShape,
+) -> Int64 {
+  match self {
+    DOF_BOKEH_BOX => 0L
+    DOF_BOKEH_HEXAGON => 1L
+    DOF_BOKEH_CIRCLE => 2L
+  }
+}
+
+///|
+pub fn RenderingServerDOFBokehShape::from_int64(
+  value : Int64,
+) -> RenderingServerDOFBokehShape {
+  match value {
+    0L => DOF_BOKEH_BOX
+    1L => DOF_BOKEH_HEXAGON
+    2L => DOF_BOKEH_CIRCLE
+    _ => DOF_BOKEH_BOX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerDOFBlurQuality {
   DOF_BLUR_QUALITY_VERY_LOW = 0
   DOF_BLUR_QUALITY_LOW = 1
   DOF_BLUR_QUALITY_MEDIUM = 2
   DOF_BLUR_QUALITY_HIGH = 3
+}
+
+///|
+pub fn RenderingServerDOFBlurQuality::to_int64(
+  self : RenderingServerDOFBlurQuality,
+) -> Int64 {
+  match self {
+    DOF_BLUR_QUALITY_VERY_LOW => 0L
+    DOF_BLUR_QUALITY_LOW => 1L
+    DOF_BLUR_QUALITY_MEDIUM => 2L
+    DOF_BLUR_QUALITY_HIGH => 3L
+  }
+}
+
+///|
+pub fn RenderingServerDOFBlurQuality::from_int64(
+  value : Int64,
+) -> RenderingServerDOFBlurQuality {
+  match value {
+    0L => DOF_BLUR_QUALITY_VERY_LOW
+    1L => DOF_BLUR_QUALITY_LOW
+    2L => DOF_BLUR_QUALITY_MEDIUM
+    3L => DOF_BLUR_QUALITY_HIGH
+    _ => DOF_BLUR_QUALITY_VERY_LOW
+  }
 }
 
 ///|
@@ -6032,6 +21091,53 @@ pub enum RenderingServerInstanceType {
 }
 
 ///|
+pub fn RenderingServerInstanceType::to_int64(
+  self : RenderingServerInstanceType,
+) -> Int64 {
+  match self {
+    INSTANCE_NONE => 0L
+    INSTANCE_MESH => 1L
+    INSTANCE_MULTIMESH => 2L
+    INSTANCE_PARTICLES => 3L
+    INSTANCE_PARTICLES_COLLISION => 4L
+    INSTANCE_LIGHT => 5L
+    INSTANCE_REFLECTION_PROBE => 6L
+    INSTANCE_DECAL => 7L
+    INSTANCE_VOXEL_GI => 8L
+    INSTANCE_LIGHTMAP => 9L
+    INSTANCE_OCCLUDER => 10L
+    INSTANCE_VISIBLITY_NOTIFIER => 11L
+    INSTANCE_FOG_VOLUME => 12L
+    INSTANCE_MAX => 13L
+    INSTANCE_GEOMETRY_MASK => 14L
+  }
+}
+
+///|
+pub fn RenderingServerInstanceType::from_int64(
+  value : Int64,
+) -> RenderingServerInstanceType {
+  match value {
+    0L => INSTANCE_NONE
+    1L => INSTANCE_MESH
+    2L => INSTANCE_MULTIMESH
+    3L => INSTANCE_PARTICLES
+    4L => INSTANCE_PARTICLES_COLLISION
+    5L => INSTANCE_LIGHT
+    6L => INSTANCE_REFLECTION_PROBE
+    7L => INSTANCE_DECAL
+    8L => INSTANCE_VOXEL_GI
+    9L => INSTANCE_LIGHTMAP
+    10L => INSTANCE_OCCLUDER
+    11L => INSTANCE_VISIBLITY_NOTIFIER
+    12L => INSTANCE_FOG_VOLUME
+    13L => INSTANCE_MAX
+    14L => INSTANCE_GEOMETRY_MASK
+    _ => INSTANCE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerInstanceFlags {
   INSTANCE_FLAG_USE_BAKED_LIGHT = 0
@@ -6039,6 +21145,33 @@ pub enum RenderingServerInstanceFlags {
   INSTANCE_FLAG_DRAW_NEXT_FRAME_IF_VISIBLE = 2
   INSTANCE_FLAG_IGNORE_OCCLUSION_CULLING = 3
   INSTANCE_FLAG_MAX = 4
+}
+
+///|
+pub fn RenderingServerInstanceFlags::to_int64(
+  self : RenderingServerInstanceFlags,
+) -> Int64 {
+  match self {
+    INSTANCE_FLAG_USE_BAKED_LIGHT => 0L
+    INSTANCE_FLAG_USE_DYNAMIC_GI => 1L
+    INSTANCE_FLAG_DRAW_NEXT_FRAME_IF_VISIBLE => 2L
+    INSTANCE_FLAG_IGNORE_OCCLUSION_CULLING => 3L
+    INSTANCE_FLAG_MAX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerInstanceFlags::from_int64(
+  value : Int64,
+) -> RenderingServerInstanceFlags {
+  match value {
+    0L => INSTANCE_FLAG_USE_BAKED_LIGHT
+    1L => INSTANCE_FLAG_USE_DYNAMIC_GI
+    2L => INSTANCE_FLAG_DRAW_NEXT_FRAME_IF_VISIBLE
+    3L => INSTANCE_FLAG_IGNORE_OCCLUSION_CULLING
+    4L => INSTANCE_FLAG_MAX
+    _ => INSTANCE_FLAG_USE_BAKED_LIGHT
+  }
 }
 
 ///|
@@ -6051,11 +21184,59 @@ pub enum RenderingServerShadowCastingSetting {
 }
 
 ///|
+pub fn RenderingServerShadowCastingSetting::to_int64(
+  self : RenderingServerShadowCastingSetting,
+) -> Int64 {
+  match self {
+    SHADOW_CASTING_SETTING_OFF => 0L
+    SHADOW_CASTING_SETTING_ON => 1L
+    SHADOW_CASTING_SETTING_DOUBLE_SIDED => 2L
+    SHADOW_CASTING_SETTING_SHADOWS_ONLY => 3L
+  }
+}
+
+///|
+pub fn RenderingServerShadowCastingSetting::from_int64(
+  value : Int64,
+) -> RenderingServerShadowCastingSetting {
+  match value {
+    0L => SHADOW_CASTING_SETTING_OFF
+    1L => SHADOW_CASTING_SETTING_ON
+    2L => SHADOW_CASTING_SETTING_DOUBLE_SIDED
+    3L => SHADOW_CASTING_SETTING_SHADOWS_ONLY
+    _ => SHADOW_CASTING_SETTING_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerVisibilityRangeFadeMode {
   VISIBILITY_RANGE_FADE_DISABLED = 0
   VISIBILITY_RANGE_FADE_SELF = 1
   VISIBILITY_RANGE_FADE_DEPENDENCIES = 2
+}
+
+///|
+pub fn RenderingServerVisibilityRangeFadeMode::to_int64(
+  self : RenderingServerVisibilityRangeFadeMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_RANGE_FADE_DISABLED => 0L
+    VISIBILITY_RANGE_FADE_SELF => 1L
+    VISIBILITY_RANGE_FADE_DEPENDENCIES => 2L
+  }
+}
+
+///|
+pub fn RenderingServerVisibilityRangeFadeMode::from_int64(
+  value : Int64,
+) -> RenderingServerVisibilityRangeFadeMode {
+  match value {
+    0L => VISIBILITY_RANGE_FADE_DISABLED
+    1L => VISIBILITY_RANGE_FADE_SELF
+    2L => VISIBILITY_RANGE_FADE_DEPENDENCIES
+    _ => VISIBILITY_RANGE_FADE_DISABLED
+  }
 }
 
 ///|
@@ -6068,6 +21249,31 @@ pub enum RenderingServerBakeChannels {
 }
 
 ///|
+pub fn RenderingServerBakeChannels::to_int64(
+  self : RenderingServerBakeChannels,
+) -> Int64 {
+  match self {
+    BAKE_CHANNEL_ALBEDO_ALPHA => 0L
+    BAKE_CHANNEL_NORMAL => 1L
+    BAKE_CHANNEL_ORM => 2L
+    BAKE_CHANNEL_EMISSION => 3L
+  }
+}
+
+///|
+pub fn RenderingServerBakeChannels::from_int64(
+  value : Int64,
+) -> RenderingServerBakeChannels {
+  match value {
+    0L => BAKE_CHANNEL_ALBEDO_ALPHA
+    1L => BAKE_CHANNEL_NORMAL
+    2L => BAKE_CHANNEL_ORM
+    3L => BAKE_CHANNEL_EMISSION
+    _ => BAKE_CHANNEL_ALBEDO_ALPHA
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerCanvasTextureChannel {
   CANVAS_TEXTURE_CHANNEL_DIFFUSE = 0
@@ -6076,11 +21282,57 @@ pub enum RenderingServerCanvasTextureChannel {
 }
 
 ///|
+pub fn RenderingServerCanvasTextureChannel::to_int64(
+  self : RenderingServerCanvasTextureChannel,
+) -> Int64 {
+  match self {
+    CANVAS_TEXTURE_CHANNEL_DIFFUSE => 0L
+    CANVAS_TEXTURE_CHANNEL_NORMAL => 1L
+    CANVAS_TEXTURE_CHANNEL_SPECULAR => 2L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasTextureChannel::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasTextureChannel {
+  match value {
+    0L => CANVAS_TEXTURE_CHANNEL_DIFFUSE
+    1L => CANVAS_TEXTURE_CHANNEL_NORMAL
+    2L => CANVAS_TEXTURE_CHANNEL_SPECULAR
+    _ => CANVAS_TEXTURE_CHANNEL_DIFFUSE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerNinePatchAxisMode {
   NINE_PATCH_STRETCH = 0
   NINE_PATCH_TILE = 1
   NINE_PATCH_TILE_FIT = 2
+}
+
+///|
+pub fn RenderingServerNinePatchAxisMode::to_int64(
+  self : RenderingServerNinePatchAxisMode,
+) -> Int64 {
+  match self {
+    NINE_PATCH_STRETCH => 0L
+    NINE_PATCH_TILE => 1L
+    NINE_PATCH_TILE_FIT => 2L
+  }
+}
+
+///|
+pub fn RenderingServerNinePatchAxisMode::from_int64(
+  value : Int64,
+) -> RenderingServerNinePatchAxisMode {
+  match value {
+    0L => NINE_PATCH_STRETCH
+    1L => NINE_PATCH_TILE
+    2L => NINE_PATCH_TILE_FIT
+    _ => NINE_PATCH_STRETCH
+  }
 }
 
 ///|
@@ -6097,6 +21349,39 @@ pub enum RenderingServerCanvasItemTextureFilter {
 }
 
 ///|
+pub fn RenderingServerCanvasItemTextureFilter::to_int64(
+  self : RenderingServerCanvasItemTextureFilter,
+) -> Int64 {
+  match self {
+    CANVAS_ITEM_TEXTURE_FILTER_DEFAULT => 0L
+    CANVAS_ITEM_TEXTURE_FILTER_NEAREST => 1L
+    CANVAS_ITEM_TEXTURE_FILTER_LINEAR => 2L
+    CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS => 3L
+    CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS => 4L
+    CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC => 5L
+    CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC => 6L
+    CANVAS_ITEM_TEXTURE_FILTER_MAX => 7L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasItemTextureFilter::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasItemTextureFilter {
+  match value {
+    0L => CANVAS_ITEM_TEXTURE_FILTER_DEFAULT
+    1L => CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+    2L => CANVAS_ITEM_TEXTURE_FILTER_LINEAR
+    3L => CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+    4L => CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    5L => CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+    6L => CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    7L => CANVAS_ITEM_TEXTURE_FILTER_MAX
+    _ => CANVAS_ITEM_TEXTURE_FILTER_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerCanvasItemTextureRepeat {
   CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT = 0
@@ -6104,6 +21389,33 @@ pub enum RenderingServerCanvasItemTextureRepeat {
   CANVAS_ITEM_TEXTURE_REPEAT_ENABLED = 2
   CANVAS_ITEM_TEXTURE_REPEAT_MIRROR = 3
   CANVAS_ITEM_TEXTURE_REPEAT_MAX = 4
+}
+
+///|
+pub fn RenderingServerCanvasItemTextureRepeat::to_int64(
+  self : RenderingServerCanvasItemTextureRepeat,
+) -> Int64 {
+  match self {
+    CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT => 0L
+    CANVAS_ITEM_TEXTURE_REPEAT_DISABLED => 1L
+    CANVAS_ITEM_TEXTURE_REPEAT_ENABLED => 2L
+    CANVAS_ITEM_TEXTURE_REPEAT_MIRROR => 3L
+    CANVAS_ITEM_TEXTURE_REPEAT_MAX => 4L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasItemTextureRepeat::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasItemTextureRepeat {
+  match value {
+    0L => CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT
+    1L => CANVAS_ITEM_TEXTURE_REPEAT_DISABLED
+    2L => CANVAS_ITEM_TEXTURE_REPEAT_ENABLED
+    3L => CANVAS_ITEM_TEXTURE_REPEAT_MIRROR
+    4L => CANVAS_ITEM_TEXTURE_REPEAT_MAX
+    _ => CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT
+  }
 }
 
 ///|
@@ -6116,10 +21428,56 @@ pub enum RenderingServerCanvasGroupMode {
 }
 
 ///|
+pub fn RenderingServerCanvasGroupMode::to_int64(
+  self : RenderingServerCanvasGroupMode,
+) -> Int64 {
+  match self {
+    CANVAS_GROUP_MODE_DISABLED => 0L
+    CANVAS_GROUP_MODE_CLIP_ONLY => 1L
+    CANVAS_GROUP_MODE_CLIP_AND_DRAW => 2L
+    CANVAS_GROUP_MODE_TRANSPARENT => 3L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasGroupMode::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasGroupMode {
+  match value {
+    0L => CANVAS_GROUP_MODE_DISABLED
+    1L => CANVAS_GROUP_MODE_CLIP_ONLY
+    2L => CANVAS_GROUP_MODE_CLIP_AND_DRAW
+    3L => CANVAS_GROUP_MODE_TRANSPARENT
+    _ => CANVAS_GROUP_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerCanvasLightMode {
   CANVAS_LIGHT_MODE_POINT = 0
   CANVAS_LIGHT_MODE_DIRECTIONAL = 1
+}
+
+///|
+pub fn RenderingServerCanvasLightMode::to_int64(
+  self : RenderingServerCanvasLightMode,
+) -> Int64 {
+  match self {
+    CANVAS_LIGHT_MODE_POINT => 0L
+    CANVAS_LIGHT_MODE_DIRECTIONAL => 1L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasLightMode::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasLightMode {
+  match value {
+    0L => CANVAS_LIGHT_MODE_POINT
+    1L => CANVAS_LIGHT_MODE_DIRECTIONAL
+    _ => CANVAS_LIGHT_MODE_POINT
+  }
 }
 
 ///|
@@ -6128,6 +21486,29 @@ pub enum RenderingServerCanvasLightBlendMode {
   CANVAS_LIGHT_BLEND_MODE_ADD = 0
   CANVAS_LIGHT_BLEND_MODE_SUB = 1
   CANVAS_LIGHT_BLEND_MODE_MIX = 2
+}
+
+///|
+pub fn RenderingServerCanvasLightBlendMode::to_int64(
+  self : RenderingServerCanvasLightBlendMode,
+) -> Int64 {
+  match self {
+    CANVAS_LIGHT_BLEND_MODE_ADD => 0L
+    CANVAS_LIGHT_BLEND_MODE_SUB => 1L
+    CANVAS_LIGHT_BLEND_MODE_MIX => 2L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasLightBlendMode::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasLightBlendMode {
+  match value {
+    0L => CANVAS_LIGHT_BLEND_MODE_ADD
+    1L => CANVAS_LIGHT_BLEND_MODE_SUB
+    2L => CANVAS_LIGHT_BLEND_MODE_MIX
+    _ => CANVAS_LIGHT_BLEND_MODE_ADD
+  }
 }
 
 ///|
@@ -6140,11 +21521,59 @@ pub enum RenderingServerCanvasLightShadowFilter {
 }
 
 ///|
+pub fn RenderingServerCanvasLightShadowFilter::to_int64(
+  self : RenderingServerCanvasLightShadowFilter,
+) -> Int64 {
+  match self {
+    CANVAS_LIGHT_FILTER_NONE => 0L
+    CANVAS_LIGHT_FILTER_PCF5 => 1L
+    CANVAS_LIGHT_FILTER_PCF13 => 2L
+    CANVAS_LIGHT_FILTER_MAX => 3L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasLightShadowFilter::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasLightShadowFilter {
+  match value {
+    0L => CANVAS_LIGHT_FILTER_NONE
+    1L => CANVAS_LIGHT_FILTER_PCF5
+    2L => CANVAS_LIGHT_FILTER_PCF13
+    3L => CANVAS_LIGHT_FILTER_MAX
+    _ => CANVAS_LIGHT_FILTER_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerCanvasOccluderPolygonCullMode {
   CANVAS_OCCLUDER_POLYGON_CULL_DISABLED = 0
   CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE = 1
   CANVAS_OCCLUDER_POLYGON_CULL_COUNTER_CLOCKWISE = 2
+}
+
+///|
+pub fn RenderingServerCanvasOccluderPolygonCullMode::to_int64(
+  self : RenderingServerCanvasOccluderPolygonCullMode,
+) -> Int64 {
+  match self {
+    CANVAS_OCCLUDER_POLYGON_CULL_DISABLED => 0L
+    CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE => 1L
+    CANVAS_OCCLUDER_POLYGON_CULL_COUNTER_CLOCKWISE => 2L
+  }
+}
+
+///|
+pub fn RenderingServerCanvasOccluderPolygonCullMode::from_int64(
+  value : Int64,
+) -> RenderingServerCanvasOccluderPolygonCullMode {
+  match value {
+    0L => CANVAS_OCCLUDER_POLYGON_CULL_DISABLED
+    1L => CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE
+    2L => CANVAS_OCCLUDER_POLYGON_CULL_COUNTER_CLOCKWISE
+    _ => CANVAS_OCCLUDER_POLYGON_CULL_DISABLED
+  }
 }
 
 ///|
@@ -6183,6 +21612,83 @@ pub enum RenderingServerGlobalShaderParameterType {
 }
 
 ///|
+pub fn RenderingServerGlobalShaderParameterType::to_int64(
+  self : RenderingServerGlobalShaderParameterType,
+) -> Int64 {
+  match self {
+    GLOBAL_VAR_TYPE_BOOL => 0L
+    GLOBAL_VAR_TYPE_BVEC2 => 1L
+    GLOBAL_VAR_TYPE_BVEC3 => 2L
+    GLOBAL_VAR_TYPE_BVEC4 => 3L
+    GLOBAL_VAR_TYPE_INT => 4L
+    GLOBAL_VAR_TYPE_IVEC2 => 5L
+    GLOBAL_VAR_TYPE_IVEC3 => 6L
+    GLOBAL_VAR_TYPE_IVEC4 => 7L
+    GLOBAL_VAR_TYPE_RECT2I => 8L
+    GLOBAL_VAR_TYPE_UINT => 9L
+    GLOBAL_VAR_TYPE_UVEC2 => 10L
+    GLOBAL_VAR_TYPE_UVEC3 => 11L
+    GLOBAL_VAR_TYPE_UVEC4 => 12L
+    GLOBAL_VAR_TYPE_FLOAT => 13L
+    GLOBAL_VAR_TYPE_VEC2 => 14L
+    GLOBAL_VAR_TYPE_VEC3 => 15L
+    GLOBAL_VAR_TYPE_VEC4 => 16L
+    GLOBAL_VAR_TYPE_COLOR => 17L
+    GLOBAL_VAR_TYPE_RECT2 => 18L
+    GLOBAL_VAR_TYPE_MAT2 => 19L
+    GLOBAL_VAR_TYPE_MAT3 => 20L
+    GLOBAL_VAR_TYPE_MAT4 => 21L
+    GLOBAL_VAR_TYPE_TRANSFORM_2D => 22L
+    GLOBAL_VAR_TYPE_TRANSFORM => 23L
+    GLOBAL_VAR_TYPE_SAMPLER2D => 24L
+    GLOBAL_VAR_TYPE_SAMPLER2DARRAY => 25L
+    GLOBAL_VAR_TYPE_SAMPLER3D => 26L
+    GLOBAL_VAR_TYPE_SAMPLERCUBE => 27L
+    GLOBAL_VAR_TYPE_SAMPLEREXT => 28L
+    GLOBAL_VAR_TYPE_MAX => 29L
+  }
+}
+
+///|
+pub fn RenderingServerGlobalShaderParameterType::from_int64(
+  value : Int64,
+) -> RenderingServerGlobalShaderParameterType {
+  match value {
+    0L => GLOBAL_VAR_TYPE_BOOL
+    1L => GLOBAL_VAR_TYPE_BVEC2
+    2L => GLOBAL_VAR_TYPE_BVEC3
+    3L => GLOBAL_VAR_TYPE_BVEC4
+    4L => GLOBAL_VAR_TYPE_INT
+    5L => GLOBAL_VAR_TYPE_IVEC2
+    6L => GLOBAL_VAR_TYPE_IVEC3
+    7L => GLOBAL_VAR_TYPE_IVEC4
+    8L => GLOBAL_VAR_TYPE_RECT2I
+    9L => GLOBAL_VAR_TYPE_UINT
+    10L => GLOBAL_VAR_TYPE_UVEC2
+    11L => GLOBAL_VAR_TYPE_UVEC3
+    12L => GLOBAL_VAR_TYPE_UVEC4
+    13L => GLOBAL_VAR_TYPE_FLOAT
+    14L => GLOBAL_VAR_TYPE_VEC2
+    15L => GLOBAL_VAR_TYPE_VEC3
+    16L => GLOBAL_VAR_TYPE_VEC4
+    17L => GLOBAL_VAR_TYPE_COLOR
+    18L => GLOBAL_VAR_TYPE_RECT2
+    19L => GLOBAL_VAR_TYPE_MAT2
+    20L => GLOBAL_VAR_TYPE_MAT3
+    21L => GLOBAL_VAR_TYPE_MAT4
+    22L => GLOBAL_VAR_TYPE_TRANSFORM_2D
+    23L => GLOBAL_VAR_TYPE_TRANSFORM
+    24L => GLOBAL_VAR_TYPE_SAMPLER2D
+    25L => GLOBAL_VAR_TYPE_SAMPLER2DARRAY
+    26L => GLOBAL_VAR_TYPE_SAMPLER3D
+    27L => GLOBAL_VAR_TYPE_SAMPLERCUBE
+    28L => GLOBAL_VAR_TYPE_SAMPLEREXT
+    29L => GLOBAL_VAR_TYPE_MAX
+    _ => GLOBAL_VAR_TYPE_BOOL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerRenderingInfo {
   RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME = 0
@@ -6199,6 +21705,45 @@ pub enum RenderingServerRenderingInfo {
 }
 
 ///|
+pub fn RenderingServerRenderingInfo::to_int64(
+  self : RenderingServerRenderingInfo,
+) -> Int64 {
+  match self {
+    RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME => 0L
+    RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME => 1L
+    RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME => 2L
+    RENDERING_INFO_TEXTURE_MEM_USED => 3L
+    RENDERING_INFO_BUFFER_MEM_USED => 4L
+    RENDERING_INFO_VIDEO_MEM_USED => 5L
+    RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS => 6L
+    RENDERING_INFO_PIPELINE_COMPILATIONS_MESH => 7L
+    RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE => 8L
+    RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW => 9L
+    RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION => 10L
+  }
+}
+
+///|
+pub fn RenderingServerRenderingInfo::from_int64(
+  value : Int64,
+) -> RenderingServerRenderingInfo {
+  match value {
+    0L => RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME
+    1L => RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+    2L => RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+    3L => RENDERING_INFO_TEXTURE_MEM_USED
+    4L => RENDERING_INFO_BUFFER_MEM_USED
+    5L => RENDERING_INFO_VIDEO_MEM_USED
+    6L => RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS
+    7L => RENDERING_INFO_PIPELINE_COMPILATIONS_MESH
+    8L => RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE
+    9L => RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW
+    10L => RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION
+    _ => RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerPipelineSource {
   PIPELINE_SOURCE_CANVAS = 0
@@ -6207,6 +21752,35 @@ pub enum RenderingServerPipelineSource {
   PIPELINE_SOURCE_DRAW = 3
   PIPELINE_SOURCE_SPECIALIZATION = 4
   PIPELINE_SOURCE_MAX = 5
+}
+
+///|
+pub fn RenderingServerPipelineSource::to_int64(
+  self : RenderingServerPipelineSource,
+) -> Int64 {
+  match self {
+    PIPELINE_SOURCE_CANVAS => 0L
+    PIPELINE_SOURCE_MESH => 1L
+    PIPELINE_SOURCE_SURFACE => 2L
+    PIPELINE_SOURCE_DRAW => 3L
+    PIPELINE_SOURCE_SPECIALIZATION => 4L
+    PIPELINE_SOURCE_MAX => 5L
+  }
+}
+
+///|
+pub fn RenderingServerPipelineSource::from_int64(
+  value : Int64,
+) -> RenderingServerPipelineSource {
+  match value {
+    0L => PIPELINE_SOURCE_CANVAS
+    1L => PIPELINE_SOURCE_MESH
+    2L => PIPELINE_SOURCE_SURFACE
+    3L => PIPELINE_SOURCE_DRAW
+    4L => PIPELINE_SOURCE_SPECIALIZATION
+    5L => PIPELINE_SOURCE_MAX
+    _ => PIPELINE_SOURCE_CANVAS
+  }
 }
 
 ///|
@@ -6221,10 +21795,60 @@ pub enum RenderingServerSplashStretchMode {
 }
 
 ///|
+pub fn RenderingServerSplashStretchMode::to_int64(
+  self : RenderingServerSplashStretchMode,
+) -> Int64 {
+  match self {
+    SPLASH_STRETCH_MODE_DISABLED => 0L
+    SPLASH_STRETCH_MODE_KEEP => 1L
+    SPLASH_STRETCH_MODE_KEEP_WIDTH => 2L
+    SPLASH_STRETCH_MODE_KEEP_HEIGHT => 3L
+    SPLASH_STRETCH_MODE_COVER => 4L
+    SPLASH_STRETCH_MODE_IGNORE => 5L
+  }
+}
+
+///|
+pub fn RenderingServerSplashStretchMode::from_int64(
+  value : Int64,
+) -> RenderingServerSplashStretchMode {
+  match value {
+    0L => SPLASH_STRETCH_MODE_DISABLED
+    1L => SPLASH_STRETCH_MODE_KEEP
+    2L => SPLASH_STRETCH_MODE_KEEP_WIDTH
+    3L => SPLASH_STRETCH_MODE_KEEP_HEIGHT
+    4L => SPLASH_STRETCH_MODE_COVER
+    5L => SPLASH_STRETCH_MODE_IGNORE
+    _ => SPLASH_STRETCH_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RenderingServerFeatures {
   FEATURE_SHADERS = 0
   FEATURE_MULTITHREADED = 1
+}
+
+///|
+pub fn RenderingServerFeatures::to_int64(
+  self : RenderingServerFeatures,
+) -> Int64 {
+  match self {
+    FEATURE_SHADERS => 0L
+    FEATURE_MULTITHREADED => 1L
+  }
+}
+
+///|
+pub fn RenderingServerFeatures::from_int64(
+  value : Int64,
+) -> RenderingServerFeatures {
+  match value {
+    0L => FEATURE_SHADERS
+    1L => FEATURE_MULTITHREADED
+    _ => FEATURE_SHADERS
+  }
 }
 
 ///|
@@ -6233,6 +21857,29 @@ pub enum ResourceDeepDuplicateMode {
   DEEP_DUPLICATE_NONE = 0
   DEEP_DUPLICATE_INTERNAL = 1
   DEEP_DUPLICATE_ALL = 2
+}
+
+///|
+pub fn ResourceDeepDuplicateMode::to_int64(
+  self : ResourceDeepDuplicateMode,
+) -> Int64 {
+  match self {
+    DEEP_DUPLICATE_NONE => 0L
+    DEEP_DUPLICATE_INTERNAL => 1L
+    DEEP_DUPLICATE_ALL => 2L
+  }
+}
+
+///|
+pub fn ResourceDeepDuplicateMode::from_int64(
+  value : Int64,
+) -> ResourceDeepDuplicateMode {
+  match value {
+    0L => DEEP_DUPLICATE_NONE
+    1L => DEEP_DUPLICATE_INTERNAL
+    2L => DEEP_DUPLICATE_ALL
+    _ => DEEP_DUPLICATE_NONE
+  }
 }
 
 ///|
@@ -6246,10 +21893,58 @@ pub enum ResourceFormatLoaderCacheMode {
 }
 
 ///|
+pub fn ResourceFormatLoaderCacheMode::to_int64(
+  self : ResourceFormatLoaderCacheMode,
+) -> Int64 {
+  match self {
+    CACHE_MODE_IGNORE => 0L
+    CACHE_MODE_REUSE => 1L
+    CACHE_MODE_REPLACE => 2L
+    CACHE_MODE_IGNORE_DEEP => 3L
+    CACHE_MODE_REPLACE_DEEP => 4L
+  }
+}
+
+///|
+pub fn ResourceFormatLoaderCacheMode::from_int64(
+  value : Int64,
+) -> ResourceFormatLoaderCacheMode {
+  match value {
+    0L => CACHE_MODE_IGNORE
+    1L => CACHE_MODE_REUSE
+    2L => CACHE_MODE_REPLACE
+    3L => CACHE_MODE_IGNORE_DEEP
+    4L => CACHE_MODE_REPLACE_DEEP
+    _ => CACHE_MODE_IGNORE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ResourceImporterImportOrder {
   IMPORT_ORDER_DEFAULT = 0
   IMPORT_ORDER_SCENE = 100
+}
+
+///|
+pub fn ResourceImporterImportOrder::to_int64(
+  self : ResourceImporterImportOrder,
+) -> Int64 {
+  match self {
+    IMPORT_ORDER_DEFAULT => 0L
+    IMPORT_ORDER_SCENE => 100L
+  }
+}
+
+///|
+pub fn ResourceImporterImportOrder::from_int64(
+  value : Int64,
+) -> ResourceImporterImportOrder {
+  match value {
+    0L => IMPORT_ORDER_DEFAULT
+    100L => IMPORT_ORDER_SCENE
+    _ => IMPORT_ORDER_DEFAULT
+  }
 }
 
 ///|
@@ -6259,6 +21954,31 @@ pub enum ResourceLoaderThreadLoadStatus {
   THREAD_LOAD_IN_PROGRESS = 1
   THREAD_LOAD_FAILED = 2
   THREAD_LOAD_LOADED = 3
+}
+
+///|
+pub fn ResourceLoaderThreadLoadStatus::to_int64(
+  self : ResourceLoaderThreadLoadStatus,
+) -> Int64 {
+  match self {
+    THREAD_LOAD_INVALID_RESOURCE => 0L
+    THREAD_LOAD_IN_PROGRESS => 1L
+    THREAD_LOAD_FAILED => 2L
+    THREAD_LOAD_LOADED => 3L
+  }
+}
+
+///|
+pub fn ResourceLoaderThreadLoadStatus::from_int64(
+  value : Int64,
+) -> ResourceLoaderThreadLoadStatus {
+  match value {
+    0L => THREAD_LOAD_INVALID_RESOURCE
+    1L => THREAD_LOAD_IN_PROGRESS
+    2L => THREAD_LOAD_FAILED
+    3L => THREAD_LOAD_LOADED
+    _ => THREAD_LOAD_INVALID_RESOURCE
+  }
 }
 
 ///|
@@ -6272,10 +21992,54 @@ pub enum ResourceLoaderCacheMode {
 }
 
 ///|
+pub fn ResourceLoaderCacheMode::to_int64(
+  self : ResourceLoaderCacheMode,
+) -> Int64 {
+  match self {
+    CACHE_MODE_IGNORE => 0L
+    CACHE_MODE_REUSE => 1L
+    CACHE_MODE_REPLACE => 2L
+    CACHE_MODE_IGNORE_DEEP => 3L
+    CACHE_MODE_REPLACE_DEEP => 4L
+  }
+}
+
+///|
+pub fn ResourceLoaderCacheMode::from_int64(
+  value : Int64,
+) -> ResourceLoaderCacheMode {
+  match value {
+    0L => CACHE_MODE_IGNORE
+    1L => CACHE_MODE_REUSE
+    2L => CACHE_MODE_REPLACE
+    3L => CACHE_MODE_IGNORE_DEEP
+    4L => CACHE_MODE_REPLACE_DEEP
+    _ => CACHE_MODE_IGNORE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RibbonTrailMeshShape {
   SHAPE_FLAT = 0
   SHAPE_CROSS = 1
+}
+
+///|
+pub fn RibbonTrailMeshShape::to_int64(self : RibbonTrailMeshShape) -> Int64 {
+  match self {
+    SHAPE_FLAT => 0L
+    SHAPE_CROSS => 1L
+  }
+}
+
+///|
+pub fn RibbonTrailMeshShape::from_int64(value : Int64) -> RibbonTrailMeshShape {
+  match value {
+    0L => SHAPE_FLAT
+    1L => SHAPE_CROSS
+    _ => SHAPE_FLAT
+  }
 }
 
 ///|
@@ -6288,11 +22052,55 @@ pub enum RichTextLabelListType {
 }
 
 ///|
+pub fn RichTextLabelListType::to_int64(self : RichTextLabelListType) -> Int64 {
+  match self {
+    LIST_NUMBERS => 0L
+    LIST_LETTERS => 1L
+    LIST_ROMAN => 2L
+    LIST_DOTS => 3L
+  }
+}
+
+///|
+pub fn RichTextLabelListType::from_int64(
+  value : Int64,
+) -> RichTextLabelListType {
+  match value {
+    0L => LIST_NUMBERS
+    1L => LIST_LETTERS
+    2L => LIST_ROMAN
+    3L => LIST_DOTS
+    _ => LIST_NUMBERS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RichTextLabelMenuItems {
   MENU_COPY = 0
   MENU_SELECT_ALL = 1
   MENU_MAX = 2
+}
+
+///|
+pub fn RichTextLabelMenuItems::to_int64(self : RichTextLabelMenuItems) -> Int64 {
+  match self {
+    MENU_COPY => 0L
+    MENU_SELECT_ALL => 1L
+    MENU_MAX => 2L
+  }
+}
+
+///|
+pub fn RichTextLabelMenuItems::from_int64(
+  value : Int64,
+) -> RichTextLabelMenuItems {
+  match value {
+    0L => MENU_COPY
+    1L => MENU_SELECT_ALL
+    2L => MENU_MAX
+    _ => MENU_COPY
+  }
 }
 
 ///|
@@ -6304,11 +22112,55 @@ pub enum RichTextLabelMetaUnderline {
 }
 
 ///|
+pub fn RichTextLabelMetaUnderline::to_int64(
+  self : RichTextLabelMetaUnderline,
+) -> Int64 {
+  match self {
+    META_UNDERLINE_NEVER => 0L
+    META_UNDERLINE_ALWAYS => 1L
+    META_UNDERLINE_ON_HOVER => 2L
+  }
+}
+
+///|
+pub fn RichTextLabelMetaUnderline::from_int64(
+  value : Int64,
+) -> RichTextLabelMetaUnderline {
+  match value {
+    0L => META_UNDERLINE_NEVER
+    1L => META_UNDERLINE_ALWAYS
+    2L => META_UNDERLINE_ON_HOVER
+    _ => META_UNDERLINE_NEVER
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RichTextLabelImageUnit {
   IMAGE_UNIT_PIXEL = 0
   IMAGE_UNIT_PERCENT = 1
   IMAGE_UNIT_EM = 2
+}
+
+///|
+pub fn RichTextLabelImageUnit::to_int64(self : RichTextLabelImageUnit) -> Int64 {
+  match self {
+    IMAGE_UNIT_PIXEL => 0L
+    IMAGE_UNIT_PERCENT => 1L
+    IMAGE_UNIT_EM => 2L
+  }
+}
+
+///|
+pub fn RichTextLabelImageUnit::from_int64(
+  value : Int64,
+) -> RichTextLabelImageUnit {
+  match value {
+    0L => IMAGE_UNIT_PIXEL
+    1L => IMAGE_UNIT_PERCENT
+    2L => IMAGE_UNIT_EM
+    _ => IMAGE_UNIT_PIXEL
+  }
 }
 
 ///|
@@ -6319,6 +22171,25 @@ pub enum RigidBody2DFreezeMode {
 }
 
 ///|
+pub fn RigidBody2DFreezeMode::to_int64(self : RigidBody2DFreezeMode) -> Int64 {
+  match self {
+    FREEZE_MODE_STATIC => 0L
+    FREEZE_MODE_KINEMATIC => 1L
+  }
+}
+
+///|
+pub fn RigidBody2DFreezeMode::from_int64(
+  value : Int64,
+) -> RigidBody2DFreezeMode {
+  match value {
+    0L => FREEZE_MODE_STATIC
+    1L => FREEZE_MODE_KINEMATIC
+    _ => FREEZE_MODE_STATIC
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RigidBody2DCenterOfMassMode {
   CENTER_OF_MASS_MODE_AUTO = 0
@@ -6326,10 +22197,48 @@ pub enum RigidBody2DCenterOfMassMode {
 }
 
 ///|
+pub fn RigidBody2DCenterOfMassMode::to_int64(
+  self : RigidBody2DCenterOfMassMode,
+) -> Int64 {
+  match self {
+    CENTER_OF_MASS_MODE_AUTO => 0L
+    CENTER_OF_MASS_MODE_CUSTOM => 1L
+  }
+}
+
+///|
+pub fn RigidBody2DCenterOfMassMode::from_int64(
+  value : Int64,
+) -> RigidBody2DCenterOfMassMode {
+  match value {
+    0L => CENTER_OF_MASS_MODE_AUTO
+    1L => CENTER_OF_MASS_MODE_CUSTOM
+    _ => CENTER_OF_MASS_MODE_AUTO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RigidBody2DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
+}
+
+///|
+pub fn RigidBody2DDampMode::to_int64(self : RigidBody2DDampMode) -> Int64 {
+  match self {
+    DAMP_MODE_COMBINE => 0L
+    DAMP_MODE_REPLACE => 1L
+  }
+}
+
+///|
+pub fn RigidBody2DDampMode::from_int64(value : Int64) -> RigidBody2DDampMode {
+  match value {
+    0L => DAMP_MODE_COMBINE
+    1L => DAMP_MODE_REPLACE
+    _ => DAMP_MODE_COMBINE
+  }
 }
 
 ///|
@@ -6341,10 +22250,48 @@ pub enum RigidBody2DCCDMode {
 }
 
 ///|
+pub fn RigidBody2DCCDMode::to_int64(self : RigidBody2DCCDMode) -> Int64 {
+  match self {
+    CCD_MODE_DISABLED => 0L
+    CCD_MODE_CAST_RAY => 1L
+    CCD_MODE_CAST_SHAPE => 2L
+  }
+}
+
+///|
+pub fn RigidBody2DCCDMode::from_int64(value : Int64) -> RigidBody2DCCDMode {
+  match value {
+    0L => CCD_MODE_DISABLED
+    1L => CCD_MODE_CAST_RAY
+    2L => CCD_MODE_CAST_SHAPE
+    _ => CCD_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RigidBody3DFreezeMode {
   FREEZE_MODE_STATIC = 0
   FREEZE_MODE_KINEMATIC = 1
+}
+
+///|
+pub fn RigidBody3DFreezeMode::to_int64(self : RigidBody3DFreezeMode) -> Int64 {
+  match self {
+    FREEZE_MODE_STATIC => 0L
+    FREEZE_MODE_KINEMATIC => 1L
+  }
+}
+
+///|
+pub fn RigidBody3DFreezeMode::from_int64(
+  value : Int64,
+) -> RigidBody3DFreezeMode {
+  match value {
+    0L => FREEZE_MODE_STATIC
+    1L => FREEZE_MODE_KINEMATIC
+    _ => FREEZE_MODE_STATIC
+  }
 }
 
 ///|
@@ -6355,10 +22302,48 @@ pub enum RigidBody3DCenterOfMassMode {
 }
 
 ///|
+pub fn RigidBody3DCenterOfMassMode::to_int64(
+  self : RigidBody3DCenterOfMassMode,
+) -> Int64 {
+  match self {
+    CENTER_OF_MASS_MODE_AUTO => 0L
+    CENTER_OF_MASS_MODE_CUSTOM => 1L
+  }
+}
+
+///|
+pub fn RigidBody3DCenterOfMassMode::from_int64(
+  value : Int64,
+) -> RigidBody3DCenterOfMassMode {
+  match value {
+    0L => CENTER_OF_MASS_MODE_AUTO
+    1L => CENTER_OF_MASS_MODE_CUSTOM
+    _ => CENTER_OF_MASS_MODE_AUTO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum RigidBody3DDampMode {
   DAMP_MODE_COMBINE = 0
   DAMP_MODE_REPLACE = 1
+}
+
+///|
+pub fn RigidBody3DDampMode::to_int64(self : RigidBody3DDampMode) -> Int64 {
+  match self {
+    DAMP_MODE_COMBINE => 0L
+    DAMP_MODE_REPLACE => 1L
+  }
+}
+
+///|
+pub fn RigidBody3DDampMode::from_int64(value : Int64) -> RigidBody3DDampMode {
+  match value {
+    0L => DAMP_MODE_COMBINE
+    1L => DAMP_MODE_REPLACE
+    _ => DAMP_MODE_COMBINE
+  }
 }
 
 ///|
@@ -6367,6 +22352,29 @@ pub enum SceneReplicationConfigReplicationMode {
   REPLICATION_MODE_NEVER = 0
   REPLICATION_MODE_ALWAYS = 1
   REPLICATION_MODE_ON_CHANGE = 2
+}
+
+///|
+pub fn SceneReplicationConfigReplicationMode::to_int64(
+  self : SceneReplicationConfigReplicationMode,
+) -> Int64 {
+  match self {
+    REPLICATION_MODE_NEVER => 0L
+    REPLICATION_MODE_ALWAYS => 1L
+    REPLICATION_MODE_ON_CHANGE => 2L
+  }
+}
+
+///|
+pub fn SceneReplicationConfigReplicationMode::from_int64(
+  value : Int64,
+) -> SceneReplicationConfigReplicationMode {
+  match value {
+    0L => REPLICATION_MODE_NEVER
+    1L => REPLICATION_MODE_ALWAYS
+    2L => REPLICATION_MODE_ON_CHANGE
+    _ => REPLICATION_MODE_NEVER
+  }
 }
 
 ///|
@@ -6379,12 +22387,60 @@ pub enum SceneStateGenEditState {
 }
 
 ///|
+pub fn SceneStateGenEditState::to_int64(self : SceneStateGenEditState) -> Int64 {
+  match self {
+    GEN_EDIT_STATE_DISABLED => 0L
+    GEN_EDIT_STATE_INSTANCE => 1L
+    GEN_EDIT_STATE_MAIN => 2L
+    GEN_EDIT_STATE_MAIN_INHERITED => 3L
+  }
+}
+
+///|
+pub fn SceneStateGenEditState::from_int64(
+  value : Int64,
+) -> SceneStateGenEditState {
+  match value {
+    0L => GEN_EDIT_STATE_DISABLED
+    1L => GEN_EDIT_STATE_INSTANCE
+    2L => GEN_EDIT_STATE_MAIN
+    3L => GEN_EDIT_STATE_MAIN_INHERITED
+    _ => GEN_EDIT_STATE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SceneTreeGroupCallFlags {
   GROUP_CALL_DEFAULT = 0
   GROUP_CALL_REVERSE = 1
   GROUP_CALL_DEFERRED = 2
   GROUP_CALL_UNIQUE = 4
+}
+
+///|
+pub fn SceneTreeGroupCallFlags::to_int64(
+  self : SceneTreeGroupCallFlags,
+) -> Int64 {
+  match self {
+    GROUP_CALL_DEFAULT => 0L
+    GROUP_CALL_REVERSE => 1L
+    GROUP_CALL_DEFERRED => 2L
+    GROUP_CALL_UNIQUE => 4L
+  }
+}
+
+///|
+pub fn SceneTreeGroupCallFlags::from_int64(
+  value : Int64,
+) -> SceneTreeGroupCallFlags {
+  match value {
+    0L => GROUP_CALL_DEFAULT
+    1L => GROUP_CALL_REVERSE
+    2L => GROUP_CALL_DEFERRED
+    4L => GROUP_CALL_UNIQUE
+    _ => GROUP_CALL_DEFAULT
+  }
 }
 
 ///|
@@ -6395,6 +22451,33 @@ pub enum ScriptLanguageScriptNameCasing {
   SCRIPT_NAME_CASING_SNAKE_CASE = 2
   SCRIPT_NAME_CASING_KEBAB_CASE = 3
   SCRIPT_NAME_CASING_CAMEL_CASE = 4
+}
+
+///|
+pub fn ScriptLanguageScriptNameCasing::to_int64(
+  self : ScriptLanguageScriptNameCasing,
+) -> Int64 {
+  match self {
+    SCRIPT_NAME_CASING_AUTO => 0L
+    SCRIPT_NAME_CASING_PASCAL_CASE => 1L
+    SCRIPT_NAME_CASING_SNAKE_CASE => 2L
+    SCRIPT_NAME_CASING_KEBAB_CASE => 3L
+    SCRIPT_NAME_CASING_CAMEL_CASE => 4L
+  }
+}
+
+///|
+pub fn ScriptLanguageScriptNameCasing::from_int64(
+  value : Int64,
+) -> ScriptLanguageScriptNameCasing {
+  match value {
+    0L => SCRIPT_NAME_CASING_AUTO
+    1L => SCRIPT_NAME_CASING_PASCAL_CASE
+    2L => SCRIPT_NAME_CASING_SNAKE_CASE
+    3L => SCRIPT_NAME_CASING_KEBAB_CASE
+    4L => SCRIPT_NAME_CASING_CAMEL_CASE
+    _ => SCRIPT_NAME_CASING_AUTO
+  }
 }
 
 ///|
@@ -6415,12 +22498,78 @@ pub enum ScriptLanguageExtensionLookupResultType {
 }
 
 ///|
+pub fn ScriptLanguageExtensionLookupResultType::to_int64(
+  self : ScriptLanguageExtensionLookupResultType,
+) -> Int64 {
+  match self {
+    LOOKUP_RESULT_SCRIPT_LOCATION => 0L
+    LOOKUP_RESULT_CLASS => 1L
+    LOOKUP_RESULT_CLASS_CONSTANT => 2L
+    LOOKUP_RESULT_CLASS_PROPERTY => 3L
+    LOOKUP_RESULT_CLASS_METHOD => 4L
+    LOOKUP_RESULT_CLASS_SIGNAL => 5L
+    LOOKUP_RESULT_CLASS_ENUM => 6L
+    LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE => 7L
+    LOOKUP_RESULT_CLASS_ANNOTATION => 8L
+    LOOKUP_RESULT_LOCAL_CONSTANT => 9L
+    LOOKUP_RESULT_LOCAL_VARIABLE => 10L
+    LOOKUP_RESULT_MAX => 11L
+  }
+}
+
+///|
+pub fn ScriptLanguageExtensionLookupResultType::from_int64(
+  value : Int64,
+) -> ScriptLanguageExtensionLookupResultType {
+  match value {
+    0L => LOOKUP_RESULT_SCRIPT_LOCATION
+    1L => LOOKUP_RESULT_CLASS
+    2L => LOOKUP_RESULT_CLASS_CONSTANT
+    3L => LOOKUP_RESULT_CLASS_PROPERTY
+    4L => LOOKUP_RESULT_CLASS_METHOD
+    5L => LOOKUP_RESULT_CLASS_SIGNAL
+    6L => LOOKUP_RESULT_CLASS_ENUM
+    7L => LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE
+    8L => LOOKUP_RESULT_CLASS_ANNOTATION
+    9L => LOOKUP_RESULT_LOCAL_CONSTANT
+    10L => LOOKUP_RESULT_LOCAL_VARIABLE
+    11L => LOOKUP_RESULT_MAX
+    _ => LOOKUP_RESULT_SCRIPT_LOCATION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ScriptLanguageExtensionCodeCompletionLocation {
   LOCATION_LOCAL = 0
   LOCATION_PARENT_MASK = 256
   LOCATION_OTHER_USER_CODE = 512
   LOCATION_OTHER = 1024
+}
+
+///|
+pub fn ScriptLanguageExtensionCodeCompletionLocation::to_int64(
+  self : ScriptLanguageExtensionCodeCompletionLocation,
+) -> Int64 {
+  match self {
+    LOCATION_LOCAL => 0L
+    LOCATION_PARENT_MASK => 256L
+    LOCATION_OTHER_USER_CODE => 512L
+    LOCATION_OTHER => 1024L
+  }
+}
+
+///|
+pub fn ScriptLanguageExtensionCodeCompletionLocation::from_int64(
+  value : Int64,
+) -> ScriptLanguageExtensionCodeCompletionLocation {
+  match value {
+    0L => LOCATION_LOCAL
+    256L => LOCATION_PARENT_MASK
+    512L => LOCATION_OTHER_USER_CODE
+    1024L => LOCATION_OTHER
+    _ => LOCATION_LOCAL
+  }
 }
 
 ///|
@@ -6441,6 +22590,47 @@ pub enum ScriptLanguageExtensionCodeCompletionKind {
 }
 
 ///|
+pub fn ScriptLanguageExtensionCodeCompletionKind::to_int64(
+  self : ScriptLanguageExtensionCodeCompletionKind,
+) -> Int64 {
+  match self {
+    CODE_COMPLETION_KIND_CLASS => 0L
+    CODE_COMPLETION_KIND_FUNCTION => 1L
+    CODE_COMPLETION_KIND_SIGNAL => 2L
+    CODE_COMPLETION_KIND_VARIABLE => 3L
+    CODE_COMPLETION_KIND_MEMBER => 4L
+    CODE_COMPLETION_KIND_ENUM => 5L
+    CODE_COMPLETION_KIND_CONSTANT => 6L
+    CODE_COMPLETION_KIND_NODE_PATH => 7L
+    CODE_COMPLETION_KIND_FILE_PATH => 8L
+    CODE_COMPLETION_KIND_PLAIN_TEXT => 9L
+    CODE_COMPLETION_KIND_KEYWORD => 10L
+    CODE_COMPLETION_KIND_MAX => 11L
+  }
+}
+
+///|
+pub fn ScriptLanguageExtensionCodeCompletionKind::from_int64(
+  value : Int64,
+) -> ScriptLanguageExtensionCodeCompletionKind {
+  match value {
+    0L => CODE_COMPLETION_KIND_CLASS
+    1L => CODE_COMPLETION_KIND_FUNCTION
+    2L => CODE_COMPLETION_KIND_SIGNAL
+    3L => CODE_COMPLETION_KIND_VARIABLE
+    4L => CODE_COMPLETION_KIND_MEMBER
+    5L => CODE_COMPLETION_KIND_ENUM
+    6L => CODE_COMPLETION_KIND_CONSTANT
+    7L => CODE_COMPLETION_KIND_NODE_PATH
+    8L => CODE_COMPLETION_KIND_FILE_PATH
+    9L => CODE_COMPLETION_KIND_PLAIN_TEXT
+    10L => CODE_COMPLETION_KIND_KEYWORD
+    11L => CODE_COMPLETION_KIND_MAX
+    _ => CODE_COMPLETION_KIND_CLASS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ScrollContainerScrollMode {
   SCROLL_MODE_DISABLED = 0
@@ -6452,12 +22642,66 @@ pub enum ScrollContainerScrollMode {
 }
 
 ///|
+pub fn ScrollContainerScrollMode::to_int64(
+  self : ScrollContainerScrollMode,
+) -> Int64 {
+  match self {
+    SCROLL_MODE_DISABLED => 0L
+    SCROLL_MODE_AUTO => 1L
+    SCROLL_MODE_SHOW_ALWAYS => 2L
+    SCROLL_MODE_SHOW_NEVER => 3L
+    SCROLL_MODE_RESERVE => 4L
+    SCROLL_MODE_MAXIMIZE_FIRST => 5L
+  }
+}
+
+///|
+pub fn ScrollContainerScrollMode::from_int64(
+  value : Int64,
+) -> ScrollContainerScrollMode {
+  match value {
+    0L => SCROLL_MODE_DISABLED
+    1L => SCROLL_MODE_AUTO
+    2L => SCROLL_MODE_SHOW_ALWAYS
+    3L => SCROLL_MODE_SHOW_NEVER
+    4L => SCROLL_MODE_RESERVE
+    5L => SCROLL_MODE_MAXIMIZE_FIRST
+    _ => SCROLL_MODE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ScrollContainerScrollHintMode {
   SCROLL_HINT_MODE_DISABLED = 0
   SCROLL_HINT_MODE_ALL = 1
   SCROLL_HINT_MODE_TOP_AND_LEFT = 2
   SCROLL_HINT_MODE_BOTTOM_AND_RIGHT = 3
+}
+
+///|
+pub fn ScrollContainerScrollHintMode::to_int64(
+  self : ScrollContainerScrollHintMode,
+) -> Int64 {
+  match self {
+    SCROLL_HINT_MODE_DISABLED => 0L
+    SCROLL_HINT_MODE_ALL => 1L
+    SCROLL_HINT_MODE_TOP_AND_LEFT => 2L
+    SCROLL_HINT_MODE_BOTTOM_AND_RIGHT => 3L
+  }
+}
+
+///|
+pub fn ScrollContainerScrollHintMode::from_int64(
+  value : Int64,
+) -> ScrollContainerScrollHintMode {
+  match value {
+    0L => SCROLL_HINT_MODE_DISABLED
+    1L => SCROLL_HINT_MODE_ALL
+    2L => SCROLL_HINT_MODE_TOP_AND_LEFT
+    3L => SCROLL_HINT_MODE_BOTTOM_AND_RIGHT
+    _ => SCROLL_HINT_MODE_DISABLED
+  }
 }
 
 ///|
@@ -6472,11 +22716,59 @@ pub enum ShaderMode {
 }
 
 ///|
+pub fn ShaderMode::to_int64(self : ShaderMode) -> Int64 {
+  match self {
+    MODE_SPATIAL => 0L
+    MODE_CANVAS_ITEM => 1L
+    MODE_PARTICLES => 2L
+    MODE_SKY => 3L
+    MODE_FOG => 4L
+    MODE_TEXTURE_BLIT => 5L
+  }
+}
+
+///|
+pub fn ShaderMode::from_int64(value : Int64) -> ShaderMode {
+  match value {
+    0L => MODE_SPATIAL
+    1L => MODE_CANVAS_ITEM
+    2L => MODE_PARTICLES
+    3L => MODE_SKY
+    4L => MODE_FOG
+    5L => MODE_TEXTURE_BLIT
+    _ => MODE_SPATIAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum Skeleton3DModifierCallbackModeProcess {
   MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS = 0
   MODIFIER_CALLBACK_MODE_PROCESS_IDLE = 1
   MODIFIER_CALLBACK_MODE_PROCESS_MANUAL = 2
+}
+
+///|
+pub fn Skeleton3DModifierCallbackModeProcess::to_int64(
+  self : Skeleton3DModifierCallbackModeProcess,
+) -> Int64 {
+  match self {
+    MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS => 0L
+    MODIFIER_CALLBACK_MODE_PROCESS_IDLE => 1L
+    MODIFIER_CALLBACK_MODE_PROCESS_MANUAL => 2L
+  }
+}
+
+///|
+pub fn Skeleton3DModifierCallbackModeProcess::from_int64(
+  value : Int64,
+) -> Skeleton3DModifierCallbackModeProcess {
+  match value {
+    0L => MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
+    1L => MODIFIER_CALLBACK_MODE_PROCESS_IDLE
+    2L => MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+    _ => MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
+  }
 }
 
 ///|
@@ -6491,6 +22783,35 @@ pub enum SkeletonModifier3DBoneAxis {
 }
 
 ///|
+pub fn SkeletonModifier3DBoneAxis::to_int64(
+  self : SkeletonModifier3DBoneAxis,
+) -> Int64 {
+  match self {
+    BONE_AXIS_PLUS_X => 0L
+    BONE_AXIS_MINUS_X => 1L
+    BONE_AXIS_PLUS_Y => 2L
+    BONE_AXIS_MINUS_Y => 3L
+    BONE_AXIS_PLUS_Z => 4L
+    BONE_AXIS_MINUS_Z => 5L
+  }
+}
+
+///|
+pub fn SkeletonModifier3DBoneAxis::from_int64(
+  value : Int64,
+) -> SkeletonModifier3DBoneAxis {
+  match value {
+    0L => BONE_AXIS_PLUS_X
+    1L => BONE_AXIS_MINUS_X
+    2L => BONE_AXIS_PLUS_Y
+    3L => BONE_AXIS_MINUS_Y
+    4L => BONE_AXIS_PLUS_Z
+    5L => BONE_AXIS_MINUS_Z
+    _ => BONE_AXIS_PLUS_X
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SkeletonModifier3DBoneDirection {
   BONE_DIRECTION_PLUS_X = 0
@@ -6500,6 +22821,37 @@ pub enum SkeletonModifier3DBoneDirection {
   BONE_DIRECTION_PLUS_Z = 4
   BONE_DIRECTION_MINUS_Z = 5
   BONE_DIRECTION_FROM_PARENT = 6
+}
+
+///|
+pub fn SkeletonModifier3DBoneDirection::to_int64(
+  self : SkeletonModifier3DBoneDirection,
+) -> Int64 {
+  match self {
+    BONE_DIRECTION_PLUS_X => 0L
+    BONE_DIRECTION_MINUS_X => 1L
+    BONE_DIRECTION_PLUS_Y => 2L
+    BONE_DIRECTION_MINUS_Y => 3L
+    BONE_DIRECTION_PLUS_Z => 4L
+    BONE_DIRECTION_MINUS_Z => 5L
+    BONE_DIRECTION_FROM_PARENT => 6L
+  }
+}
+
+///|
+pub fn SkeletonModifier3DBoneDirection::from_int64(
+  value : Int64,
+) -> SkeletonModifier3DBoneDirection {
+  match value {
+    0L => BONE_DIRECTION_PLUS_X
+    1L => BONE_DIRECTION_MINUS_X
+    2L => BONE_DIRECTION_PLUS_Y
+    3L => BONE_DIRECTION_MINUS_Y
+    4L => BONE_DIRECTION_PLUS_Z
+    5L => BONE_DIRECTION_MINUS_Z
+    6L => BONE_DIRECTION_FROM_PARENT
+    _ => BONE_DIRECTION_PLUS_X
+  }
 }
 
 ///|
@@ -6516,6 +22868,39 @@ pub enum SkeletonModifier3DSecondaryDirection {
 }
 
 ///|
+pub fn SkeletonModifier3DSecondaryDirection::to_int64(
+  self : SkeletonModifier3DSecondaryDirection,
+) -> Int64 {
+  match self {
+    SECONDARY_DIRECTION_NONE => 0L
+    SECONDARY_DIRECTION_PLUS_X => 1L
+    SECONDARY_DIRECTION_MINUS_X => 2L
+    SECONDARY_DIRECTION_PLUS_Y => 3L
+    SECONDARY_DIRECTION_MINUS_Y => 4L
+    SECONDARY_DIRECTION_PLUS_Z => 5L
+    SECONDARY_DIRECTION_MINUS_Z => 6L
+    SECONDARY_DIRECTION_CUSTOM => 7L
+  }
+}
+
+///|
+pub fn SkeletonModifier3DSecondaryDirection::from_int64(
+  value : Int64,
+) -> SkeletonModifier3DSecondaryDirection {
+  match value {
+    0L => SECONDARY_DIRECTION_NONE
+    1L => SECONDARY_DIRECTION_PLUS_X
+    2L => SECONDARY_DIRECTION_MINUS_X
+    3L => SECONDARY_DIRECTION_PLUS_Y
+    4L => SECONDARY_DIRECTION_MINUS_Y
+    5L => SECONDARY_DIRECTION_PLUS_Z
+    6L => SECONDARY_DIRECTION_MINUS_Z
+    7L => SECONDARY_DIRECTION_CUSTOM
+    _ => SECONDARY_DIRECTION_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SkeletonModifier3DRotationAxis {
   ROTATION_AXIS_X = 0
@@ -6526,11 +22911,61 @@ pub enum SkeletonModifier3DRotationAxis {
 }
 
 ///|
+pub fn SkeletonModifier3DRotationAxis::to_int64(
+  self : SkeletonModifier3DRotationAxis,
+) -> Int64 {
+  match self {
+    ROTATION_AXIS_X => 0L
+    ROTATION_AXIS_Y => 1L
+    ROTATION_AXIS_Z => 2L
+    ROTATION_AXIS_ALL => 3L
+    ROTATION_AXIS_CUSTOM => 4L
+  }
+}
+
+///|
+pub fn SkeletonModifier3DRotationAxis::from_int64(
+  value : Int64,
+) -> SkeletonModifier3DRotationAxis {
+  match value {
+    0L => ROTATION_AXIS_X
+    1L => ROTATION_AXIS_Y
+    2L => ROTATION_AXIS_Z
+    3L => ROTATION_AXIS_ALL
+    4L => ROTATION_AXIS_CUSTOM
+    _ => ROTATION_AXIS_X
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SkeletonProfileTailDirection {
   TAIL_DIRECTION_AVERAGE_CHILDREN = 0
   TAIL_DIRECTION_SPECIFIC_CHILD = 1
   TAIL_DIRECTION_END = 2
+}
+
+///|
+pub fn SkeletonProfileTailDirection::to_int64(
+  self : SkeletonProfileTailDirection,
+) -> Int64 {
+  match self {
+    TAIL_DIRECTION_AVERAGE_CHILDREN => 0L
+    TAIL_DIRECTION_SPECIFIC_CHILD => 1L
+    TAIL_DIRECTION_END => 2L
+  }
+}
+
+///|
+pub fn SkeletonProfileTailDirection::from_int64(
+  value : Int64,
+) -> SkeletonProfileTailDirection {
+  match value {
+    0L => TAIL_DIRECTION_AVERAGE_CHILDREN
+    1L => TAIL_DIRECTION_SPECIFIC_CHILD
+    2L => TAIL_DIRECTION_END
+    _ => TAIL_DIRECTION_AVERAGE_CHILDREN
+  }
 }
 
 ///|
@@ -6547,6 +22982,35 @@ pub enum SkyRadianceSize {
 }
 
 ///|
+pub fn SkyRadianceSize::to_int64(self : SkyRadianceSize) -> Int64 {
+  match self {
+    RADIANCE_SIZE_32 => 0L
+    RADIANCE_SIZE_64 => 1L
+    RADIANCE_SIZE_128 => 2L
+    RADIANCE_SIZE_256 => 3L
+    RADIANCE_SIZE_512 => 4L
+    RADIANCE_SIZE_1024 => 5L
+    RADIANCE_SIZE_2048 => 6L
+    RADIANCE_SIZE_MAX => 7L
+  }
+}
+
+///|
+pub fn SkyRadianceSize::from_int64(value : Int64) -> SkyRadianceSize {
+  match value {
+    0L => RADIANCE_SIZE_32
+    1L => RADIANCE_SIZE_64
+    2L => RADIANCE_SIZE_128
+    3L => RADIANCE_SIZE_256
+    4L => RADIANCE_SIZE_512
+    5L => RADIANCE_SIZE_1024
+    6L => RADIANCE_SIZE_2048
+    7L => RADIANCE_SIZE_MAX
+    _ => RADIANCE_SIZE_32
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SkyProcessMode {
   PROCESS_MODE_AUTOMATIC = 0
@@ -6556,12 +23020,54 @@ pub enum SkyProcessMode {
 }
 
 ///|
+pub fn SkyProcessMode::to_int64(self : SkyProcessMode) -> Int64 {
+  match self {
+    PROCESS_MODE_AUTOMATIC => 0L
+    PROCESS_MODE_QUALITY => 1L
+    PROCESS_MODE_INCREMENTAL => 2L
+    PROCESS_MODE_REALTIME => 3L
+  }
+}
+
+///|
+pub fn SkyProcessMode::from_int64(value : Int64) -> SkyProcessMode {
+  match value {
+    0L => PROCESS_MODE_AUTOMATIC
+    1L => PROCESS_MODE_QUALITY
+    2L => PROCESS_MODE_INCREMENTAL
+    3L => PROCESS_MODE_REALTIME
+    _ => PROCESS_MODE_AUTOMATIC
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SliderTickPosition {
   TICK_POSITION_BOTTOM_RIGHT = 0
   TICK_POSITION_TOP_LEFT = 1
   TICK_POSITION_BOTH = 2
   TICK_POSITION_CENTER = 3
+}
+
+///|
+pub fn SliderTickPosition::to_int64(self : SliderTickPosition) -> Int64 {
+  match self {
+    TICK_POSITION_BOTTOM_RIGHT => 0L
+    TICK_POSITION_TOP_LEFT => 1L
+    TICK_POSITION_BOTH => 2L
+    TICK_POSITION_CENTER => 3L
+  }
+}
+
+///|
+pub fn SliderTickPosition::from_int64(value : Int64) -> SliderTickPosition {
+  match value {
+    0L => TICK_POSITION_BOTTOM_RIGHT
+    1L => TICK_POSITION_TOP_LEFT
+    2L => TICK_POSITION_BOTH
+    3L => TICK_POSITION_CENTER
+    _ => TICK_POSITION_BOTTOM_RIGHT
+  }
 }
 
 ///|
@@ -6593,10 +23099,88 @@ pub enum SliderJoint3DParam {
 }
 
 ///|
+pub fn SliderJoint3DParam::to_int64(self : SliderJoint3DParam) -> Int64 {
+  match self {
+    PARAM_LINEAR_LIMIT_UPPER => 0L
+    PARAM_LINEAR_LIMIT_LOWER => 1L
+    PARAM_LINEAR_LIMIT_SOFTNESS => 2L
+    PARAM_LINEAR_LIMIT_RESTITUTION => 3L
+    PARAM_LINEAR_LIMIT_DAMPING => 4L
+    PARAM_LINEAR_MOTION_SOFTNESS => 5L
+    PARAM_LINEAR_MOTION_RESTITUTION => 6L
+    PARAM_LINEAR_MOTION_DAMPING => 7L
+    PARAM_LINEAR_ORTHOGONAL_SOFTNESS => 8L
+    PARAM_LINEAR_ORTHOGONAL_RESTITUTION => 9L
+    PARAM_LINEAR_ORTHOGONAL_DAMPING => 10L
+    PARAM_ANGULAR_LIMIT_UPPER => 11L
+    PARAM_ANGULAR_LIMIT_LOWER => 12L
+    PARAM_ANGULAR_LIMIT_SOFTNESS => 13L
+    PARAM_ANGULAR_LIMIT_RESTITUTION => 14L
+    PARAM_ANGULAR_LIMIT_DAMPING => 15L
+    PARAM_ANGULAR_MOTION_SOFTNESS => 16L
+    PARAM_ANGULAR_MOTION_RESTITUTION => 17L
+    PARAM_ANGULAR_MOTION_DAMPING => 18L
+    PARAM_ANGULAR_ORTHOGONAL_SOFTNESS => 19L
+    PARAM_ANGULAR_ORTHOGONAL_RESTITUTION => 20L
+    PARAM_ANGULAR_ORTHOGONAL_DAMPING => 21L
+    PARAM_MAX => 22L
+  }
+}
+
+///|
+pub fn SliderJoint3DParam::from_int64(value : Int64) -> SliderJoint3DParam {
+  match value {
+    0L => PARAM_LINEAR_LIMIT_UPPER
+    1L => PARAM_LINEAR_LIMIT_LOWER
+    2L => PARAM_LINEAR_LIMIT_SOFTNESS
+    3L => PARAM_LINEAR_LIMIT_RESTITUTION
+    4L => PARAM_LINEAR_LIMIT_DAMPING
+    5L => PARAM_LINEAR_MOTION_SOFTNESS
+    6L => PARAM_LINEAR_MOTION_RESTITUTION
+    7L => PARAM_LINEAR_MOTION_DAMPING
+    8L => PARAM_LINEAR_ORTHOGONAL_SOFTNESS
+    9L => PARAM_LINEAR_ORTHOGONAL_RESTITUTION
+    10L => PARAM_LINEAR_ORTHOGONAL_DAMPING
+    11L => PARAM_ANGULAR_LIMIT_UPPER
+    12L => PARAM_ANGULAR_LIMIT_LOWER
+    13L => PARAM_ANGULAR_LIMIT_SOFTNESS
+    14L => PARAM_ANGULAR_LIMIT_RESTITUTION
+    15L => PARAM_ANGULAR_LIMIT_DAMPING
+    16L => PARAM_ANGULAR_MOTION_SOFTNESS
+    17L => PARAM_ANGULAR_MOTION_RESTITUTION
+    18L => PARAM_ANGULAR_MOTION_DAMPING
+    19L => PARAM_ANGULAR_ORTHOGONAL_SOFTNESS
+    20L => PARAM_ANGULAR_ORTHOGONAL_RESTITUTION
+    21L => PARAM_ANGULAR_ORTHOGONAL_DAMPING
+    22L => PARAM_MAX
+    _ => PARAM_LINEAR_LIMIT_UPPER
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SoftBody3DDisableMode {
   DISABLE_MODE_REMOVE = 0
   DISABLE_MODE_KEEP_ACTIVE = 1
+}
+
+///|
+pub fn SoftBody3DDisableMode::to_int64(self : SoftBody3DDisableMode) -> Int64 {
+  match self {
+    DISABLE_MODE_REMOVE => 0L
+    DISABLE_MODE_KEEP_ACTIVE => 1L
+  }
+}
+
+///|
+pub fn SoftBody3DDisableMode::from_int64(
+  value : Int64,
+) -> SoftBody3DDisableMode {
+  match value {
+    0L => DISABLE_MODE_REMOVE
+    1L => DISABLE_MODE_KEEP_ACTIVE
+    _ => DISABLE_MODE_REMOVE
+  }
 }
 
 ///|
@@ -6608,11 +23192,57 @@ pub enum SplitContainerDraggerVisibility {
 }
 
 ///|
+pub fn SplitContainerDraggerVisibility::to_int64(
+  self : SplitContainerDraggerVisibility,
+) -> Int64 {
+  match self {
+    DRAGGER_VISIBLE => 0L
+    DRAGGER_HIDDEN => 1L
+    DRAGGER_HIDDEN_COLLAPSED => 2L
+  }
+}
+
+///|
+pub fn SplitContainerDraggerVisibility::from_int64(
+  value : Int64,
+) -> SplitContainerDraggerVisibility {
+  match value {
+    0L => DRAGGER_VISIBLE
+    1L => DRAGGER_HIDDEN
+    2L => DRAGGER_HIDDEN_COLLAPSED
+    _ => DRAGGER_VISIBLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SpringBoneSimulator3DCenterFrom {
   CENTER_FROM_WORLD_ORIGIN = 0
   CENTER_FROM_NODE = 1
   CENTER_FROM_BONE = 2
+}
+
+///|
+pub fn SpringBoneSimulator3DCenterFrom::to_int64(
+  self : SpringBoneSimulator3DCenterFrom,
+) -> Int64 {
+  match self {
+    CENTER_FROM_WORLD_ORIGIN => 0L
+    CENTER_FROM_NODE => 1L
+    CENTER_FROM_BONE => 2L
+  }
+}
+
+///|
+pub fn SpringBoneSimulator3DCenterFrom::from_int64(
+  value : Int64,
+) -> SpringBoneSimulator3DCenterFrom {
+  match value {
+    0L => CENTER_FROM_WORLD_ORIGIN
+    1L => CENTER_FROM_NODE
+    2L => CENTER_FROM_BONE
+    _ => CENTER_FROM_WORLD_ORIGIN
+  }
 }
 
 ///|
@@ -6627,12 +23257,64 @@ pub enum SpriteBase3DDrawFlags {
 }
 
 ///|
+pub fn SpriteBase3DDrawFlags::to_int64(self : SpriteBase3DDrawFlags) -> Int64 {
+  match self {
+    FLAG_TRANSPARENT => 0L
+    FLAG_SHADED => 1L
+    FLAG_DOUBLE_SIDED => 2L
+    FLAG_DISABLE_DEPTH_TEST => 3L
+    FLAG_FIXED_SIZE => 4L
+    FLAG_MAX => 5L
+  }
+}
+
+///|
+pub fn SpriteBase3DDrawFlags::from_int64(
+  value : Int64,
+) -> SpriteBase3DDrawFlags {
+  match value {
+    0L => FLAG_TRANSPARENT
+    1L => FLAG_SHADED
+    2L => FLAG_DOUBLE_SIDED
+    3L => FLAG_DISABLE_DEPTH_TEST
+    4L => FLAG_FIXED_SIZE
+    5L => FLAG_MAX
+    _ => FLAG_TRANSPARENT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SpriteBase3DAlphaCutMode {
   ALPHA_CUT_DISABLED = 0
   ALPHA_CUT_DISCARD = 1
   ALPHA_CUT_OPAQUE_PREPASS = 2
   ALPHA_CUT_HASH = 3
+}
+
+///|
+pub fn SpriteBase3DAlphaCutMode::to_int64(
+  self : SpriteBase3DAlphaCutMode,
+) -> Int64 {
+  match self {
+    ALPHA_CUT_DISABLED => 0L
+    ALPHA_CUT_DISCARD => 1L
+    ALPHA_CUT_OPAQUE_PREPASS => 2L
+    ALPHA_CUT_HASH => 3L
+  }
+}
+
+///|
+pub fn SpriteBase3DAlphaCutMode::from_int64(
+  value : Int64,
+) -> SpriteBase3DAlphaCutMode {
+  match value {
+    0L => ALPHA_CUT_DISABLED
+    1L => ALPHA_CUT_DISCARD
+    2L => ALPHA_CUT_OPAQUE_PREPASS
+    3L => ALPHA_CUT_HASH
+    _ => ALPHA_CUT_DISABLED
+  }
 }
 
 ///|
@@ -6644,12 +23326,54 @@ pub enum SpriteFramesLoopMode {
 }
 
 ///|
+pub fn SpriteFramesLoopMode::to_int64(self : SpriteFramesLoopMode) -> Int64 {
+  match self {
+    LOOP_NONE => 0L
+    LOOP_LINEAR => 1L
+    LOOP_PINGPONG => 2L
+  }
+}
+
+///|
+pub fn SpriteFramesLoopMode::from_int64(value : Int64) -> SpriteFramesLoopMode {
+  match value {
+    0L => LOOP_NONE
+    1L => LOOP_LINEAR
+    2L => LOOP_PINGPONG
+    _ => LOOP_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum StreamPeerSocketStatus {
   STATUS_NONE = 0
   STATUS_CONNECTING = 1
   STATUS_CONNECTED = 2
   STATUS_ERROR = 3
+}
+
+///|
+pub fn StreamPeerSocketStatus::to_int64(self : StreamPeerSocketStatus) -> Int64 {
+  match self {
+    STATUS_NONE => 0L
+    STATUS_CONNECTING => 1L
+    STATUS_CONNECTED => 2L
+    STATUS_ERROR => 3L
+  }
+}
+
+///|
+pub fn StreamPeerSocketStatus::from_int64(
+  value : Int64,
+) -> StreamPeerSocketStatus {
+  match value {
+    0L => STATUS_NONE
+    1L => STATUS_CONNECTING
+    2L => STATUS_CONNECTED
+    3L => STATUS_ERROR
+    _ => STATUS_NONE
+  }
 }
 
 ///|
@@ -6663,11 +23387,57 @@ pub enum StreamPeerTLSStatus {
 }
 
 ///|
+pub fn StreamPeerTLSStatus::to_int64(self : StreamPeerTLSStatus) -> Int64 {
+  match self {
+    STATUS_DISCONNECTED => 0L
+    STATUS_HANDSHAKING => 1L
+    STATUS_CONNECTED => 2L
+    STATUS_ERROR => 3L
+    STATUS_ERROR_HOSTNAME_MISMATCH => 4L
+  }
+}
+
+///|
+pub fn StreamPeerTLSStatus::from_int64(value : Int64) -> StreamPeerTLSStatus {
+  match value {
+    0L => STATUS_DISCONNECTED
+    1L => STATUS_HANDSHAKING
+    2L => STATUS_CONNECTED
+    3L => STATUS_ERROR
+    4L => STATUS_ERROR_HOSTNAME_MISMATCH
+    _ => STATUS_DISCONNECTED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum StyleBoxTextureAxisStretchMode {
   AXIS_STRETCH_MODE_STRETCH = 0
   AXIS_STRETCH_MODE_TILE = 1
   AXIS_STRETCH_MODE_TILE_FIT = 2
+}
+
+///|
+pub fn StyleBoxTextureAxisStretchMode::to_int64(
+  self : StyleBoxTextureAxisStretchMode,
+) -> Int64 {
+  match self {
+    AXIS_STRETCH_MODE_STRETCH => 0L
+    AXIS_STRETCH_MODE_TILE => 1L
+    AXIS_STRETCH_MODE_TILE_FIT => 2L
+  }
+}
+
+///|
+pub fn StyleBoxTextureAxisStretchMode::from_int64(
+  value : Int64,
+) -> StyleBoxTextureAxisStretchMode {
+  match value {
+    0L => AXIS_STRETCH_MODE_STRETCH
+    1L => AXIS_STRETCH_MODE_TILE
+    2L => AXIS_STRETCH_MODE_TILE_FIT
+    _ => AXIS_STRETCH_MODE_STRETCH
+  }
 }
 
 ///|
@@ -6679,6 +23449,25 @@ pub enum SubViewportClearMode {
 }
 
 ///|
+pub fn SubViewportClearMode::to_int64(self : SubViewportClearMode) -> Int64 {
+  match self {
+    CLEAR_MODE_ALWAYS => 0L
+    CLEAR_MODE_NEVER => 1L
+    CLEAR_MODE_ONCE => 2L
+  }
+}
+
+///|
+pub fn SubViewportClearMode::from_int64(value : Int64) -> SubViewportClearMode {
+  match value {
+    0L => CLEAR_MODE_ALWAYS
+    1L => CLEAR_MODE_NEVER
+    2L => CLEAR_MODE_ONCE
+    _ => CLEAR_MODE_ALWAYS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SubViewportUpdateMode {
   UPDATE_DISABLED = 0
@@ -6686,6 +23475,31 @@ pub enum SubViewportUpdateMode {
   UPDATE_WHEN_VISIBLE = 2
   UPDATE_WHEN_PARENT_VISIBLE = 3
   UPDATE_ALWAYS = 4
+}
+
+///|
+pub fn SubViewportUpdateMode::to_int64(self : SubViewportUpdateMode) -> Int64 {
+  match self {
+    UPDATE_DISABLED => 0L
+    UPDATE_ONCE => 1L
+    UPDATE_WHEN_VISIBLE => 2L
+    UPDATE_WHEN_PARENT_VISIBLE => 3L
+    UPDATE_ALWAYS => 4L
+  }
+}
+
+///|
+pub fn SubViewportUpdateMode::from_int64(
+  value : Int64,
+) -> SubViewportUpdateMode {
+  match value {
+    0L => UPDATE_DISABLED
+    1L => UPDATE_ONCE
+    2L => UPDATE_WHEN_VISIBLE
+    3L => UPDATE_WHEN_PARENT_VISIBLE
+    4L => UPDATE_ALWAYS
+    _ => UPDATE_DISABLED
+  }
 }
 
 ///|
@@ -6703,10 +23517,66 @@ pub enum SurfaceToolCustomFormat {
 }
 
 ///|
+pub fn SurfaceToolCustomFormat::to_int64(
+  self : SurfaceToolCustomFormat,
+) -> Int64 {
+  match self {
+    CUSTOM_RGBA8_UNORM => 0L
+    CUSTOM_RGBA8_SNORM => 1L
+    CUSTOM_RG_HALF => 2L
+    CUSTOM_RGBA_HALF => 3L
+    CUSTOM_R_FLOAT => 4L
+    CUSTOM_RG_FLOAT => 5L
+    CUSTOM_RGB_FLOAT => 6L
+    CUSTOM_RGBA_FLOAT => 7L
+    CUSTOM_MAX => 8L
+  }
+}
+
+///|
+pub fn SurfaceToolCustomFormat::from_int64(
+  value : Int64,
+) -> SurfaceToolCustomFormat {
+  match value {
+    0L => CUSTOM_RGBA8_UNORM
+    1L => CUSTOM_RGBA8_SNORM
+    2L => CUSTOM_RG_HALF
+    3L => CUSTOM_RGBA_HALF
+    4L => CUSTOM_R_FLOAT
+    5L => CUSTOM_RG_FLOAT
+    6L => CUSTOM_RGB_FLOAT
+    7L => CUSTOM_RGBA_FLOAT
+    8L => CUSTOM_MAX
+    _ => CUSTOM_RGBA8_UNORM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum SurfaceToolSkinWeightCount {
   SKIN_4_WEIGHTS = 0
   SKIN_8_WEIGHTS = 1
+}
+
+///|
+pub fn SurfaceToolSkinWeightCount::to_int64(
+  self : SurfaceToolSkinWeightCount,
+) -> Int64 {
+  match self {
+    SKIN_4_WEIGHTS => 0L
+    SKIN_8_WEIGHTS => 1L
+  }
+}
+
+///|
+pub fn SurfaceToolSkinWeightCount::from_int64(
+  value : Int64,
+) -> SurfaceToolSkinWeightCount {
+  match value {
+    0L => SKIN_4_WEIGHTS
+    1L => SKIN_8_WEIGHTS
+    _ => SKIN_4_WEIGHTS
+  }
 }
 
 ///|
@@ -6719,6 +23589,27 @@ pub enum TabBarAlignmentMode {
 }
 
 ///|
+pub fn TabBarAlignmentMode::to_int64(self : TabBarAlignmentMode) -> Int64 {
+  match self {
+    ALIGNMENT_LEFT => 0L
+    ALIGNMENT_CENTER => 1L
+    ALIGNMENT_RIGHT => 2L
+    ALIGNMENT_MAX => 3L
+  }
+}
+
+///|
+pub fn TabBarAlignmentMode::from_int64(value : Int64) -> TabBarAlignmentMode {
+  match value {
+    0L => ALIGNMENT_LEFT
+    1L => ALIGNMENT_CENTER
+    2L => ALIGNMENT_RIGHT
+    3L => ALIGNMENT_MAX
+    _ => ALIGNMENT_LEFT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TabBarCloseButtonDisplayPolicy {
   CLOSE_BUTTON_SHOW_NEVER = 0
@@ -6728,11 +23619,59 @@ pub enum TabBarCloseButtonDisplayPolicy {
 }
 
 ///|
+pub fn TabBarCloseButtonDisplayPolicy::to_int64(
+  self : TabBarCloseButtonDisplayPolicy,
+) -> Int64 {
+  match self {
+    CLOSE_BUTTON_SHOW_NEVER => 0L
+    CLOSE_BUTTON_SHOW_ACTIVE_ONLY => 1L
+    CLOSE_BUTTON_SHOW_ALWAYS => 2L
+    CLOSE_BUTTON_MAX => 3L
+  }
+}
+
+///|
+pub fn TabBarCloseButtonDisplayPolicy::from_int64(
+  value : Int64,
+) -> TabBarCloseButtonDisplayPolicy {
+  match value {
+    0L => CLOSE_BUTTON_SHOW_NEVER
+    1L => CLOSE_BUTTON_SHOW_ACTIVE_ONLY
+    2L => CLOSE_BUTTON_SHOW_ALWAYS
+    3L => CLOSE_BUTTON_MAX
+    _ => CLOSE_BUTTON_SHOW_NEVER
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TabContainerTabPosition {
   POSITION_TOP = 0
   POSITION_BOTTOM = 1
   POSITION_MAX = 2
+}
+
+///|
+pub fn TabContainerTabPosition::to_int64(
+  self : TabContainerTabPosition,
+) -> Int64 {
+  match self {
+    POSITION_TOP => 0L
+    POSITION_BOTTOM => 1L
+    POSITION_MAX => 2L
+  }
+}
+
+///|
+pub fn TabContainerTabPosition::from_int64(
+  value : Int64,
+) -> TabContainerTabPosition {
+  match value {
+    0L => POSITION_TOP
+    1L => POSITION_BOTTOM
+    2L => POSITION_MAX
+    _ => POSITION_TOP
+  }
 }
 
 ///|
@@ -6773,12 +23712,110 @@ pub enum TextEditMenuItems {
 }
 
 ///|
+pub fn TextEditMenuItems::to_int64(self : TextEditMenuItems) -> Int64 {
+  match self {
+    MENU_CUT => 0L
+    MENU_COPY => 1L
+    MENU_PASTE => 2L
+    MENU_CLEAR => 3L
+    MENU_SELECT_ALL => 4L
+    MENU_UNDO => 5L
+    MENU_REDO => 6L
+    MENU_SUBMENU_TEXT_DIR => 7L
+    MENU_DIR_INHERITED => 8L
+    MENU_DIR_AUTO => 9L
+    MENU_DIR_LTR => 10L
+    MENU_DIR_RTL => 11L
+    MENU_DISPLAY_UCC => 12L
+    MENU_SUBMENU_INSERT_UCC => 13L
+    MENU_INSERT_LRM => 14L
+    MENU_INSERT_RLM => 15L
+    MENU_INSERT_LRE => 16L
+    MENU_INSERT_RLE => 17L
+    MENU_INSERT_LRO => 18L
+    MENU_INSERT_RLO => 19L
+    MENU_INSERT_PDF => 20L
+    MENU_INSERT_ALM => 21L
+    MENU_INSERT_LRI => 22L
+    MENU_INSERT_RLI => 23L
+    MENU_INSERT_FSI => 24L
+    MENU_INSERT_PDI => 25L
+    MENU_INSERT_ZWJ => 26L
+    MENU_INSERT_ZWNJ => 27L
+    MENU_INSERT_WJ => 28L
+    MENU_INSERT_SHY => 29L
+    MENU_EMOJI_AND_SYMBOL => 30L
+    MENU_MAX => 31L
+  }
+}
+
+///|
+pub fn TextEditMenuItems::from_int64(value : Int64) -> TextEditMenuItems {
+  match value {
+    0L => MENU_CUT
+    1L => MENU_COPY
+    2L => MENU_PASTE
+    3L => MENU_CLEAR
+    4L => MENU_SELECT_ALL
+    5L => MENU_UNDO
+    6L => MENU_REDO
+    7L => MENU_SUBMENU_TEXT_DIR
+    8L => MENU_DIR_INHERITED
+    9L => MENU_DIR_AUTO
+    10L => MENU_DIR_LTR
+    11L => MENU_DIR_RTL
+    12L => MENU_DISPLAY_UCC
+    13L => MENU_SUBMENU_INSERT_UCC
+    14L => MENU_INSERT_LRM
+    15L => MENU_INSERT_RLM
+    16L => MENU_INSERT_LRE
+    17L => MENU_INSERT_RLE
+    18L => MENU_INSERT_LRO
+    19L => MENU_INSERT_RLO
+    20L => MENU_INSERT_PDF
+    21L => MENU_INSERT_ALM
+    22L => MENU_INSERT_LRI
+    23L => MENU_INSERT_RLI
+    24L => MENU_INSERT_FSI
+    25L => MENU_INSERT_PDI
+    26L => MENU_INSERT_ZWJ
+    27L => MENU_INSERT_ZWNJ
+    28L => MENU_INSERT_WJ
+    29L => MENU_INSERT_SHY
+    30L => MENU_EMOJI_AND_SYMBOL
+    31L => MENU_MAX
+    _ => MENU_CUT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextEditEditAction {
   ACTION_NONE = 0
   ACTION_TYPING = 1
   ACTION_BACKSPACE = 2
   ACTION_DELETE = 3
+}
+
+///|
+pub fn TextEditEditAction::to_int64(self : TextEditEditAction) -> Int64 {
+  match self {
+    ACTION_NONE => 0L
+    ACTION_TYPING => 1L
+    ACTION_BACKSPACE => 2L
+    ACTION_DELETE => 3L
+  }
+}
+
+///|
+pub fn TextEditEditAction::from_int64(value : Int64) -> TextEditEditAction {
+  match value {
+    0L => ACTION_NONE
+    1L => ACTION_TYPING
+    2L => ACTION_BACKSPACE
+    3L => ACTION_DELETE
+    _ => ACTION_NONE
+  }
 }
 
 ///|
@@ -6790,10 +23827,46 @@ pub enum TextEditSearchFlags {
 }
 
 ///|
+pub fn TextEditSearchFlags::to_int64(self : TextEditSearchFlags) -> Int64 {
+  match self {
+    SEARCH_MATCH_CASE => 1L
+    SEARCH_WHOLE_WORDS => 2L
+    SEARCH_BACKWARDS => 4L
+  }
+}
+
+///|
+pub fn TextEditSearchFlags::from_int64(value : Int64) -> TextEditSearchFlags {
+  match value {
+    1L => SEARCH_MATCH_CASE
+    2L => SEARCH_WHOLE_WORDS
+    4L => SEARCH_BACKWARDS
+    _ => SEARCH_MATCH_CASE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextEditCaretType {
   CARET_TYPE_LINE = 0
   CARET_TYPE_BLOCK = 1
+}
+
+///|
+pub fn TextEditCaretType::to_int64(self : TextEditCaretType) -> Int64 {
+  match self {
+    CARET_TYPE_LINE => 0L
+    CARET_TYPE_BLOCK => 1L
+  }
+}
+
+///|
+pub fn TextEditCaretType::from_int64(value : Int64) -> TextEditCaretType {
+  match value {
+    0L => CARET_TYPE_LINE
+    1L => CARET_TYPE_BLOCK
+    _ => CARET_TYPE_LINE
+  }
 }
 
 ///|
@@ -6807,10 +23880,56 @@ pub enum TextEditSelectionMode {
 }
 
 ///|
+pub fn TextEditSelectionMode::to_int64(self : TextEditSelectionMode) -> Int64 {
+  match self {
+    SELECTION_MODE_NONE => 0L
+    SELECTION_MODE_SHIFT => 1L
+    SELECTION_MODE_POINTER => 2L
+    SELECTION_MODE_WORD => 3L
+    SELECTION_MODE_LINE => 4L
+  }
+}
+
+///|
+pub fn TextEditSelectionMode::from_int64(
+  value : Int64,
+) -> TextEditSelectionMode {
+  match value {
+    0L => SELECTION_MODE_NONE
+    1L => SELECTION_MODE_SHIFT
+    2L => SELECTION_MODE_POINTER
+    3L => SELECTION_MODE_WORD
+    4L => SELECTION_MODE_LINE
+    _ => SELECTION_MODE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextEditLineWrappingMode {
   LINE_WRAPPING_NONE = 0
   LINE_WRAPPING_BOUNDARY = 1
+}
+
+///|
+pub fn TextEditLineWrappingMode::to_int64(
+  self : TextEditLineWrappingMode,
+) -> Int64 {
+  match self {
+    LINE_WRAPPING_NONE => 0L
+    LINE_WRAPPING_BOUNDARY => 1L
+  }
+}
+
+///|
+pub fn TextEditLineWrappingMode::from_int64(
+  value : Int64,
+) -> TextEditLineWrappingMode {
+  match value {
+    0L => LINE_WRAPPING_NONE
+    1L => LINE_WRAPPING_BOUNDARY
+    _ => LINE_WRAPPING_NONE
+  }
 }
 
 ///|
@@ -6822,11 +23941,53 @@ pub enum TextEditGutterType {
 }
 
 ///|
+pub fn TextEditGutterType::to_int64(self : TextEditGutterType) -> Int64 {
+  match self {
+    GUTTER_TYPE_STRING => 0L
+    GUTTER_TYPE_ICON => 1L
+    GUTTER_TYPE_CUSTOM => 2L
+  }
+}
+
+///|
+pub fn TextEditGutterType::from_int64(value : Int64) -> TextEditGutterType {
+  match value {
+    0L => GUTTER_TYPE_STRING
+    1L => GUTTER_TYPE_ICON
+    2L => GUTTER_TYPE_CUSTOM
+    _ => GUTTER_TYPE_STRING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerFontAntialiasing {
   FONT_ANTIALIASING_NONE = 0
   FONT_ANTIALIASING_GRAY = 1
   FONT_ANTIALIASING_LCD = 2
+}
+
+///|
+pub fn TextServerFontAntialiasing::to_int64(
+  self : TextServerFontAntialiasing,
+) -> Int64 {
+  match self {
+    FONT_ANTIALIASING_NONE => 0L
+    FONT_ANTIALIASING_GRAY => 1L
+    FONT_ANTIALIASING_LCD => 2L
+  }
+}
+
+///|
+pub fn TextServerFontAntialiasing::from_int64(
+  value : Int64,
+) -> TextServerFontAntialiasing {
+  match value {
+    0L => FONT_ANTIALIASING_NONE
+    1L => FONT_ANTIALIASING_GRAY
+    2L => FONT_ANTIALIASING_LCD
+    _ => FONT_ANTIALIASING_NONE
+  }
 }
 
 ///|
@@ -6841,6 +24002,35 @@ pub enum TextServerFontLCDSubpixelLayout {
 }
 
 ///|
+pub fn TextServerFontLCDSubpixelLayout::to_int64(
+  self : TextServerFontLCDSubpixelLayout,
+) -> Int64 {
+  match self {
+    FONT_LCD_SUBPIXEL_LAYOUT_NONE => 0L
+    FONT_LCD_SUBPIXEL_LAYOUT_HRGB => 1L
+    FONT_LCD_SUBPIXEL_LAYOUT_HBGR => 2L
+    FONT_LCD_SUBPIXEL_LAYOUT_VRGB => 3L
+    FONT_LCD_SUBPIXEL_LAYOUT_VBGR => 4L
+    FONT_LCD_SUBPIXEL_LAYOUT_MAX => 5L
+  }
+}
+
+///|
+pub fn TextServerFontLCDSubpixelLayout::from_int64(
+  value : Int64,
+) -> TextServerFontLCDSubpixelLayout {
+  match value {
+    0L => FONT_LCD_SUBPIXEL_LAYOUT_NONE
+    1L => FONT_LCD_SUBPIXEL_LAYOUT_HRGB
+    2L => FONT_LCD_SUBPIXEL_LAYOUT_HBGR
+    3L => FONT_LCD_SUBPIXEL_LAYOUT_VRGB
+    4L => FONT_LCD_SUBPIXEL_LAYOUT_VBGR
+    5L => FONT_LCD_SUBPIXEL_LAYOUT_MAX
+    _ => FONT_LCD_SUBPIXEL_LAYOUT_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerDirection {
   DIRECTION_AUTO = 0
@@ -6850,10 +24040,50 @@ pub enum TextServerDirection {
 }
 
 ///|
+pub fn TextServerDirection::to_int64(self : TextServerDirection) -> Int64 {
+  match self {
+    DIRECTION_AUTO => 0L
+    DIRECTION_LTR => 1L
+    DIRECTION_RTL => 2L
+    DIRECTION_INHERITED => 3L
+  }
+}
+
+///|
+pub fn TextServerDirection::from_int64(value : Int64) -> TextServerDirection {
+  match value {
+    0L => DIRECTION_AUTO
+    1L => DIRECTION_LTR
+    2L => DIRECTION_RTL
+    3L => DIRECTION_INHERITED
+    _ => DIRECTION_AUTO
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerOrientation {
   ORIENTATION_HORIZONTAL = 0
   ORIENTATION_VERTICAL = 1
+}
+
+///|
+pub fn TextServerOrientation::to_int64(self : TextServerOrientation) -> Int64 {
+  match self {
+    ORIENTATION_HORIZONTAL => 0L
+    ORIENTATION_VERTICAL => 1L
+  }
+}
+
+///|
+pub fn TextServerOrientation::from_int64(
+  value : Int64,
+) -> TextServerOrientation {
+  match value {
+    0L => ORIENTATION_HORIZONTAL
+    1L => ORIENTATION_VERTICAL
+    _ => ORIENTATION_HORIZONTAL
+  }
 }
 
 ///|
@@ -6866,6 +24096,29 @@ pub enum TextServerAutowrapMode {
 }
 
 ///|
+pub fn TextServerAutowrapMode::to_int64(self : TextServerAutowrapMode) -> Int64 {
+  match self {
+    AUTOWRAP_OFF => 0L
+    AUTOWRAP_ARBITRARY => 1L
+    AUTOWRAP_WORD => 2L
+    AUTOWRAP_WORD_SMART => 3L
+  }
+}
+
+///|
+pub fn TextServerAutowrapMode::from_int64(
+  value : Int64,
+) -> TextServerAutowrapMode {
+  match value {
+    0L => AUTOWRAP_OFF
+    1L => AUTOWRAP_ARBITRARY
+    2L => AUTOWRAP_WORD
+    3L => AUTOWRAP_WORD_SMART
+    _ => AUTOWRAP_OFF
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerVisibleCharactersBehavior {
   VC_CHARS_BEFORE_SHAPING = 0
@@ -6873,6 +24126,33 @@ pub enum TextServerVisibleCharactersBehavior {
   VC_GLYPHS_AUTO = 2
   VC_GLYPHS_LTR = 3
   VC_GLYPHS_RTL = 4
+}
+
+///|
+pub fn TextServerVisibleCharactersBehavior::to_int64(
+  self : TextServerVisibleCharactersBehavior,
+) -> Int64 {
+  match self {
+    VC_CHARS_BEFORE_SHAPING => 0L
+    VC_CHARS_AFTER_SHAPING => 1L
+    VC_GLYPHS_AUTO => 2L
+    VC_GLYPHS_LTR => 3L
+    VC_GLYPHS_RTL => 4L
+  }
+}
+
+///|
+pub fn TextServerVisibleCharactersBehavior::from_int64(
+  value : Int64,
+) -> TextServerVisibleCharactersBehavior {
+  match value {
+    0L => VC_CHARS_BEFORE_SHAPING
+    1L => VC_CHARS_AFTER_SHAPING
+    2L => VC_GLYPHS_AUTO
+    3L => VC_GLYPHS_LTR
+    4L => VC_GLYPHS_RTL
+    _ => VC_CHARS_BEFORE_SHAPING
+  }
 }
 
 ///|
@@ -6888,11 +24168,61 @@ pub enum TextServerOverrunBehavior {
 }
 
 ///|
+pub fn TextServerOverrunBehavior::to_int64(
+  self : TextServerOverrunBehavior,
+) -> Int64 {
+  match self {
+    OVERRUN_NO_TRIMMING => 0L
+    OVERRUN_TRIM_CHAR => 1L
+    OVERRUN_TRIM_WORD => 2L
+    OVERRUN_TRIM_ELLIPSIS => 3L
+    OVERRUN_TRIM_WORD_ELLIPSIS => 4L
+    OVERRUN_TRIM_ELLIPSIS_FORCE => 5L
+    OVERRUN_TRIM_WORD_ELLIPSIS_FORCE => 6L
+  }
+}
+
+///|
+pub fn TextServerOverrunBehavior::from_int64(
+  value : Int64,
+) -> TextServerOverrunBehavior {
+  match value {
+    0L => OVERRUN_NO_TRIMMING
+    1L => OVERRUN_TRIM_CHAR
+    2L => OVERRUN_TRIM_WORD
+    3L => OVERRUN_TRIM_ELLIPSIS
+    4L => OVERRUN_TRIM_WORD_ELLIPSIS
+    5L => OVERRUN_TRIM_ELLIPSIS_FORCE
+    6L => OVERRUN_TRIM_WORD_ELLIPSIS_FORCE
+    _ => OVERRUN_NO_TRIMMING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerHinting {
   HINTING_NONE = 0
   HINTING_LIGHT = 1
   HINTING_NORMAL = 2
+}
+
+///|
+pub fn TextServerHinting::to_int64(self : TextServerHinting) -> Int64 {
+  match self {
+    HINTING_NONE => 0L
+    HINTING_LIGHT => 1L
+    HINTING_NORMAL => 2L
+  }
+}
+
+///|
+pub fn TextServerHinting::from_int64(value : Int64) -> TextServerHinting {
+  match value {
+    0L => HINTING_NONE
+    1L => HINTING_LIGHT
+    2L => HINTING_NORMAL
+    _ => HINTING_NONE
+  }
 }
 
 ///|
@@ -6904,6 +24234,35 @@ pub enum TextServerSubpixelPositioning {
   SUBPIXEL_POSITIONING_ONE_QUARTER = 3
   SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE = 20
   SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE = 16
+}
+
+///|
+pub fn TextServerSubpixelPositioning::to_int64(
+  self : TextServerSubpixelPositioning,
+) -> Int64 {
+  match self {
+    SUBPIXEL_POSITIONING_DISABLED => 0L
+    SUBPIXEL_POSITIONING_AUTO => 1L
+    SUBPIXEL_POSITIONING_ONE_HALF => 2L
+    SUBPIXEL_POSITIONING_ONE_QUARTER => 3L
+    SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE => 20L
+    SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE => 16L
+  }
+}
+
+///|
+pub fn TextServerSubpixelPositioning::from_int64(
+  value : Int64,
+) -> TextServerSubpixelPositioning {
+  match value {
+    0L => SUBPIXEL_POSITIONING_DISABLED
+    1L => SUBPIXEL_POSITIONING_AUTO
+    2L => SUBPIXEL_POSITIONING_ONE_HALF
+    3L => SUBPIXEL_POSITIONING_ONE_QUARTER
+    20L => SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE
+    16L => SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE
+    _ => SUBPIXEL_POSITIONING_DISABLED
+  }
 }
 
 ///|
@@ -6927,11 +24286,77 @@ pub enum TextServerFeature {
 }
 
 ///|
+pub fn TextServerFeature::to_int64(self : TextServerFeature) -> Int64 {
+  match self {
+    FEATURE_SIMPLE_LAYOUT => 1L
+    FEATURE_BIDI_LAYOUT => 2L
+    FEATURE_VERTICAL_LAYOUT => 4L
+    FEATURE_SHAPING => 8L
+    FEATURE_KASHIDA_JUSTIFICATION => 16L
+    FEATURE_BREAK_ITERATORS => 32L
+    FEATURE_FONT_BITMAP => 64L
+    FEATURE_FONT_DYNAMIC => 128L
+    FEATURE_FONT_MSDF => 256L
+    FEATURE_FONT_SYSTEM => 512L
+    FEATURE_FONT_VARIABLE => 1024L
+    FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION => 2048L
+    FEATURE_USE_SUPPORT_DATA => 4096L
+    FEATURE_UNICODE_IDENTIFIERS => 8192L
+    FEATURE_UNICODE_SECURITY => 16384L
+  }
+}
+
+///|
+pub fn TextServerFeature::from_int64(value : Int64) -> TextServerFeature {
+  match value {
+    1L => FEATURE_SIMPLE_LAYOUT
+    2L => FEATURE_BIDI_LAYOUT
+    4L => FEATURE_VERTICAL_LAYOUT
+    8L => FEATURE_SHAPING
+    16L => FEATURE_KASHIDA_JUSTIFICATION
+    32L => FEATURE_BREAK_ITERATORS
+    64L => FEATURE_FONT_BITMAP
+    128L => FEATURE_FONT_DYNAMIC
+    256L => FEATURE_FONT_MSDF
+    512L => FEATURE_FONT_SYSTEM
+    1024L => FEATURE_FONT_VARIABLE
+    2048L => FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION
+    4096L => FEATURE_USE_SUPPORT_DATA
+    8192L => FEATURE_UNICODE_IDENTIFIERS
+    16384L => FEATURE_UNICODE_SECURITY
+    _ => FEATURE_SIMPLE_LAYOUT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerContourPointTag {
   CONTOUR_CURVE_TAG_ON = 1
   CONTOUR_CURVE_TAG_OFF_CONIC = 0
   CONTOUR_CURVE_TAG_OFF_CUBIC = 2
+}
+
+///|
+pub fn TextServerContourPointTag::to_int64(
+  self : TextServerContourPointTag,
+) -> Int64 {
+  match self {
+    CONTOUR_CURVE_TAG_ON => 1L
+    CONTOUR_CURVE_TAG_OFF_CONIC => 0L
+    CONTOUR_CURVE_TAG_OFF_CUBIC => 2L
+  }
+}
+
+///|
+pub fn TextServerContourPointTag::from_int64(
+  value : Int64,
+) -> TextServerContourPointTag {
+  match value {
+    1L => CONTOUR_CURVE_TAG_ON
+    0L => CONTOUR_CURVE_TAG_OFF_CONIC
+    2L => CONTOUR_CURVE_TAG_OFF_CUBIC
+    _ => CONTOUR_CURVE_TAG_ON
+  }
 }
 
 ///|
@@ -6942,6 +24367,31 @@ pub enum TextServerSpacingType {
   SPACING_TOP = 2
   SPACING_BOTTOM = 3
   SPACING_MAX = 4
+}
+
+///|
+pub fn TextServerSpacingType::to_int64(self : TextServerSpacingType) -> Int64 {
+  match self {
+    SPACING_GLYPH => 0L
+    SPACING_SPACE => 1L
+    SPACING_TOP => 2L
+    SPACING_BOTTOM => 3L
+    SPACING_MAX => 4L
+  }
+}
+
+///|
+pub fn TextServerSpacingType::from_int64(
+  value : Int64,
+) -> TextServerSpacingType {
+  match value {
+    0L => SPACING_GLYPH
+    1L => SPACING_SPACE
+    2L => SPACING_TOP
+    3L => SPACING_BOTTOM
+    4L => SPACING_MAX
+    _ => SPACING_GLYPH
+  }
 }
 
 ///|
@@ -6957,11 +24407,65 @@ pub enum TextServerStructuredTextParser {
 }
 
 ///|
+pub fn TextServerStructuredTextParser::to_int64(
+  self : TextServerStructuredTextParser,
+) -> Int64 {
+  match self {
+    STRUCTURED_TEXT_DEFAULT => 0L
+    STRUCTURED_TEXT_URI => 1L
+    STRUCTURED_TEXT_FILE => 2L
+    STRUCTURED_TEXT_EMAIL => 3L
+    STRUCTURED_TEXT_LIST => 4L
+    STRUCTURED_TEXT_GDSCRIPT => 5L
+    STRUCTURED_TEXT_CUSTOM => 6L
+  }
+}
+
+///|
+pub fn TextServerStructuredTextParser::from_int64(
+  value : Int64,
+) -> TextServerStructuredTextParser {
+  match value {
+    0L => STRUCTURED_TEXT_DEFAULT
+    1L => STRUCTURED_TEXT_URI
+    2L => STRUCTURED_TEXT_FILE
+    3L => STRUCTURED_TEXT_EMAIL
+    4L => STRUCTURED_TEXT_LIST
+    5L => STRUCTURED_TEXT_GDSCRIPT
+    6L => STRUCTURED_TEXT_CUSTOM
+    _ => STRUCTURED_TEXT_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextServerFixedSizeScaleMode {
   FIXED_SIZE_SCALE_DISABLE = 0
   FIXED_SIZE_SCALE_INTEGER_ONLY = 1
   FIXED_SIZE_SCALE_ENABLED = 2
+}
+
+///|
+pub fn TextServerFixedSizeScaleMode::to_int64(
+  self : TextServerFixedSizeScaleMode,
+) -> Int64 {
+  match self {
+    FIXED_SIZE_SCALE_DISABLE => 0L
+    FIXED_SIZE_SCALE_INTEGER_ONLY => 1L
+    FIXED_SIZE_SCALE_ENABLED => 2L
+  }
+}
+
+///|
+pub fn TextServerFixedSizeScaleMode::from_int64(
+  value : Int64,
+) -> TextServerFixedSizeScaleMode {
+  match value {
+    0L => FIXED_SIZE_SCALE_DISABLE
+    1L => FIXED_SIZE_SCALE_INTEGER_ONLY
+    2L => FIXED_SIZE_SCALE_ENABLED
+    _ => FIXED_SIZE_SCALE_DISABLE
+  }
 }
 
 ///|
@@ -6977,11 +24481,65 @@ pub enum TextureButtonStretchMode {
 }
 
 ///|
+pub fn TextureButtonStretchMode::to_int64(
+  self : TextureButtonStretchMode,
+) -> Int64 {
+  match self {
+    STRETCH_SCALE => 0L
+    STRETCH_TILE => 1L
+    STRETCH_KEEP => 2L
+    STRETCH_KEEP_CENTERED => 3L
+    STRETCH_KEEP_ASPECT => 4L
+    STRETCH_KEEP_ASPECT_CENTERED => 5L
+    STRETCH_KEEP_ASPECT_COVERED => 6L
+  }
+}
+
+///|
+pub fn TextureButtonStretchMode::from_int64(
+  value : Int64,
+) -> TextureButtonStretchMode {
+  match value {
+    0L => STRETCH_SCALE
+    1L => STRETCH_TILE
+    2L => STRETCH_KEEP
+    3L => STRETCH_KEEP_CENTERED
+    4L => STRETCH_KEEP_ASPECT
+    5L => STRETCH_KEEP_ASPECT_CENTERED
+    6L => STRETCH_KEEP_ASPECT_COVERED
+    _ => STRETCH_SCALE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextureLayeredLayeredType {
   LAYERED_TYPE_2D_ARRAY = 0
   LAYERED_TYPE_CUBEMAP = 1
   LAYERED_TYPE_CUBEMAP_ARRAY = 2
+}
+
+///|
+pub fn TextureLayeredLayeredType::to_int64(
+  self : TextureLayeredLayeredType,
+) -> Int64 {
+  match self {
+    LAYERED_TYPE_2D_ARRAY => 0L
+    LAYERED_TYPE_CUBEMAP => 1L
+    LAYERED_TYPE_CUBEMAP_ARRAY => 2L
+  }
+}
+
+///|
+pub fn TextureLayeredLayeredType::from_int64(
+  value : Int64,
+) -> TextureLayeredLayeredType {
+  match value {
+    0L => LAYERED_TYPE_2D_ARRAY
+    1L => LAYERED_TYPE_CUBEMAP
+    2L => LAYERED_TYPE_CUBEMAP_ARRAY
+    _ => LAYERED_TYPE_2D_ARRAY
+  }
 }
 
 ///|
@@ -6999,6 +24557,41 @@ pub enum TextureProgressBarFillMode {
 }
 
 ///|
+pub fn TextureProgressBarFillMode::to_int64(
+  self : TextureProgressBarFillMode,
+) -> Int64 {
+  match self {
+    FILL_LEFT_TO_RIGHT => 0L
+    FILL_RIGHT_TO_LEFT => 1L
+    FILL_TOP_TO_BOTTOM => 2L
+    FILL_BOTTOM_TO_TOP => 3L
+    FILL_CLOCKWISE => 4L
+    FILL_COUNTER_CLOCKWISE => 5L
+    FILL_BILINEAR_LEFT_AND_RIGHT => 6L
+    FILL_BILINEAR_TOP_AND_BOTTOM => 7L
+    FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE => 8L
+  }
+}
+
+///|
+pub fn TextureProgressBarFillMode::from_int64(
+  value : Int64,
+) -> TextureProgressBarFillMode {
+  match value {
+    0L => FILL_LEFT_TO_RIGHT
+    1L => FILL_RIGHT_TO_LEFT
+    2L => FILL_TOP_TO_BOTTOM
+    3L => FILL_BOTTOM_TO_TOP
+    4L => FILL_CLOCKWISE
+    5L => FILL_COUNTER_CLOCKWISE
+    6L => FILL_BILINEAR_LEFT_AND_RIGHT
+    7L => FILL_BILINEAR_TOP_AND_BOTTOM
+    8L => FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE
+    _ => FILL_LEFT_TO_RIGHT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TextureRectExpandMode {
   EXPAND_KEEP_SIZE = 0
@@ -7007,6 +24600,33 @@ pub enum TextureRectExpandMode {
   EXPAND_FIT_WIDTH_PROPORTIONAL = 3
   EXPAND_FIT_HEIGHT = 4
   EXPAND_FIT_HEIGHT_PROPORTIONAL = 5
+}
+
+///|
+pub fn TextureRectExpandMode::to_int64(self : TextureRectExpandMode) -> Int64 {
+  match self {
+    EXPAND_KEEP_SIZE => 0L
+    EXPAND_IGNORE_SIZE => 1L
+    EXPAND_FIT_WIDTH => 2L
+    EXPAND_FIT_WIDTH_PROPORTIONAL => 3L
+    EXPAND_FIT_HEIGHT => 4L
+    EXPAND_FIT_HEIGHT_PROPORTIONAL => 5L
+  }
+}
+
+///|
+pub fn TextureRectExpandMode::from_int64(
+  value : Int64,
+) -> TextureRectExpandMode {
+  match value {
+    0L => EXPAND_KEEP_SIZE
+    1L => EXPAND_IGNORE_SIZE
+    2L => EXPAND_FIT_WIDTH
+    3L => EXPAND_FIT_WIDTH_PROPORTIONAL
+    4L => EXPAND_FIT_HEIGHT
+    5L => EXPAND_FIT_HEIGHT_PROPORTIONAL
+    _ => EXPAND_KEEP_SIZE
+  }
 }
 
 ///|
@@ -7022,6 +24642,35 @@ pub enum TextureRectStretchMode {
 }
 
 ///|
+pub fn TextureRectStretchMode::to_int64(self : TextureRectStretchMode) -> Int64 {
+  match self {
+    STRETCH_SCALE => 0L
+    STRETCH_TILE => 1L
+    STRETCH_KEEP => 2L
+    STRETCH_KEEP_CENTERED => 3L
+    STRETCH_KEEP_ASPECT => 4L
+    STRETCH_KEEP_ASPECT_CENTERED => 5L
+    STRETCH_KEEP_ASPECT_COVERED => 6L
+  }
+}
+
+///|
+pub fn TextureRectStretchMode::from_int64(
+  value : Int64,
+) -> TextureRectStretchMode {
+  match value {
+    0L => STRETCH_SCALE
+    1L => STRETCH_TILE
+    2L => STRETCH_KEEP
+    3L => STRETCH_KEEP_CENTERED
+    4L => STRETCH_KEEP_ASPECT
+    5L => STRETCH_KEEP_ASPECT_CENTERED
+    6L => STRETCH_KEEP_ASPECT_COVERED
+    _ => STRETCH_SCALE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ThemeDataType {
   DATA_TYPE_COLOR = 0
@@ -7034,11 +24683,57 @@ pub enum ThemeDataType {
 }
 
 ///|
+pub fn ThemeDataType::to_int64(self : ThemeDataType) -> Int64 {
+  match self {
+    DATA_TYPE_COLOR => 0L
+    DATA_TYPE_CONSTANT => 1L
+    DATA_TYPE_FONT => 2L
+    DATA_TYPE_FONT_SIZE => 3L
+    DATA_TYPE_ICON => 4L
+    DATA_TYPE_STYLEBOX => 5L
+    DATA_TYPE_MAX => 6L
+  }
+}
+
+///|
+pub fn ThemeDataType::from_int64(value : Int64) -> ThemeDataType {
+  match value {
+    0L => DATA_TYPE_COLOR
+    1L => DATA_TYPE_CONSTANT
+    2L => DATA_TYPE_FONT
+    3L => DATA_TYPE_FONT_SIZE
+    4L => DATA_TYPE_ICON
+    5L => DATA_TYPE_STYLEBOX
+    6L => DATA_TYPE_MAX
+    _ => DATA_TYPE_COLOR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ThreadPriority {
   PRIORITY_LOW = 0
   PRIORITY_NORMAL = 1
   PRIORITY_HIGH = 2
+}
+
+///|
+pub fn ThreadPriority::to_int64(self : ThreadPriority) -> Int64 {
+  match self {
+    PRIORITY_LOW => 0L
+    PRIORITY_NORMAL => 1L
+    PRIORITY_HIGH => 2L
+  }
+}
+
+///|
+pub fn ThreadPriority::from_int64(value : Int64) -> ThreadPriority {
+  match value {
+    0L => PRIORITY_LOW
+    1L => PRIORITY_NORMAL
+    2L => PRIORITY_HIGH
+    _ => PRIORITY_LOW
+  }
 }
 
 ///|
@@ -7050,11 +24745,55 @@ pub enum TileMapVisibilityMode {
 }
 
 ///|
+pub fn TileMapVisibilityMode::to_int64(self : TileMapVisibilityMode) -> Int64 {
+  match self {
+    VISIBILITY_MODE_DEFAULT => 0L
+    VISIBILITY_MODE_FORCE_HIDE => 2L
+    VISIBILITY_MODE_FORCE_SHOW => 1L
+  }
+}
+
+///|
+pub fn TileMapVisibilityMode::from_int64(
+  value : Int64,
+) -> TileMapVisibilityMode {
+  match value {
+    0L => VISIBILITY_MODE_DEFAULT
+    2L => VISIBILITY_MODE_FORCE_HIDE
+    1L => VISIBILITY_MODE_FORCE_SHOW
+    _ => VISIBILITY_MODE_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TileMapLayerDebugVisibilityMode {
   DEBUG_VISIBILITY_MODE_DEFAULT = 0
   DEBUG_VISIBILITY_MODE_FORCE_HIDE = 2
   DEBUG_VISIBILITY_MODE_FORCE_SHOW = 1
+}
+
+///|
+pub fn TileMapLayerDebugVisibilityMode::to_int64(
+  self : TileMapLayerDebugVisibilityMode,
+) -> Int64 {
+  match self {
+    DEBUG_VISIBILITY_MODE_DEFAULT => 0L
+    DEBUG_VISIBILITY_MODE_FORCE_HIDE => 2L
+    DEBUG_VISIBILITY_MODE_FORCE_SHOW => 1L
+  }
+}
+
+///|
+pub fn TileMapLayerDebugVisibilityMode::from_int64(
+  value : Int64,
+) -> TileMapLayerDebugVisibilityMode {
+  match value {
+    0L => DEBUG_VISIBILITY_MODE_DEFAULT
+    2L => DEBUG_VISIBILITY_MODE_FORCE_HIDE
+    1L => DEBUG_VISIBILITY_MODE_FORCE_SHOW
+    _ => DEBUG_VISIBILITY_MODE_DEFAULT
+  }
 }
 
 ///|
@@ -7064,6 +24803,27 @@ pub enum TileSetTileShape {
   TILE_SHAPE_ISOMETRIC = 1
   TILE_SHAPE_HALF_OFFSET_SQUARE = 2
   TILE_SHAPE_HEXAGON = 3
+}
+
+///|
+pub fn TileSetTileShape::to_int64(self : TileSetTileShape) -> Int64 {
+  match self {
+    TILE_SHAPE_SQUARE => 0L
+    TILE_SHAPE_ISOMETRIC => 1L
+    TILE_SHAPE_HALF_OFFSET_SQUARE => 2L
+    TILE_SHAPE_HEXAGON => 3L
+  }
+}
+
+///|
+pub fn TileSetTileShape::from_int64(value : Int64) -> TileSetTileShape {
+  match value {
+    0L => TILE_SHAPE_SQUARE
+    1L => TILE_SHAPE_ISOMETRIC
+    2L => TILE_SHAPE_HALF_OFFSET_SQUARE
+    3L => TILE_SHAPE_HEXAGON
+    _ => TILE_SHAPE_SQUARE
+  }
 }
 
 ///|
@@ -7078,10 +24838,54 @@ pub enum TileSetTileLayout {
 }
 
 ///|
+pub fn TileSetTileLayout::to_int64(self : TileSetTileLayout) -> Int64 {
+  match self {
+    TILE_LAYOUT_STACKED => 0L
+    TILE_LAYOUT_STACKED_OFFSET => 1L
+    TILE_LAYOUT_STAIRS_RIGHT => 2L
+    TILE_LAYOUT_STAIRS_DOWN => 3L
+    TILE_LAYOUT_DIAMOND_RIGHT => 4L
+    TILE_LAYOUT_DIAMOND_DOWN => 5L
+  }
+}
+
+///|
+pub fn TileSetTileLayout::from_int64(value : Int64) -> TileSetTileLayout {
+  match value {
+    0L => TILE_LAYOUT_STACKED
+    1L => TILE_LAYOUT_STACKED_OFFSET
+    2L => TILE_LAYOUT_STAIRS_RIGHT
+    3L => TILE_LAYOUT_STAIRS_DOWN
+    4L => TILE_LAYOUT_DIAMOND_RIGHT
+    5L => TILE_LAYOUT_DIAMOND_DOWN
+    _ => TILE_LAYOUT_STACKED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TileSetTileOffsetAxis {
   TILE_OFFSET_AXIS_HORIZONTAL = 0
   TILE_OFFSET_AXIS_VERTICAL = 1
+}
+
+///|
+pub fn TileSetTileOffsetAxis::to_int64(self : TileSetTileOffsetAxis) -> Int64 {
+  match self {
+    TILE_OFFSET_AXIS_HORIZONTAL => 0L
+    TILE_OFFSET_AXIS_VERTICAL => 1L
+  }
+}
+
+///|
+pub fn TileSetTileOffsetAxis::from_int64(
+  value : Int64,
+) -> TileSetTileOffsetAxis {
+  match value {
+    0L => TILE_OFFSET_AXIS_HORIZONTAL
+    1L => TILE_OFFSET_AXIS_VERTICAL
+    _ => TILE_OFFSET_AXIS_HORIZONTAL
+  }
 }
 
 ///|
@@ -7106,6 +24910,51 @@ pub enum TileSetCellNeighbor {
 }
 
 ///|
+pub fn TileSetCellNeighbor::to_int64(self : TileSetCellNeighbor) -> Int64 {
+  match self {
+    CELL_NEIGHBOR_RIGHT_SIDE => 0L
+    CELL_NEIGHBOR_RIGHT_CORNER => 1L
+    CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE => 2L
+    CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER => 3L
+    CELL_NEIGHBOR_BOTTOM_SIDE => 4L
+    CELL_NEIGHBOR_BOTTOM_CORNER => 5L
+    CELL_NEIGHBOR_BOTTOM_LEFT_SIDE => 6L
+    CELL_NEIGHBOR_BOTTOM_LEFT_CORNER => 7L
+    CELL_NEIGHBOR_LEFT_SIDE => 8L
+    CELL_NEIGHBOR_LEFT_CORNER => 9L
+    CELL_NEIGHBOR_TOP_LEFT_SIDE => 10L
+    CELL_NEIGHBOR_TOP_LEFT_CORNER => 11L
+    CELL_NEIGHBOR_TOP_SIDE => 12L
+    CELL_NEIGHBOR_TOP_CORNER => 13L
+    CELL_NEIGHBOR_TOP_RIGHT_SIDE => 14L
+    CELL_NEIGHBOR_TOP_RIGHT_CORNER => 15L
+  }
+}
+
+///|
+pub fn TileSetCellNeighbor::from_int64(value : Int64) -> TileSetCellNeighbor {
+  match value {
+    0L => CELL_NEIGHBOR_RIGHT_SIDE
+    1L => CELL_NEIGHBOR_RIGHT_CORNER
+    2L => CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE
+    3L => CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER
+    4L => CELL_NEIGHBOR_BOTTOM_SIDE
+    5L => CELL_NEIGHBOR_BOTTOM_CORNER
+    6L => CELL_NEIGHBOR_BOTTOM_LEFT_SIDE
+    7L => CELL_NEIGHBOR_BOTTOM_LEFT_CORNER
+    8L => CELL_NEIGHBOR_LEFT_SIDE
+    9L => CELL_NEIGHBOR_LEFT_CORNER
+    10L => CELL_NEIGHBOR_TOP_LEFT_SIDE
+    11L => CELL_NEIGHBOR_TOP_LEFT_CORNER
+    12L => CELL_NEIGHBOR_TOP_SIDE
+    13L => CELL_NEIGHBOR_TOP_CORNER
+    14L => CELL_NEIGHBOR_TOP_RIGHT_SIDE
+    15L => CELL_NEIGHBOR_TOP_RIGHT_CORNER
+    _ => CELL_NEIGHBOR_RIGHT_SIDE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TileSetTerrainMode {
   TERRAIN_MODE_MATCH_CORNERS_AND_SIDES = 0
@@ -7114,11 +24963,53 @@ pub enum TileSetTerrainMode {
 }
 
 ///|
+pub fn TileSetTerrainMode::to_int64(self : TileSetTerrainMode) -> Int64 {
+  match self {
+    TERRAIN_MODE_MATCH_CORNERS_AND_SIDES => 0L
+    TERRAIN_MODE_MATCH_CORNERS => 1L
+    TERRAIN_MODE_MATCH_SIDES => 2L
+  }
+}
+
+///|
+pub fn TileSetTerrainMode::from_int64(value : Int64) -> TileSetTerrainMode {
+  match value {
+    0L => TERRAIN_MODE_MATCH_CORNERS_AND_SIDES
+    1L => TERRAIN_MODE_MATCH_CORNERS
+    2L => TERRAIN_MODE_MATCH_SIDES
+    _ => TERRAIN_MODE_MATCH_CORNERS_AND_SIDES
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TileSetAtlasSourceTileAnimationMode {
   TILE_ANIMATION_MODE_DEFAULT = 0
   TILE_ANIMATION_MODE_RANDOM_START_TIMES = 1
   TILE_ANIMATION_MODE_MAX = 2
+}
+
+///|
+pub fn TileSetAtlasSourceTileAnimationMode::to_int64(
+  self : TileSetAtlasSourceTileAnimationMode,
+) -> Int64 {
+  match self {
+    TILE_ANIMATION_MODE_DEFAULT => 0L
+    TILE_ANIMATION_MODE_RANDOM_START_TIMES => 1L
+    TILE_ANIMATION_MODE_MAX => 2L
+  }
+}
+
+///|
+pub fn TileSetAtlasSourceTileAnimationMode::from_int64(
+  value : Int64,
+) -> TileSetAtlasSourceTileAnimationMode {
+  match value {
+    0L => TILE_ANIMATION_MODE_DEFAULT
+    1L => TILE_ANIMATION_MODE_RANDOM_START_TIMES
+    2L => TILE_ANIMATION_MODE_MAX
+    _ => TILE_ANIMATION_MODE_DEFAULT
+  }
 }
 
 ///|
@@ -7139,6 +25030,43 @@ pub enum TimeMonth {
 }
 
 ///|
+pub fn TimeMonth::to_int64(self : TimeMonth) -> Int64 {
+  match self {
+    MONTH_JANUARY => 1L
+    MONTH_FEBRUARY => 2L
+    MONTH_MARCH => 3L
+    MONTH_APRIL => 4L
+    MONTH_MAY => 5L
+    MONTH_JUNE => 6L
+    MONTH_JULY => 7L
+    MONTH_AUGUST => 8L
+    MONTH_SEPTEMBER => 9L
+    MONTH_OCTOBER => 10L
+    MONTH_NOVEMBER => 11L
+    MONTH_DECEMBER => 12L
+  }
+}
+
+///|
+pub fn TimeMonth::from_int64(value : Int64) -> TimeMonth {
+  match value {
+    1L => MONTH_JANUARY
+    2L => MONTH_FEBRUARY
+    3L => MONTH_MARCH
+    4L => MONTH_APRIL
+    5L => MONTH_MAY
+    6L => MONTH_JUNE
+    7L => MONTH_JULY
+    8L => MONTH_AUGUST
+    9L => MONTH_SEPTEMBER
+    10L => MONTH_OCTOBER
+    11L => MONTH_NOVEMBER
+    12L => MONTH_DECEMBER
+    _ => MONTH_JANUARY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TimeWeekday {
   WEEKDAY_SUNDAY = 0
@@ -7151,6 +25079,33 @@ pub enum TimeWeekday {
 }
 
 ///|
+pub fn TimeWeekday::to_int64(self : TimeWeekday) -> Int64 {
+  match self {
+    WEEKDAY_SUNDAY => 0L
+    WEEKDAY_MONDAY => 1L
+    WEEKDAY_TUESDAY => 2L
+    WEEKDAY_WEDNESDAY => 3L
+    WEEKDAY_THURSDAY => 4L
+    WEEKDAY_FRIDAY => 5L
+    WEEKDAY_SATURDAY => 6L
+  }
+}
+
+///|
+pub fn TimeWeekday::from_int64(value : Int64) -> TimeWeekday {
+  match value {
+    0L => WEEKDAY_SUNDAY
+    1L => WEEKDAY_MONDAY
+    2L => WEEKDAY_TUESDAY
+    3L => WEEKDAY_WEDNESDAY
+    4L => WEEKDAY_THURSDAY
+    5L => WEEKDAY_FRIDAY
+    6L => WEEKDAY_SATURDAY
+    _ => WEEKDAY_SUNDAY
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TimerTimerProcessCallback {
   TIMER_PROCESS_PHYSICS = 0
@@ -7158,10 +25113,52 @@ pub enum TimerTimerProcessCallback {
 }
 
 ///|
+pub fn TimerTimerProcessCallback::to_int64(
+  self : TimerTimerProcessCallback,
+) -> Int64 {
+  match self {
+    TIMER_PROCESS_PHYSICS => 0L
+    TIMER_PROCESS_IDLE => 1L
+  }
+}
+
+///|
+pub fn TimerTimerProcessCallback::from_int64(
+  value : Int64,
+) -> TimerTimerProcessCallback {
+  match value {
+    0L => TIMER_PROCESS_PHYSICS
+    1L => TIMER_PROCESS_IDLE
+    _ => TIMER_PROCESS_PHYSICS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TouchScreenButtonVisibilityMode {
   VISIBILITY_ALWAYS = 0
   VISIBILITY_TOUCHSCREEN_ONLY = 1
+}
+
+///|
+pub fn TouchScreenButtonVisibilityMode::to_int64(
+  self : TouchScreenButtonVisibilityMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_ALWAYS => 0L
+    VISIBILITY_TOUCHSCREEN_ONLY => 1L
+  }
+}
+
+///|
+pub fn TouchScreenButtonVisibilityMode::from_int64(
+  value : Int64,
+) -> TouchScreenButtonVisibilityMode {
+  match value {
+    0L => VISIBILITY_ALWAYS
+    1L => VISIBILITY_TOUCHSCREEN_ONLY
+    _ => VISIBILITY_ALWAYS
+  }
 }
 
 ///|
@@ -7173,11 +25170,49 @@ pub enum TreeSelectMode {
 }
 
 ///|
+pub fn TreeSelectMode::to_int64(self : TreeSelectMode) -> Int64 {
+  match self {
+    SELECT_SINGLE => 0L
+    SELECT_ROW => 1L
+    SELECT_MULTI => 2L
+  }
+}
+
+///|
+pub fn TreeSelectMode::from_int64(value : Int64) -> TreeSelectMode {
+  match value {
+    0L => SELECT_SINGLE
+    1L => SELECT_ROW
+    2L => SELECT_MULTI
+    _ => SELECT_SINGLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TreeDropModeFlags {
   DROP_MODE_DISABLED = 0
   DROP_MODE_ON_ITEM = 1
   DROP_MODE_INBETWEEN = 2
+}
+
+///|
+pub fn TreeDropModeFlags::to_int64(self : TreeDropModeFlags) -> Int64 {
+  match self {
+    DROP_MODE_DISABLED => 0L
+    DROP_MODE_ON_ITEM => 1L
+    DROP_MODE_INBETWEEN => 2L
+  }
+}
+
+///|
+pub fn TreeDropModeFlags::from_int64(value : Int64) -> TreeDropModeFlags {
+  match value {
+    0L => DROP_MODE_DISABLED
+    1L => DROP_MODE_ON_ITEM
+    2L => DROP_MODE_INBETWEEN
+    _ => DROP_MODE_DISABLED
+  }
 }
 
 ///|
@@ -7187,6 +25222,27 @@ pub enum TreeScrollHintMode {
   SCROLL_HINT_MODE_BOTH = 1
   SCROLL_HINT_MODE_TOP = 2
   SCROLL_HINT_MODE_BOTTOM = 3
+}
+
+///|
+pub fn TreeScrollHintMode::to_int64(self : TreeScrollHintMode) -> Int64 {
+  match self {
+    SCROLL_HINT_MODE_DISABLED => 0L
+    SCROLL_HINT_MODE_BOTH => 1L
+    SCROLL_HINT_MODE_TOP => 2L
+    SCROLL_HINT_MODE_BOTTOM => 3L
+  }
+}
+
+///|
+pub fn TreeScrollHintMode::from_int64(value : Int64) -> TreeScrollHintMode {
+  match value {
+    0L => SCROLL_HINT_MODE_DISABLED
+    1L => SCROLL_HINT_MODE_BOTH
+    2L => SCROLL_HINT_MODE_TOP
+    3L => SCROLL_HINT_MODE_BOTTOM
+    _ => SCROLL_HINT_MODE_DISABLED
+  }
 }
 
 ///|
@@ -7200,10 +25256,52 @@ pub enum TreeItemTreeCellMode {
 }
 
 ///|
+pub fn TreeItemTreeCellMode::to_int64(self : TreeItemTreeCellMode) -> Int64 {
+  match self {
+    CELL_MODE_STRING => 0L
+    CELL_MODE_CHECK => 1L
+    CELL_MODE_RANGE => 2L
+    CELL_MODE_ICON => 3L
+    CELL_MODE_CUSTOM => 4L
+  }
+}
+
+///|
+pub fn TreeItemTreeCellMode::from_int64(value : Int64) -> TreeItemTreeCellMode {
+  match value {
+    0L => CELL_MODE_STRING
+    1L => CELL_MODE_CHECK
+    2L => CELL_MODE_RANGE
+    3L => CELL_MODE_ICON
+    4L => CELL_MODE_CUSTOM
+    _ => CELL_MODE_STRING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TweenTweenProcessMode {
   TWEEN_PROCESS_PHYSICS = 0
   TWEEN_PROCESS_IDLE = 1
+}
+
+///|
+pub fn TweenTweenProcessMode::to_int64(self : TweenTweenProcessMode) -> Int64 {
+  match self {
+    TWEEN_PROCESS_PHYSICS => 0L
+    TWEEN_PROCESS_IDLE => 1L
+  }
+}
+
+///|
+pub fn TweenTweenProcessMode::from_int64(
+  value : Int64,
+) -> TweenTweenProcessMode {
+  match value {
+    0L => TWEEN_PROCESS_PHYSICS
+    1L => TWEEN_PROCESS_IDLE
+    _ => TWEEN_PROCESS_PHYSICS
+  }
 }
 
 ///|
@@ -7212,6 +25310,25 @@ pub enum TweenTweenPauseMode {
   TWEEN_PAUSE_BOUND = 0
   TWEEN_PAUSE_STOP = 1
   TWEEN_PAUSE_PROCESS = 2
+}
+
+///|
+pub fn TweenTweenPauseMode::to_int64(self : TweenTweenPauseMode) -> Int64 {
+  match self {
+    TWEEN_PAUSE_BOUND => 0L
+    TWEEN_PAUSE_STOP => 1L
+    TWEEN_PAUSE_PROCESS => 2L
+  }
+}
+
+///|
+pub fn TweenTweenPauseMode::from_int64(value : Int64) -> TweenTweenPauseMode {
+  match value {
+    0L => TWEEN_PAUSE_BOUND
+    1L => TWEEN_PAUSE_STOP
+    2L => TWEEN_PAUSE_PROCESS
+    _ => TWEEN_PAUSE_BOUND
+  }
 }
 
 ///|
@@ -7232,12 +25349,70 @@ pub enum TweenTransitionType {
 }
 
 ///|
+pub fn TweenTransitionType::to_int64(self : TweenTransitionType) -> Int64 {
+  match self {
+    TRANS_LINEAR => 0L
+    TRANS_SINE => 1L
+    TRANS_QUINT => 2L
+    TRANS_QUART => 3L
+    TRANS_QUAD => 4L
+    TRANS_EXPO => 5L
+    TRANS_ELASTIC => 6L
+    TRANS_CUBIC => 7L
+    TRANS_CIRC => 8L
+    TRANS_BOUNCE => 9L
+    TRANS_BACK => 10L
+    TRANS_SPRING => 11L
+  }
+}
+
+///|
+pub fn TweenTransitionType::from_int64(value : Int64) -> TweenTransitionType {
+  match value {
+    0L => TRANS_LINEAR
+    1L => TRANS_SINE
+    2L => TRANS_QUINT
+    3L => TRANS_QUART
+    4L => TRANS_QUAD
+    5L => TRANS_EXPO
+    6L => TRANS_ELASTIC
+    7L => TRANS_CUBIC
+    8L => TRANS_CIRC
+    9L => TRANS_BOUNCE
+    10L => TRANS_BACK
+    11L => TRANS_SPRING
+    _ => TRANS_LINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum TweenEaseType {
   EASE_IN = 0
   EASE_OUT = 1
   EASE_IN_OUT = 2
   EASE_OUT_IN = 3
+}
+
+///|
+pub fn TweenEaseType::to_int64(self : TweenEaseType) -> Int64 {
+  match self {
+    EASE_IN => 0L
+    EASE_OUT => 1L
+    EASE_IN_OUT => 2L
+    EASE_OUT_IN => 3L
+  }
+}
+
+///|
+pub fn TweenEaseType::from_int64(value : Int64) -> TweenEaseType {
+  match value {
+    0L => EASE_IN
+    1L => EASE_OUT
+    2L => EASE_IN_OUT
+    3L => EASE_OUT_IN
+    _ => EASE_IN
+  }
 }
 
 ///|
@@ -7275,6 +25450,77 @@ pub enum UPNPUPNPResult {
 }
 
 ///|
+pub fn UPNPUPNPResult::to_int64(self : UPNPUPNPResult) -> Int64 {
+  match self {
+    UPNP_RESULT_SUCCESS => 0L
+    UPNP_RESULT_NOT_AUTHORIZED => 1L
+    UPNP_RESULT_PORT_MAPPING_NOT_FOUND => 2L
+    UPNP_RESULT_INCONSISTENT_PARAMETERS => 3L
+    UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY => 4L
+    UPNP_RESULT_ACTION_FAILED => 5L
+    UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED => 6L
+    UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED => 7L
+    UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED => 8L
+    UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD => 9L
+    UPNP_RESULT_EXT_PORT_MUST_BE_WILDCARD => 10L
+    UPNP_RESULT_NO_PORT_MAPS_AVAILABLE => 11L
+    UPNP_RESULT_CONFLICT_WITH_OTHER_MECHANISM => 12L
+    UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING => 13L
+    UPNP_RESULT_SAME_PORT_VALUES_REQUIRED => 14L
+    UPNP_RESULT_ONLY_PERMANENT_LEASE_SUPPORTED => 15L
+    UPNP_RESULT_INVALID_GATEWAY => 16L
+    UPNP_RESULT_INVALID_PORT => 17L
+    UPNP_RESULT_INVALID_PROTOCOL => 18L
+    UPNP_RESULT_INVALID_DURATION => 19L
+    UPNP_RESULT_INVALID_ARGS => 20L
+    UPNP_RESULT_INVALID_RESPONSE => 21L
+    UPNP_RESULT_INVALID_PARAM => 22L
+    UPNP_RESULT_HTTP_ERROR => 23L
+    UPNP_RESULT_SOCKET_ERROR => 24L
+    UPNP_RESULT_MEM_ALLOC_ERROR => 25L
+    UPNP_RESULT_NO_GATEWAY => 26L
+    UPNP_RESULT_NO_DEVICES => 27L
+    UPNP_RESULT_UNKNOWN_ERROR => 28L
+  }
+}
+
+///|
+pub fn UPNPUPNPResult::from_int64(value : Int64) -> UPNPUPNPResult {
+  match value {
+    0L => UPNP_RESULT_SUCCESS
+    1L => UPNP_RESULT_NOT_AUTHORIZED
+    2L => UPNP_RESULT_PORT_MAPPING_NOT_FOUND
+    3L => UPNP_RESULT_INCONSISTENT_PARAMETERS
+    4L => UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY
+    5L => UPNP_RESULT_ACTION_FAILED
+    6L => UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED
+    7L => UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED
+    8L => UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED
+    9L => UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD
+    10L => UPNP_RESULT_EXT_PORT_MUST_BE_WILDCARD
+    11L => UPNP_RESULT_NO_PORT_MAPS_AVAILABLE
+    12L => UPNP_RESULT_CONFLICT_WITH_OTHER_MECHANISM
+    13L => UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING
+    14L => UPNP_RESULT_SAME_PORT_VALUES_REQUIRED
+    15L => UPNP_RESULT_ONLY_PERMANENT_LEASE_SUPPORTED
+    16L => UPNP_RESULT_INVALID_GATEWAY
+    17L => UPNP_RESULT_INVALID_PORT
+    18L => UPNP_RESULT_INVALID_PROTOCOL
+    19L => UPNP_RESULT_INVALID_DURATION
+    20L => UPNP_RESULT_INVALID_ARGS
+    21L => UPNP_RESULT_INVALID_RESPONSE
+    22L => UPNP_RESULT_INVALID_PARAM
+    23L => UPNP_RESULT_HTTP_ERROR
+    24L => UPNP_RESULT_SOCKET_ERROR
+    25L => UPNP_RESULT_MEM_ALLOC_ERROR
+    26L => UPNP_RESULT_NO_GATEWAY
+    27L => UPNP_RESULT_NO_DEVICES
+    28L => UPNP_RESULT_UNKNOWN_ERROR
+    _ => UPNP_RESULT_SUCCESS
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum UPNPDeviceIGDStatus {
   IGD_STATUS_OK = 0
@@ -7290,11 +25536,63 @@ pub enum UPNPDeviceIGDStatus {
 }
 
 ///|
+pub fn UPNPDeviceIGDStatus::to_int64(self : UPNPDeviceIGDStatus) -> Int64 {
+  match self {
+    IGD_STATUS_OK => 0L
+    IGD_STATUS_HTTP_ERROR => 1L
+    IGD_STATUS_HTTP_EMPTY => 2L
+    IGD_STATUS_NO_URLS => 3L
+    IGD_STATUS_NO_IGD => 4L
+    IGD_STATUS_DISCONNECTED => 5L
+    IGD_STATUS_UNKNOWN_DEVICE => 6L
+    IGD_STATUS_INVALID_CONTROL => 7L
+    IGD_STATUS_MALLOC_ERROR => 8L
+    IGD_STATUS_UNKNOWN_ERROR => 9L
+  }
+}
+
+///|
+pub fn UPNPDeviceIGDStatus::from_int64(value : Int64) -> UPNPDeviceIGDStatus {
+  match value {
+    0L => IGD_STATUS_OK
+    1L => IGD_STATUS_HTTP_ERROR
+    2L => IGD_STATUS_HTTP_EMPTY
+    3L => IGD_STATUS_NO_URLS
+    4L => IGD_STATUS_NO_IGD
+    5L => IGD_STATUS_DISCONNECTED
+    6L => IGD_STATUS_UNKNOWN_DEVICE
+    7L => IGD_STATUS_INVALID_CONTROL
+    8L => IGD_STATUS_MALLOC_ERROR
+    9L => IGD_STATUS_UNKNOWN_ERROR
+    _ => IGD_STATUS_OK
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum UndoRedoMergeMode {
   MERGE_DISABLE = 0
   MERGE_ENDS = 1
   MERGE_ALL = 2
+}
+
+///|
+pub fn UndoRedoMergeMode::to_int64(self : UndoRedoMergeMode) -> Int64 {
+  match self {
+    MERGE_DISABLE => 0L
+    MERGE_ENDS => 1L
+    MERGE_ALL => 2L
+  }
+}
+
+///|
+pub fn UndoRedoMergeMode::from_int64(value : Int64) -> UndoRedoMergeMode {
+  match value {
+    0L => MERGE_DISABLE
+    1L => MERGE_ENDS
+    2L => MERGE_ALL
+    _ => MERGE_DISABLE
+  }
 }
 
 ///|
@@ -7311,6 +25609,39 @@ pub enum ViewportPositionalShadowAtlasQuadrantSubdiv {
 }
 
 ///|
+pub fn ViewportPositionalShadowAtlasQuadrantSubdiv::to_int64(
+  self : ViewportPositionalShadowAtlasQuadrantSubdiv,
+) -> Int64 {
+  match self {
+    SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED => 0L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_1 => 1L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_4 => 2L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_16 => 3L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_64 => 4L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_256 => 5L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_1024 => 6L
+    SHADOW_ATLAS_QUADRANT_SUBDIV_MAX => 7L
+  }
+}
+
+///|
+pub fn ViewportPositionalShadowAtlasQuadrantSubdiv::from_int64(
+  value : Int64,
+) -> ViewportPositionalShadowAtlasQuadrantSubdiv {
+  match value {
+    0L => SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED
+    1L => SHADOW_ATLAS_QUADRANT_SUBDIV_1
+    2L => SHADOW_ATLAS_QUADRANT_SUBDIV_4
+    3L => SHADOW_ATLAS_QUADRANT_SUBDIV_16
+    4L => SHADOW_ATLAS_QUADRANT_SUBDIV_64
+    5L => SHADOW_ATLAS_QUADRANT_SUBDIV_256
+    6L => SHADOW_ATLAS_QUADRANT_SUBDIV_1024
+    7L => SHADOW_ATLAS_QUADRANT_SUBDIV_MAX
+    _ => SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportScaling3DMode {
   SCALING_3D_MODE_BILINEAR = 0
@@ -7323,6 +25654,35 @@ pub enum ViewportScaling3DMode {
 }
 
 ///|
+pub fn ViewportScaling3DMode::to_int64(self : ViewportScaling3DMode) -> Int64 {
+  match self {
+    SCALING_3D_MODE_BILINEAR => 0L
+    SCALING_3D_MODE_FSR => 1L
+    SCALING_3D_MODE_FSR2 => 2L
+    SCALING_3D_MODE_METALFX_SPATIAL => 3L
+    SCALING_3D_MODE_METALFX_TEMPORAL => 4L
+    SCALING_3D_MODE_NEAREST => 5L
+    SCALING_3D_MODE_MAX => 6L
+  }
+}
+
+///|
+pub fn ViewportScaling3DMode::from_int64(
+  value : Int64,
+) -> ViewportScaling3DMode {
+  match value {
+    0L => SCALING_3D_MODE_BILINEAR
+    1L => SCALING_3D_MODE_FSR
+    2L => SCALING_3D_MODE_FSR2
+    3L => SCALING_3D_MODE_METALFX_SPATIAL
+    4L => SCALING_3D_MODE_METALFX_TEMPORAL
+    5L => SCALING_3D_MODE_NEAREST
+    6L => SCALING_3D_MODE_MAX
+    _ => SCALING_3D_MODE_BILINEAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportMSAA {
   MSAA_DISABLED = 0
@@ -7330,6 +25690,29 @@ pub enum ViewportMSAA {
   MSAA_4X = 2
   MSAA_8X = 3
   MSAA_MAX = 4
+}
+
+///|
+pub fn ViewportMSAA::to_int64(self : ViewportMSAA) -> Int64 {
+  match self {
+    MSAA_DISABLED => 0L
+    MSAA_2X => 1L
+    MSAA_4X => 2L
+    MSAA_8X => 3L
+    MSAA_MAX => 4L
+  }
+}
+
+///|
+pub fn ViewportMSAA::from_int64(value : Int64) -> ViewportMSAA {
+  match value {
+    0L => MSAA_DISABLED
+    1L => MSAA_2X
+    2L => MSAA_4X
+    3L => MSAA_8X
+    4L => MSAA_MAX
+    _ => MSAA_DISABLED
+  }
 }
 
 ///|
@@ -7344,12 +25727,64 @@ pub enum ViewportAnisotropicFiltering {
 }
 
 ///|
+pub fn ViewportAnisotropicFiltering::to_int64(
+  self : ViewportAnisotropicFiltering,
+) -> Int64 {
+  match self {
+    ANISOTROPY_DISABLED => 0L
+    ANISOTROPY_2X => 1L
+    ANISOTROPY_4X => 2L
+    ANISOTROPY_8X => 3L
+    ANISOTROPY_16X => 4L
+    ANISOTROPY_MAX => 5L
+  }
+}
+
+///|
+pub fn ViewportAnisotropicFiltering::from_int64(
+  value : Int64,
+) -> ViewportAnisotropicFiltering {
+  match value {
+    0L => ANISOTROPY_DISABLED
+    1L => ANISOTROPY_2X
+    2L => ANISOTROPY_4X
+    3L => ANISOTROPY_8X
+    4L => ANISOTROPY_16X
+    5L => ANISOTROPY_MAX
+    _ => ANISOTROPY_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportScreenSpaceAA {
   SCREEN_SPACE_AA_DISABLED = 0
   SCREEN_SPACE_AA_FXAA = 1
   SCREEN_SPACE_AA_SMAA = 2
   SCREEN_SPACE_AA_MAX = 3
+}
+
+///|
+pub fn ViewportScreenSpaceAA::to_int64(self : ViewportScreenSpaceAA) -> Int64 {
+  match self {
+    SCREEN_SPACE_AA_DISABLED => 0L
+    SCREEN_SPACE_AA_FXAA => 1L
+    SCREEN_SPACE_AA_SMAA => 2L
+    SCREEN_SPACE_AA_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportScreenSpaceAA::from_int64(
+  value : Int64,
+) -> ViewportScreenSpaceAA {
+  match value {
+    0L => SCREEN_SPACE_AA_DISABLED
+    1L => SCREEN_SPACE_AA_FXAA
+    2L => SCREEN_SPACE_AA_SMAA
+    3L => SCREEN_SPACE_AA_MAX
+    _ => SCREEN_SPACE_AA_DISABLED
+  }
 }
 
 ///|
@@ -7362,12 +25797,56 @@ pub enum ViewportRenderInfo {
 }
 
 ///|
+pub fn ViewportRenderInfo::to_int64(self : ViewportRenderInfo) -> Int64 {
+  match self {
+    RENDER_INFO_OBJECTS_IN_FRAME => 0L
+    RENDER_INFO_PRIMITIVES_IN_FRAME => 1L
+    RENDER_INFO_DRAW_CALLS_IN_FRAME => 2L
+    RENDER_INFO_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportRenderInfo::from_int64(value : Int64) -> ViewportRenderInfo {
+  match value {
+    0L => RENDER_INFO_OBJECTS_IN_FRAME
+    1L => RENDER_INFO_PRIMITIVES_IN_FRAME
+    2L => RENDER_INFO_DRAW_CALLS_IN_FRAME
+    3L => RENDER_INFO_MAX
+    _ => RENDER_INFO_OBJECTS_IN_FRAME
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportRenderInfoType {
   RENDER_INFO_TYPE_VISIBLE = 0
   RENDER_INFO_TYPE_SHADOW = 1
   RENDER_INFO_TYPE_CANVAS = 2
   RENDER_INFO_TYPE_MAX = 3
+}
+
+///|
+pub fn ViewportRenderInfoType::to_int64(self : ViewportRenderInfoType) -> Int64 {
+  match self {
+    RENDER_INFO_TYPE_VISIBLE => 0L
+    RENDER_INFO_TYPE_SHADOW => 1L
+    RENDER_INFO_TYPE_CANVAS => 2L
+    RENDER_INFO_TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportRenderInfoType::from_int64(
+  value : Int64,
+) -> ViewportRenderInfoType {
+  match value {
+    0L => RENDER_INFO_TYPE_VISIBLE
+    1L => RENDER_INFO_TYPE_SHADOW
+    2L => RENDER_INFO_TYPE_CANVAS
+    3L => RENDER_INFO_TYPE_MAX
+    _ => RENDER_INFO_TYPE_VISIBLE
+  }
 }
 
 ///|
@@ -7405,6 +25884,77 @@ pub enum ViewportDebugDraw {
 }
 
 ///|
+pub fn ViewportDebugDraw::to_int64(self : ViewportDebugDraw) -> Int64 {
+  match self {
+    DEBUG_DRAW_DISABLED => 0L
+    DEBUG_DRAW_UNSHADED => 1L
+    DEBUG_DRAW_LIGHTING => 2L
+    DEBUG_DRAW_OVERDRAW => 3L
+    DEBUG_DRAW_WIREFRAME => 4L
+    DEBUG_DRAW_NORMAL_BUFFER => 5L
+    DEBUG_DRAW_VOXEL_GI_ALBEDO => 6L
+    DEBUG_DRAW_VOXEL_GI_LIGHTING => 7L
+    DEBUG_DRAW_VOXEL_GI_EMISSION => 8L
+    DEBUG_DRAW_SHADOW_ATLAS => 9L
+    DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS => 10L
+    DEBUG_DRAW_SCENE_LUMINANCE => 11L
+    DEBUG_DRAW_SSAO => 12L
+    DEBUG_DRAW_SSIL => 13L
+    DEBUG_DRAW_PSSM_SPLITS => 14L
+    DEBUG_DRAW_DECAL_ATLAS => 15L
+    DEBUG_DRAW_SDFGI => 16L
+    DEBUG_DRAW_SDFGI_PROBES => 17L
+    DEBUG_DRAW_GI_BUFFER => 18L
+    DEBUG_DRAW_DISABLE_LOD => 19L
+    DEBUG_DRAW_CLUSTER_OMNI_LIGHTS => 20L
+    DEBUG_DRAW_CLUSTER_SPOT_LIGHTS => 21L
+    DEBUG_DRAW_CLUSTER_DECALS => 22L
+    DEBUG_DRAW_CLUSTER_REFLECTION_PROBES => 23L
+    DEBUG_DRAW_OCCLUDERS => 24L
+    DEBUG_DRAW_MOTION_VECTORS => 25L
+    DEBUG_DRAW_INTERNAL_BUFFER => 26L
+    DEBUG_DRAW_CLUSTER_AREA_LIGHTS => 27L
+    DEBUG_DRAW_AREA_LIGHT_ATLAS => 28L
+  }
+}
+
+///|
+pub fn ViewportDebugDraw::from_int64(value : Int64) -> ViewportDebugDraw {
+  match value {
+    0L => DEBUG_DRAW_DISABLED
+    1L => DEBUG_DRAW_UNSHADED
+    2L => DEBUG_DRAW_LIGHTING
+    3L => DEBUG_DRAW_OVERDRAW
+    4L => DEBUG_DRAW_WIREFRAME
+    5L => DEBUG_DRAW_NORMAL_BUFFER
+    6L => DEBUG_DRAW_VOXEL_GI_ALBEDO
+    7L => DEBUG_DRAW_VOXEL_GI_LIGHTING
+    8L => DEBUG_DRAW_VOXEL_GI_EMISSION
+    9L => DEBUG_DRAW_SHADOW_ATLAS
+    10L => DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS
+    11L => DEBUG_DRAW_SCENE_LUMINANCE
+    12L => DEBUG_DRAW_SSAO
+    13L => DEBUG_DRAW_SSIL
+    14L => DEBUG_DRAW_PSSM_SPLITS
+    15L => DEBUG_DRAW_DECAL_ATLAS
+    16L => DEBUG_DRAW_SDFGI
+    17L => DEBUG_DRAW_SDFGI_PROBES
+    18L => DEBUG_DRAW_GI_BUFFER
+    19L => DEBUG_DRAW_DISABLE_LOD
+    20L => DEBUG_DRAW_CLUSTER_OMNI_LIGHTS
+    21L => DEBUG_DRAW_CLUSTER_SPOT_LIGHTS
+    22L => DEBUG_DRAW_CLUSTER_DECALS
+    23L => DEBUG_DRAW_CLUSTER_REFLECTION_PROBES
+    24L => DEBUG_DRAW_OCCLUDERS
+    25L => DEBUG_DRAW_MOTION_VECTORS
+    26L => DEBUG_DRAW_INTERNAL_BUFFER
+    27L => DEBUG_DRAW_CLUSTER_AREA_LIGHTS
+    28L => DEBUG_DRAW_AREA_LIGHT_ATLAS
+    _ => DEBUG_DRAW_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportDefaultCanvasItemTextureFilter {
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST = 0
@@ -7413,6 +25963,35 @@ pub enum ViewportDefaultCanvasItemTextureFilter {
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS = 3
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE = 4
   DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX = 5
+}
+
+///|
+pub fn ViewportDefaultCanvasItemTextureFilter::to_int64(
+  self : ViewportDefaultCanvasItemTextureFilter,
+) -> Int64 {
+  match self {
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST => 0L
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR => 1L
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS => 2L
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS => 3L
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE => 4L
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX => 5L
+  }
+}
+
+///|
+pub fn ViewportDefaultCanvasItemTextureFilter::from_int64(
+  value : Int64,
+) -> ViewportDefaultCanvasItemTextureFilter {
+  match value {
+    0L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+    1L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
+    2L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    3L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+    4L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE
+    5L => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX
+    _ => DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+  }
 }
 
 ///|
@@ -7426,6 +26005,33 @@ pub enum ViewportDefaultCanvasItemTextureRepeat {
 }
 
 ///|
+pub fn ViewportDefaultCanvasItemTextureRepeat::to_int64(
+  self : ViewportDefaultCanvasItemTextureRepeat,
+) -> Int64 {
+  match self {
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED => 0L
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED => 1L
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR => 2L
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE => 3L
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX => 4L
+  }
+}
+
+///|
+pub fn ViewportDefaultCanvasItemTextureRepeat::from_int64(
+  value : Int64,
+) -> ViewportDefaultCanvasItemTextureRepeat {
+  match value {
+    0L => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED
+    1L => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED
+    2L => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR
+    3L => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE
+    4L => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX
+    _ => DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportSDFOversize {
   SDF_OVERSIZE_100_PERCENT = 0
@@ -7433,6 +26039,29 @@ pub enum ViewportSDFOversize {
   SDF_OVERSIZE_150_PERCENT = 2
   SDF_OVERSIZE_200_PERCENT = 3
   SDF_OVERSIZE_MAX = 4
+}
+
+///|
+pub fn ViewportSDFOversize::to_int64(self : ViewportSDFOversize) -> Int64 {
+  match self {
+    SDF_OVERSIZE_100_PERCENT => 0L
+    SDF_OVERSIZE_120_PERCENT => 1L
+    SDF_OVERSIZE_150_PERCENT => 2L
+    SDF_OVERSIZE_200_PERCENT => 3L
+    SDF_OVERSIZE_MAX => 4L
+  }
+}
+
+///|
+pub fn ViewportSDFOversize::from_int64(value : Int64) -> ViewportSDFOversize {
+  match value {
+    0L => SDF_OVERSIZE_100_PERCENT
+    1L => SDF_OVERSIZE_120_PERCENT
+    2L => SDF_OVERSIZE_150_PERCENT
+    3L => SDF_OVERSIZE_200_PERCENT
+    4L => SDF_OVERSIZE_MAX
+    _ => SDF_OVERSIZE_100_PERCENT
+  }
 }
 
 ///|
@@ -7445,12 +26074,54 @@ pub enum ViewportSDFScale {
 }
 
 ///|
+pub fn ViewportSDFScale::to_int64(self : ViewportSDFScale) -> Int64 {
+  match self {
+    SDF_SCALE_100_PERCENT => 0L
+    SDF_SCALE_50_PERCENT => 1L
+    SDF_SCALE_25_PERCENT => 2L
+    SDF_SCALE_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportSDFScale::from_int64(value : Int64) -> ViewportSDFScale {
+  match value {
+    0L => SDF_SCALE_100_PERCENT
+    1L => SDF_SCALE_50_PERCENT
+    2L => SDF_SCALE_25_PERCENT
+    3L => SDF_SCALE_MAX
+    _ => SDF_SCALE_100_PERCENT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ViewportVRSMode {
   VRS_DISABLED = 0
   VRS_TEXTURE = 1
   VRS_XR = 2
   VRS_MAX = 3
+}
+
+///|
+pub fn ViewportVRSMode::to_int64(self : ViewportVRSMode) -> Int64 {
+  match self {
+    VRS_DISABLED => 0L
+    VRS_TEXTURE => 1L
+    VRS_XR => 2L
+    VRS_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportVRSMode::from_int64(value : Int64) -> ViewportVRSMode {
+  match value {
+    0L => VRS_DISABLED
+    1L => VRS_TEXTURE
+    2L => VRS_XR
+    3L => VRS_MAX
+    _ => VRS_DISABLED
+  }
 }
 
 ///|
@@ -7463,6 +26134,29 @@ pub enum ViewportVRSUpdateMode {
 }
 
 ///|
+pub fn ViewportVRSUpdateMode::to_int64(self : ViewportVRSUpdateMode) -> Int64 {
+  match self {
+    VRS_UPDATE_DISABLED => 0L
+    VRS_UPDATE_ONCE => 1L
+    VRS_UPDATE_ALWAYS => 2L
+    VRS_UPDATE_MAX => 3L
+  }
+}
+
+///|
+pub fn ViewportVRSUpdateMode::from_int64(
+  value : Int64,
+) -> ViewportVRSUpdateMode {
+  match value {
+    0L => VRS_UPDATE_DISABLED
+    1L => VRS_UPDATE_ONCE
+    2L => VRS_UPDATE_ALWAYS
+    3L => VRS_UPDATE_MAX
+    _ => VRS_UPDATE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VirtualJoystickJoystickMode {
   JOYSTICK_FIXED = 0
@@ -7471,10 +26165,54 @@ pub enum VirtualJoystickJoystickMode {
 }
 
 ///|
+pub fn VirtualJoystickJoystickMode::to_int64(
+  self : VirtualJoystickJoystickMode,
+) -> Int64 {
+  match self {
+    JOYSTICK_FIXED => 0L
+    JOYSTICK_DYNAMIC => 1L
+    JOYSTICK_FOLLOWING => 2L
+  }
+}
+
+///|
+pub fn VirtualJoystickJoystickMode::from_int64(
+  value : Int64,
+) -> VirtualJoystickJoystickMode {
+  match value {
+    0L => JOYSTICK_FIXED
+    1L => JOYSTICK_DYNAMIC
+    2L => JOYSTICK_FOLLOWING
+    _ => JOYSTICK_FIXED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VirtualJoystickVisibilityMode {
   VISIBILITY_ALWAYS = 0
   VISIBILITY_WHEN_TOUCHED = 1
+}
+
+///|
+pub fn VirtualJoystickVisibilityMode::to_int64(
+  self : VirtualJoystickVisibilityMode,
+) -> Int64 {
+  match self {
+    VISIBILITY_ALWAYS => 0L
+    VISIBILITY_WHEN_TOUCHED => 1L
+  }
+}
+
+///|
+pub fn VirtualJoystickVisibilityMode::from_int64(
+  value : Int64,
+) -> VirtualJoystickVisibilityMode {
+  match value {
+    0L => VISIBILITY_ALWAYS
+    1L => VISIBILITY_WHEN_TOUCHED
+    _ => VISIBILITY_ALWAYS
+  }
 }
 
 ///|
@@ -7486,11 +26224,57 @@ pub enum VisibleOnScreenEnabler2DEnableMode {
 }
 
 ///|
+pub fn VisibleOnScreenEnabler2DEnableMode::to_int64(
+  self : VisibleOnScreenEnabler2DEnableMode,
+) -> Int64 {
+  match self {
+    ENABLE_MODE_INHERIT => 0L
+    ENABLE_MODE_ALWAYS => 1L
+    ENABLE_MODE_WHEN_PAUSED => 2L
+  }
+}
+
+///|
+pub fn VisibleOnScreenEnabler2DEnableMode::from_int64(
+  value : Int64,
+) -> VisibleOnScreenEnabler2DEnableMode {
+  match value {
+    0L => ENABLE_MODE_INHERIT
+    1L => ENABLE_MODE_ALWAYS
+    2L => ENABLE_MODE_WHEN_PAUSED
+    _ => ENABLE_MODE_INHERIT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisibleOnScreenEnabler3DEnableMode {
   ENABLE_MODE_INHERIT = 0
   ENABLE_MODE_ALWAYS = 1
   ENABLE_MODE_WHEN_PAUSED = 2
+}
+
+///|
+pub fn VisibleOnScreenEnabler3DEnableMode::to_int64(
+  self : VisibleOnScreenEnabler3DEnableMode,
+) -> Int64 {
+  match self {
+    ENABLE_MODE_INHERIT => 0L
+    ENABLE_MODE_ALWAYS => 1L
+    ENABLE_MODE_WHEN_PAUSED => 2L
+  }
+}
+
+///|
+pub fn VisibleOnScreenEnabler3DEnableMode::from_int64(
+  value : Int64,
+) -> VisibleOnScreenEnabler3DEnableMode {
+  match value {
+    0L => ENABLE_MODE_INHERIT
+    1L => ENABLE_MODE_ALWAYS
+    2L => ENABLE_MODE_WHEN_PAUSED
+    _ => ENABLE_MODE_INHERIT
+  }
 }
 
 ///|
@@ -7511,11 +26295,71 @@ pub enum VisualShaderType {
 }
 
 ///|
+pub fn VisualShaderType::to_int64(self : VisualShaderType) -> Int64 {
+  match self {
+    TYPE_VERTEX => 0L
+    TYPE_FRAGMENT => 1L
+    TYPE_LIGHT => 2L
+    TYPE_START => 3L
+    TYPE_PROCESS => 4L
+    TYPE_COLLIDE => 5L
+    TYPE_START_CUSTOM => 6L
+    TYPE_PROCESS_CUSTOM => 7L
+    TYPE_SKY => 8L
+    TYPE_FOG => 9L
+    TYPE_TEXTURE_BLIT => 10L
+    TYPE_MAX => 11L
+  }
+}
+
+///|
+pub fn VisualShaderType::from_int64(value : Int64) -> VisualShaderType {
+  match value {
+    0L => TYPE_VERTEX
+    1L => TYPE_FRAGMENT
+    2L => TYPE_LIGHT
+    3L => TYPE_START
+    4L => TYPE_PROCESS
+    5L => TYPE_COLLIDE
+    6L => TYPE_START_CUSTOM
+    7L => TYPE_PROCESS_CUSTOM
+    8L => TYPE_SKY
+    9L => TYPE_FOG
+    10L => TYPE_TEXTURE_BLIT
+    11L => TYPE_MAX
+    _ => TYPE_VERTEX
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderVaryingMode {
   VARYING_MODE_VERTEX_TO_FRAG_LIGHT = 0
   VARYING_MODE_FRAG_TO_LIGHT = 1
   VARYING_MODE_MAX = 2
+}
+
+///|
+pub fn VisualShaderVaryingMode::to_int64(
+  self : VisualShaderVaryingMode,
+) -> Int64 {
+  match self {
+    VARYING_MODE_VERTEX_TO_FRAG_LIGHT => 0L
+    VARYING_MODE_FRAG_TO_LIGHT => 1L
+    VARYING_MODE_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderVaryingMode::from_int64(
+  value : Int64,
+) -> VisualShaderVaryingMode {
+  match value {
+    0L => VARYING_MODE_VERTEX_TO_FRAG_LIGHT
+    1L => VARYING_MODE_FRAG_TO_LIGHT
+    2L => VARYING_MODE_MAX
+    _ => VARYING_MODE_VERTEX_TO_FRAG_LIGHT
+  }
 }
 
 ///|
@@ -7530,6 +26374,41 @@ pub enum VisualShaderVaryingType {
   VARYING_TYPE_BOOLEAN = 6
   VARYING_TYPE_TRANSFORM = 7
   VARYING_TYPE_MAX = 8
+}
+
+///|
+pub fn VisualShaderVaryingType::to_int64(
+  self : VisualShaderVaryingType,
+) -> Int64 {
+  match self {
+    VARYING_TYPE_FLOAT => 0L
+    VARYING_TYPE_INT => 1L
+    VARYING_TYPE_UINT => 2L
+    VARYING_TYPE_VECTOR_2D => 3L
+    VARYING_TYPE_VECTOR_3D => 4L
+    VARYING_TYPE_VECTOR_4D => 5L
+    VARYING_TYPE_BOOLEAN => 6L
+    VARYING_TYPE_TRANSFORM => 7L
+    VARYING_TYPE_MAX => 8L
+  }
+}
+
+///|
+pub fn VisualShaderVaryingType::from_int64(
+  value : Int64,
+) -> VisualShaderVaryingType {
+  match value {
+    0L => VARYING_TYPE_FLOAT
+    1L => VARYING_TYPE_INT
+    2L => VARYING_TYPE_UINT
+    3L => VARYING_TYPE_VECTOR_2D
+    4L => VARYING_TYPE_VECTOR_3D
+    5L => VARYING_TYPE_VECTOR_4D
+    6L => VARYING_TYPE_BOOLEAN
+    7L => VARYING_TYPE_TRANSFORM
+    8L => VARYING_TYPE_MAX
+    _ => VARYING_TYPE_FLOAT
+  }
 }
 
 ///|
@@ -7548,6 +26427,43 @@ pub enum VisualShaderNodePortType {
 }
 
 ///|
+pub fn VisualShaderNodePortType::to_int64(
+  self : VisualShaderNodePortType,
+) -> Int64 {
+  match self {
+    PORT_TYPE_SCALAR => 0L
+    PORT_TYPE_SCALAR_INT => 1L
+    PORT_TYPE_SCALAR_UINT => 2L
+    PORT_TYPE_VECTOR_2D => 3L
+    PORT_TYPE_VECTOR_3D => 4L
+    PORT_TYPE_VECTOR_4D => 5L
+    PORT_TYPE_BOOLEAN => 6L
+    PORT_TYPE_TRANSFORM => 7L
+    PORT_TYPE_SAMPLER => 8L
+    PORT_TYPE_MAX => 9L
+  }
+}
+
+///|
+pub fn VisualShaderNodePortType::from_int64(
+  value : Int64,
+) -> VisualShaderNodePortType {
+  match value {
+    0L => PORT_TYPE_SCALAR
+    1L => PORT_TYPE_SCALAR_INT
+    2L => PORT_TYPE_SCALAR_UINT
+    3L => PORT_TYPE_VECTOR_2D
+    4L => PORT_TYPE_VECTOR_3D
+    5L => PORT_TYPE_VECTOR_4D
+    6L => PORT_TYPE_BOOLEAN
+    7L => PORT_TYPE_TRANSFORM
+    8L => PORT_TYPE_SAMPLER
+    9L => PORT_TYPE_MAX
+    _ => PORT_TYPE_SCALAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeBillboardBillboardType {
   BILLBOARD_TYPE_DISABLED = 0
@@ -7555,6 +26471,33 @@ pub enum VisualShaderNodeBillboardBillboardType {
   BILLBOARD_TYPE_FIXED_Y = 2
   BILLBOARD_TYPE_PARTICLES = 3
   BILLBOARD_TYPE_MAX = 4
+}
+
+///|
+pub fn VisualShaderNodeBillboardBillboardType::to_int64(
+  self : VisualShaderNodeBillboardBillboardType,
+) -> Int64 {
+  match self {
+    BILLBOARD_TYPE_DISABLED => 0L
+    BILLBOARD_TYPE_ENABLED => 1L
+    BILLBOARD_TYPE_FIXED_Y => 2L
+    BILLBOARD_TYPE_PARTICLES => 3L
+    BILLBOARD_TYPE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeBillboardBillboardType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeBillboardBillboardType {
+  match value {
+    0L => BILLBOARD_TYPE_DISABLED
+    1L => BILLBOARD_TYPE_ENABLED
+    2L => BILLBOARD_TYPE_FIXED_Y
+    3L => BILLBOARD_TYPE_PARTICLES
+    4L => BILLBOARD_TYPE_MAX
+    _ => BILLBOARD_TYPE_DISABLED
+  }
 }
 
 ///|
@@ -7570,6 +26513,37 @@ pub enum VisualShaderNodeClampOpType {
 }
 
 ///|
+pub fn VisualShaderNodeClampOpType::to_int64(
+  self : VisualShaderNodeClampOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_FLOAT => 0L
+    OP_TYPE_INT => 1L
+    OP_TYPE_UINT => 2L
+    OP_TYPE_VECTOR_2D => 3L
+    OP_TYPE_VECTOR_3D => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_MAX => 6L
+  }
+}
+
+///|
+pub fn VisualShaderNodeClampOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeClampOpType {
+  match value {
+    0L => OP_TYPE_FLOAT
+    1L => OP_TYPE_INT
+    2L => OP_TYPE_UINT
+    3L => OP_TYPE_VECTOR_2D
+    4L => OP_TYPE_VECTOR_3D
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_MAX
+    _ => OP_TYPE_FLOAT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeColorFuncFunction {
   FUNC_GRAYSCALE = 0
@@ -7579,6 +26553,37 @@ pub enum VisualShaderNodeColorFuncFunction {
   FUNC_LINEAR_TO_SRGB = 4
   FUNC_SRGB_TO_LINEAR = 5
   FUNC_MAX = 6
+}
+
+///|
+pub fn VisualShaderNodeColorFuncFunction::to_int64(
+  self : VisualShaderNodeColorFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_GRAYSCALE => 0L
+    FUNC_HSV2RGB => 1L
+    FUNC_RGB2HSV => 2L
+    FUNC_SEPIA => 3L
+    FUNC_LINEAR_TO_SRGB => 4L
+    FUNC_SRGB_TO_LINEAR => 5L
+    FUNC_MAX => 6L
+  }
+}
+
+///|
+pub fn VisualShaderNodeColorFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeColorFuncFunction {
+  match value {
+    0L => FUNC_GRAYSCALE
+    1L => FUNC_HSV2RGB
+    2L => FUNC_RGB2HSV
+    3L => FUNC_SEPIA
+    4L => FUNC_LINEAR_TO_SRGB
+    5L => FUNC_SRGB_TO_LINEAR
+    6L => FUNC_MAX
+    _ => FUNC_GRAYSCALE
+  }
 }
 
 ///|
@@ -7597,6 +26602,43 @@ pub enum VisualShaderNodeColorOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeColorOpOperator::to_int64(
+  self : VisualShaderNodeColorOpOperator,
+) -> Int64 {
+  match self {
+    OP_SCREEN => 0L
+    OP_DIFFERENCE => 1L
+    OP_DARKEN => 2L
+    OP_LIGHTEN => 3L
+    OP_OVERLAY => 4L
+    OP_DODGE => 5L
+    OP_BURN => 6L
+    OP_SOFT_LIGHT => 7L
+    OP_HARD_LIGHT => 8L
+    OP_MAX => 9L
+  }
+}
+
+///|
+pub fn VisualShaderNodeColorOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeColorOpOperator {
+  match value {
+    0L => OP_SCREEN
+    1L => OP_DIFFERENCE
+    2L => OP_DARKEN
+    3L => OP_LIGHTEN
+    4L => OP_OVERLAY
+    5L => OP_DODGE
+    6L => OP_BURN
+    7L => OP_SOFT_LIGHT
+    8L => OP_HARD_LIGHT
+    9L => OP_MAX
+    _ => OP_SCREEN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeCompareComparisonType {
   CTYPE_SCALAR = 0
@@ -7608,6 +26650,41 @@ pub enum VisualShaderNodeCompareComparisonType {
   CTYPE_BOOLEAN = 6
   CTYPE_TRANSFORM = 7
   CTYPE_MAX = 8
+}
+
+///|
+pub fn VisualShaderNodeCompareComparisonType::to_int64(
+  self : VisualShaderNodeCompareComparisonType,
+) -> Int64 {
+  match self {
+    CTYPE_SCALAR => 0L
+    CTYPE_SCALAR_INT => 1L
+    CTYPE_SCALAR_UINT => 2L
+    CTYPE_VECTOR_2D => 3L
+    CTYPE_VECTOR_3D => 4L
+    CTYPE_VECTOR_4D => 5L
+    CTYPE_BOOLEAN => 6L
+    CTYPE_TRANSFORM => 7L
+    CTYPE_MAX => 8L
+  }
+}
+
+///|
+pub fn VisualShaderNodeCompareComparisonType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeCompareComparisonType {
+  match value {
+    0L => CTYPE_SCALAR
+    1L => CTYPE_SCALAR_INT
+    2L => CTYPE_SCALAR_UINT
+    3L => CTYPE_VECTOR_2D
+    4L => CTYPE_VECTOR_3D
+    5L => CTYPE_VECTOR_4D
+    6L => CTYPE_BOOLEAN
+    7L => CTYPE_TRANSFORM
+    8L => CTYPE_MAX
+    _ => CTYPE_SCALAR
+  }
 }
 
 ///|
@@ -7623,11 +26700,65 @@ pub enum VisualShaderNodeCompareFunction {
 }
 
 ///|
+pub fn VisualShaderNodeCompareFunction::to_int64(
+  self : VisualShaderNodeCompareFunction,
+) -> Int64 {
+  match self {
+    FUNC_EQUAL => 0L
+    FUNC_NOT_EQUAL => 1L
+    FUNC_GREATER_THAN => 2L
+    FUNC_GREATER_THAN_EQUAL => 3L
+    FUNC_LESS_THAN => 4L
+    FUNC_LESS_THAN_EQUAL => 5L
+    FUNC_MAX => 6L
+  }
+}
+
+///|
+pub fn VisualShaderNodeCompareFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeCompareFunction {
+  match value {
+    0L => FUNC_EQUAL
+    1L => FUNC_NOT_EQUAL
+    2L => FUNC_GREATER_THAN
+    3L => FUNC_GREATER_THAN_EQUAL
+    4L => FUNC_LESS_THAN
+    5L => FUNC_LESS_THAN_EQUAL
+    6L => FUNC_MAX
+    _ => FUNC_EQUAL
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeCompareCondition {
   COND_ALL = 0
   COND_ANY = 1
   COND_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeCompareCondition::to_int64(
+  self : VisualShaderNodeCompareCondition,
+) -> Int64 {
+  match self {
+    COND_ALL => 0L
+    COND_ANY => 1L
+    COND_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeCompareCondition::from_int64(
+  value : Int64,
+) -> VisualShaderNodeCompareCondition {
+  match value {
+    0L => COND_ALL
+    1L => COND_ANY
+    2L => COND_MAX
+    _ => COND_ALL
+  }
 }
 
 ///|
@@ -7639,12 +26770,60 @@ pub enum VisualShaderNodeCubemapSource {
 }
 
 ///|
+pub fn VisualShaderNodeCubemapSource::to_int64(
+  self : VisualShaderNodeCubemapSource,
+) -> Int64 {
+  match self {
+    SOURCE_TEXTURE => 0L
+    SOURCE_PORT => 1L
+    SOURCE_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeCubemapSource::from_int64(
+  value : Int64,
+) -> VisualShaderNodeCubemapSource {
+  match value {
+    0L => SOURCE_TEXTURE
+    1L => SOURCE_PORT
+    2L => SOURCE_MAX
+    _ => SOURCE_TEXTURE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeCubemapTextureType {
   TYPE_DATA = 0
   TYPE_COLOR = 1
   TYPE_NORMAL_MAP = 2
   TYPE_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeCubemapTextureType::to_int64(
+  self : VisualShaderNodeCubemapTextureType,
+) -> Int64 {
+  match self {
+    TYPE_DATA => 0L
+    TYPE_COLOR => 1L
+    TYPE_NORMAL_MAP => 2L
+    TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeCubemapTextureType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeCubemapTextureType {
+  match value {
+    0L => TYPE_DATA
+    1L => TYPE_COLOR
+    2L => TYPE_NORMAL_MAP
+    3L => TYPE_MAX
+    _ => TYPE_DATA
+  }
 }
 
 ///|
@@ -7658,6 +26837,33 @@ pub enum VisualShaderNodeDerivativeFuncOpType {
 }
 
 ///|
+pub fn VisualShaderNodeDerivativeFuncOpType::to_int64(
+  self : VisualShaderNodeDerivativeFuncOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_3D => 2L
+    OP_TYPE_VECTOR_4D => 3L
+    OP_TYPE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFuncOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeDerivativeFuncOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_3D
+    3L => OP_TYPE_VECTOR_4D
+    4L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeDerivativeFuncFunction {
   FUNC_SUM = 0
@@ -7667,12 +26873,62 @@ pub enum VisualShaderNodeDerivativeFuncFunction {
 }
 
 ///|
+pub fn VisualShaderNodeDerivativeFuncFunction::to_int64(
+  self : VisualShaderNodeDerivativeFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_SUM => 0L
+    FUNC_X => 1L
+    FUNC_Y => 2L
+    FUNC_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeDerivativeFuncFunction {
+  match value {
+    0L => FUNC_SUM
+    1L => FUNC_X
+    2L => FUNC_Y
+    3L => FUNC_MAX
+    _ => FUNC_SUM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeDerivativeFuncPrecision {
   PRECISION_NONE = 0
   PRECISION_COARSE = 1
   PRECISION_FINE = 2
   PRECISION_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFuncPrecision::to_int64(
+  self : VisualShaderNodeDerivativeFuncPrecision,
+) -> Int64 {
+  match self {
+    PRECISION_NONE => 0L
+    PRECISION_COARSE => 1L
+    PRECISION_FINE => 2L
+    PRECISION_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeDerivativeFuncPrecision::from_int64(
+  value : Int64,
+) -> VisualShaderNodeDerivativeFuncPrecision {
+  match value {
+    0L => PRECISION_NONE
+    1L => PRECISION_COARSE
+    2L => PRECISION_FINE
+    3L => PRECISION_MAX
+    _ => PRECISION_NONE
+  }
 }
 
 ///|
@@ -7714,6 +26970,89 @@ pub enum VisualShaderNodeFloatFuncFunction {
 }
 
 ///|
+pub fn VisualShaderNodeFloatFuncFunction::to_int64(
+  self : VisualShaderNodeFloatFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_SIN => 0L
+    FUNC_COS => 1L
+    FUNC_TAN => 2L
+    FUNC_ASIN => 3L
+    FUNC_ACOS => 4L
+    FUNC_ATAN => 5L
+    FUNC_SINH => 6L
+    FUNC_COSH => 7L
+    FUNC_TANH => 8L
+    FUNC_LOG => 9L
+    FUNC_EXP => 10L
+    FUNC_SQRT => 11L
+    FUNC_ABS => 12L
+    FUNC_SIGN => 13L
+    FUNC_FLOOR => 14L
+    FUNC_ROUND => 15L
+    FUNC_CEIL => 16L
+    FUNC_FRACT => 17L
+    FUNC_SATURATE => 18L
+    FUNC_NEGATE => 19L
+    FUNC_ACOSH => 20L
+    FUNC_ASINH => 21L
+    FUNC_ATANH => 22L
+    FUNC_DEGREES => 23L
+    FUNC_EXP2 => 24L
+    FUNC_INVERSE_SQRT => 25L
+    FUNC_LOG2 => 26L
+    FUNC_RADIANS => 27L
+    FUNC_RECIPROCAL => 28L
+    FUNC_ROUNDEVEN => 29L
+    FUNC_TRUNC => 30L
+    FUNC_ONEMINUS => 31L
+    FUNC_MAX => 32L
+  }
+}
+
+///|
+pub fn VisualShaderNodeFloatFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeFloatFuncFunction {
+  match value {
+    0L => FUNC_SIN
+    1L => FUNC_COS
+    2L => FUNC_TAN
+    3L => FUNC_ASIN
+    4L => FUNC_ACOS
+    5L => FUNC_ATAN
+    6L => FUNC_SINH
+    7L => FUNC_COSH
+    8L => FUNC_TANH
+    9L => FUNC_LOG
+    10L => FUNC_EXP
+    11L => FUNC_SQRT
+    12L => FUNC_ABS
+    13L => FUNC_SIGN
+    14L => FUNC_FLOOR
+    15L => FUNC_ROUND
+    16L => FUNC_CEIL
+    17L => FUNC_FRACT
+    18L => FUNC_SATURATE
+    19L => FUNC_NEGATE
+    20L => FUNC_ACOSH
+    21L => FUNC_ASINH
+    22L => FUNC_ATANH
+    23L => FUNC_DEGREES
+    24L => FUNC_EXP2
+    25L => FUNC_INVERSE_SQRT
+    26L => FUNC_LOG2
+    27L => FUNC_RADIANS
+    28L => FUNC_RECIPROCAL
+    29L => FUNC_ROUNDEVEN
+    30L => FUNC_TRUNC
+    31L => FUNC_ONEMINUS
+    32L => FUNC_MAX
+    _ => FUNC_SIN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeFloatOpOperator {
   OP_ADD = 0
@@ -7730,12 +27069,76 @@ pub enum VisualShaderNodeFloatOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeFloatOpOperator::to_int64(
+  self : VisualShaderNodeFloatOpOperator,
+) -> Int64 {
+  match self {
+    OP_ADD => 0L
+    OP_SUB => 1L
+    OP_MUL => 2L
+    OP_DIV => 3L
+    OP_MOD => 4L
+    OP_POW => 5L
+    OP_MAX => 6L
+    OP_MIN => 7L
+    OP_ATAN2 => 8L
+    OP_STEP => 9L
+    OP_ENUM_SIZE => 10L
+  }
+}
+
+///|
+pub fn VisualShaderNodeFloatOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeFloatOpOperator {
+  match value {
+    0L => OP_ADD
+    1L => OP_SUB
+    2L => OP_MUL
+    3L => OP_DIV
+    4L => OP_MOD
+    5L => OP_POW
+    6L => OP_MAX
+    7L => OP_MIN
+    8L => OP_ATAN2
+    9L => OP_STEP
+    10L => OP_ENUM_SIZE
+    _ => OP_ADD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeFloatParameterHint {
   HINT_NONE = 0
   HINT_RANGE = 1
   HINT_RANGE_STEP = 2
   HINT_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeFloatParameterHint::to_int64(
+  self : VisualShaderNodeFloatParameterHint,
+) -> Int64 {
+  match self {
+    HINT_NONE => 0L
+    HINT_RANGE => 1L
+    HINT_RANGE_STEP => 2L
+    HINT_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeFloatParameterHint::from_int64(
+  value : Int64,
+) -> VisualShaderNodeFloatParameterHint {
+  match value {
+    0L => HINT_NONE
+    1L => HINT_RANGE
+    2L => HINT_RANGE_STEP
+    3L => HINT_MAX
+    _ => HINT_NONE
+  }
 }
 
 ///|
@@ -7746,6 +27149,33 @@ pub enum VisualShaderNodeIntFuncFunction {
   FUNC_SIGN = 2
   FUNC_BITWISE_NOT = 3
   FUNC_MAX = 4
+}
+
+///|
+pub fn VisualShaderNodeIntFuncFunction::to_int64(
+  self : VisualShaderNodeIntFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_ABS => 0L
+    FUNC_NEGATE => 1L
+    FUNC_SIGN => 2L
+    FUNC_BITWISE_NOT => 3L
+    FUNC_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeIntFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeIntFuncFunction {
+  match value {
+    0L => FUNC_ABS
+    1L => FUNC_NEGATE
+    2L => FUNC_SIGN
+    3L => FUNC_BITWISE_NOT
+    4L => FUNC_MAX
+    _ => FUNC_ABS
+  }
 }
 
 ///|
@@ -7767,6 +27197,49 @@ pub enum VisualShaderNodeIntOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeIntOpOperator::to_int64(
+  self : VisualShaderNodeIntOpOperator,
+) -> Int64 {
+  match self {
+    OP_ADD => 0L
+    OP_SUB => 1L
+    OP_MUL => 2L
+    OP_DIV => 3L
+    OP_MOD => 4L
+    OP_MAX => 5L
+    OP_MIN => 6L
+    OP_BITWISE_AND => 7L
+    OP_BITWISE_OR => 8L
+    OP_BITWISE_XOR => 9L
+    OP_BITWISE_LEFT_SHIFT => 10L
+    OP_BITWISE_RIGHT_SHIFT => 11L
+    OP_ENUM_SIZE => 12L
+  }
+}
+
+///|
+pub fn VisualShaderNodeIntOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeIntOpOperator {
+  match value {
+    0L => OP_ADD
+    1L => OP_SUB
+    2L => OP_MUL
+    3L => OP_DIV
+    4L => OP_MOD
+    5L => OP_MAX
+    6L => OP_MIN
+    7L => OP_BITWISE_AND
+    8L => OP_BITWISE_OR
+    9L => OP_BITWISE_XOR
+    10L => OP_BITWISE_LEFT_SHIFT
+    11L => OP_BITWISE_RIGHT_SHIFT
+    12L => OP_ENUM_SIZE
+    _ => OP_ADD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeIntParameterHint {
   HINT_NONE = 0
@@ -7777,11 +27250,61 @@ pub enum VisualShaderNodeIntParameterHint {
 }
 
 ///|
+pub fn VisualShaderNodeIntParameterHint::to_int64(
+  self : VisualShaderNodeIntParameterHint,
+) -> Int64 {
+  match self {
+    HINT_NONE => 0L
+    HINT_RANGE => 1L
+    HINT_RANGE_STEP => 2L
+    HINT_ENUM => 3L
+    HINT_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeIntParameterHint::from_int64(
+  value : Int64,
+) -> VisualShaderNodeIntParameterHint {
+  match value {
+    0L => HINT_NONE
+    1L => HINT_RANGE
+    2L => HINT_RANGE_STEP
+    3L => HINT_ENUM
+    4L => HINT_MAX
+    _ => HINT_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeIsFunction {
   FUNC_IS_INF = 0
   FUNC_IS_NAN = 1
   FUNC_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeIsFunction::to_int64(
+  self : VisualShaderNodeIsFunction,
+) -> Int64 {
+  match self {
+    FUNC_IS_INF => 0L
+    FUNC_IS_NAN => 1L
+    FUNC_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeIsFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeIsFunction {
+  match value {
+    0L => FUNC_IS_INF
+    1L => FUNC_IS_NAN
+    2L => FUNC_MAX
+    _ => FUNC_IS_INF
+  }
 }
 
 ///|
@@ -7798,6 +27321,39 @@ pub enum VisualShaderNodeMixOpType {
 }
 
 ///|
+pub fn VisualShaderNodeMixOpType::to_int64(
+  self : VisualShaderNodeMixOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_2D_SCALAR => 2L
+    OP_TYPE_VECTOR_3D => 3L
+    OP_TYPE_VECTOR_3D_SCALAR => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_VECTOR_4D_SCALAR => 6L
+    OP_TYPE_MAX => 7L
+  }
+}
+
+///|
+pub fn VisualShaderNodeMixOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeMixOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_2D_SCALAR
+    3L => OP_TYPE_VECTOR_3D
+    4L => OP_TYPE_VECTOR_3D_SCALAR
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_VECTOR_4D_SCALAR
+    7L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeMultiplyAddOpType {
   OP_TYPE_SCALAR = 0
@@ -7805,6 +27361,33 @@ pub enum VisualShaderNodeMultiplyAddOpType {
   OP_TYPE_VECTOR_3D = 2
   OP_TYPE_VECTOR_4D = 3
   OP_TYPE_MAX = 4
+}
+
+///|
+pub fn VisualShaderNodeMultiplyAddOpType::to_int64(
+  self : VisualShaderNodeMultiplyAddOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_3D => 2L
+    OP_TYPE_VECTOR_4D => 3L
+    OP_TYPE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeMultiplyAddOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeMultiplyAddOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_3D
+    3L => OP_TYPE_VECTOR_4D
+    4L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
 }
 
 ///|
@@ -7818,12 +27401,64 @@ pub enum VisualShaderNodeParameterQualifier {
 }
 
 ///|
+pub fn VisualShaderNodeParameterQualifier::to_int64(
+  self : VisualShaderNodeParameterQualifier,
+) -> Int64 {
+  match self {
+    QUAL_NONE => 0L
+    QUAL_GLOBAL => 1L
+    QUAL_INSTANCE => 2L
+    QUAL_INSTANCE_INDEX => 3L
+    QUAL_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeParameterQualifier::from_int64(
+  value : Int64,
+) -> VisualShaderNodeParameterQualifier {
+  match value {
+    0L => QUAL_NONE
+    1L => QUAL_GLOBAL
+    2L => QUAL_INSTANCE
+    3L => QUAL_INSTANCE_INDEX
+    4L => QUAL_MAX
+    _ => QUAL_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeParticleAcceleratorMode {
   MODE_LINEAR = 0
   MODE_RADIAL = 1
   MODE_TANGENTIAL = 2
   MODE_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeParticleAcceleratorMode::to_int64(
+  self : VisualShaderNodeParticleAcceleratorMode,
+) -> Int64 {
+  match self {
+    MODE_LINEAR => 0L
+    MODE_RADIAL => 1L
+    MODE_TANGENTIAL => 2L
+    MODE_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeParticleAcceleratorMode::from_int64(
+  value : Int64,
+) -> VisualShaderNodeParticleAcceleratorMode {
+  match value {
+    0L => MODE_LINEAR
+    1L => MODE_RADIAL
+    2L => MODE_TANGENTIAL
+    3L => MODE_MAX
+    _ => MODE_LINEAR
+  }
 }
 
 ///|
@@ -7837,6 +27472,33 @@ pub enum VisualShaderNodeParticleEmitEmitFlags {
 }
 
 ///|
+pub fn VisualShaderNodeParticleEmitEmitFlags::to_int64(
+  self : VisualShaderNodeParticleEmitEmitFlags,
+) -> Int64 {
+  match self {
+    EMIT_FLAG_POSITION => 1L
+    EMIT_FLAG_ROT_SCALE => 2L
+    EMIT_FLAG_VELOCITY => 4L
+    EMIT_FLAG_COLOR => 8L
+    EMIT_FLAG_CUSTOM => 16L
+  }
+}
+
+///|
+pub fn VisualShaderNodeParticleEmitEmitFlags::from_int64(
+  value : Int64,
+) -> VisualShaderNodeParticleEmitEmitFlags {
+  match value {
+    1L => EMIT_FLAG_POSITION
+    2L => EMIT_FLAG_ROT_SCALE
+    4L => EMIT_FLAG_VELOCITY
+    8L => EMIT_FLAG_COLOR
+    16L => EMIT_FLAG_CUSTOM
+    _ => EMIT_FLAG_POSITION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeParticleRandomnessOpType {
   OP_TYPE_SCALAR = 0
@@ -7844,6 +27506,33 @@ pub enum VisualShaderNodeParticleRandomnessOpType {
   OP_TYPE_VECTOR_3D = 2
   OP_TYPE_VECTOR_4D = 3
   OP_TYPE_MAX = 4
+}
+
+///|
+pub fn VisualShaderNodeParticleRandomnessOpType::to_int64(
+  self : VisualShaderNodeParticleRandomnessOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_3D => 2L
+    OP_TYPE_VECTOR_4D => 3L
+    OP_TYPE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeParticleRandomnessOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeParticleRandomnessOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_3D
+    3L => OP_TYPE_VECTOR_4D
+    4L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
 }
 
 ///|
@@ -7860,11 +27549,67 @@ pub enum VisualShaderNodeRemapOpType {
 }
 
 ///|
+pub fn VisualShaderNodeRemapOpType::to_int64(
+  self : VisualShaderNodeRemapOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_2D_SCALAR => 2L
+    OP_TYPE_VECTOR_3D => 3L
+    OP_TYPE_VECTOR_3D_SCALAR => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_VECTOR_4D_SCALAR => 6L
+    OP_TYPE_MAX => 7L
+  }
+}
+
+///|
+pub fn VisualShaderNodeRemapOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeRemapOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_2D_SCALAR
+    3L => OP_TYPE_VECTOR_3D
+    4L => OP_TYPE_VECTOR_3D_SCALAR
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_VECTOR_4D_SCALAR
+    7L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeSample3DSource {
   SOURCE_TEXTURE = 0
   SOURCE_PORT = 1
   SOURCE_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeSample3DSource::to_int64(
+  self : VisualShaderNodeSample3DSource,
+) -> Int64 {
+  match self {
+    SOURCE_TEXTURE => 0L
+    SOURCE_PORT => 1L
+    SOURCE_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeSample3DSource::from_int64(
+  value : Int64,
+) -> VisualShaderNodeSample3DSource {
+  match value {
+    0L => SOURCE_TEXTURE
+    1L => SOURCE_PORT
+    2L => SOURCE_MAX
+    _ => SOURCE_TEXTURE
+  }
 }
 
 ///|
@@ -7881,6 +27626,39 @@ pub enum VisualShaderNodeSmoothStepOpType {
 }
 
 ///|
+pub fn VisualShaderNodeSmoothStepOpType::to_int64(
+  self : VisualShaderNodeSmoothStepOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_2D_SCALAR => 2L
+    OP_TYPE_VECTOR_3D => 3L
+    OP_TYPE_VECTOR_3D_SCALAR => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_VECTOR_4D_SCALAR => 6L
+    OP_TYPE_MAX => 7L
+  }
+}
+
+///|
+pub fn VisualShaderNodeSmoothStepOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeSmoothStepOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_2D_SCALAR
+    3L => OP_TYPE_VECTOR_3D
+    4L => OP_TYPE_VECTOR_3D_SCALAR
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_VECTOR_4D_SCALAR
+    7L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeStepOpType {
   OP_TYPE_SCALAR = 0
@@ -7891,6 +27669,39 @@ pub enum VisualShaderNodeStepOpType {
   OP_TYPE_VECTOR_4D = 5
   OP_TYPE_VECTOR_4D_SCALAR = 6
   OP_TYPE_MAX = 7
+}
+
+///|
+pub fn VisualShaderNodeStepOpType::to_int64(
+  self : VisualShaderNodeStepOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_SCALAR => 0L
+    OP_TYPE_VECTOR_2D => 1L
+    OP_TYPE_VECTOR_2D_SCALAR => 2L
+    OP_TYPE_VECTOR_3D => 3L
+    OP_TYPE_VECTOR_3D_SCALAR => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_VECTOR_4D_SCALAR => 6L
+    OP_TYPE_MAX => 7L
+  }
+}
+
+///|
+pub fn VisualShaderNodeStepOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeStepOpType {
+  match value {
+    0L => OP_TYPE_SCALAR
+    1L => OP_TYPE_VECTOR_2D
+    2L => OP_TYPE_VECTOR_2D_SCALAR
+    3L => OP_TYPE_VECTOR_3D
+    4L => OP_TYPE_VECTOR_3D_SCALAR
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_VECTOR_4D_SCALAR
+    7L => OP_TYPE_MAX
+    _ => OP_TYPE_SCALAR
+  }
 }
 
 ///|
@@ -7908,6 +27719,41 @@ pub enum VisualShaderNodeSwitchOpType {
 }
 
 ///|
+pub fn VisualShaderNodeSwitchOpType::to_int64(
+  self : VisualShaderNodeSwitchOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_FLOAT => 0L
+    OP_TYPE_INT => 1L
+    OP_TYPE_UINT => 2L
+    OP_TYPE_VECTOR_2D => 3L
+    OP_TYPE_VECTOR_3D => 4L
+    OP_TYPE_VECTOR_4D => 5L
+    OP_TYPE_BOOLEAN => 6L
+    OP_TYPE_TRANSFORM => 7L
+    OP_TYPE_MAX => 8L
+  }
+}
+
+///|
+pub fn VisualShaderNodeSwitchOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeSwitchOpType {
+  match value {
+    0L => OP_TYPE_FLOAT
+    1L => OP_TYPE_INT
+    2L => OP_TYPE_UINT
+    3L => OP_TYPE_VECTOR_2D
+    4L => OP_TYPE_VECTOR_3D
+    5L => OP_TYPE_VECTOR_4D
+    6L => OP_TYPE_BOOLEAN
+    7L => OP_TYPE_TRANSFORM
+    8L => OP_TYPE_MAX
+    _ => OP_TYPE_FLOAT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureSource {
   SOURCE_TEXTURE = 0
@@ -7922,12 +27768,72 @@ pub enum VisualShaderNodeTextureSource {
 }
 
 ///|
+pub fn VisualShaderNodeTextureSource::to_int64(
+  self : VisualShaderNodeTextureSource,
+) -> Int64 {
+  match self {
+    SOURCE_TEXTURE => 0L
+    SOURCE_SCREEN => 1L
+    SOURCE_2D_TEXTURE => 2L
+    SOURCE_2D_NORMAL => 3L
+    SOURCE_DEPTH => 4L
+    SOURCE_PORT => 5L
+    SOURCE_3D_NORMAL => 6L
+    SOURCE_ROUGHNESS => 7L
+    SOURCE_MAX => 8L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureSource::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureSource {
+  match value {
+    0L => SOURCE_TEXTURE
+    1L => SOURCE_SCREEN
+    2L => SOURCE_2D_TEXTURE
+    3L => SOURCE_2D_NORMAL
+    4L => SOURCE_DEPTH
+    5L => SOURCE_PORT
+    6L => SOURCE_3D_NORMAL
+    7L => SOURCE_ROUGHNESS
+    8L => SOURCE_MAX
+    _ => SOURCE_TEXTURE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureTextureType {
   TYPE_DATA = 0
   TYPE_COLOR = 1
   TYPE_NORMAL_MAP = 2
   TYPE_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeTextureTextureType::to_int64(
+  self : VisualShaderNodeTextureTextureType,
+) -> Int64 {
+  match self {
+    TYPE_DATA => 0L
+    TYPE_COLOR => 1L
+    TYPE_NORMAL_MAP => 2L
+    TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureTextureType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureTextureType {
+  match value {
+    0L => TYPE_DATA
+    1L => TYPE_COLOR
+    2L => TYPE_NORMAL_MAP
+    3L => TYPE_MAX
+    _ => TYPE_DATA
+  }
 }
 
 ///|
@@ -7941,12 +27847,64 @@ pub enum VisualShaderNodeTextureParameterTextureType {
 }
 
 ///|
+pub fn VisualShaderNodeTextureParameterTextureType::to_int64(
+  self : VisualShaderNodeTextureParameterTextureType,
+) -> Int64 {
+  match self {
+    TYPE_DATA => 0L
+    TYPE_COLOR => 1L
+    TYPE_NORMAL_MAP => 2L
+    TYPE_ANISOTROPY => 3L
+    TYPE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterTextureType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureParameterTextureType {
+  match value {
+    0L => TYPE_DATA
+    1L => TYPE_COLOR
+    2L => TYPE_NORMAL_MAP
+    3L => TYPE_ANISOTROPY
+    4L => TYPE_MAX
+    _ => TYPE_DATA
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterColorDefault {
   COLOR_DEFAULT_WHITE = 0
   COLOR_DEFAULT_BLACK = 1
   COLOR_DEFAULT_TRANSPARENT = 2
   COLOR_DEFAULT_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterColorDefault::to_int64(
+  self : VisualShaderNodeTextureParameterColorDefault,
+) -> Int64 {
+  match self {
+    COLOR_DEFAULT_WHITE => 0L
+    COLOR_DEFAULT_BLACK => 1L
+    COLOR_DEFAULT_TRANSPARENT => 2L
+    COLOR_DEFAULT_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterColorDefault::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureParameterColorDefault {
+  match value {
+    0L => COLOR_DEFAULT_WHITE
+    1L => COLOR_DEFAULT_BLACK
+    2L => COLOR_DEFAULT_TRANSPARENT
+    3L => COLOR_DEFAULT_MAX
+    _ => COLOR_DEFAULT_WHITE
+  }
 }
 
 ///|
@@ -7963,12 +27921,70 @@ pub enum VisualShaderNodeTextureParameterTextureFilter {
 }
 
 ///|
+pub fn VisualShaderNodeTextureParameterTextureFilter::to_int64(
+  self : VisualShaderNodeTextureParameterTextureFilter,
+) -> Int64 {
+  match self {
+    FILTER_DEFAULT => 0L
+    FILTER_NEAREST => 1L
+    FILTER_LINEAR => 2L
+    FILTER_NEAREST_MIPMAP => 3L
+    FILTER_LINEAR_MIPMAP => 4L
+    FILTER_NEAREST_MIPMAP_ANISOTROPIC => 5L
+    FILTER_LINEAR_MIPMAP_ANISOTROPIC => 6L
+    FILTER_MAX => 7L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterTextureFilter::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureParameterTextureFilter {
+  match value {
+    0L => FILTER_DEFAULT
+    1L => FILTER_NEAREST
+    2L => FILTER_LINEAR
+    3L => FILTER_NEAREST_MIPMAP
+    4L => FILTER_LINEAR_MIPMAP
+    5L => FILTER_NEAREST_MIPMAP_ANISOTROPIC
+    6L => FILTER_LINEAR_MIPMAP_ANISOTROPIC
+    7L => FILTER_MAX
+    _ => FILTER_DEFAULT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTextureParameterTextureRepeat {
   REPEAT_DEFAULT = 0
   REPEAT_ENABLED = 1
   REPEAT_DISABLED = 2
   REPEAT_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterTextureRepeat::to_int64(
+  self : VisualShaderNodeTextureParameterTextureRepeat,
+) -> Int64 {
+  match self {
+    REPEAT_DEFAULT => 0L
+    REPEAT_ENABLED => 1L
+    REPEAT_DISABLED => 2L
+    REPEAT_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterTextureRepeat::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureParameterTextureRepeat {
+  match value {
+    0L => REPEAT_DEFAULT
+    1L => REPEAT_ENABLED
+    2L => REPEAT_DISABLED
+    3L => REPEAT_MAX
+    _ => REPEAT_DEFAULT
+  }
 }
 
 ///|
@@ -7982,11 +27998,61 @@ pub enum VisualShaderNodeTextureParameterTextureSource {
 }
 
 ///|
+pub fn VisualShaderNodeTextureParameterTextureSource::to_int64(
+  self : VisualShaderNodeTextureParameterTextureSource,
+) -> Int64 {
+  match self {
+    SOURCE_NONE => 0L
+    SOURCE_SCREEN => 1L
+    SOURCE_DEPTH => 2L
+    SOURCE_NORMAL_ROUGHNESS => 3L
+    SOURCE_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTextureParameterTextureSource::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTextureParameterTextureSource {
+  match value {
+    0L => SOURCE_NONE
+    1L => SOURCE_SCREEN
+    2L => SOURCE_DEPTH
+    3L => SOURCE_NORMAL_ROUGHNESS
+    4L => SOURCE_MAX
+    _ => SOURCE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTransformFuncFunction {
   FUNC_INVERSE = 0
   FUNC_TRANSPOSE = 1
   FUNC_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeTransformFuncFunction::to_int64(
+  self : VisualShaderNodeTransformFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_INVERSE => 0L
+    FUNC_TRANSPOSE => 1L
+    FUNC_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTransformFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTransformFuncFunction {
+  match value {
+    0L => FUNC_INVERSE
+    1L => FUNC_TRANSPOSE
+    2L => FUNC_MAX
+    _ => FUNC_INVERSE
+  }
 }
 
 ///|
@@ -8005,6 +28071,43 @@ pub enum VisualShaderNodeTransformOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeTransformOpOperator::to_int64(
+  self : VisualShaderNodeTransformOpOperator,
+) -> Int64 {
+  match self {
+    OP_AxB => 0L
+    OP_BxA => 1L
+    OP_AxB_COMP => 2L
+    OP_BxA_COMP => 3L
+    OP_ADD => 4L
+    OP_A_MINUS_B => 5L
+    OP_B_MINUS_A => 6L
+    OP_A_DIV_B => 7L
+    OP_B_DIV_A => 8L
+    OP_MAX => 9L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTransformOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTransformOpOperator {
+  match value {
+    0L => OP_AxB
+    1L => OP_BxA
+    2L => OP_AxB_COMP
+    3L => OP_BxA_COMP
+    4L => OP_ADD
+    5L => OP_A_MINUS_B
+    6L => OP_B_MINUS_A
+    7L => OP_A_DIV_B
+    8L => OP_B_DIV_A
+    9L => OP_MAX
+    _ => OP_AxB
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeTransformVecMultOperator {
   OP_AxB = 0
@@ -8015,11 +28118,61 @@ pub enum VisualShaderNodeTransformVecMultOperator {
 }
 
 ///|
+pub fn VisualShaderNodeTransformVecMultOperator::to_int64(
+  self : VisualShaderNodeTransformVecMultOperator,
+) -> Int64 {
+  match self {
+    OP_AxB => 0L
+    OP_BxA => 1L
+    OP_3x3_AxB => 2L
+    OP_3x3_BxA => 3L
+    OP_MAX => 4L
+  }
+}
+
+///|
+pub fn VisualShaderNodeTransformVecMultOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeTransformVecMultOperator {
+  match value {
+    0L => OP_AxB
+    1L => OP_BxA
+    2L => OP_3x3_AxB
+    3L => OP_3x3_BxA
+    4L => OP_MAX
+    _ => OP_AxB
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeUIntFuncFunction {
   FUNC_NEGATE = 0
   FUNC_BITWISE_NOT = 1
   FUNC_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeUIntFuncFunction::to_int64(
+  self : VisualShaderNodeUIntFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_NEGATE => 0L
+    FUNC_BITWISE_NOT => 1L
+    FUNC_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeUIntFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeUIntFuncFunction {
+  match value {
+    0L => FUNC_NEGATE
+    1L => FUNC_BITWISE_NOT
+    2L => FUNC_MAX
+    _ => FUNC_NEGATE
+  }
 }
 
 ///|
@@ -8041,11 +28194,77 @@ pub enum VisualShaderNodeUIntOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeUIntOpOperator::to_int64(
+  self : VisualShaderNodeUIntOpOperator,
+) -> Int64 {
+  match self {
+    OP_ADD => 0L
+    OP_SUB => 1L
+    OP_MUL => 2L
+    OP_DIV => 3L
+    OP_MOD => 4L
+    OP_MAX => 5L
+    OP_MIN => 6L
+    OP_BITWISE_AND => 7L
+    OP_BITWISE_OR => 8L
+    OP_BITWISE_XOR => 9L
+    OP_BITWISE_LEFT_SHIFT => 10L
+    OP_BITWISE_RIGHT_SHIFT => 11L
+    OP_ENUM_SIZE => 12L
+  }
+}
+
+///|
+pub fn VisualShaderNodeUIntOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeUIntOpOperator {
+  match value {
+    0L => OP_ADD
+    1L => OP_SUB
+    2L => OP_MUL
+    3L => OP_DIV
+    4L => OP_MOD
+    5L => OP_MAX
+    6L => OP_MIN
+    7L => OP_BITWISE_AND
+    8L => OP_BITWISE_OR
+    9L => OP_BITWISE_XOR
+    10L => OP_BITWISE_LEFT_SHIFT
+    11L => OP_BITWISE_RIGHT_SHIFT
+    12L => OP_ENUM_SIZE
+    _ => OP_ADD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeUVFuncFunction {
   FUNC_PANNING = 0
   FUNC_SCALING = 1
   FUNC_MAX = 2
+}
+
+///|
+pub fn VisualShaderNodeUVFuncFunction::to_int64(
+  self : VisualShaderNodeUVFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_PANNING => 0L
+    FUNC_SCALING => 1L
+    FUNC_MAX => 2L
+  }
+}
+
+///|
+pub fn VisualShaderNodeUVFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeUVFuncFunction {
+  match value {
+    0L => FUNC_PANNING
+    1L => FUNC_SCALING
+    2L => FUNC_MAX
+    _ => FUNC_PANNING
+  }
 }
 
 ///|
@@ -8055,6 +28274,31 @@ pub enum VisualShaderNodeVectorBaseOpType {
   OP_TYPE_VECTOR_3D = 1
   OP_TYPE_VECTOR_4D = 2
   OP_TYPE_MAX = 3
+}
+
+///|
+pub fn VisualShaderNodeVectorBaseOpType::to_int64(
+  self : VisualShaderNodeVectorBaseOpType,
+) -> Int64 {
+  match self {
+    OP_TYPE_VECTOR_2D => 0L
+    OP_TYPE_VECTOR_3D => 1L
+    OP_TYPE_VECTOR_4D => 2L
+    OP_TYPE_MAX => 3L
+  }
+}
+
+///|
+pub fn VisualShaderNodeVectorBaseOpType::from_int64(
+  value : Int64,
+) -> VisualShaderNodeVectorBaseOpType {
+  match value {
+    0L => OP_TYPE_VECTOR_2D
+    1L => OP_TYPE_VECTOR_3D
+    2L => OP_TYPE_VECTOR_4D
+    3L => OP_TYPE_MAX
+    _ => OP_TYPE_VECTOR_2D
+  }
 }
 
 ///|
@@ -8097,6 +28341,91 @@ pub enum VisualShaderNodeVectorFuncFunction {
 }
 
 ///|
+pub fn VisualShaderNodeVectorFuncFunction::to_int64(
+  self : VisualShaderNodeVectorFuncFunction,
+) -> Int64 {
+  match self {
+    FUNC_NORMALIZE => 0L
+    FUNC_SATURATE => 1L
+    FUNC_NEGATE => 2L
+    FUNC_RECIPROCAL => 3L
+    FUNC_ABS => 4L
+    FUNC_ACOS => 5L
+    FUNC_ACOSH => 6L
+    FUNC_ASIN => 7L
+    FUNC_ASINH => 8L
+    FUNC_ATAN => 9L
+    FUNC_ATANH => 10L
+    FUNC_CEIL => 11L
+    FUNC_COS => 12L
+    FUNC_COSH => 13L
+    FUNC_DEGREES => 14L
+    FUNC_EXP => 15L
+    FUNC_EXP2 => 16L
+    FUNC_FLOOR => 17L
+    FUNC_FRACT => 18L
+    FUNC_INVERSE_SQRT => 19L
+    FUNC_LOG => 20L
+    FUNC_LOG2 => 21L
+    FUNC_RADIANS => 22L
+    FUNC_ROUND => 23L
+    FUNC_ROUNDEVEN => 24L
+    FUNC_SIGN => 25L
+    FUNC_SIN => 26L
+    FUNC_SINH => 27L
+    FUNC_SQRT => 28L
+    FUNC_TAN => 29L
+    FUNC_TANH => 30L
+    FUNC_TRUNC => 31L
+    FUNC_ONEMINUS => 32L
+    FUNC_MAX => 33L
+  }
+}
+
+///|
+pub fn VisualShaderNodeVectorFuncFunction::from_int64(
+  value : Int64,
+) -> VisualShaderNodeVectorFuncFunction {
+  match value {
+    0L => FUNC_NORMALIZE
+    1L => FUNC_SATURATE
+    2L => FUNC_NEGATE
+    3L => FUNC_RECIPROCAL
+    4L => FUNC_ABS
+    5L => FUNC_ACOS
+    6L => FUNC_ACOSH
+    7L => FUNC_ASIN
+    8L => FUNC_ASINH
+    9L => FUNC_ATAN
+    10L => FUNC_ATANH
+    11L => FUNC_CEIL
+    12L => FUNC_COS
+    13L => FUNC_COSH
+    14L => FUNC_DEGREES
+    15L => FUNC_EXP
+    16L => FUNC_EXP2
+    17L => FUNC_FLOOR
+    18L => FUNC_FRACT
+    19L => FUNC_INVERSE_SQRT
+    20L => FUNC_LOG
+    21L => FUNC_LOG2
+    22L => FUNC_RADIANS
+    23L => FUNC_ROUND
+    24L => FUNC_ROUNDEVEN
+    25L => FUNC_SIGN
+    26L => FUNC_SIN
+    27L => FUNC_SINH
+    28L => FUNC_SQRT
+    29L => FUNC_TAN
+    30L => FUNC_TANH
+    31L => FUNC_TRUNC
+    32L => FUNC_ONEMINUS
+    33L => FUNC_MAX
+    _ => FUNC_NORMALIZE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VisualShaderNodeVectorOpOperator {
   OP_ADD = 0
@@ -8115,6 +28444,49 @@ pub enum VisualShaderNodeVectorOpOperator {
 }
 
 ///|
+pub fn VisualShaderNodeVectorOpOperator::to_int64(
+  self : VisualShaderNodeVectorOpOperator,
+) -> Int64 {
+  match self {
+    OP_ADD => 0L
+    OP_SUB => 1L
+    OP_MUL => 2L
+    OP_DIV => 3L
+    OP_MOD => 4L
+    OP_POW => 5L
+    OP_MAX => 6L
+    OP_MIN => 7L
+    OP_CROSS => 8L
+    OP_ATAN2 => 9L
+    OP_REFLECT => 10L
+    OP_STEP => 11L
+    OP_ENUM_SIZE => 12L
+  }
+}
+
+///|
+pub fn VisualShaderNodeVectorOpOperator::from_int64(
+  value : Int64,
+) -> VisualShaderNodeVectorOpOperator {
+  match value {
+    0L => OP_ADD
+    1L => OP_SUB
+    2L => OP_MUL
+    3L => OP_DIV
+    4L => OP_MOD
+    5L => OP_POW
+    6L => OP_MAX
+    7L => OP_MIN
+    8L => OP_CROSS
+    9L => OP_ATAN2
+    10L => OP_REFLECT
+    11L => OP_STEP
+    12L => OP_ENUM_SIZE
+    _ => OP_ADD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum VoxelGISubdiv {
   SUBDIV_64 = 0
@@ -8125,10 +28497,54 @@ pub enum VoxelGISubdiv {
 }
 
 ///|
+pub fn VoxelGISubdiv::to_int64(self : VoxelGISubdiv) -> Int64 {
+  match self {
+    SUBDIV_64 => 0L
+    SUBDIV_128 => 1L
+    SUBDIV_256 => 2L
+    SUBDIV_512 => 3L
+    SUBDIV_MAX => 4L
+  }
+}
+
+///|
+pub fn VoxelGISubdiv::from_int64(value : Int64) -> VoxelGISubdiv {
+  match value {
+    0L => SUBDIV_64
+    1L => SUBDIV_128
+    2L => SUBDIV_256
+    3L => SUBDIV_512
+    4L => SUBDIV_MAX
+    _ => SUBDIV_64
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WebRTCDataChannelWriteMode {
   WRITE_MODE_TEXT = 0
   WRITE_MODE_BINARY = 1
+}
+
+///|
+pub fn WebRTCDataChannelWriteMode::to_int64(
+  self : WebRTCDataChannelWriteMode,
+) -> Int64 {
+  match self {
+    WRITE_MODE_TEXT => 0L
+    WRITE_MODE_BINARY => 1L
+  }
+}
+
+///|
+pub fn WebRTCDataChannelWriteMode::from_int64(
+  value : Int64,
+) -> WebRTCDataChannelWriteMode {
+  match value {
+    0L => WRITE_MODE_TEXT
+    1L => WRITE_MODE_BINARY
+    _ => WRITE_MODE_TEXT
+  }
 }
 
 ///|
@@ -8138,6 +28554,31 @@ pub enum WebRTCDataChannelChannelState {
   STATE_OPEN = 1
   STATE_CLOSING = 2
   STATE_CLOSED = 3
+}
+
+///|
+pub fn WebRTCDataChannelChannelState::to_int64(
+  self : WebRTCDataChannelChannelState,
+) -> Int64 {
+  match self {
+    STATE_CONNECTING => 0L
+    STATE_OPEN => 1L
+    STATE_CLOSING => 2L
+    STATE_CLOSED => 3L
+  }
+}
+
+///|
+pub fn WebRTCDataChannelChannelState::from_int64(
+  value : Int64,
+) -> WebRTCDataChannelChannelState {
+  match value {
+    0L => STATE_CONNECTING
+    1L => STATE_OPEN
+    2L => STATE_CLOSING
+    3L => STATE_CLOSED
+    _ => STATE_CONNECTING
+  }
 }
 
 ///|
@@ -8152,11 +28593,63 @@ pub enum WebRTCPeerConnectionConnectionState {
 }
 
 ///|
+pub fn WebRTCPeerConnectionConnectionState::to_int64(
+  self : WebRTCPeerConnectionConnectionState,
+) -> Int64 {
+  match self {
+    STATE_NEW => 0L
+    STATE_CONNECTING => 1L
+    STATE_CONNECTED => 2L
+    STATE_DISCONNECTED => 3L
+    STATE_FAILED => 4L
+    STATE_CLOSED => 5L
+  }
+}
+
+///|
+pub fn WebRTCPeerConnectionConnectionState::from_int64(
+  value : Int64,
+) -> WebRTCPeerConnectionConnectionState {
+  match value {
+    0L => STATE_NEW
+    1L => STATE_CONNECTING
+    2L => STATE_CONNECTED
+    3L => STATE_DISCONNECTED
+    4L => STATE_FAILED
+    5L => STATE_CLOSED
+    _ => STATE_NEW
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WebRTCPeerConnectionGatheringState {
   GATHERING_STATE_NEW = 0
   GATHERING_STATE_GATHERING = 1
   GATHERING_STATE_COMPLETE = 2
+}
+
+///|
+pub fn WebRTCPeerConnectionGatheringState::to_int64(
+  self : WebRTCPeerConnectionGatheringState,
+) -> Int64 {
+  match self {
+    GATHERING_STATE_NEW => 0L
+    GATHERING_STATE_GATHERING => 1L
+    GATHERING_STATE_COMPLETE => 2L
+  }
+}
+
+///|
+pub fn WebRTCPeerConnectionGatheringState::from_int64(
+  value : Int64,
+) -> WebRTCPeerConnectionGatheringState {
+  match value {
+    0L => GATHERING_STATE_NEW
+    1L => GATHERING_STATE_GATHERING
+    2L => GATHERING_STATE_COMPLETE
+    _ => GATHERING_STATE_NEW
+  }
 }
 
 ///|
@@ -8171,10 +28664,58 @@ pub enum WebRTCPeerConnectionSignalingState {
 }
 
 ///|
+pub fn WebRTCPeerConnectionSignalingState::to_int64(
+  self : WebRTCPeerConnectionSignalingState,
+) -> Int64 {
+  match self {
+    SIGNALING_STATE_STABLE => 0L
+    SIGNALING_STATE_HAVE_LOCAL_OFFER => 1L
+    SIGNALING_STATE_HAVE_REMOTE_OFFER => 2L
+    SIGNALING_STATE_HAVE_LOCAL_PRANSWER => 3L
+    SIGNALING_STATE_HAVE_REMOTE_PRANSWER => 4L
+    SIGNALING_STATE_CLOSED => 5L
+  }
+}
+
+///|
+pub fn WebRTCPeerConnectionSignalingState::from_int64(
+  value : Int64,
+) -> WebRTCPeerConnectionSignalingState {
+  match value {
+    0L => SIGNALING_STATE_STABLE
+    1L => SIGNALING_STATE_HAVE_LOCAL_OFFER
+    2L => SIGNALING_STATE_HAVE_REMOTE_OFFER
+    3L => SIGNALING_STATE_HAVE_LOCAL_PRANSWER
+    4L => SIGNALING_STATE_HAVE_REMOTE_PRANSWER
+    5L => SIGNALING_STATE_CLOSED
+    _ => SIGNALING_STATE_STABLE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WebSocketPeerWriteMode {
   WRITE_MODE_TEXT = 0
   WRITE_MODE_BINARY = 1
+}
+
+///|
+pub fn WebSocketPeerWriteMode::to_int64(self : WebSocketPeerWriteMode) -> Int64 {
+  match self {
+    WRITE_MODE_TEXT => 0L
+    WRITE_MODE_BINARY => 1L
+  }
+}
+
+///|
+pub fn WebSocketPeerWriteMode::from_int64(
+  value : Int64,
+) -> WebSocketPeerWriteMode {
+  match value {
+    0L => WRITE_MODE_TEXT
+    1L => WRITE_MODE_BINARY
+    _ => WRITE_MODE_TEXT
+  }
 }
 
 ///|
@@ -8187,12 +28728,58 @@ pub enum WebSocketPeerState {
 }
 
 ///|
+pub fn WebSocketPeerState::to_int64(self : WebSocketPeerState) -> Int64 {
+  match self {
+    STATE_CONNECTING => 0L
+    STATE_OPEN => 1L
+    STATE_CLOSING => 2L
+    STATE_CLOSED => 3L
+  }
+}
+
+///|
+pub fn WebSocketPeerState::from_int64(value : Int64) -> WebSocketPeerState {
+  match value {
+    0L => STATE_CONNECTING
+    1L => STATE_OPEN
+    2L => STATE_CLOSING
+    3L => STATE_CLOSED
+    _ => STATE_CONNECTING
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WebXRInterfaceTargetRayMode {
   TARGET_RAY_MODE_UNKNOWN = 0
   TARGET_RAY_MODE_GAZE = 1
   TARGET_RAY_MODE_TRACKED_POINTER = 2
   TARGET_RAY_MODE_SCREEN = 3
+}
+
+///|
+pub fn WebXRInterfaceTargetRayMode::to_int64(
+  self : WebXRInterfaceTargetRayMode,
+) -> Int64 {
+  match self {
+    TARGET_RAY_MODE_UNKNOWN => 0L
+    TARGET_RAY_MODE_GAZE => 1L
+    TARGET_RAY_MODE_TRACKED_POINTER => 2L
+    TARGET_RAY_MODE_SCREEN => 3L
+  }
+}
+
+///|
+pub fn WebXRInterfaceTargetRayMode::from_int64(
+  value : Int64,
+) -> WebXRInterfaceTargetRayMode {
+  match value {
+    0L => TARGET_RAY_MODE_UNKNOWN
+    1L => TARGET_RAY_MODE_GAZE
+    2L => TARGET_RAY_MODE_TRACKED_POINTER
+    3L => TARGET_RAY_MODE_SCREEN
+    _ => TARGET_RAY_MODE_UNKNOWN
+  }
 }
 
 ///|
@@ -8203,6 +28790,29 @@ pub enum WindowMode {
   MODE_MAXIMIZED = 2
   MODE_FULLSCREEN = 3
   MODE_EXCLUSIVE_FULLSCREEN = 4
+}
+
+///|
+pub fn WindowMode::to_int64(self : WindowMode) -> Int64 {
+  match self {
+    MODE_WINDOWED => 0L
+    MODE_MINIMIZED => 1L
+    MODE_MAXIMIZED => 2L
+    MODE_FULLSCREEN => 3L
+    MODE_EXCLUSIVE_FULLSCREEN => 4L
+  }
+}
+
+///|
+pub fn WindowMode::from_int64(value : Int64) -> WindowMode {
+  match value {
+    0L => MODE_WINDOWED
+    1L => MODE_MINIMIZED
+    2L => MODE_MAXIMIZED
+    3L => MODE_FULLSCREEN
+    4L => MODE_EXCLUSIVE_FULLSCREEN
+    _ => MODE_WINDOWED
+  }
 }
 
 ///|
@@ -8225,11 +28835,73 @@ pub enum WindowFlags {
 }
 
 ///|
+pub fn WindowFlags::to_int64(self : WindowFlags) -> Int64 {
+  match self {
+    FLAG_RESIZE_DISABLED => 0L
+    FLAG_BORDERLESS => 1L
+    FLAG_ALWAYS_ON_TOP => 2L
+    FLAG_TRANSPARENT => 3L
+    FLAG_NO_FOCUS => 4L
+    FLAG_POPUP => 5L
+    FLAG_EXTEND_TO_TITLE => 6L
+    FLAG_MOUSE_PASSTHROUGH => 7L
+    FLAG_SHARP_CORNERS => 8L
+    FLAG_EXCLUDE_FROM_CAPTURE => 9L
+    FLAG_POPUP_WM_HINT => 10L
+    FLAG_MINIMIZE_DISABLED => 11L
+    FLAG_MAXIMIZE_DISABLED => 12L
+    FLAG_MAX => 13L
+  }
+}
+
+///|
+pub fn WindowFlags::from_int64(value : Int64) -> WindowFlags {
+  match value {
+    0L => FLAG_RESIZE_DISABLED
+    1L => FLAG_BORDERLESS
+    2L => FLAG_ALWAYS_ON_TOP
+    3L => FLAG_TRANSPARENT
+    4L => FLAG_NO_FOCUS
+    5L => FLAG_POPUP
+    6L => FLAG_EXTEND_TO_TITLE
+    7L => FLAG_MOUSE_PASSTHROUGH
+    8L => FLAG_SHARP_CORNERS
+    9L => FLAG_EXCLUDE_FROM_CAPTURE
+    10L => FLAG_POPUP_WM_HINT
+    11L => FLAG_MINIMIZE_DISABLED
+    12L => FLAG_MAXIMIZE_DISABLED
+    13L => FLAG_MAX
+    _ => FLAG_RESIZE_DISABLED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WindowContentScaleMode {
   CONTENT_SCALE_MODE_DISABLED = 0
   CONTENT_SCALE_MODE_CANVAS_ITEMS = 1
   CONTENT_SCALE_MODE_VIEWPORT = 2
+}
+
+///|
+pub fn WindowContentScaleMode::to_int64(self : WindowContentScaleMode) -> Int64 {
+  match self {
+    CONTENT_SCALE_MODE_DISABLED => 0L
+    CONTENT_SCALE_MODE_CANVAS_ITEMS => 1L
+    CONTENT_SCALE_MODE_VIEWPORT => 2L
+  }
+}
+
+///|
+pub fn WindowContentScaleMode::from_int64(
+  value : Int64,
+) -> WindowContentScaleMode {
+  match value {
+    0L => CONTENT_SCALE_MODE_DISABLED
+    1L => CONTENT_SCALE_MODE_CANVAS_ITEMS
+    2L => CONTENT_SCALE_MODE_VIEWPORT
+    _ => CONTENT_SCALE_MODE_DISABLED
+  }
 }
 
 ///|
@@ -8243,10 +28915,58 @@ pub enum WindowContentScaleAspect {
 }
 
 ///|
+pub fn WindowContentScaleAspect::to_int64(
+  self : WindowContentScaleAspect,
+) -> Int64 {
+  match self {
+    CONTENT_SCALE_ASPECT_IGNORE => 0L
+    CONTENT_SCALE_ASPECT_KEEP => 1L
+    CONTENT_SCALE_ASPECT_KEEP_WIDTH => 2L
+    CONTENT_SCALE_ASPECT_KEEP_HEIGHT => 3L
+    CONTENT_SCALE_ASPECT_EXPAND => 4L
+  }
+}
+
+///|
+pub fn WindowContentScaleAspect::from_int64(
+  value : Int64,
+) -> WindowContentScaleAspect {
+  match value {
+    0L => CONTENT_SCALE_ASPECT_IGNORE
+    1L => CONTENT_SCALE_ASPECT_KEEP
+    2L => CONTENT_SCALE_ASPECT_KEEP_WIDTH
+    3L => CONTENT_SCALE_ASPECT_KEEP_HEIGHT
+    4L => CONTENT_SCALE_ASPECT_EXPAND
+    _ => CONTENT_SCALE_ASPECT_IGNORE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum WindowContentScaleStretch {
   CONTENT_SCALE_STRETCH_FRACTIONAL = 0
   CONTENT_SCALE_STRETCH_INTEGER = 1
+}
+
+///|
+pub fn WindowContentScaleStretch::to_int64(
+  self : WindowContentScaleStretch,
+) -> Int64 {
+  match self {
+    CONTENT_SCALE_STRETCH_FRACTIONAL => 0L
+    CONTENT_SCALE_STRETCH_INTEGER => 1L
+  }
+}
+
+///|
+pub fn WindowContentScaleStretch::from_int64(
+  value : Int64,
+) -> WindowContentScaleStretch {
+  match value {
+    0L => CONTENT_SCALE_STRETCH_FRACTIONAL
+    1L => CONTENT_SCALE_STRETCH_INTEGER
+    _ => CONTENT_SCALE_STRETCH_FRACTIONAL
+  }
 }
 
 ///|
@@ -8258,6 +28978,35 @@ pub enum WindowWindowInitialPosition {
   WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN = 3
   WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS = 4
   WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS = 5
+}
+
+///|
+pub fn WindowWindowInitialPosition::to_int64(
+  self : WindowWindowInitialPosition,
+) -> Int64 {
+  match self {
+    WINDOW_INITIAL_POSITION_ABSOLUTE => 0L
+    WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN => 1L
+    WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN => 2L
+    WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN => 3L
+    WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS => 4L
+    WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS => 5L
+  }
+}
+
+///|
+pub fn WindowWindowInitialPosition::from_int64(
+  value : Int64,
+) -> WindowWindowInitialPosition {
+  match value {
+    0L => WINDOW_INITIAL_POSITION_ABSOLUTE
+    1L => WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN
+    2L => WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN
+    3L => WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN
+    4L => WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS
+    5L => WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS
+    _ => WINDOW_INITIAL_POSITION_ABSOLUTE
+  }
 }
 
 ///|
@@ -8273,11 +29022,61 @@ pub enum XMLParserNodeType {
 }
 
 ///|
+pub fn XMLParserNodeType::to_int64(self : XMLParserNodeType) -> Int64 {
+  match self {
+    NODE_NONE => 0L
+    NODE_ELEMENT => 1L
+    NODE_ELEMENT_END => 2L
+    NODE_TEXT => 3L
+    NODE_COMMENT => 4L
+    NODE_CDATA => 5L
+    NODE_UNKNOWN => 6L
+  }
+}
+
+///|
+pub fn XMLParserNodeType::from_int64(value : Int64) -> XMLParserNodeType {
+  match value {
+    0L => NODE_NONE
+    1L => NODE_ELEMENT
+    2L => NODE_ELEMENT_END
+    3L => NODE_TEXT
+    4L => NODE_COMMENT
+    5L => NODE_CDATA
+    6L => NODE_UNKNOWN
+    _ => NODE_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRBodyModifier3DBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
   BONE_UPDATE_MAX = 2
+}
+
+///|
+pub fn XRBodyModifier3DBoneUpdate::to_int64(
+  self : XRBodyModifier3DBoneUpdate,
+) -> Int64 {
+  match self {
+    BONE_UPDATE_FULL => 0L
+    BONE_UPDATE_ROTATION_ONLY => 1L
+    BONE_UPDATE_MAX => 2L
+  }
+}
+
+///|
+pub fn XRBodyModifier3DBoneUpdate::from_int64(
+  value : Int64,
+) -> XRBodyModifier3DBoneUpdate {
+  match value {
+    0L => BONE_UPDATE_FULL
+    1L => BONE_UPDATE_ROTATION_ONLY
+    2L => BONE_UPDATE_MAX
+    _ => BONE_UPDATE_FULL
+  }
 }
 
 ///|
@@ -8371,6 +29170,195 @@ pub enum XRBodyTrackerJoint {
   JOINT_RIGHT_HEEL = 85
   JOINT_RIGHT_MIDDLE_FOOT = 86
   JOINT_MAX = 87
+}
+
+///|
+pub fn XRBodyTrackerJoint::to_int64(self : XRBodyTrackerJoint) -> Int64 {
+  match self {
+    JOINT_ROOT => 0L
+    JOINT_HIPS => 1L
+    JOINT_SPINE => 2L
+    JOINT_CHEST => 3L
+    JOINT_UPPER_CHEST => 4L
+    JOINT_NECK => 5L
+    JOINT_HEAD => 6L
+    JOINT_HEAD_TIP => 7L
+    JOINT_LEFT_SHOULDER => 8L
+    JOINT_LEFT_UPPER_ARM => 9L
+    JOINT_LEFT_LOWER_ARM => 10L
+    JOINT_RIGHT_SHOULDER => 11L
+    JOINT_RIGHT_UPPER_ARM => 12L
+    JOINT_RIGHT_LOWER_ARM => 13L
+    JOINT_LEFT_UPPER_LEG => 14L
+    JOINT_LEFT_LOWER_LEG => 15L
+    JOINT_LEFT_FOOT => 16L
+    JOINT_LEFT_TOES => 17L
+    JOINT_RIGHT_UPPER_LEG => 18L
+    JOINT_RIGHT_LOWER_LEG => 19L
+    JOINT_RIGHT_FOOT => 20L
+    JOINT_RIGHT_TOES => 21L
+    JOINT_LEFT_HAND => 22L
+    JOINT_LEFT_PALM => 23L
+    JOINT_LEFT_WRIST => 24L
+    JOINT_LEFT_THUMB_METACARPAL => 25L
+    JOINT_LEFT_THUMB_PHALANX_PROXIMAL => 26L
+    JOINT_LEFT_THUMB_PHALANX_DISTAL => 27L
+    JOINT_LEFT_THUMB_TIP => 28L
+    JOINT_LEFT_INDEX_FINGER_METACARPAL => 29L
+    JOINT_LEFT_INDEX_FINGER_PHALANX_PROXIMAL => 30L
+    JOINT_LEFT_INDEX_FINGER_PHALANX_INTERMEDIATE => 31L
+    JOINT_LEFT_INDEX_FINGER_PHALANX_DISTAL => 32L
+    JOINT_LEFT_INDEX_FINGER_TIP => 33L
+    JOINT_LEFT_MIDDLE_FINGER_METACARPAL => 34L
+    JOINT_LEFT_MIDDLE_FINGER_PHALANX_PROXIMAL => 35L
+    JOINT_LEFT_MIDDLE_FINGER_PHALANX_INTERMEDIATE => 36L
+    JOINT_LEFT_MIDDLE_FINGER_PHALANX_DISTAL => 37L
+    JOINT_LEFT_MIDDLE_FINGER_TIP => 38L
+    JOINT_LEFT_RING_FINGER_METACARPAL => 39L
+    JOINT_LEFT_RING_FINGER_PHALANX_PROXIMAL => 40L
+    JOINT_LEFT_RING_FINGER_PHALANX_INTERMEDIATE => 41L
+    JOINT_LEFT_RING_FINGER_PHALANX_DISTAL => 42L
+    JOINT_LEFT_RING_FINGER_TIP => 43L
+    JOINT_LEFT_PINKY_FINGER_METACARPAL => 44L
+    JOINT_LEFT_PINKY_FINGER_PHALANX_PROXIMAL => 45L
+    JOINT_LEFT_PINKY_FINGER_PHALANX_INTERMEDIATE => 46L
+    JOINT_LEFT_PINKY_FINGER_PHALANX_DISTAL => 47L
+    JOINT_LEFT_PINKY_FINGER_TIP => 48L
+    JOINT_RIGHT_HAND => 49L
+    JOINT_RIGHT_PALM => 50L
+    JOINT_RIGHT_WRIST => 51L
+    JOINT_RIGHT_THUMB_METACARPAL => 52L
+    JOINT_RIGHT_THUMB_PHALANX_PROXIMAL => 53L
+    JOINT_RIGHT_THUMB_PHALANX_DISTAL => 54L
+    JOINT_RIGHT_THUMB_TIP => 55L
+    JOINT_RIGHT_INDEX_FINGER_METACARPAL => 56L
+    JOINT_RIGHT_INDEX_FINGER_PHALANX_PROXIMAL => 57L
+    JOINT_RIGHT_INDEX_FINGER_PHALANX_INTERMEDIATE => 58L
+    JOINT_RIGHT_INDEX_FINGER_PHALANX_DISTAL => 59L
+    JOINT_RIGHT_INDEX_FINGER_TIP => 60L
+    JOINT_RIGHT_MIDDLE_FINGER_METACARPAL => 61L
+    JOINT_RIGHT_MIDDLE_FINGER_PHALANX_PROXIMAL => 62L
+    JOINT_RIGHT_MIDDLE_FINGER_PHALANX_INTERMEDIATE => 63L
+    JOINT_RIGHT_MIDDLE_FINGER_PHALANX_DISTAL => 64L
+    JOINT_RIGHT_MIDDLE_FINGER_TIP => 65L
+    JOINT_RIGHT_RING_FINGER_METACARPAL => 66L
+    JOINT_RIGHT_RING_FINGER_PHALANX_PROXIMAL => 67L
+    JOINT_RIGHT_RING_FINGER_PHALANX_INTERMEDIATE => 68L
+    JOINT_RIGHT_RING_FINGER_PHALANX_DISTAL => 69L
+    JOINT_RIGHT_RING_FINGER_TIP => 70L
+    JOINT_RIGHT_PINKY_FINGER_METACARPAL => 71L
+    JOINT_RIGHT_PINKY_FINGER_PHALANX_PROXIMAL => 72L
+    JOINT_RIGHT_PINKY_FINGER_PHALANX_INTERMEDIATE => 73L
+    JOINT_RIGHT_PINKY_FINGER_PHALANX_DISTAL => 74L
+    JOINT_RIGHT_PINKY_FINGER_TIP => 75L
+    JOINT_LOWER_CHEST => 76L
+    JOINT_LEFT_SCAPULA => 77L
+    JOINT_LEFT_WRIST_TWIST => 78L
+    JOINT_RIGHT_SCAPULA => 79L
+    JOINT_RIGHT_WRIST_TWIST => 80L
+    JOINT_LEFT_FOOT_TWIST => 81L
+    JOINT_LEFT_HEEL => 82L
+    JOINT_LEFT_MIDDLE_FOOT => 83L
+    JOINT_RIGHT_FOOT_TWIST => 84L
+    JOINT_RIGHT_HEEL => 85L
+    JOINT_RIGHT_MIDDLE_FOOT => 86L
+    JOINT_MAX => 87L
+  }
+}
+
+///|
+pub fn XRBodyTrackerJoint::from_int64(value : Int64) -> XRBodyTrackerJoint {
+  match value {
+    0L => JOINT_ROOT
+    1L => JOINT_HIPS
+    2L => JOINT_SPINE
+    3L => JOINT_CHEST
+    4L => JOINT_UPPER_CHEST
+    5L => JOINT_NECK
+    6L => JOINT_HEAD
+    7L => JOINT_HEAD_TIP
+    8L => JOINT_LEFT_SHOULDER
+    9L => JOINT_LEFT_UPPER_ARM
+    10L => JOINT_LEFT_LOWER_ARM
+    11L => JOINT_RIGHT_SHOULDER
+    12L => JOINT_RIGHT_UPPER_ARM
+    13L => JOINT_RIGHT_LOWER_ARM
+    14L => JOINT_LEFT_UPPER_LEG
+    15L => JOINT_LEFT_LOWER_LEG
+    16L => JOINT_LEFT_FOOT
+    17L => JOINT_LEFT_TOES
+    18L => JOINT_RIGHT_UPPER_LEG
+    19L => JOINT_RIGHT_LOWER_LEG
+    20L => JOINT_RIGHT_FOOT
+    21L => JOINT_RIGHT_TOES
+    22L => JOINT_LEFT_HAND
+    23L => JOINT_LEFT_PALM
+    24L => JOINT_LEFT_WRIST
+    25L => JOINT_LEFT_THUMB_METACARPAL
+    26L => JOINT_LEFT_THUMB_PHALANX_PROXIMAL
+    27L => JOINT_LEFT_THUMB_PHALANX_DISTAL
+    28L => JOINT_LEFT_THUMB_TIP
+    29L => JOINT_LEFT_INDEX_FINGER_METACARPAL
+    30L => JOINT_LEFT_INDEX_FINGER_PHALANX_PROXIMAL
+    31L => JOINT_LEFT_INDEX_FINGER_PHALANX_INTERMEDIATE
+    32L => JOINT_LEFT_INDEX_FINGER_PHALANX_DISTAL
+    33L => JOINT_LEFT_INDEX_FINGER_TIP
+    34L => JOINT_LEFT_MIDDLE_FINGER_METACARPAL
+    35L => JOINT_LEFT_MIDDLE_FINGER_PHALANX_PROXIMAL
+    36L => JOINT_LEFT_MIDDLE_FINGER_PHALANX_INTERMEDIATE
+    37L => JOINT_LEFT_MIDDLE_FINGER_PHALANX_DISTAL
+    38L => JOINT_LEFT_MIDDLE_FINGER_TIP
+    39L => JOINT_LEFT_RING_FINGER_METACARPAL
+    40L => JOINT_LEFT_RING_FINGER_PHALANX_PROXIMAL
+    41L => JOINT_LEFT_RING_FINGER_PHALANX_INTERMEDIATE
+    42L => JOINT_LEFT_RING_FINGER_PHALANX_DISTAL
+    43L => JOINT_LEFT_RING_FINGER_TIP
+    44L => JOINT_LEFT_PINKY_FINGER_METACARPAL
+    45L => JOINT_LEFT_PINKY_FINGER_PHALANX_PROXIMAL
+    46L => JOINT_LEFT_PINKY_FINGER_PHALANX_INTERMEDIATE
+    47L => JOINT_LEFT_PINKY_FINGER_PHALANX_DISTAL
+    48L => JOINT_LEFT_PINKY_FINGER_TIP
+    49L => JOINT_RIGHT_HAND
+    50L => JOINT_RIGHT_PALM
+    51L => JOINT_RIGHT_WRIST
+    52L => JOINT_RIGHT_THUMB_METACARPAL
+    53L => JOINT_RIGHT_THUMB_PHALANX_PROXIMAL
+    54L => JOINT_RIGHT_THUMB_PHALANX_DISTAL
+    55L => JOINT_RIGHT_THUMB_TIP
+    56L => JOINT_RIGHT_INDEX_FINGER_METACARPAL
+    57L => JOINT_RIGHT_INDEX_FINGER_PHALANX_PROXIMAL
+    58L => JOINT_RIGHT_INDEX_FINGER_PHALANX_INTERMEDIATE
+    59L => JOINT_RIGHT_INDEX_FINGER_PHALANX_DISTAL
+    60L => JOINT_RIGHT_INDEX_FINGER_TIP
+    61L => JOINT_RIGHT_MIDDLE_FINGER_METACARPAL
+    62L => JOINT_RIGHT_MIDDLE_FINGER_PHALANX_PROXIMAL
+    63L => JOINT_RIGHT_MIDDLE_FINGER_PHALANX_INTERMEDIATE
+    64L => JOINT_RIGHT_MIDDLE_FINGER_PHALANX_DISTAL
+    65L => JOINT_RIGHT_MIDDLE_FINGER_TIP
+    66L => JOINT_RIGHT_RING_FINGER_METACARPAL
+    67L => JOINT_RIGHT_RING_FINGER_PHALANX_PROXIMAL
+    68L => JOINT_RIGHT_RING_FINGER_PHALANX_INTERMEDIATE
+    69L => JOINT_RIGHT_RING_FINGER_PHALANX_DISTAL
+    70L => JOINT_RIGHT_RING_FINGER_TIP
+    71L => JOINT_RIGHT_PINKY_FINGER_METACARPAL
+    72L => JOINT_RIGHT_PINKY_FINGER_PHALANX_PROXIMAL
+    73L => JOINT_RIGHT_PINKY_FINGER_PHALANX_INTERMEDIATE
+    74L => JOINT_RIGHT_PINKY_FINGER_PHALANX_DISTAL
+    75L => JOINT_RIGHT_PINKY_FINGER_TIP
+    76L => JOINT_LOWER_CHEST
+    77L => JOINT_LEFT_SCAPULA
+    78L => JOINT_LEFT_WRIST_TWIST
+    79L => JOINT_RIGHT_SCAPULA
+    80L => JOINT_RIGHT_WRIST_TWIST
+    81L => JOINT_LEFT_FOOT_TWIST
+    82L => JOINT_LEFT_HEEL
+    83L => JOINT_LEFT_MIDDLE_FOOT
+    84L => JOINT_RIGHT_FOOT_TWIST
+    85L => JOINT_RIGHT_HEEL
+    86L => JOINT_RIGHT_MIDDLE_FOOT
+    87L => JOINT_MAX
+    _ => JOINT_ROOT
+  }
 }
 
 ///|
@@ -8523,11 +29511,339 @@ pub enum XRFaceTrackerBlendShapeEntry {
 }
 
 ///|
+pub fn XRFaceTrackerBlendShapeEntry::to_int64(
+  self : XRFaceTrackerBlendShapeEntry,
+) -> Int64 {
+  match self {
+    FT_EYE_LOOK_OUT_RIGHT => 0L
+    FT_EYE_LOOK_IN_RIGHT => 1L
+    FT_EYE_LOOK_UP_RIGHT => 2L
+    FT_EYE_LOOK_DOWN_RIGHT => 3L
+    FT_EYE_LOOK_OUT_LEFT => 4L
+    FT_EYE_LOOK_IN_LEFT => 5L
+    FT_EYE_LOOK_UP_LEFT => 6L
+    FT_EYE_LOOK_DOWN_LEFT => 7L
+    FT_EYE_CLOSED_RIGHT => 8L
+    FT_EYE_CLOSED_LEFT => 9L
+    FT_EYE_SQUINT_RIGHT => 10L
+    FT_EYE_SQUINT_LEFT => 11L
+    FT_EYE_WIDE_RIGHT => 12L
+    FT_EYE_WIDE_LEFT => 13L
+    FT_EYE_DILATION_RIGHT => 14L
+    FT_EYE_DILATION_LEFT => 15L
+    FT_EYE_CONSTRICT_RIGHT => 16L
+    FT_EYE_CONSTRICT_LEFT => 17L
+    FT_BROW_PINCH_RIGHT => 18L
+    FT_BROW_PINCH_LEFT => 19L
+    FT_BROW_LOWERER_RIGHT => 20L
+    FT_BROW_LOWERER_LEFT => 21L
+    FT_BROW_INNER_UP_RIGHT => 22L
+    FT_BROW_INNER_UP_LEFT => 23L
+    FT_BROW_OUTER_UP_RIGHT => 24L
+    FT_BROW_OUTER_UP_LEFT => 25L
+    FT_NOSE_SNEER_RIGHT => 26L
+    FT_NOSE_SNEER_LEFT => 27L
+    FT_NASAL_DILATION_RIGHT => 28L
+    FT_NASAL_DILATION_LEFT => 29L
+    FT_NASAL_CONSTRICT_RIGHT => 30L
+    FT_NASAL_CONSTRICT_LEFT => 31L
+    FT_CHEEK_SQUINT_RIGHT => 32L
+    FT_CHEEK_SQUINT_LEFT => 33L
+    FT_CHEEK_PUFF_RIGHT => 34L
+    FT_CHEEK_PUFF_LEFT => 35L
+    FT_CHEEK_SUCK_RIGHT => 36L
+    FT_CHEEK_SUCK_LEFT => 37L
+    FT_JAW_OPEN => 38L
+    FT_MOUTH_CLOSED => 39L
+    FT_JAW_RIGHT => 40L
+    FT_JAW_LEFT => 41L
+    FT_JAW_FORWARD => 42L
+    FT_JAW_BACKWARD => 43L
+    FT_JAW_CLENCH => 44L
+    FT_JAW_MANDIBLE_RAISE => 45L
+    FT_LIP_SUCK_UPPER_RIGHT => 46L
+    FT_LIP_SUCK_UPPER_LEFT => 47L
+    FT_LIP_SUCK_LOWER_RIGHT => 48L
+    FT_LIP_SUCK_LOWER_LEFT => 49L
+    FT_LIP_SUCK_CORNER_RIGHT => 50L
+    FT_LIP_SUCK_CORNER_LEFT => 51L
+    FT_LIP_FUNNEL_UPPER_RIGHT => 52L
+    FT_LIP_FUNNEL_UPPER_LEFT => 53L
+    FT_LIP_FUNNEL_LOWER_RIGHT => 54L
+    FT_LIP_FUNNEL_LOWER_LEFT => 55L
+    FT_LIP_PUCKER_UPPER_RIGHT => 56L
+    FT_LIP_PUCKER_UPPER_LEFT => 57L
+    FT_LIP_PUCKER_LOWER_RIGHT => 58L
+    FT_LIP_PUCKER_LOWER_LEFT => 59L
+    FT_MOUTH_UPPER_UP_RIGHT => 60L
+    FT_MOUTH_UPPER_UP_LEFT => 61L
+    FT_MOUTH_LOWER_DOWN_RIGHT => 62L
+    FT_MOUTH_LOWER_DOWN_LEFT => 63L
+    FT_MOUTH_UPPER_DEEPEN_RIGHT => 64L
+    FT_MOUTH_UPPER_DEEPEN_LEFT => 65L
+    FT_MOUTH_UPPER_RIGHT => 66L
+    FT_MOUTH_UPPER_LEFT => 67L
+    FT_MOUTH_LOWER_RIGHT => 68L
+    FT_MOUTH_LOWER_LEFT => 69L
+    FT_MOUTH_CORNER_PULL_RIGHT => 70L
+    FT_MOUTH_CORNER_PULL_LEFT => 71L
+    FT_MOUTH_CORNER_SLANT_RIGHT => 72L
+    FT_MOUTH_CORNER_SLANT_LEFT => 73L
+    FT_MOUTH_FROWN_RIGHT => 74L
+    FT_MOUTH_FROWN_LEFT => 75L
+    FT_MOUTH_STRETCH_RIGHT => 76L
+    FT_MOUTH_STRETCH_LEFT => 77L
+    FT_MOUTH_DIMPLE_RIGHT => 78L
+    FT_MOUTH_DIMPLE_LEFT => 79L
+    FT_MOUTH_RAISER_UPPER => 80L
+    FT_MOUTH_RAISER_LOWER => 81L
+    FT_MOUTH_PRESS_RIGHT => 82L
+    FT_MOUTH_PRESS_LEFT => 83L
+    FT_MOUTH_TIGHTENER_RIGHT => 84L
+    FT_MOUTH_TIGHTENER_LEFT => 85L
+    FT_TONGUE_OUT => 86L
+    FT_TONGUE_UP => 87L
+    FT_TONGUE_DOWN => 88L
+    FT_TONGUE_RIGHT => 89L
+    FT_TONGUE_LEFT => 90L
+    FT_TONGUE_ROLL => 91L
+    FT_TONGUE_BLEND_DOWN => 92L
+    FT_TONGUE_CURL_UP => 93L
+    FT_TONGUE_SQUISH => 94L
+    FT_TONGUE_FLAT => 95L
+    FT_TONGUE_TWIST_RIGHT => 96L
+    FT_TONGUE_TWIST_LEFT => 97L
+    FT_SOFT_PALATE_CLOSE => 98L
+    FT_THROAT_SWALLOW => 99L
+    FT_NECK_FLEX_RIGHT => 100L
+    FT_NECK_FLEX_LEFT => 101L
+    FT_EYE_CLOSED => 102L
+    FT_EYE_WIDE => 103L
+    FT_EYE_SQUINT => 104L
+    FT_EYE_DILATION => 105L
+    FT_EYE_CONSTRICT => 106L
+    FT_BROW_DOWN_RIGHT => 107L
+    FT_BROW_DOWN_LEFT => 108L
+    FT_BROW_DOWN => 109L
+    FT_BROW_UP_RIGHT => 110L
+    FT_BROW_UP_LEFT => 111L
+    FT_BROW_UP => 112L
+    FT_NOSE_SNEER => 113L
+    FT_NASAL_DILATION => 114L
+    FT_NASAL_CONSTRICT => 115L
+    FT_CHEEK_PUFF => 116L
+    FT_CHEEK_SUCK => 117L
+    FT_CHEEK_SQUINT => 118L
+    FT_LIP_SUCK_UPPER => 119L
+    FT_LIP_SUCK_LOWER => 120L
+    FT_LIP_SUCK => 121L
+    FT_LIP_FUNNEL_UPPER => 122L
+    FT_LIP_FUNNEL_LOWER => 123L
+    FT_LIP_FUNNEL => 124L
+    FT_LIP_PUCKER_UPPER => 125L
+    FT_LIP_PUCKER_LOWER => 126L
+    FT_LIP_PUCKER => 127L
+    FT_MOUTH_UPPER_UP => 128L
+    FT_MOUTH_LOWER_DOWN => 129L
+    FT_MOUTH_OPEN => 130L
+    FT_MOUTH_RIGHT => 131L
+    FT_MOUTH_LEFT => 132L
+    FT_MOUTH_SMILE_RIGHT => 133L
+    FT_MOUTH_SMILE_LEFT => 134L
+    FT_MOUTH_SMILE => 135L
+    FT_MOUTH_SAD_RIGHT => 136L
+    FT_MOUTH_SAD_LEFT => 137L
+    FT_MOUTH_SAD => 138L
+    FT_MOUTH_STRETCH => 139L
+    FT_MOUTH_DIMPLE => 140L
+    FT_MOUTH_TIGHTENER => 141L
+    FT_MOUTH_PRESS => 142L
+    FT_MAX => 143L
+  }
+}
+
+///|
+pub fn XRFaceTrackerBlendShapeEntry::from_int64(
+  value : Int64,
+) -> XRFaceTrackerBlendShapeEntry {
+  match value {
+    0L => FT_EYE_LOOK_OUT_RIGHT
+    1L => FT_EYE_LOOK_IN_RIGHT
+    2L => FT_EYE_LOOK_UP_RIGHT
+    3L => FT_EYE_LOOK_DOWN_RIGHT
+    4L => FT_EYE_LOOK_OUT_LEFT
+    5L => FT_EYE_LOOK_IN_LEFT
+    6L => FT_EYE_LOOK_UP_LEFT
+    7L => FT_EYE_LOOK_DOWN_LEFT
+    8L => FT_EYE_CLOSED_RIGHT
+    9L => FT_EYE_CLOSED_LEFT
+    10L => FT_EYE_SQUINT_RIGHT
+    11L => FT_EYE_SQUINT_LEFT
+    12L => FT_EYE_WIDE_RIGHT
+    13L => FT_EYE_WIDE_LEFT
+    14L => FT_EYE_DILATION_RIGHT
+    15L => FT_EYE_DILATION_LEFT
+    16L => FT_EYE_CONSTRICT_RIGHT
+    17L => FT_EYE_CONSTRICT_LEFT
+    18L => FT_BROW_PINCH_RIGHT
+    19L => FT_BROW_PINCH_LEFT
+    20L => FT_BROW_LOWERER_RIGHT
+    21L => FT_BROW_LOWERER_LEFT
+    22L => FT_BROW_INNER_UP_RIGHT
+    23L => FT_BROW_INNER_UP_LEFT
+    24L => FT_BROW_OUTER_UP_RIGHT
+    25L => FT_BROW_OUTER_UP_LEFT
+    26L => FT_NOSE_SNEER_RIGHT
+    27L => FT_NOSE_SNEER_LEFT
+    28L => FT_NASAL_DILATION_RIGHT
+    29L => FT_NASAL_DILATION_LEFT
+    30L => FT_NASAL_CONSTRICT_RIGHT
+    31L => FT_NASAL_CONSTRICT_LEFT
+    32L => FT_CHEEK_SQUINT_RIGHT
+    33L => FT_CHEEK_SQUINT_LEFT
+    34L => FT_CHEEK_PUFF_RIGHT
+    35L => FT_CHEEK_PUFF_LEFT
+    36L => FT_CHEEK_SUCK_RIGHT
+    37L => FT_CHEEK_SUCK_LEFT
+    38L => FT_JAW_OPEN
+    39L => FT_MOUTH_CLOSED
+    40L => FT_JAW_RIGHT
+    41L => FT_JAW_LEFT
+    42L => FT_JAW_FORWARD
+    43L => FT_JAW_BACKWARD
+    44L => FT_JAW_CLENCH
+    45L => FT_JAW_MANDIBLE_RAISE
+    46L => FT_LIP_SUCK_UPPER_RIGHT
+    47L => FT_LIP_SUCK_UPPER_LEFT
+    48L => FT_LIP_SUCK_LOWER_RIGHT
+    49L => FT_LIP_SUCK_LOWER_LEFT
+    50L => FT_LIP_SUCK_CORNER_RIGHT
+    51L => FT_LIP_SUCK_CORNER_LEFT
+    52L => FT_LIP_FUNNEL_UPPER_RIGHT
+    53L => FT_LIP_FUNNEL_UPPER_LEFT
+    54L => FT_LIP_FUNNEL_LOWER_RIGHT
+    55L => FT_LIP_FUNNEL_LOWER_LEFT
+    56L => FT_LIP_PUCKER_UPPER_RIGHT
+    57L => FT_LIP_PUCKER_UPPER_LEFT
+    58L => FT_LIP_PUCKER_LOWER_RIGHT
+    59L => FT_LIP_PUCKER_LOWER_LEFT
+    60L => FT_MOUTH_UPPER_UP_RIGHT
+    61L => FT_MOUTH_UPPER_UP_LEFT
+    62L => FT_MOUTH_LOWER_DOWN_RIGHT
+    63L => FT_MOUTH_LOWER_DOWN_LEFT
+    64L => FT_MOUTH_UPPER_DEEPEN_RIGHT
+    65L => FT_MOUTH_UPPER_DEEPEN_LEFT
+    66L => FT_MOUTH_UPPER_RIGHT
+    67L => FT_MOUTH_UPPER_LEFT
+    68L => FT_MOUTH_LOWER_RIGHT
+    69L => FT_MOUTH_LOWER_LEFT
+    70L => FT_MOUTH_CORNER_PULL_RIGHT
+    71L => FT_MOUTH_CORNER_PULL_LEFT
+    72L => FT_MOUTH_CORNER_SLANT_RIGHT
+    73L => FT_MOUTH_CORNER_SLANT_LEFT
+    74L => FT_MOUTH_FROWN_RIGHT
+    75L => FT_MOUTH_FROWN_LEFT
+    76L => FT_MOUTH_STRETCH_RIGHT
+    77L => FT_MOUTH_STRETCH_LEFT
+    78L => FT_MOUTH_DIMPLE_RIGHT
+    79L => FT_MOUTH_DIMPLE_LEFT
+    80L => FT_MOUTH_RAISER_UPPER
+    81L => FT_MOUTH_RAISER_LOWER
+    82L => FT_MOUTH_PRESS_RIGHT
+    83L => FT_MOUTH_PRESS_LEFT
+    84L => FT_MOUTH_TIGHTENER_RIGHT
+    85L => FT_MOUTH_TIGHTENER_LEFT
+    86L => FT_TONGUE_OUT
+    87L => FT_TONGUE_UP
+    88L => FT_TONGUE_DOWN
+    89L => FT_TONGUE_RIGHT
+    90L => FT_TONGUE_LEFT
+    91L => FT_TONGUE_ROLL
+    92L => FT_TONGUE_BLEND_DOWN
+    93L => FT_TONGUE_CURL_UP
+    94L => FT_TONGUE_SQUISH
+    95L => FT_TONGUE_FLAT
+    96L => FT_TONGUE_TWIST_RIGHT
+    97L => FT_TONGUE_TWIST_LEFT
+    98L => FT_SOFT_PALATE_CLOSE
+    99L => FT_THROAT_SWALLOW
+    100L => FT_NECK_FLEX_RIGHT
+    101L => FT_NECK_FLEX_LEFT
+    102L => FT_EYE_CLOSED
+    103L => FT_EYE_WIDE
+    104L => FT_EYE_SQUINT
+    105L => FT_EYE_DILATION
+    106L => FT_EYE_CONSTRICT
+    107L => FT_BROW_DOWN_RIGHT
+    108L => FT_BROW_DOWN_LEFT
+    109L => FT_BROW_DOWN
+    110L => FT_BROW_UP_RIGHT
+    111L => FT_BROW_UP_LEFT
+    112L => FT_BROW_UP
+    113L => FT_NOSE_SNEER
+    114L => FT_NASAL_DILATION
+    115L => FT_NASAL_CONSTRICT
+    116L => FT_CHEEK_PUFF
+    117L => FT_CHEEK_SUCK
+    118L => FT_CHEEK_SQUINT
+    119L => FT_LIP_SUCK_UPPER
+    120L => FT_LIP_SUCK_LOWER
+    121L => FT_LIP_SUCK
+    122L => FT_LIP_FUNNEL_UPPER
+    123L => FT_LIP_FUNNEL_LOWER
+    124L => FT_LIP_FUNNEL
+    125L => FT_LIP_PUCKER_UPPER
+    126L => FT_LIP_PUCKER_LOWER
+    127L => FT_LIP_PUCKER
+    128L => FT_MOUTH_UPPER_UP
+    129L => FT_MOUTH_LOWER_DOWN
+    130L => FT_MOUTH_OPEN
+    131L => FT_MOUTH_RIGHT
+    132L => FT_MOUTH_LEFT
+    133L => FT_MOUTH_SMILE_RIGHT
+    134L => FT_MOUTH_SMILE_LEFT
+    135L => FT_MOUTH_SMILE
+    136L => FT_MOUTH_SAD_RIGHT
+    137L => FT_MOUTH_SAD_LEFT
+    138L => FT_MOUTH_SAD
+    139L => FT_MOUTH_STRETCH
+    140L => FT_MOUTH_DIMPLE
+    141L => FT_MOUTH_TIGHTENER
+    142L => FT_MOUTH_PRESS
+    143L => FT_MAX
+    _ => FT_EYE_LOOK_OUT_RIGHT
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRHandModifier3DBoneUpdate {
   BONE_UPDATE_FULL = 0
   BONE_UPDATE_ROTATION_ONLY = 1
   BONE_UPDATE_MAX = 2
+}
+
+///|
+pub fn XRHandModifier3DBoneUpdate::to_int64(
+  self : XRHandModifier3DBoneUpdate,
+) -> Int64 {
+  match self {
+    BONE_UPDATE_FULL => 0L
+    BONE_UPDATE_ROTATION_ONLY => 1L
+    BONE_UPDATE_MAX => 2L
+  }
+}
+
+///|
+pub fn XRHandModifier3DBoneUpdate::from_int64(
+  value : Int64,
+) -> XRHandModifier3DBoneUpdate {
+  match value {
+    0L => BONE_UPDATE_FULL
+    1L => BONE_UPDATE_ROTATION_ONLY
+    2L => BONE_UPDATE_MAX
+    _ => BONE_UPDATE_FULL
+  }
 }
 
 ///|
@@ -8538,6 +29854,33 @@ pub enum XRHandTrackerHandTrackingSource {
   HAND_TRACKING_SOURCE_CONTROLLER = 2
   HAND_TRACKING_SOURCE_NOT_TRACKED = 3
   HAND_TRACKING_SOURCE_MAX = 4
+}
+
+///|
+pub fn XRHandTrackerHandTrackingSource::to_int64(
+  self : XRHandTrackerHandTrackingSource,
+) -> Int64 {
+  match self {
+    HAND_TRACKING_SOURCE_UNKNOWN => 0L
+    HAND_TRACKING_SOURCE_UNOBSTRUCTED => 1L
+    HAND_TRACKING_SOURCE_CONTROLLER => 2L
+    HAND_TRACKING_SOURCE_NOT_TRACKED => 3L
+    HAND_TRACKING_SOURCE_MAX => 4L
+  }
+}
+
+///|
+pub fn XRHandTrackerHandTrackingSource::from_int64(
+  value : Int64,
+) -> XRHandTrackerHandTrackingSource {
+  match value {
+    0L => HAND_TRACKING_SOURCE_UNKNOWN
+    1L => HAND_TRACKING_SOURCE_UNOBSTRUCTED
+    2L => HAND_TRACKING_SOURCE_CONTROLLER
+    3L => HAND_TRACKING_SOURCE_NOT_TRACKED
+    4L => HAND_TRACKING_SOURCE_MAX
+    _ => HAND_TRACKING_SOURCE_UNKNOWN
+  }
 }
 
 ///|
@@ -8573,6 +29916,75 @@ pub enum XRHandTrackerHandJoint {
 }
 
 ///|
+pub fn XRHandTrackerHandJoint::to_int64(self : XRHandTrackerHandJoint) -> Int64 {
+  match self {
+    HAND_JOINT_PALM => 0L
+    HAND_JOINT_WRIST => 1L
+    HAND_JOINT_THUMB_METACARPAL => 2L
+    HAND_JOINT_THUMB_PHALANX_PROXIMAL => 3L
+    HAND_JOINT_THUMB_PHALANX_DISTAL => 4L
+    HAND_JOINT_THUMB_TIP => 5L
+    HAND_JOINT_INDEX_FINGER_METACARPAL => 6L
+    HAND_JOINT_INDEX_FINGER_PHALANX_PROXIMAL => 7L
+    HAND_JOINT_INDEX_FINGER_PHALANX_INTERMEDIATE => 8L
+    HAND_JOINT_INDEX_FINGER_PHALANX_DISTAL => 9L
+    HAND_JOINT_INDEX_FINGER_TIP => 10L
+    HAND_JOINT_MIDDLE_FINGER_METACARPAL => 11L
+    HAND_JOINT_MIDDLE_FINGER_PHALANX_PROXIMAL => 12L
+    HAND_JOINT_MIDDLE_FINGER_PHALANX_INTERMEDIATE => 13L
+    HAND_JOINT_MIDDLE_FINGER_PHALANX_DISTAL => 14L
+    HAND_JOINT_MIDDLE_FINGER_TIP => 15L
+    HAND_JOINT_RING_FINGER_METACARPAL => 16L
+    HAND_JOINT_RING_FINGER_PHALANX_PROXIMAL => 17L
+    HAND_JOINT_RING_FINGER_PHALANX_INTERMEDIATE => 18L
+    HAND_JOINT_RING_FINGER_PHALANX_DISTAL => 19L
+    HAND_JOINT_RING_FINGER_TIP => 20L
+    HAND_JOINT_PINKY_FINGER_METACARPAL => 21L
+    HAND_JOINT_PINKY_FINGER_PHALANX_PROXIMAL => 22L
+    HAND_JOINT_PINKY_FINGER_PHALANX_INTERMEDIATE => 23L
+    HAND_JOINT_PINKY_FINGER_PHALANX_DISTAL => 24L
+    HAND_JOINT_PINKY_FINGER_TIP => 25L
+    HAND_JOINT_MAX => 26L
+  }
+}
+
+///|
+pub fn XRHandTrackerHandJoint::from_int64(
+  value : Int64,
+) -> XRHandTrackerHandJoint {
+  match value {
+    0L => HAND_JOINT_PALM
+    1L => HAND_JOINT_WRIST
+    2L => HAND_JOINT_THUMB_METACARPAL
+    3L => HAND_JOINT_THUMB_PHALANX_PROXIMAL
+    4L => HAND_JOINT_THUMB_PHALANX_DISTAL
+    5L => HAND_JOINT_THUMB_TIP
+    6L => HAND_JOINT_INDEX_FINGER_METACARPAL
+    7L => HAND_JOINT_INDEX_FINGER_PHALANX_PROXIMAL
+    8L => HAND_JOINT_INDEX_FINGER_PHALANX_INTERMEDIATE
+    9L => HAND_JOINT_INDEX_FINGER_PHALANX_DISTAL
+    10L => HAND_JOINT_INDEX_FINGER_TIP
+    11L => HAND_JOINT_MIDDLE_FINGER_METACARPAL
+    12L => HAND_JOINT_MIDDLE_FINGER_PHALANX_PROXIMAL
+    13L => HAND_JOINT_MIDDLE_FINGER_PHALANX_INTERMEDIATE
+    14L => HAND_JOINT_MIDDLE_FINGER_PHALANX_DISTAL
+    15L => HAND_JOINT_MIDDLE_FINGER_TIP
+    16L => HAND_JOINT_RING_FINGER_METACARPAL
+    17L => HAND_JOINT_RING_FINGER_PHALANX_PROXIMAL
+    18L => HAND_JOINT_RING_FINGER_PHALANX_INTERMEDIATE
+    19L => HAND_JOINT_RING_FINGER_PHALANX_DISTAL
+    20L => HAND_JOINT_RING_FINGER_TIP
+    21L => HAND_JOINT_PINKY_FINGER_METACARPAL
+    22L => HAND_JOINT_PINKY_FINGER_PHALANX_PROXIMAL
+    23L => HAND_JOINT_PINKY_FINGER_PHALANX_INTERMEDIATE
+    24L => HAND_JOINT_PINKY_FINGER_PHALANX_DISTAL
+    25L => HAND_JOINT_PINKY_FINGER_TIP
+    26L => HAND_JOINT_MAX
+    _ => HAND_JOINT_PALM
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRInterfaceCapabilities {
   XR_NONE = 0
@@ -8585,6 +29997,37 @@ pub enum XRInterfaceCapabilities {
 }
 
 ///|
+pub fn XRInterfaceCapabilities::to_int64(
+  self : XRInterfaceCapabilities,
+) -> Int64 {
+  match self {
+    XR_NONE => 0L
+    XR_MONO => 1L
+    XR_STEREO => 2L
+    XR_QUAD => 4L
+    XR_VR => 8L
+    XR_AR => 16L
+    XR_EXTERNAL => 32L
+  }
+}
+
+///|
+pub fn XRInterfaceCapabilities::from_int64(
+  value : Int64,
+) -> XRInterfaceCapabilities {
+  match value {
+    0L => XR_NONE
+    1L => XR_MONO
+    2L => XR_STEREO
+    4L => XR_QUAD
+    8L => XR_VR
+    16L => XR_AR
+    32L => XR_EXTERNAL
+    _ => XR_NONE
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRInterfaceTrackingStatus {
   XR_NORMAL_TRACKING = 0
@@ -8592,6 +30035,33 @@ pub enum XRInterfaceTrackingStatus {
   XR_INSUFFICIENT_FEATURES = 2
   XR_UNKNOWN_TRACKING = 3
   XR_NOT_TRACKING = 4
+}
+
+///|
+pub fn XRInterfaceTrackingStatus::to_int64(
+  self : XRInterfaceTrackingStatus,
+) -> Int64 {
+  match self {
+    XR_NORMAL_TRACKING => 0L
+    XR_EXCESSIVE_MOTION => 1L
+    XR_INSUFFICIENT_FEATURES => 2L
+    XR_UNKNOWN_TRACKING => 3L
+    XR_NOT_TRACKING => 4L
+  }
+}
+
+///|
+pub fn XRInterfaceTrackingStatus::from_int64(
+  value : Int64,
+) -> XRInterfaceTrackingStatus {
+  match value {
+    0L => XR_NORMAL_TRACKING
+    1L => XR_EXCESSIVE_MOTION
+    2L => XR_INSUFFICIENT_FEATURES
+    3L => XR_UNKNOWN_TRACKING
+    4L => XR_NOT_TRACKING
+    _ => XR_NORMAL_TRACKING
+  }
 }
 
 ///|
@@ -8606,11 +30076,63 @@ pub enum XRInterfacePlayAreaMode {
 }
 
 ///|
+pub fn XRInterfacePlayAreaMode::to_int64(
+  self : XRInterfacePlayAreaMode,
+) -> Int64 {
+  match self {
+    XR_PLAY_AREA_UNKNOWN => 0L
+    XR_PLAY_AREA_3DOF => 1L
+    XR_PLAY_AREA_SITTING => 2L
+    XR_PLAY_AREA_ROOMSCALE => 3L
+    XR_PLAY_AREA_STAGE => 4L
+    XR_PLAY_AREA_CUSTOM => 2147483647L
+  }
+}
+
+///|
+pub fn XRInterfacePlayAreaMode::from_int64(
+  value : Int64,
+) -> XRInterfacePlayAreaMode {
+  match value {
+    0L => XR_PLAY_AREA_UNKNOWN
+    1L => XR_PLAY_AREA_3DOF
+    2L => XR_PLAY_AREA_SITTING
+    3L => XR_PLAY_AREA_ROOMSCALE
+    4L => XR_PLAY_AREA_STAGE
+    2147483647L => XR_PLAY_AREA_CUSTOM
+    _ => XR_PLAY_AREA_UNKNOWN
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRInterfaceEnvironmentBlendMode {
   XR_ENV_BLEND_MODE_OPAQUE = 0
   XR_ENV_BLEND_MODE_ADDITIVE = 1
   XR_ENV_BLEND_MODE_ALPHA_BLEND = 2
+}
+
+///|
+pub fn XRInterfaceEnvironmentBlendMode::to_int64(
+  self : XRInterfaceEnvironmentBlendMode,
+) -> Int64 {
+  match self {
+    XR_ENV_BLEND_MODE_OPAQUE => 0L
+    XR_ENV_BLEND_MODE_ADDITIVE => 1L
+    XR_ENV_BLEND_MODE_ALPHA_BLEND => 2L
+  }
+}
+
+///|
+pub fn XRInterfaceEnvironmentBlendMode::from_int64(
+  value : Int64,
+) -> XRInterfaceEnvironmentBlendMode {
+  match value {
+    0L => XR_ENV_BLEND_MODE_OPAQUE
+    1L => XR_ENV_BLEND_MODE_ADDITIVE
+    2L => XR_ENV_BLEND_MODE_ALPHA_BLEND
+    _ => XR_ENV_BLEND_MODE_OPAQUE
+  }
 }
 
 ///|
@@ -8622,11 +30144,57 @@ pub enum XRInterfaceVRSTextureFormat {
 }
 
 ///|
+pub fn XRInterfaceVRSTextureFormat::to_int64(
+  self : XRInterfaceVRSTextureFormat,
+) -> Int64 {
+  match self {
+    XR_VRS_TEXTURE_FORMAT_UNIFIED => 0L
+    XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE => 1L
+    XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP => 2L
+  }
+}
+
+///|
+pub fn XRInterfaceVRSTextureFormat::from_int64(
+  value : Int64,
+) -> XRInterfaceVRSTextureFormat {
+  match value {
+    0L => XR_VRS_TEXTURE_FORMAT_UNIFIED
+    1L => XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE
+    2L => XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP
+    _ => XR_VRS_TEXTURE_FORMAT_UNIFIED
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRPoseTrackingConfidence {
   XR_TRACKING_CONFIDENCE_NONE = 0
   XR_TRACKING_CONFIDENCE_LOW = 1
   XR_TRACKING_CONFIDENCE_HIGH = 2
+}
+
+///|
+pub fn XRPoseTrackingConfidence::to_int64(
+  self : XRPoseTrackingConfidence,
+) -> Int64 {
+  match self {
+    XR_TRACKING_CONFIDENCE_NONE => 0L
+    XR_TRACKING_CONFIDENCE_LOW => 1L
+    XR_TRACKING_CONFIDENCE_HIGH => 2L
+  }
+}
+
+///|
+pub fn XRPoseTrackingConfidence::from_int64(
+  value : Int64,
+) -> XRPoseTrackingConfidence {
+  match value {
+    0L => XR_TRACKING_CONFIDENCE_NONE
+    1L => XR_TRACKING_CONFIDENCE_LOW
+    2L => XR_TRACKING_CONFIDENCE_HIGH
+    _ => XR_TRACKING_CONFIDENCE_NONE
+  }
 }
 
 ///|
@@ -8636,6 +30204,31 @@ pub enum XRPositionalTrackerTrackerHand {
   TRACKER_HAND_LEFT = 1
   TRACKER_HAND_RIGHT = 2
   TRACKER_HAND_MAX = 3
+}
+
+///|
+pub fn XRPositionalTrackerTrackerHand::to_int64(
+  self : XRPositionalTrackerTrackerHand,
+) -> Int64 {
+  match self {
+    TRACKER_HAND_UNKNOWN => 0L
+    TRACKER_HAND_LEFT => 1L
+    TRACKER_HAND_RIGHT => 2L
+    TRACKER_HAND_MAX => 3L
+  }
+}
+
+///|
+pub fn XRPositionalTrackerTrackerHand::from_int64(
+  value : Int64,
+) -> XRPositionalTrackerTrackerHand {
+  match value {
+    0L => TRACKER_HAND_UNKNOWN
+    1L => TRACKER_HAND_LEFT
+    2L => TRACKER_HAND_RIGHT
+    3L => TRACKER_HAND_MAX
+    _ => TRACKER_HAND_UNKNOWN
+  }
 }
 
 ///|
@@ -8654,6 +30247,39 @@ pub enum XRServerTrackerType {
 }
 
 ///|
+pub fn XRServerTrackerType::to_int64(self : XRServerTrackerType) -> Int64 {
+  match self {
+    TRACKER_HEAD => 1L
+    TRACKER_CONTROLLER => 2L
+    TRACKER_BASESTATION => 4L
+    TRACKER_ANCHOR => 8L
+    TRACKER_HAND => 16L
+    TRACKER_BODY => 32L
+    TRACKER_FACE => 64L
+    TRACKER_ANY_KNOWN => 127L
+    TRACKER_UNKNOWN => 128L
+    TRACKER_ANY => 255L
+  }
+}
+
+///|
+pub fn XRServerTrackerType::from_int64(value : Int64) -> XRServerTrackerType {
+  match value {
+    1L => TRACKER_HEAD
+    2L => TRACKER_CONTROLLER
+    4L => TRACKER_BASESTATION
+    8L => TRACKER_ANCHOR
+    16L => TRACKER_HAND
+    32L => TRACKER_BODY
+    64L => TRACKER_FACE
+    127L => TRACKER_ANY_KNOWN
+    128L => TRACKER_UNKNOWN
+    255L => TRACKER_ANY
+    _ => TRACKER_HEAD
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum XRServerRotationMode {
   RESET_FULL_ROTATION = 0
@@ -8662,9 +30288,47 @@ pub enum XRServerRotationMode {
 }
 
 ///|
+pub fn XRServerRotationMode::to_int64(self : XRServerRotationMode) -> Int64 {
+  match self {
+    RESET_FULL_ROTATION => 0L
+    RESET_BUT_KEEP_TILT => 1L
+    DONT_RESET_ROTATION => 2L
+  }
+}
+
+///|
+pub fn XRServerRotationMode::from_int64(value : Int64) -> XRServerRotationMode {
+  match value {
+    0L => RESET_FULL_ROTATION
+    1L => RESET_BUT_KEEP_TILT
+    2L => DONT_RESET_ROTATION
+    _ => RESET_FULL_ROTATION
+  }
+}
+
+///|
 #warnings("-unused_constructor")
 pub enum ZIPPackerZipAppend {
   APPEND_CREATE = 0
   APPEND_CREATEAFTER = 1
   APPEND_ADDINZIP = 2
+}
+
+///|
+pub fn ZIPPackerZipAppend::to_int64(self : ZIPPackerZipAppend) -> Int64 {
+  match self {
+    APPEND_CREATE => 0L
+    APPEND_CREATEAFTER => 1L
+    APPEND_ADDINZIP => 2L
+  }
+}
+
+///|
+pub fn ZIPPackerZipAppend::from_int64(value : Int64) -> ZIPPackerZipAppend {
+  match value {
+    0L => APPEND_CREATE
+    1L => APPEND_CREATEAFTER
+    2L => APPEND_ADDINZIP
+    _ => APPEND_CREATE
+  }
 }

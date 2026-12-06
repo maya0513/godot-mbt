@@ -259,6 +259,31 @@ pub fn DPITexture::get_scaled_rid(self : DPITexture) -> @core.RID {
 }
 
 ///|
+pub fn DPITexture::fix_alpha_border(self : DPITexture) -> Bool {
+  self.get_fix_alpha_border()
+}
+
+///|
+pub fn DPITexture::premult_alpha(self : DPITexture) -> Bool {
+  self.get_premult_alpha()
+}
+
+///|
+pub fn DPITexture::base_scale(self : DPITexture) -> Double {
+  self.get_base_scale()
+}
+
+///|
+pub fn DPITexture::saturation(self : DPITexture) -> Double {
+  self.get_saturation()
+}
+
+///|
+pub fn DPITexture::color_map(self : DPITexture) -> @core.Dictionary {
+  self.get_color_map()
+}
+
+///|
 pub struct DTLSServer {
   obj : @core.Gd
 }
@@ -450,6 +475,26 @@ pub fn DampedSpringJoint2D::get_damping(self : DampedSpringJoint2D) -> Double {
 }
 
 ///|
+pub fn DampedSpringJoint2D::length(self : DampedSpringJoint2D) -> Double {
+  self.get_length()
+}
+
+///|
+pub fn DampedSpringJoint2D::rest_length(self : DampedSpringJoint2D) -> Double {
+  self.get_rest_length()
+}
+
+///|
+pub fn DampedSpringJoint2D::stiffness(self : DampedSpringJoint2D) -> Double {
+  self.get_stiffness()
+}
+
+///|
+pub fn DampedSpringJoint2D::damping(self : DampedSpringJoint2D) -> Double {
+  self.get_damping()
+}
+
+///|
 pub struct Decal {
   obj : @core.Gd
 }
@@ -496,39 +541,33 @@ pub fn Decal::get_size(self : Decal) -> @core.Vector3 {
 ///|
 pub fn Decal::set_texture(
   self : Decal,
-  type_ : Int64,
+  type_ : DecalDecalTexture,
   texture : Texture2D,
 ) -> Unit {
   let bind = @raw.get_method_bind("Decal", "set_texture", 2086764391L)
-  let type__variant = @core.Variant::from_int(type_)
-  let texture_variant = @core.Variant::from_object(texture.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let texture_storage = @core.encode_object_storage(texture.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr(), texture_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage), @raw.storage_ptr(texture_storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  texture_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Decal::get_texture(self : Decal, type_ : Int64) -> Texture2D {
+pub fn Decal::get_texture(self : Decal, type_ : DecalDecalTexture) -> Texture2D {
   let bind = @raw.get_method_bind("Decal", "get_texture", 3244119503L)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  type__variant.dispose()
-  let result = Texture2D::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Texture2D::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -754,6 +793,90 @@ pub fn Decal::get_cull_mask(self : Decal) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn Decal::size(self : Decal) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn Decal::texture_albedo(
+  self : Decal,
+  type_ : DecalDecalTexture,
+) -> Texture2D {
+  self.get_texture(type_)
+}
+
+///|
+pub fn Decal::texture_normal(
+  self : Decal,
+  type_ : DecalDecalTexture,
+) -> Texture2D {
+  self.get_texture(type_)
+}
+
+///|
+pub fn Decal::texture_orm(self : Decal, type_ : DecalDecalTexture) -> Texture2D {
+  self.get_texture(type_)
+}
+
+///|
+pub fn Decal::texture_emission(
+  self : Decal,
+  type_ : DecalDecalTexture,
+) -> Texture2D {
+  self.get_texture(type_)
+}
+
+///|
+pub fn Decal::emission_energy(self : Decal) -> Double {
+  self.get_emission_energy()
+}
+
+///|
+pub fn Decal::modulate(self : Decal) -> @core.Color {
+  self.get_modulate()
+}
+
+///|
+pub fn Decal::albedo_mix(self : Decal) -> Double {
+  self.get_albedo_mix()
+}
+
+///|
+pub fn Decal::normal_fade(self : Decal) -> Double {
+  self.get_normal_fade()
+}
+
+///|
+pub fn Decal::upper_fade(self : Decal) -> Double {
+  self.get_upper_fade()
+}
+
+///|
+pub fn Decal::lower_fade(self : Decal) -> Double {
+  self.get_lower_fade()
+}
+
+///|
+pub fn Decal::distance_fade_enabled(self : Decal) -> Bool {
+  self.is_distance_fade_enabled()
+}
+
+///|
+pub fn Decal::distance_fade_begin(self : Decal) -> Double {
+  self.get_distance_fade_begin()
+}
+
+///|
+pub fn Decal::distance_fade_length(self : Decal) -> Double {
+  self.get_distance_fade_length()
+}
+
+///|
+pub fn Decal::cull_mask(self : Decal) -> Int64 {
+  self.get_cull_mask()
 }
 
 ///|
@@ -1585,6 +1708,16 @@ pub fn DirAccess::is_equivalent(
 }
 
 ///|
+pub fn DirAccess::include_navigational(self : DirAccess) -> Bool {
+  self.get_include_navigational()
+}
+
+///|
+pub fn DirAccess::include_hidden(self : DirAccess) -> Bool {
+  self.get_include_hidden()
+}
+
+///|
 pub struct DirectionalLight2D {
   obj : @core.Gd
 }
@@ -1635,6 +1768,16 @@ pub fn DirectionalLight2D::get_max_distance(
 }
 
 ///|
+pub fn DirectionalLight2D::height(self : DirectionalLight2D) -> Double {
+  self.as_light2d().get_height()
+}
+
+///|
+pub fn DirectionalLight2D::max_distance(self : DirectionalLight2D) -> Double {
+  self.get_max_distance()
+}
+
+///|
 pub struct DirectionalLight3D {
   obj : @core.Gd
 }
@@ -1657,38 +1800,33 @@ pub fn DirectionalLight3D::as_light3d(self : DirectionalLight3D) -> Light3D {
 ///|
 pub fn DirectionalLight3D::set_shadow_mode(
   self : DirectionalLight3D,
-  mode : Int64,
+  mode : DirectionalLight3DShadowMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DirectionalLight3D", "set_shadow_mode", 1261211726L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn DirectionalLight3D::get_shadow_mode(self : DirectionalLight3D) -> Int64 {
+pub fn DirectionalLight3D::get_shadow_mode(
+  self : DirectionalLight3D,
+) -> DirectionalLight3DShadowMode {
   let bind = @raw.get_method_bind(
     "DirectionalLight3D", "get_shadow_mode", 2765228544L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  DirectionalLight3DShadowMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1724,38 +1862,100 @@ pub fn DirectionalLight3D::is_blend_splits_enabled(
 ///|
 pub fn DirectionalLight3D::set_sky_mode(
   self : DirectionalLight3D,
-  mode : Int64,
+  mode : DirectionalLight3DSkyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DirectionalLight3D", "set_sky_mode", 2691194817L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn DirectionalLight3D::get_sky_mode(self : DirectionalLight3D) -> Int64 {
+pub fn DirectionalLight3D::get_sky_mode(
+  self : DirectionalLight3D,
+) -> DirectionalLight3DSkyMode {
   let bind = @raw.get_method_bind(
     "DirectionalLight3D", "get_sky_mode", 3819982774L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  DirectionalLight3DSkyMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_mode(
+  self : DirectionalLight3D,
+) -> DirectionalLight3DShadowMode {
+  self.get_shadow_mode()
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_split_1(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_split_2(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_split_3(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_blend_splits(
+  self : DirectionalLight3D,
+) -> Bool {
+  self.is_blend_splits_enabled()
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_fade_start(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_max_distance(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::directional_shadow_pancake_size(
+  self : DirectionalLight3D,
+  param : Light3DParam,
+) -> Double {
+  self.as_light3d().get_param(param)
+}
+
+///|
+pub fn DirectionalLight3D::sky_mode(
+  self : DirectionalLight3D,
+) -> DirectionalLight3DSkyMode {
+  self.get_sky_mode()
 }
 
 ///|
@@ -1788,21 +1988,18 @@ pub fn DisplayServer::singleton() -> DisplayServer {
 ///|
 pub fn DisplayServer::has_feature(
   self : DisplayServer,
-  feature : Int64,
+  feature : DisplayServerFeature,
 ) -> Bool {
   let bind = @raw.get_method_bind("DisplayServer", "has_feature", 334065950L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -1948,7 +2145,7 @@ pub fn DisplayServer::global_menu_add_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -1958,7 +2155,7 @@ pub fn DisplayServer::global_menu_add_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -1994,7 +2191,7 @@ pub fn DisplayServer::global_menu_add_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2004,7 +2201,7 @@ pub fn DisplayServer::global_menu_add_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2041,7 +2238,7 @@ pub fn DisplayServer::global_menu_add_icon_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2052,7 +2249,7 @@ pub fn DisplayServer::global_menu_add_icon_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2091,7 +2288,7 @@ pub fn DisplayServer::global_menu_add_icon_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2102,7 +2299,7 @@ pub fn DisplayServer::global_menu_add_icon_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2140,7 +2337,7 @@ pub fn DisplayServer::global_menu_add_radio_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2150,7 +2347,7 @@ pub fn DisplayServer::global_menu_add_radio_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2187,7 +2384,7 @@ pub fn DisplayServer::global_menu_add_icon_radio_check_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2198,7 +2395,7 @@ pub fn DisplayServer::global_menu_add_icon_radio_check_item(
   let label_variant = @core.Variant::from_string(label)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2238,7 +2435,7 @@ pub fn DisplayServer::global_menu_add_multistate_item(
   callback : @core.Callable,
   key_callback : @core.Callable,
   tag : @core.Variant,
-  accelerator : Int64,
+  accelerator : Key,
   index : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
@@ -2250,7 +2447,7 @@ pub fn DisplayServer::global_menu_add_multistate_item(
   let default_state_variant = @core.Variant::from_int(default_state)
   let callback_variant = @core.Variant::from_callable(callback)
   let key_callback_variant = @core.Variant::from_callable(key_callback)
-  let accelerator_variant = @core.Variant::from_int(accelerator)
+  let accelerator_variant = @core.Variant::from_int(accelerator.to_int64())
   let index_variant = @core.Variant::from_int(index)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -2644,24 +2841,30 @@ pub fn DisplayServer::global_menu_get_item_accelerator(
   self : DisplayServer,
   menu_root : String,
   idx : Int64,
-) -> Int64 {
+) -> Key {
   let bind = @raw.get_method_bind(
     "DisplayServer", "global_menu_get_item_accelerator", 936065394L,
   )
   let menu_root_variant = @core.Variant::from_string(menu_root)
-  let idx_variant = @core.Variant::from_int(idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_root_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    menu_root_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    menu_root_storage,
+  )
+  let idx_storage = @core.encode_int64_storage(idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [menu_root_variant.raw_ptr(), idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(menu_root_storage), @raw.storage_ptr(idx_storage)],
+    ret_storage,
   )
   menu_root_variant.dispose()
-  idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3226,29 +3429,35 @@ pub fn DisplayServer::global_menu_set_item_accelerator(
   self : DisplayServer,
   menu_root : String,
   idx : Int64,
-  keycode : Int64,
+  keycode : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "global_menu_set_item_accelerator", 566943293L,
   )
   let menu_root_variant = @core.Variant::from_string(menu_root)
-  let idx_variant = @core.Variant::from_int(idx)
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let menu_root_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    menu_root_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    menu_root_storage,
+  )
+  let idx_storage = @core.encode_int64_storage(idx)
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      menu_root_variant.raw_ptr(),
-      idx_variant.raw_ptr(),
-      keycode_variant.raw_ptr(),
+      @raw.storage_ptr(menu_root_storage),
+      @raw.storage_ptr(idx_storage),
+      @raw.storage_ptr(keycode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   menu_root_variant.dispose()
-  idx_variant.dispose()
-  keycode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3760,24 +3969,21 @@ pub fn DisplayServer::tts_stop(self : DisplayServer) -> Unit {
 ///|
 pub fn DisplayServer::tts_set_utterance_callback(
   self : DisplayServer,
-  event : Int64,
+  event : DisplayServerTTSUtteranceEvent,
   callable : @core.Callable,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "tts_set_utterance_callback", 109679083L,
   )
-  let event_variant = @core.Variant::from_int(event)
-  let callable_variant = @core.Variant::from_callable(callable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let event_storage = @core.encode_int64_storage(event.to_int64())
+  let callable_storage = callable.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [event_variant.raw_ptr(), callable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(event_storage), @raw.storage_ptr(callable_storage)],
+    ret_storage,
   )
-  event_variant.dispose()
-  callable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3845,36 +4051,29 @@ pub fn DisplayServer::set_system_theme_change_callback(
 ///|
 pub fn DisplayServer::mouse_set_mode(
   self : DisplayServer,
-  mouse_mode : Int64,
+  mouse_mode : DisplayServerMouseMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("DisplayServer", "mouse_set_mode", 348288463L)
-  let mouse_mode_variant = @core.Variant::from_int(mouse_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mouse_mode_storage = @core.encode_int64_storage(mouse_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mouse_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mouse_mode_storage)],
+    ret_storage,
   )
-  mouse_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn DisplayServer::mouse_get_mode(self : DisplayServer) -> Int64 {
+pub fn DisplayServer::mouse_get_mode(
+  self : DisplayServer,
+) -> DisplayServerMouseMode {
   let bind = @raw.get_method_bind(
     "DisplayServer", "mouse_get_mode", 1353961651L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  DisplayServerMouseMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4326,46 +4525,42 @@ pub fn DisplayServer::screen_get_image_rect(
 ///|
 pub fn DisplayServer::screen_set_orientation(
   self : DisplayServer,
-  orientation : Int64,
+  orientation : DisplayServerScreenOrientation,
   screen : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "screen_set_orientation", 2211511631L,
   )
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let screen_variant = @core.Variant::from_int(screen)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let screen_storage = @core.encode_int64_storage(screen)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [orientation_variant.raw_ptr(), screen_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(orientation_storage), @raw.storage_ptr(screen_storage)],
+    ret_storage,
   )
-  orientation_variant.dispose()
-  screen_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn DisplayServer::screen_get_orientation(
   self : DisplayServer,
   screen : Int64,
-) -> Int64 {
+) -> DisplayServerScreenOrientation {
   let bind = @raw.get_method_bind(
     "DisplayServer", "screen_get_orientation", 133818562L,
   )
-  let screen_variant = @core.Variant::from_int(screen)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let screen_storage = @core.encode_int64_storage(screen)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [screen_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(screen_storage)],
+    ret_storage,
   )
-  screen_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  DisplayServerScreenOrientation::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -4433,26 +4628,22 @@ pub fn DisplayServer::get_window_at_screen_position(
 ///|
 pub fn DisplayServer::window_get_native_handle(
   self : DisplayServer,
-  handle_type : Int64,
+  handle_type : DisplayServerHandleType,
   window_id : Int64,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_get_native_handle", 1096425680L,
   )
-  let handle_type_variant = @core.Variant::from_int(handle_type)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let handle_type_storage = @core.encode_int64_storage(handle_type.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [handle_type_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(handle_type_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  handle_type_variant.dispose()
-  window_id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -4965,100 +5156,86 @@ pub fn DisplayServer::window_get_size_with_decorations(
 pub fn DisplayServer::window_get_mode(
   self : DisplayServer,
   window_id : Int64,
-) -> Int64 {
+) -> DisplayServerWindowMode {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_get_mode", 2185728461L,
   )
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  window_id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  DisplayServerWindowMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn DisplayServer::window_set_mode(
   self : DisplayServer,
-  mode : Int64,
+  mode : DisplayServerWindowMode,
   window_id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_set_mode", 1319965401L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  window_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn DisplayServer::window_set_flag(
   self : DisplayServer,
-  flag : Int64,
+  flag : DisplayServerWindowFlags,
   enabled : Bool,
   window_id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_set_flag", 254894155L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      flag_variant.raw_ptr(),
-      enabled_variant.raw_ptr(),
-      window_id_variant.raw_ptr(),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
+      @raw.storage_ptr(window_id_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  window_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn DisplayServer::window_get_flag(
   self : DisplayServer,
-  flag : Int64,
+  flag : DisplayServerWindowFlags,
   window_id : Int64,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_get_flag", 802816991L,
   )
-  let flag_variant = @core.Variant::from_int(flag)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  window_id_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -5164,24 +5341,21 @@ pub fn DisplayServer::window_set_taskbar_progress_value(
 ///|
 pub fn DisplayServer::window_set_taskbar_progress_state(
   self : DisplayServer,
-  state : Int64,
+  state : DisplayServerProgressState,
   window_id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_set_taskbar_progress_state", 4119882768L,
   )
-  let state_variant = @core.Variant::from_int(state)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let state_storage = @core.encode_int64_storage(state.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [state_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(state_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  state_variant.dispose()
-  window_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -5326,46 +5500,40 @@ pub fn DisplayServer::window_set_ime_position(
 ///|
 pub fn DisplayServer::window_set_vsync_mode(
   self : DisplayServer,
-  vsync_mode : Int64,
+  vsync_mode : DisplayServerVSyncMode,
   window_id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_set_vsync_mode", 2179333492L,
   )
-  let vsync_mode_variant = @core.Variant::from_int(vsync_mode)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let vsync_mode_storage = @core.encode_int64_storage(vsync_mode.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [vsync_mode_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(vsync_mode_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  vsync_mode_variant.dispose()
-  window_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn DisplayServer::window_get_vsync_mode(
   self : DisplayServer,
   window_id : Int64,
-) -> Int64 {
+) -> DisplayServerVSyncMode {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_get_vsync_mode", 578873795L,
   )
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  window_id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  DisplayServerVSyncMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5652,24 +5820,21 @@ pub fn DisplayServer::window_start_drag(
 ///|
 pub fn DisplayServer::window_start_resize(
   self : DisplayServer,
-  edge : Int64,
+  edge : DisplayServerWindowResizeEdge,
   window_id : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "window_start_resize", 4009722312L,
   )
-  let edge_variant = @core.Variant::from_int(edge)
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let edge_storage = @core.encode_int64_storage(edge.to_int64())
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [edge_variant.raw_ptr(), window_id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(edge_storage), @raw.storage_ptr(window_id_storage)],
+    ret_storage,
   )
-  edge_variant.dispose()
-  window_id_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -5742,57 +5907,54 @@ pub fn DisplayServer::accessibility_screen_reader_active(
 pub fn DisplayServer::accessibility_create_element(
   self : DisplayServer,
   window_id : Int64,
-  role : Int64,
+  role : DisplayServerAccessibilityRole,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_create_element", 2968347744L,
   )
-  let window_id_variant = @core.Variant::from_int(window_id)
-  let role_variant = @core.Variant::from_int(role)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let window_id_storage = @core.encode_int64_storage(window_id)
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [window_id_variant.raw_ptr(), role_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(window_id_storage), @raw.storage_ptr(role_storage)],
+    ret_storage,
   )
-  window_id_variant.dispose()
-  role_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
 pub fn DisplayServer::accessibility_create_sub_element(
   self : DisplayServer,
   parent_rid : @core.RID,
-  role : Int64,
+  role : DisplayServerAccessibilityRole,
   insert_pos : Int64,
 ) -> @core.RID {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_create_sub_element", 1949948826L,
   )
-  let parent_rid_variant = @core.Variant::from_rid(parent_rid)
-  let role_variant = @core.Variant::from_int(role)
-  let insert_pos_variant = @core.Variant::from_int(insert_pos)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let parent_rid_storage = parent_rid.storage()
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let insert_pos_storage = @core.encode_int64_storage(insert_pos)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_RID),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      parent_rid_variant.raw_ptr(),
-      role_variant.raw_ptr(),
-      insert_pos_variant.raw_ptr(),
+      @raw.storage_ptr(parent_rid_storage),
+      @raw.storage_ptr(role_storage),
+      @raw.storage_ptr(insert_pos_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  parent_rid_variant.dispose()
-  role_variant.dispose()
-  insert_pos_variant.dispose()
-  let result = ret_variant.to_rid()
-  ret_variant.dispose()
-  result
+  @core.RID::from_storage(ret_storage)
 }
 
 ///|
@@ -5999,23 +6161,20 @@ pub fn DisplayServer::accessibility_get_window_root(
 pub fn DisplayServer::accessibility_update_set_role(
   self : DisplayServer,
   id : @core.RID,
-  role : Int64,
+  role : DisplayServerAccessibilityRole,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_set_role", 3352768215L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let role_variant = @core.Variant::from_int(role)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let role_storage = @core.encode_int64_storage(role.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), role_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(role_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  role_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -6472,49 +6631,46 @@ pub fn DisplayServer::accessibility_update_set_error_message(
 pub fn DisplayServer::accessibility_update_set_live(
   self : DisplayServer,
   id : @core.RID,
-  live : Int64,
+  live : DisplayServerAccessibilityLiveMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_set_live", 2683302212L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let live_variant = @core.Variant::from_int(live)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let live_storage = @core.encode_int64_storage(live.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), live_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(live_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  live_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn DisplayServer::accessibility_update_add_action(
   self : DisplayServer,
   id : @core.RID,
-  action : Int64,
+  action : DisplayServerAccessibilityAction,
   callable : @core.Callable,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_add_action", 2898696987L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let action_variant = @core.Variant::from_int(action)
-  let callable_variant = @core.Variant::from_callable(callable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let action_storage = @core.encode_int64_storage(action.to_int64())
+  let callable_storage = callable.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), action_variant.raw_ptr(), callable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(action_storage),
+      @raw.storage_ptr(callable_storage),
+    ],
+    ret_storage,
   )
-  id_variant.dispose()
-  action_variant.dispose()
-  callable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -6791,23 +6947,20 @@ pub fn DisplayServer::accessibility_update_set_list_item_expanded(
 pub fn DisplayServer::accessibility_update_set_popup_type(
   self : DisplayServer,
   id : @core.RID,
-  popup : Int64,
+  popup : DisplayServerAccessibilityPopupType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_set_popup_type", 2040885448L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let popup_variant = @core.Variant::from_int(popup)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let popup_storage = @core.encode_int64_storage(popup.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), popup_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(popup_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  popup_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7041,23 +7194,20 @@ pub fn DisplayServer::accessibility_update_set_text_decorations(
 pub fn DisplayServer::accessibility_update_set_text_align(
   self : DisplayServer,
   id : @core.RID,
-  align : Int64,
+  align : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_set_text_align", 3725995085L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let align_variant = @core.Variant::from_int(align)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let align_storage = @core.encode_int64_storage(align.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), align_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage), @raw.storage_ptr(align_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  align_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7096,26 +7246,26 @@ pub fn DisplayServer::accessibility_update_set_text_selection(
 pub fn DisplayServer::accessibility_update_set_flag(
   self : DisplayServer,
   id : @core.RID,
-  flag : Int64,
+  flag : DisplayServerAccessibilityFlags,
   value : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "accessibility_update_set_flag", 3758675396L,
   )
-  let id_variant = @core.Variant::from_rid(id)
-  let flag_variant = @core.Variant::from_int(flag)
-  let value_variant = @core.Variant::from_bool(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let value_storage = @core.encode_bool_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), flag_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  id_variant.dispose()
-  flag_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7462,7 +7612,7 @@ pub fn DisplayServer::virtual_keyboard_show(
   self : DisplayServer,
   existing_text : String,
   position : @core.Rect2,
-  type_ : Int64,
+  type_ : DisplayServerVirtualKeyboardType,
   max_length : Int64,
   cursor_start : Int64,
   cursor_end : Int64,
@@ -7471,32 +7621,35 @@ pub fn DisplayServer::virtual_keyboard_show(
     "DisplayServer", "virtual_keyboard_show", 3042891259L,
   )
   let existing_text_variant = @core.Variant::from_string(existing_text)
-  let position_variant = @core.Variant::from_rect2(position)
-  let type__variant = @core.Variant::from_int(type_)
-  let max_length_variant = @core.Variant::from_int(max_length)
-  let cursor_start_variant = @core.Variant::from_int(cursor_start)
-  let cursor_end_variant = @core.Variant::from_int(cursor_end)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let existing_text_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    existing_text_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    existing_text_storage,
+  )
+  let position_storage = position.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let max_length_storage = @core.encode_int64_storage(max_length)
+  let cursor_start_storage = @core.encode_int64_storage(cursor_start)
+  let cursor_end_storage = @core.encode_int64_storage(cursor_end)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      existing_text_variant.raw_ptr(),
-      position_variant.raw_ptr(),
-      type__variant.raw_ptr(),
-      max_length_variant.raw_ptr(),
-      cursor_start_variant.raw_ptr(),
-      cursor_end_variant.raw_ptr(),
+      @raw.storage_ptr(existing_text_storage),
+      @raw.storage_ptr(position_storage),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(max_length_storage),
+      @raw.storage_ptr(cursor_start_storage),
+      @raw.storage_ptr(cursor_end_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   existing_text_variant.dispose()
-  position_variant.dispose()
-  type__variant.dispose()
-  max_length_variant.dispose()
-  cursor_start_variant.dispose()
-  cursor_end_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7551,68 +7704,57 @@ pub fn DisplayServer::set_hardware_keyboard_connection_change_callback(
 ///|
 pub fn DisplayServer::cursor_set_shape(
   self : DisplayServer,
-  shape : Int64,
+  shape : DisplayServerCursorShape,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "cursor_set_shape", 2026291549L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn DisplayServer::cursor_get_shape(self : DisplayServer) -> Int64 {
+pub fn DisplayServer::cursor_get_shape(
+  self : DisplayServer,
+) -> DisplayServerCursorShape {
   let bind = @raw.get_method_bind(
     "DisplayServer", "cursor_get_shape", 1087724927L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  DisplayServerCursorShape::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn DisplayServer::cursor_set_custom_image(
   self : DisplayServer,
   cursor : Resource,
-  shape : Int64,
+  shape : DisplayServerCursorShape,
   hotspot : @core.Vector2,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DisplayServer", "cursor_set_custom_image", 1816663697L,
   )
-  let cursor_variant = @core.Variant::from_object(cursor.gd())
-  let shape_variant = @core.Variant::from_int(shape)
-  let hotspot_variant = @core.Variant::from_vector2(hotspot)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cursor_storage = @core.encode_object_storage(cursor.gd())
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let hotspot_storage = hotspot.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      cursor_variant.raw_ptr(),
-      shape_variant.raw_ptr(),
-      hotspot_variant.raw_ptr(),
+      @raw.storage_ptr(cursor_storage),
+      @raw.storage_ptr(shape_storage),
+      @raw.storage_ptr(hotspot_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  cursor_variant.dispose()
-  shape_variant.dispose()
-  hotspot_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -7720,7 +7862,7 @@ pub fn DisplayServer::file_dialog_show(
   current_directory : String,
   filename : String,
   show_hidden : Bool,
-  mode : Int64,
+  mode : DisplayServerFileDialogMode,
   filters : @core.PackedStringArray,
   callback : @core.Callable,
   parent_window_id : Int64,
@@ -7732,7 +7874,7 @@ pub fn DisplayServer::file_dialog_show(
   let current_directory_variant = @core.Variant::from_string(current_directory)
   let filename_variant = @core.Variant::from_string(filename)
   let show_hidden_variant = @core.Variant::from_bool(show_hidden)
-  let mode_variant = @core.Variant::from_int(mode)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
   let filters_variant = @core.Variant::from_packed_string_array(filters)
   let callback_variant = @core.Variant::from_callable(callback)
   let parent_window_id_variant = @core.Variant::from_int(parent_window_id)
@@ -7773,7 +7915,7 @@ pub fn DisplayServer::file_dialog_with_options_show(
   root : String,
   filename : String,
   show_hidden : Bool,
-  mode : Int64,
+  mode : DisplayServerFileDialogMode,
   filters : @core.PackedStringArray,
   options : @core.GArray,
   callback : @core.Callable,
@@ -7787,7 +7929,7 @@ pub fn DisplayServer::file_dialog_with_options_show(
   let root_variant = @core.Variant::from_string(root)
   let filename_variant = @core.Variant::from_string(filename)
   let show_hidden_variant = @core.Variant::from_bool(show_hidden)
-  let mode_variant = @core.Variant::from_int(mode)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
   let filters_variant = @core.Variant::from_packed_string_array(filters)
   let options_variant = @core.Variant::from_array(options)
   let callback_variant = @core.Variant::from_callable(callback)
@@ -7929,45 +8071,39 @@ pub fn DisplayServer::keyboard_get_layout_name(
 ///|
 pub fn DisplayServer::keyboard_get_keycode_from_physical(
   self : DisplayServer,
-  keycode : Int64,
-) -> Int64 {
+  keycode : Key,
+) -> Key {
   let bind = @raw.get_method_bind(
     "DisplayServer", "keyboard_get_keycode_from_physical", 3447613187L,
   )
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn DisplayServer::keyboard_get_label_from_physical(
   self : DisplayServer,
-  keycode : Int64,
-) -> Int64 {
+  keycode : Key,
+) -> Key {
   let bind = @raw.get_method_bind(
     "DisplayServer", "keyboard_get_label_from_physical", 3447613187L,
   )
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8505,21 +8641,19 @@ pub fn DrawableTexture2D::as_texture2d(self : DrawableTexture2D) -> Texture2D {
 ///|
 pub fn DrawableTexture2D::set_format(
   self : DrawableTexture2D,
-  format : Int64,
+  format : DrawableTexture2DDrawableFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "DrawableTexture2D", "set_format", 2875673594L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -8555,35 +8689,29 @@ pub fn DrawableTexture2D::setup(
   self : DrawableTexture2D,
   width : Int64,
   height : Int64,
-  format : Int64,
+  format : DrawableTexture2DDrawableFormat,
   color : @core.Color,
   use_mipmaps : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("DrawableTexture2D", "setup", 674365339L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let format_variant = @core.Variant::from_int(format)
-  let color_variant = @core.Variant::from_color(color)
-  let use_mipmaps_variant = @core.Variant::from_bool(use_mipmaps)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let color_storage = color.storage()
+  let use_mipmaps_storage = @core.encode_bool_storage(use_mipmaps)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      color_variant.raw_ptr(),
-      use_mipmaps_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(color_storage),
+      @raw.storage_ptr(use_mipmaps_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  format_variant.dispose()
-  color_variant.dispose()
-  use_mipmaps_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|

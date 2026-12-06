@@ -757,68 +757,59 @@ pub fn TileData::get_terrain(self : TileData) -> Int64 {
 ///|
 pub fn TileData::set_terrain_peering_bit(
   self : TileData,
-  peering_bit : Int64,
+  peering_bit : TileSetCellNeighbor,
   terrain : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileData", "set_terrain_peering_bit", 1084452308L,
   )
-  let peering_bit_variant = @core.Variant::from_int(peering_bit)
-  let terrain_variant = @core.Variant::from_int(terrain)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let peering_bit_storage = @core.encode_int64_storage(peering_bit.to_int64())
+  let terrain_storage = @core.encode_int64_storage(terrain)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [peering_bit_variant.raw_ptr(), terrain_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(peering_bit_storage), @raw.storage_ptr(terrain_storage)],
+    ret_storage,
   )
-  peering_bit_variant.dispose()
-  terrain_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileData::get_terrain_peering_bit(
   self : TileData,
-  peering_bit : Int64,
+  peering_bit : TileSetCellNeighbor,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "TileData", "get_terrain_peering_bit", 3831796792L,
   )
-  let peering_bit_variant = @core.Variant::from_int(peering_bit)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let peering_bit_storage = @core.encode_int64_storage(peering_bit.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [peering_bit_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(peering_bit_storage)],
+    ret_storage,
   )
-  peering_bit_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
 pub fn TileData::is_valid_terrain_peering_bit(
   self : TileData,
-  peering_bit : Int64,
+  peering_bit : TileSetCellNeighbor,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "TileData", "is_valid_terrain_peering_bit", 845723972L,
   )
-  let peering_bit_variant = @core.Variant::from_int(peering_bit)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let peering_bit_storage = @core.encode_int64_storage(peering_bit.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [peering_bit_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(peering_bit_storage)],
+    ret_storage,
   )
-  peering_bit_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -1024,6 +1015,61 @@ pub fn TileData::signal_changed(self : TileData) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn TileData::flip_h(self : TileData) -> Bool {
+  self.get_flip_h()
+}
+
+///|
+pub fn TileData::flip_v(self : TileData) -> Bool {
+  self.get_flip_v()
+}
+
+///|
+pub fn TileData::transpose(self : TileData) -> Bool {
+  self.get_transpose()
+}
+
+///|
+pub fn TileData::texture_origin(self : TileData) -> @core.Vector2i {
+  self.get_texture_origin()
+}
+
+///|
+pub fn TileData::modulate(self : TileData) -> @core.Color {
+  self.get_modulate()
+}
+
+///|
+pub fn TileData::material(self : TileData) -> Material {
+  self.get_material()
+}
+
+///|
+pub fn TileData::z_index(self : TileData) -> Int64 {
+  self.get_z_index()
+}
+
+///|
+pub fn TileData::y_sort_origin(self : TileData) -> Int64 {
+  self.get_y_sort_origin()
+}
+
+///|
+pub fn TileData::terrain_set(self : TileData) -> Int64 {
+  self.get_terrain_set()
+}
+
+///|
+pub fn TileData::terrain(self : TileData) -> Int64 {
+  self.get_terrain()
+}
+
+///|
+pub fn TileData::probability(self : TileData) -> Double {
+  self.get_probability()
 }
 
 ///|
@@ -1578,79 +1624,65 @@ pub fn TileMap::is_collision_animatable(self : TileMap) -> Bool {
 ///|
 pub fn TileMap::set_collision_visibility_mode(
   self : TileMap,
-  collision_visibility_mode : Int64,
+  collision_visibility_mode : TileMapVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileMap", "set_collision_visibility_mode", 3193440636L,
   )
-  let collision_visibility_mode_variant = @core.Variant::from_int(
-    collision_visibility_mode,
+  let collision_visibility_mode_storage = @core.encode_int64_storage(
+    collision_visibility_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [collision_visibility_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(collision_visibility_mode_storage)],
+    ret_storage,
   )
-  collision_visibility_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TileMap::get_collision_visibility_mode(self : TileMap) -> Int64 {
+pub fn TileMap::get_collision_visibility_mode(
+  self : TileMap,
+) -> TileMapVisibilityMode {
   let bind = @raw.get_method_bind(
     "TileMap", "get_collision_visibility_mode", 1697018252L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileMapVisibilityMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TileMap::set_navigation_visibility_mode(
   self : TileMap,
-  navigation_visibility_mode : Int64,
+  navigation_visibility_mode : TileMapVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileMap", "set_navigation_visibility_mode", 3193440636L,
   )
-  let navigation_visibility_mode_variant = @core.Variant::from_int(
-    navigation_visibility_mode,
+  let navigation_visibility_mode_storage = @core.encode_int64_storage(
+    navigation_visibility_mode.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [navigation_visibility_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(navigation_visibility_mode_storage)],
+    ret_storage,
   )
-  navigation_visibility_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TileMap::get_navigation_visibility_mode(self : TileMap) -> Int64 {
+pub fn TileMap::get_navigation_visibility_mode(
+  self : TileMap,
+) -> TileMapVisibilityMode {
   let bind = @raw.get_method_bind(
     "TileMap", "get_navigation_visibility_mode", 1697018252L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileMapVisibilityMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2261,23 +2293,22 @@ pub fn TileMap::local_to_map(
 pub fn TileMap::get_neighbor_cell(
   self : TileMap,
   coords : @core.Vector2i,
-  neighbor : Int64,
+  neighbor : TileSetCellNeighbor,
 ) -> @core.Vector2i {
   let bind = @raw.get_method_bind("TileMap", "get_neighbor_cell", 986575103L)
-  let coords_variant = @core.Variant::from_vector2i(coords)
-  let neighbor_variant = @core.Variant::from_int(neighbor)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let coords_storage = coords.storage()
+  let neighbor_storage = @core.encode_int64_storage(neighbor.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR2I),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [coords_variant.raw_ptr(), neighbor_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(coords_storage), @raw.storage_ptr(neighbor_storage)],
+    ret_storage,
   )
-  coords_variant.dispose()
-  neighbor_variant.dispose()
-  let result = ret_variant.to_vector2i()
-  ret_variant.dispose()
-  result
+  @core.Vector2i::from_storage(ret_storage)
 }
 
 ///|
@@ -2305,6 +2336,35 @@ pub fn TileMap::signal_changed(self : TileMap) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn TileMap::tile_set(self : TileMap) -> TileSet {
+  self.get_tileset()
+}
+
+///|
+pub fn TileMap::rendering_quadrant_size(self : TileMap) -> Int64 {
+  self.get_rendering_quadrant_size()
+}
+
+///|
+pub fn TileMap::collision_animatable(self : TileMap) -> Bool {
+  self.is_collision_animatable()
+}
+
+///|
+pub fn TileMap::collision_visibility_mode(
+  self : TileMap,
+) -> TileMapVisibilityMode {
+  self.get_collision_visibility_mode()
+}
+
+///|
+pub fn TileMap::navigation_visibility_mode(
+  self : TileMap,
+) -> TileMapVisibilityMode {
+  self.get_navigation_visibility_mode()
 }
 
 ///|
@@ -2863,25 +2923,24 @@ pub fn TileMapLayer::get_surrounding_cells(
 pub fn TileMapLayer::get_neighbor_cell(
   self : TileMapLayer,
   coords : @core.Vector2i,
-  neighbor : Int64,
+  neighbor : TileSetCellNeighbor,
 ) -> @core.Vector2i {
   let bind = @raw.get_method_bind(
     "TileMapLayer", "get_neighbor_cell", 986575103L,
   )
-  let coords_variant = @core.Variant::from_vector2i(coords)
-  let neighbor_variant = @core.Variant::from_int(neighbor)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let coords_storage = coords.storage()
+  let neighbor_storage = @core.encode_int64_storage(neighbor.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_VECTOR2I),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [coords_variant.raw_ptr(), neighbor_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(coords_storage), @raw.storage_ptr(neighbor_storage)],
+    ret_storage,
   )
-  coords_variant.dispose()
-  neighbor_variant.dispose()
-  let result = ret_variant.to_vector2i()
-  ret_variant.dispose()
-  result
+  @core.Vector2i::from_storage(ret_storage)
 }
 
 ///|
@@ -3149,40 +3208,35 @@ pub fn TileMapLayer::is_using_kinematic_bodies(self : TileMapLayer) -> Bool {
 ///|
 pub fn TileMapLayer::set_collision_visibility_mode(
   self : TileMapLayer,
-  visibility_mode : Int64,
+  visibility_mode : TileMapLayerDebugVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileMapLayer", "set_collision_visibility_mode", 3508099847L,
   )
-  let visibility_mode_variant = @core.Variant::from_int(visibility_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let visibility_mode_storage = @core.encode_int64_storage(
+    visibility_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [visibility_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(visibility_mode_storage)],
+    ret_storage,
   )
-  visibility_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileMapLayer::get_collision_visibility_mode(
   self : TileMapLayer,
-) -> Int64 {
+) -> TileMapLayerDebugVisibilityMode {
   let bind = @raw.get_method_bind(
     "TileMapLayer", "get_collision_visibility_mode", 338220793L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileMapLayerDebugVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3303,40 +3357,35 @@ pub fn TileMapLayer::get_navigation_map(self : TileMapLayer) -> @core.RID {
 ///|
 pub fn TileMapLayer::set_navigation_visibility_mode(
   self : TileMapLayer,
-  show_navigation : Int64,
+  show_navigation : TileMapLayerDebugVisibilityMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileMapLayer", "set_navigation_visibility_mode", 3508099847L,
   )
-  let show_navigation_variant = @core.Variant::from_int(show_navigation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let show_navigation_storage = @core.encode_int64_storage(
+    show_navigation.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [show_navigation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(show_navigation_storage)],
+    ret_storage,
   )
-  show_navigation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileMapLayer::get_navigation_visibility_mode(
   self : TileMapLayer,
-) -> Int64 {
+) -> TileMapLayerDebugVisibilityMode {
   let bind = @raw.get_method_bind(
     "TileMapLayer", "get_navigation_visibility_mode", 338220793L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileMapLayerDebugVisibilityMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3364,6 +3413,77 @@ pub fn TileMapLayer::signal_changed(self : TileMapLayer) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn TileMapLayer::tile_map_data(
+  self : TileMapLayer,
+) -> @core.PackedByteArray {
+  self.get_tile_map_data_as_array()
+}
+
+///|
+pub fn TileMapLayer::enabled(self : TileMapLayer) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn TileMapLayer::tile_set(self : TileMapLayer) -> TileSet {
+  self.get_tile_set()
+}
+
+///|
+pub fn TileMapLayer::occlusion_enabled(self : TileMapLayer) -> Bool {
+  self.is_occlusion_enabled()
+}
+
+///|
+pub fn TileMapLayer::y_sort_origin(self : TileMapLayer) -> Int64 {
+  self.get_y_sort_origin()
+}
+
+///|
+pub fn TileMapLayer::x_draw_order_reversed(self : TileMapLayer) -> Bool {
+  self.is_x_draw_order_reversed()
+}
+
+///|
+pub fn TileMapLayer::rendering_quadrant_size(self : TileMapLayer) -> Int64 {
+  self.get_rendering_quadrant_size()
+}
+
+///|
+pub fn TileMapLayer::collision_enabled(self : TileMapLayer) -> Bool {
+  self.is_collision_enabled()
+}
+
+///|
+pub fn TileMapLayer::use_kinematic_bodies(self : TileMapLayer) -> Bool {
+  self.is_using_kinematic_bodies()
+}
+
+///|
+pub fn TileMapLayer::collision_visibility_mode(
+  self : TileMapLayer,
+) -> TileMapLayerDebugVisibilityMode {
+  self.get_collision_visibility_mode()
+}
+
+///|
+pub fn TileMapLayer::physics_quadrant_size(self : TileMapLayer) -> Int64 {
+  self.get_physics_quadrant_size()
+}
+
+///|
+pub fn TileMapLayer::navigation_enabled(self : TileMapLayer) -> Bool {
+  self.is_navigation_enabled()
+}
+
+///|
+pub fn TileMapLayer::navigation_visibility_mode(
+  self : TileMapLayer,
+) -> TileMapLayerDebugVisibilityMode {
+  self.get_navigation_visibility_mode()
 }
 
 ///|
@@ -3697,95 +3817,77 @@ pub fn TileSet::get_source(self : TileSet, source_id : Int64) -> TileSetSource {
 }
 
 ///|
-pub fn TileSet::set_tile_shape(self : TileSet, shape : Int64) -> Unit {
+pub fn TileSet::set_tile_shape(
+  self : TileSet,
+  shape : TileSetTileShape,
+) -> Unit {
   let bind = @raw.get_method_bind("TileSet", "set_tile_shape", 2131427112L)
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TileSet::get_tile_shape(self : TileSet) -> Int64 {
+pub fn TileSet::get_tile_shape(self : TileSet) -> TileSetTileShape {
   let bind = @raw.get_method_bind("TileSet", "get_tile_shape", 716918169L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileSetTileShape::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TileSet::set_tile_layout(self : TileSet, layout : Int64) -> Unit {
+pub fn TileSet::set_tile_layout(
+  self : TileSet,
+  layout : TileSetTileLayout,
+) -> Unit {
   let bind = @raw.get_method_bind("TileSet", "set_tile_layout", 1071216679L)
-  let layout_variant = @core.Variant::from_int(layout)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let layout_storage = @core.encode_int64_storage(layout.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [layout_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(layout_storage)],
+    ret_storage,
   )
-  layout_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TileSet::get_tile_layout(self : TileSet) -> Int64 {
+pub fn TileSet::get_tile_layout(self : TileSet) -> TileSetTileLayout {
   let bind = @raw.get_method_bind("TileSet", "get_tile_layout", 194628839L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileSetTileLayout::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn TileSet::set_tile_offset_axis(self : TileSet, alignment : Int64) -> Unit {
+pub fn TileSet::set_tile_offset_axis(
+  self : TileSet,
+  alignment : TileSetTileOffsetAxis,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "TileSet", "set_tile_offset_axis", 3300198521L,
   )
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TileSet::get_tile_offset_axis(self : TileSet) -> Int64 {
+pub fn TileSet::get_tile_offset_axis(self : TileSet) -> TileSetTileOffsetAxis {
   let bind = @raw.get_method_bind("TileSet", "get_tile_offset_axis", 762494114L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TileSetTileOffsetAxis::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4268,45 +4370,39 @@ pub fn TileSet::remove_terrain_set(self : TileSet, terrain_set : Int64) -> Unit 
 pub fn TileSet::set_terrain_set_mode(
   self : TileSet,
   terrain_set : Int64,
-  mode : Int64,
+  mode : TileSetTerrainMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileSet", "set_terrain_set_mode", 3943003916L,
   )
-  let terrain_set_variant = @core.Variant::from_int(terrain_set)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let terrain_set_storage = @core.encode_int64_storage(terrain_set)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [terrain_set_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(terrain_set_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  terrain_set_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileSet::get_terrain_set_mode(
   self : TileSet,
   terrain_set : Int64,
-) -> Int64 {
+) -> TileSetTerrainMode {
   let bind = @raw.get_method_bind(
     "TileSet", "get_terrain_set_mode", 2084469411L,
   )
-  let terrain_set_variant = @core.Variant::from_int(terrain_set)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let terrain_set_storage = @core.encode_int64_storage(terrain_set)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [terrain_set_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(terrain_set_storage)],
+    ret_storage,
   )
-  terrain_set_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TileSetTerrainMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4867,45 +4963,42 @@ pub fn TileSet::get_custom_data_layer_name(
 pub fn TileSet::set_custom_data_layer_type(
   self : TileSet,
   layer_index : Int64,
-  layer_type : Int64,
+  layer_type : VariantType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileSet", "set_custom_data_layer_type", 3492912874L,
   )
-  let layer_index_variant = @core.Variant::from_int(layer_index)
-  let layer_type_variant = @core.Variant::from_int(layer_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let layer_index_storage = @core.encode_int64_storage(layer_index)
+  let layer_type_storage = @core.encode_int64_storage(layer_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [layer_index_variant.raw_ptr(), layer_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(layer_index_storage),
+      @raw.storage_ptr(layer_type_storage),
+    ],
+    ret_storage,
   )
-  layer_index_variant.dispose()
-  layer_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileSet::get_custom_data_layer_type(
   self : TileSet,
   layer_index : Int64,
-) -> Int64 {
+) -> VariantType {
   let bind = @raw.get_method_bind(
     "TileSet", "get_custom_data_layer_type", 2990820875L,
   )
-  let layer_index_variant = @core.Variant::from_int(layer_index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let layer_index_storage = @core.encode_int64_storage(layer_index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [layer_index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(layer_index_storage)],
+    ret_storage,
   )
-  layer_index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  VariantType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5301,6 +5394,31 @@ pub fn TileSet::get_patterns_count(self : TileSet) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn TileSet::tile_shape(self : TileSet) -> TileSetTileShape {
+  self.get_tile_shape()
+}
+
+///|
+pub fn TileSet::tile_layout(self : TileSet) -> TileSetTileLayout {
+  self.get_tile_layout()
+}
+
+///|
+pub fn TileSet::tile_offset_axis(self : TileSet) -> TileSetTileOffsetAxis {
+  self.get_tile_offset_axis()
+}
+
+///|
+pub fn TileSet::tile_size(self : TileSet) -> @core.Vector2i {
+  self.get_tile_size()
+}
+
+///|
+pub fn TileSet::uv_clipping(self : TileSet) -> Bool {
+  self.is_uv_clipping()
 }
 
 ///|
@@ -5814,45 +5932,41 @@ pub fn TileSetAtlasSource::get_tile_animation_speed(
 pub fn TileSetAtlasSource::set_tile_animation_mode(
   self : TileSetAtlasSource,
   atlas_coords : @core.Vector2i,
-  mode : Int64,
+  mode : TileSetAtlasSourceTileAnimationMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TileSetAtlasSource", "set_tile_animation_mode", 3192753483L,
   )
-  let atlas_coords_variant = @core.Variant::from_vector2i(atlas_coords)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let atlas_coords_storage = atlas_coords.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [atlas_coords_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(atlas_coords_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  atlas_coords_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TileSetAtlasSource::get_tile_animation_mode(
   self : TileSetAtlasSource,
   atlas_coords : @core.Vector2i,
-) -> Int64 {
+) -> TileSetAtlasSourceTileAnimationMode {
   let bind = @raw.get_method_bind(
     "TileSetAtlasSource", "get_tile_animation_mode", 4025349959L,
   )
-  let atlas_coords_variant = @core.Variant::from_vector2i(atlas_coords)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let atlas_coords_storage = atlas_coords.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [atlas_coords_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(atlas_coords_storage)],
+    ret_storage,
   )
-  atlas_coords_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TileSetAtlasSourceTileAnimationMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -6157,6 +6271,37 @@ pub fn TileSetAtlasSource::get_runtime_tile_texture_region(
     ret_storage,
   )
   @core.Rect2i::from_storage(ret_storage)
+}
+
+///|
+pub fn TileSetAtlasSource::texture(self : TileSetAtlasSource) -> Texture2D {
+  self.get_texture()
+}
+
+///|
+pub fn TileSetAtlasSource::margins(self : TileSetAtlasSource) -> @core.Vector2i {
+  self.get_margins()
+}
+
+///|
+pub fn TileSetAtlasSource::separation(
+  self : TileSetAtlasSource,
+) -> @core.Vector2i {
+  self.get_separation()
+}
+
+///|
+pub fn TileSetAtlasSource::texture_region_size(
+  self : TileSetAtlasSource,
+) -> @core.Vector2i {
+  self.get_texture_region_size()
+}
+
+///|
+pub fn TileSetAtlasSource::use_texture_padding(
+  self : TileSetAtlasSource,
+) -> Bool {
+  self.get_use_texture_padding()
 }
 
 ///|
@@ -7186,38 +7331,31 @@ pub fn Timer::get_time_left(self : Timer) -> Double {
 ///|
 pub fn Timer::set_timer_process_callback(
   self : Timer,
-  callback : Int64,
+  callback : TimerTimerProcessCallback,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Timer", "set_timer_process_callback", 3469495063L,
   )
-  let callback_variant = @core.Variant::from_int(callback)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let callback_storage = @core.encode_int64_storage(callback.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [callback_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(callback_storage)],
+    ret_storage,
   )
-  callback_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Timer::get_timer_process_callback(self : Timer) -> Int64 {
+pub fn Timer::get_timer_process_callback(
+  self : Timer,
+) -> TimerTimerProcessCallback {
   let bind = @raw.get_method_bind(
     "Timer", "get_timer_process_callback", 2672570227L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TimerTimerProcessCallback::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7245,4 +7383,39 @@ pub fn Timer::signal_timeout(self : Timer) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Timer::process_callback(self : Timer) -> TimerTimerProcessCallback {
+  self.get_timer_process_callback()
+}
+
+///|
+pub fn Timer::wait_time(self : Timer) -> Double {
+  self.get_wait_time()
+}
+
+///|
+pub fn Timer::one_shot(self : Timer) -> Bool {
+  self.is_one_shot()
+}
+
+///|
+pub fn Timer::autostart(self : Timer) -> Bool {
+  self.has_autostart()
+}
+
+///|
+pub fn Timer::paused(self : Timer) -> Bool {
+  self.is_paused()
+}
+
+///|
+pub fn Timer::ignore_time_scale(self : Timer) -> Bool {
+  self.is_ignoring_time_scale()
+}
+
+///|
+pub fn Timer::time_left(self : Timer) -> Double {
+  self.get_time_left()
 }

@@ -95,6 +95,11 @@ pub fn IKModifier3D::reset(self : IKModifier3D) -> Unit {
 }
 
 ///|
+pub fn IKModifier3D::mutable_bone_axes(self : IKModifier3D) -> Bool {
+  self.are_bone_axes_mutable()
+}
+
+///|
 pub struct IP {
   obj : @core.Gd
 }
@@ -123,20 +128,34 @@ pub fn IP::singleton() -> IP {
 pub fn IP::resolve_hostname(
   self : IP,
   host : String,
-  ip_type : Int64,
+  ip_type : IPType,
 ) -> String {
   let bind = @raw.get_method_bind("IP", "resolve_hostname", 4283295457L)
   let host_variant = @core.Variant::from_string(host)
-  let ip_type_variant = @core.Variant::from_int(ip_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let host_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    host_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    host_storage,
+  )
+  let ip_type_storage = @core.encode_int64_storage(ip_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [host_variant.raw_ptr(), ip_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(host_storage), @raw.storage_ptr(ip_type_storage)],
+    ret_storage,
   )
   host_variant.dispose()
-  ip_type_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -146,67 +165,79 @@ pub fn IP::resolve_hostname(
 pub fn IP::resolve_hostname_addresses(
   self : IP,
   host : String,
-  ip_type : Int64,
+  ip_type : IPType,
 ) -> @core.PackedStringArray {
   let bind = @raw.get_method_bind(
     "IP", "resolve_hostname_addresses", 773767525L,
   )
   let host_variant = @core.Variant::from_string(host)
-  let ip_type_variant = @core.Variant::from_int(ip_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let host_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    host_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    host_storage,
+  )
+  let ip_type_storage = @core.encode_int64_storage(ip_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_STRING_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [host_variant.raw_ptr(), ip_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(host_storage), @raw.storage_ptr(ip_type_storage)],
+    ret_storage,
   )
   host_variant.dispose()
-  ip_type_variant.dispose()
-  let result = ret_variant.to_packed_string_array()
-  ret_variant.dispose()
-  result
+  @core.PackedStringArray::from_storage(ret_storage)
 }
 
 ///|
 pub fn IP::resolve_hostname_queue_item(
   self : IP,
   host : String,
-  ip_type : Int64,
+  ip_type : IPType,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "IP", "resolve_hostname_queue_item", 1749894742L,
   )
   let host_variant = @core.Variant::from_string(host)
-  let ip_type_variant = @core.Variant::from_int(ip_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let host_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    host_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    host_storage,
+  )
+  let ip_type_storage = @core.encode_int64_storage(ip_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [host_variant.raw_ptr(), ip_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(host_storage), @raw.storage_ptr(ip_type_storage)],
+    ret_storage,
   )
   host_variant.dispose()
-  ip_type_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
-pub fn IP::get_resolve_item_status(self : IP, id : Int64) -> Int64 {
+pub fn IP::get_resolve_item_status(self : IP, id : Int64) -> IPResolverStatus {
   let bind = @raw.get_method_bind("IP", "get_resolve_item_status", 3812250196L)
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  IPResolverStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -368,18 +399,11 @@ pub fn Image::has_mipmaps(self : Image) -> Bool {
 }
 
 ///|
-pub fn Image::get_format(self : Image) -> Int64 {
+pub fn Image::get_format(self : Image) -> ImageFormat {
   let bind = @raw.get_method_bind("Image", "get_format", 3847873762L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -402,18 +426,16 @@ pub fn Image::get_data_size(self : Image) -> Int64 {
 }
 
 ///|
-pub fn Image::convert(self : Image, format : Int64) -> Unit {
+pub fn Image::convert(self : Image, format : ImageFormat) -> Unit {
   let bind = @raw.get_method_bind("Image", "convert", 2120693146L)
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -442,21 +464,20 @@ pub fn Image::get_mipmap_offset(self : Image, mipmap : Int64) -> Int64 {
 pub fn Image::resize_to_po2(
   self : Image,
   square : Bool,
-  interpolation : Int64,
+  interpolation : ImageInterpolation,
 ) -> Unit {
   let bind = @raw.get_method_bind("Image", "resize_to_po2", 4189212329L)
-  let square_variant = @core.Variant::from_bool(square)
-  let interpolation_variant = @core.Variant::from_int(interpolation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let square_storage = @core.encode_bool_storage(square)
+  let interpolation_storage = @core.encode_int64_storage(
+    interpolation.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [square_variant.raw_ptr(), interpolation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(square_storage), @raw.storage_ptr(interpolation_storage)],
+    ret_storage,
   )
-  square_variant.dispose()
-  interpolation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -464,27 +485,25 @@ pub fn Image::resize(
   self : Image,
   width : Int64,
   height : Int64,
-  interpolation : Int64,
+  interpolation : ImageInterpolation,
 ) -> Unit {
   let bind = @raw.get_method_bind("Image", "resize", 994498151L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let interpolation_variant = @core.Variant::from_int(interpolation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let interpolation_storage = @core.encode_int64_storage(
+    interpolation.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      interpolation_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(interpolation_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  interpolation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -551,32 +570,26 @@ pub fn Image::create(
   width : Int64,
   height : Int64,
   use_mipmaps : Bool,
-  format : Int64,
+  format : ImageFormat,
 ) -> Image {
   let bind = @raw.get_method_bind("Image", "create", 986942177L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let use_mipmaps_variant = @core.Variant::from_bool(use_mipmaps)
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let use_mipmaps_storage = @core.encode_bool_storage(use_mipmaps)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      use_mipmaps_variant.raw_ptr(),
-      format_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(use_mipmaps_storage),
+      @raw.storage_ptr(format_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  use_mipmaps_variant.dispose()
-  format_variant.dispose()
-  let result = Image::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Image::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -584,32 +597,26 @@ pub fn Image::create_empty(
   width : Int64,
   height : Int64,
   use_mipmaps : Bool,
-  format : Int64,
+  format : ImageFormat,
 ) -> Image {
   let bind = @raw.get_method_bind("Image", "create_empty", 986942177L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let use_mipmaps_variant = @core.Variant::from_bool(use_mipmaps)
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let use_mipmaps_storage = @core.encode_bool_storage(use_mipmaps)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      use_mipmaps_variant.raw_ptr(),
-      format_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(use_mipmaps_storage),
+      @raw.storage_ptr(format_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  use_mipmaps_variant.dispose()
-  format_variant.dispose()
-  let result = Image::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Image::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -617,36 +624,29 @@ pub fn Image::create_from_data(
   width : Int64,
   height : Int64,
   use_mipmaps : Bool,
-  format : Int64,
+  format : ImageFormat,
   data : @core.PackedByteArray,
 ) -> Image {
   let bind = @raw.get_method_bind("Image", "create_from_data", 299398494L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let use_mipmaps_variant = @core.Variant::from_bool(use_mipmaps)
-  let format_variant = @core.Variant::from_int(format)
-  let data_variant = @core.Variant::from_packed_byte_array(data)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let use_mipmaps_storage = @core.encode_bool_storage(use_mipmaps)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let data_storage = data.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      use_mipmaps_variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      data_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(use_mipmaps_storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(data_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  use_mipmaps_variant.dispose()
-  format_variant.dispose()
-  data_variant.dispose()
-  let result = Image::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Image::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -655,34 +655,28 @@ pub fn Image::set_data(
   width : Int64,
   height : Int64,
   use_mipmaps : Bool,
-  format : Int64,
+  format : ImageFormat,
   data : @core.PackedByteArray,
 ) -> Unit {
   let bind = @raw.get_method_bind("Image", "set_data", 2740482212L)
-  let width_variant = @core.Variant::from_int(width)
-  let height_variant = @core.Variant::from_int(height)
-  let use_mipmaps_variant = @core.Variant::from_bool(use_mipmaps)
-  let format_variant = @core.Variant::from_int(format)
-  let data_variant = @core.Variant::from_packed_byte_array(data)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let width_storage = @core.encode_int64_storage(width)
+  let height_storage = @core.encode_int64_storage(height)
+  let use_mipmaps_storage = @core.encode_bool_storage(use_mipmaps)
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let data_storage = data.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      width_variant.raw_ptr(),
-      height_variant.raw_ptr(),
-      use_mipmaps_variant.raw_ptr(),
-      format_variant.raw_ptr(),
-      data_variant.raw_ptr(),
+      @raw.storage_ptr(width_storage),
+      @raw.storage_ptr(height_storage),
+      @raw.storage_ptr(use_mipmaps_storage),
+      @raw.storage_ptr(format_storage),
+      @raw.storage_ptr(data_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  width_variant.dispose()
-  height_variant.dispose()
-  use_mipmaps_variant.dispose()
-  format_variant.dispose()
-  data_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -940,18 +934,11 @@ pub fn Image::save_webp_to_buffer(
 }
 
 ///|
-pub fn Image::detect_alpha(self : Image) -> Int64 {
+pub fn Image::detect_alpha(self : Image) -> ImageAlphaMode {
   let bind = @raw.get_method_bind("Image", "detect_alpha", 2030116505L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ImageAlphaMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -963,33 +950,33 @@ pub fn Image::is_invisible(self : Image) -> Bool {
 }
 
 ///|
-pub fn Image::detect_used_channels(self : Image, source : Int64) -> Int64 {
+pub fn Image::detect_used_channels(
+  self : Image,
+  source : ImageCompressSource,
+) -> ImageUsedChannels {
   let bind = @raw.get_method_bind("Image", "detect_used_channels", 2703139984L)
-  let source_variant = @core.Variant::from_int(source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let source_storage = @core.encode_int64_storage(source.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [source_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(source_storage)],
+    ret_storage,
   )
-  source_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ImageUsedChannels::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Image::compress(
   self : Image,
-  mode : Int64,
-  source : Int64,
-  astc_format : Int64,
+  mode : ImageCompressMode,
+  source : ImageCompressSource,
+  astc_format : ImageASTCFormat,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Image", "compress", 2975424957L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let source_variant = @core.Variant::from_int(source)
-  let astc_format_variant = @core.Variant::from_int(astc_format)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
+  let source_variant = @core.Variant::from_int(source.to_int64())
+  let astc_format_variant = @core.Variant::from_int(astc_format.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -1012,16 +999,16 @@ pub fn Image::compress(
 ///|
 pub fn Image::compress_from_channels(
   self : Image,
-  mode : Int64,
-  channels : Int64,
-  astc_format : Int64,
+  mode : ImageCompressMode,
+  channels : ImageUsedChannels,
+  astc_format : ImageASTCFormat,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "Image", "compress_from_channels", 4212890953L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let channels_variant = @core.Variant::from_int(channels)
-  let astc_format_variant = @core.Variant::from_int(astc_format)
+  let mode_variant = @core.Variant::from_int(mode.to_int64())
+  let channels_variant = @core.Variant::from_int(channels.to_int64())
+  let astc_format_variant = @core.Variant::from_int(astc_format.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -1065,18 +1052,16 @@ pub fn Image::is_compressed(self : Image) -> Bool {
 }
 
 ///|
-pub fn Image::rotate_90(self : Image, direction : Int64) -> Unit {
+pub fn Image::rotate_90(self : Image, direction : ClockDirection) -> Unit {
   let bind = @raw.get_method_bind("Image", "rotate_90", 1901204267L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -1849,6 +1834,11 @@ pub fn ImageTexture::set_size_override(
 }
 
 ///|
+pub fn ImageTexture::image(self : ImageTexture) -> Image {
+  self.as_texture2d().get_image()
+}
+
+///|
 pub struct ImageTexture3D {
   obj : @core.Gd
 }
@@ -1871,7 +1861,7 @@ pub fn ImageTexture3D::as_texture3d(self : ImageTexture3D) -> Texture3D {
 ///|
 pub fn ImageTexture3D::create(
   self : ImageTexture3D,
-  format : Int64,
+  format : ImageFormat,
   width : Int64,
   height : Int64,
   depth : Int64,
@@ -1879,7 +1869,7 @@ pub fn ImageTexture3D::create(
   data : @core.GArray,
 ) -> Int64 {
   let bind = @raw.get_method_bind("ImageTexture3D", "create", 1130379827L)
-  let format_variant = @core.Variant::from_int(format)
+  let format_variant = @core.Variant::from_int(format.to_int64())
   let width_variant = @core.Variant::from_int(width)
   let height_variant = @core.Variant::from_int(height)
   let depth_variant = @core.Variant::from_int(depth)
@@ -2015,22 +2005,19 @@ pub fn ImmediateMesh::as_mesh(self : ImmediateMesh) -> Mesh {
 ///|
 pub fn ImmediateMesh::surface_begin(
   self : ImmediateMesh,
-  primitive : Int64,
+  primitive : MeshPrimitiveType,
   material : Material,
 ) -> Unit {
   let bind = @raw.get_method_bind("ImmediateMesh", "surface_begin", 2794442543L)
-  let primitive_variant = @core.Variant::from_int(primitive)
-  let material_variant = @core.Variant::from_object(material.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let primitive_storage = @core.encode_int64_storage(primitive.to_int64())
+  let material_storage = @core.encode_object_storage(material.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [primitive_variant.raw_ptr(), material_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(primitive_storage), @raw.storage_ptr(material_storage)],
+    ret_storage,
   )
-  primitive_variant.dispose()
-  material_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2294,44 +2281,37 @@ pub fn ImporterMesh::get_blend_shape_name(
 ///|
 pub fn ImporterMesh::set_blend_shape_mode(
   self : ImporterMesh,
-  mode : Int64,
+  mode : MeshBlendShapeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ImporterMesh", "set_blend_shape_mode", 227983991L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ImporterMesh::get_blend_shape_mode(self : ImporterMesh) -> Int64 {
+pub fn ImporterMesh::get_blend_shape_mode(
+  self : ImporterMesh,
+) -> MeshBlendShapeMode {
   let bind = @raw.get_method_bind(
     "ImporterMesh", "get_blend_shape_mode", 836485024L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MeshBlendShapeMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn ImporterMesh::add_surface(
   self : ImporterMesh,
-  primitive : Int64,
+  primitive : MeshPrimitiveType,
   arrays : @core.GArray,
   blend_shapes : @core.GArray,
   lods : @core.Dictionary,
@@ -2340,7 +2320,7 @@ pub fn ImporterMesh::add_surface(
   flags : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind("ImporterMesh", "add_surface", 1740448849L)
-  let primitive_variant = @core.Variant::from_int(primitive)
+  let primitive_variant = @core.Variant::from_int(primitive.to_int64())
   let arrays_variant = @core.Variant::from_array(arrays)
   let blend_shapes_variant = @core.Variant::from_array(blend_shapes)
   let lods_variant = @core.Variant::from_dictionary(lods)
@@ -2386,22 +2366,19 @@ pub fn ImporterMesh::get_surface_count(self : ImporterMesh) -> Int64 {
 pub fn ImporterMesh::get_surface_primitive_type(
   self : ImporterMesh,
   surface_idx : Int64,
-) -> Int64 {
+) -> MeshPrimitiveType {
   let bind = @raw.get_method_bind(
     "ImporterMesh", "get_surface_primitive_type", 3552571330L,
   )
-  let surface_idx_variant = @core.Variant::from_int(surface_idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let surface_idx_storage = @core.encode_int64_storage(surface_idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [surface_idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(surface_idx_storage)],
+    ret_storage,
   )
-  surface_idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  MeshPrimitiveType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2877,42 +2854,35 @@ pub fn ImporterMeshInstance3D::get_layer_mask(
 ///|
 pub fn ImporterMeshInstance3D::set_cast_shadows_setting(
   self : ImporterMeshInstance3D,
-  shadow_casting_setting : Int64,
+  shadow_casting_setting : GeometryInstance3DShadowCastingSetting,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ImporterMeshInstance3D", "set_cast_shadows_setting", 856677339L,
   )
-  let shadow_casting_setting_variant = @core.Variant::from_int(
-    shadow_casting_setting,
+  let shadow_casting_setting_storage = @core.encode_int64_storage(
+    shadow_casting_setting.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shadow_casting_setting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shadow_casting_setting_storage)],
+    ret_storage,
   )
-  shadow_casting_setting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ImporterMeshInstance3D::get_cast_shadows_setting(
   self : ImporterMeshInstance3D,
-) -> Int64 {
+) -> GeometryInstance3DShadowCastingSetting {
   let bind = @raw.get_method_bind(
     "ImporterMeshInstance3D", "get_cast_shadows_setting", 3383019359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DShadowCastingSetting::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3038,40 +3008,101 @@ pub fn ImporterMeshInstance3D::get_visibility_range_begin(
 ///|
 pub fn ImporterMeshInstance3D::set_visibility_range_fade_mode(
   self : ImporterMeshInstance3D,
-  mode : Int64,
+  mode : GeometryInstance3DVisibilityRangeFadeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ImporterMeshInstance3D", "set_visibility_range_fade_mode", 1440117808L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ImporterMeshInstance3D::get_visibility_range_fade_mode(
   self : ImporterMeshInstance3D,
-) -> Int64 {
+) -> GeometryInstance3DVisibilityRangeFadeMode {
   let bind = @raw.get_method_bind(
     "ImporterMeshInstance3D", "get_visibility_range_fade_mode", 2067221882L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  GeometryInstance3DVisibilityRangeFadeMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn ImporterMeshInstance3D::mesh(
+  self : ImporterMeshInstance3D,
+) -> ImporterMesh {
+  self.get_mesh()
+}
+
+///|
+pub fn ImporterMeshInstance3D::skin(self : ImporterMeshInstance3D) -> Skin {
+  self.get_skin()
+}
+
+///|
+pub fn ImporterMeshInstance3D::skeleton_path(
+  self : ImporterMeshInstance3D,
+) -> @core.NodePath {
+  self.get_skeleton_path()
+}
+
+///|
+pub fn ImporterMeshInstance3D::layer_mask(
+  self : ImporterMeshInstance3D,
+) -> Int64 {
+  self.get_layer_mask()
+}
+
+///|
+pub fn ImporterMeshInstance3D::cast_shadow(
+  self : ImporterMeshInstance3D,
+) -> GeometryInstance3DShadowCastingSetting {
+  self.get_cast_shadows_setting()
+}
+
+///|
+pub fn ImporterMeshInstance3D::visibility_range_begin(
+  self : ImporterMeshInstance3D,
+) -> Double {
+  self.get_visibility_range_begin()
+}
+
+///|
+pub fn ImporterMeshInstance3D::visibility_range_begin_margin(
+  self : ImporterMeshInstance3D,
+) -> Double {
+  self.get_visibility_range_begin_margin()
+}
+
+///|
+pub fn ImporterMeshInstance3D::visibility_range_end(
+  self : ImporterMeshInstance3D,
+) -> Double {
+  self.get_visibility_range_end()
+}
+
+///|
+pub fn ImporterMeshInstance3D::visibility_range_end_margin(
+  self : ImporterMeshInstance3D,
+) -> Double {
+  self.get_visibility_range_end_margin()
+}
+
+///|
+pub fn ImporterMeshInstance3D::visibility_range_fade_mode(
+  self : ImporterMeshInstance3D,
+) -> GeometryInstance3DVisibilityRangeFadeMode {
+  self.get_visibility_range_fade_mode()
 }
 
 ///|
@@ -3108,75 +3139,66 @@ pub fn Input::is_anything_pressed(self : Input) -> Bool {
 }
 
 ///|
-pub fn Input::is_key_pressed(self : Input, keycode : Int64) -> Bool {
+pub fn Input::is_key_pressed(self : Input, keycode : Key) -> Bool {
   let bind = @raw.get_method_bind("Input", "is_key_pressed", 1938909964L)
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn Input::is_physical_key_pressed(self : Input, keycode : Int64) -> Bool {
+pub fn Input::is_physical_key_pressed(self : Input, keycode : Key) -> Bool {
   let bind = @raw.get_method_bind(
     "Input", "is_physical_key_pressed", 1938909964L,
   )
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn Input::is_key_label_pressed(self : Input, keycode : Int64) -> Bool {
+pub fn Input::is_key_label_pressed(self : Input, keycode : Key) -> Bool {
   let bind = @raw.get_method_bind("Input", "is_key_label_pressed", 1938909964L)
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
-pub fn Input::is_mouse_button_pressed(self : Input, button : Int64) -> Bool {
+pub fn Input::is_mouse_button_pressed(
+  self : Input,
+  button : MouseButton,
+) -> Bool {
   let bind = @raw.get_method_bind(
     "Input", "is_mouse_button_pressed", 1821097125L,
   )
-  let button_variant = @core.Variant::from_int(button)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let button_storage = @core.encode_int64_storage(button.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [button_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(button_storage)],
+    ret_storage,
   )
-  button_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -4208,33 +4230,24 @@ pub fn Input::get_mouse_button_mask(self : Input) -> Int64 {
 }
 
 ///|
-pub fn Input::set_mouse_mode(self : Input, mode : Int64) -> Unit {
+pub fn Input::set_mouse_mode(self : Input, mode : InputMouseMode) -> Unit {
   let bind = @raw.get_method_bind("Input", "set_mouse_mode", 2228490894L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Input::get_mouse_mode(self : Input) -> Int64 {
+pub fn Input::get_mouse_mode(self : Input) -> InputMouseMode {
   let bind = @raw.get_method_bind("Input", "get_mouse_mode", 965286182L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  InputMouseMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4282,67 +4295,57 @@ pub fn Input::action_release(self : Input, action : @core.StringName) -> Unit {
 }
 
 ///|
-pub fn Input::set_default_cursor_shape(self : Input, shape : Int64) -> Unit {
+pub fn Input::set_default_cursor_shape(
+  self : Input,
+  shape : InputCursorShape,
+) -> Unit {
   let bind = @raw.get_method_bind(
     "Input", "set_default_cursor_shape", 2124816902L,
   )
-  let shape_variant = @core.Variant::from_int(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Input::get_current_cursor_shape(self : Input) -> Int64 {
+pub fn Input::get_current_cursor_shape(self : Input) -> InputCursorShape {
   let bind = @raw.get_method_bind(
     "Input", "get_current_cursor_shape", 3455658929L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  InputCursorShape::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Input::set_custom_mouse_cursor(
   self : Input,
   image : Resource,
-  shape : Int64,
+  shape : InputCursorShape,
   hotspot : @core.Vector2,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Input", "set_custom_mouse_cursor", 703945977L,
   )
-  let image_variant = @core.Variant::from_object(image.gd())
-  let shape_variant = @core.Variant::from_int(shape)
-  let hotspot_variant = @core.Variant::from_vector2(hotspot)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let image_storage = @core.encode_object_storage(image.gd())
+  let shape_storage = @core.encode_int64_storage(shape.to_int64())
+  let hotspot_storage = hotspot.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      image_variant.raw_ptr(),
-      shape_variant.raw_ptr(),
-      hotspot_variant.raw_ptr(),
+      @raw.storage_ptr(image_storage),
+      @raw.storage_ptr(shape_storage),
+      @raw.storage_ptr(hotspot_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  image_variant.dispose()
-  shape_variant.dispose()
-  hotspot_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -4465,6 +4468,31 @@ pub fn Input::signal_joy_connection_changed(self : Input) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Input::mouse_mode(self : Input) -> InputMouseMode {
+  self.get_mouse_mode()
+}
+
+///|
+pub fn Input::use_accumulated_input(self : Input) -> Bool {
+  self.is_using_accumulated_input()
+}
+
+///|
+pub fn Input::emulate_mouse_from_touch(self : Input) -> Bool {
+  self.is_emulating_mouse_from_touch()
+}
+
+///|
+pub fn Input::emulate_touch_from_mouse(self : Input) -> Bool {
+  self.is_emulating_touch_from_mouse()
+}
+
+///|
+pub fn Input::ignore_joypad_on_unfocused_application(self : Input) -> Bool {
+  self.is_ignoring_joypad_on_unfocused_application()
 }
 
 ///|
@@ -4708,6 +4736,11 @@ pub fn InputEvent::xformed_by(
 }
 
 ///|
+pub fn InputEvent::device(self : InputEvent) -> Int64 {
+  self.get_device()
+}
+
+///|
 pub struct InputEventAction {
   obj : @core.Gd
 }
@@ -4831,6 +4864,26 @@ pub fn InputEventAction::get_event_index(self : InputEventAction) -> Int64 {
 }
 
 ///|
+pub fn InputEventAction::action(self : InputEventAction) -> @core.StringName {
+  self.get_action()
+}
+
+///|
+pub fn InputEventAction::pressed(self : InputEventAction) -> Bool {
+  self.as_input_event().is_pressed()
+}
+
+///|
+pub fn InputEventAction::strength(self : InputEventAction) -> Double {
+  self.get_strength()
+}
+
+///|
+pub fn InputEventAction::event_index(self : InputEventAction) -> Int64 {
+  self.get_event_index()
+}
+
+///|
 pub struct InputEventFromWindow {
   obj : @core.Gd
 }
@@ -4880,6 +4933,11 @@ pub fn InputEventFromWindow::get_window_id(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn InputEventFromWindow::window_id(self : InputEventFromWindow) -> Int64 {
+  self.get_window_id()
 }
 
 ///|
@@ -4935,6 +4993,11 @@ pub fn InputEventGesture::get_position(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn InputEventGesture::position(self : InputEventGesture) -> @core.Vector2 {
+  self.get_position()
 }
 
 ///|
@@ -5047,6 +5110,25 @@ pub fn InputEventJoypadButton::set_pressed(
 }
 
 ///|
+pub fn InputEventJoypadButton::button_index(
+  self : InputEventJoypadButton,
+) -> Int64 {
+  self.get_button_index()
+}
+
+///|
+pub fn InputEventJoypadButton::pressure(
+  self : InputEventJoypadButton,
+) -> Double {
+  self.get_pressure()
+}
+
+///|
+pub fn InputEventJoypadButton::pressed(self : InputEventJoypadButton) -> Bool {
+  self.as_input_event().is_pressed()
+}
+
+///|
 pub struct InputEventJoypadMotion {
   obj : @core.Gd
 }
@@ -5136,6 +5218,18 @@ pub fn InputEventJoypadMotion::get_axis_value(
 }
 
 ///|
+pub fn InputEventJoypadMotion::axis(self : InputEventJoypadMotion) -> Int64 {
+  self.get_axis()
+}
+
+///|
+pub fn InputEventJoypadMotion::axis_value(
+  self : InputEventJoypadMotion,
+) -> Double {
+  self.get_axis_value()
+}
+
+///|
 pub struct InputEventKey {
   obj : @core.Gd
 }
@@ -5171,106 +5265,78 @@ pub fn InputEventKey::set_pressed(self : InputEventKey, pressed : Bool) -> Unit 
 }
 
 ///|
-pub fn InputEventKey::set_keycode(
-  self : InputEventKey,
-  keycode : Int64,
-) -> Unit {
+pub fn InputEventKey::set_keycode(self : InputEventKey, keycode : Key) -> Unit {
   let bind = @raw.get_method_bind("InputEventKey", "set_keycode", 888074362L)
-  let keycode_variant = @core.Variant::from_int(keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let keycode_storage = @core.encode_int64_storage(keycode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(keycode_storage)],
+    ret_storage,
   )
-  keycode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn InputEventKey::get_keycode(self : InputEventKey) -> Int64 {
+pub fn InputEventKey::get_keycode(self : InputEventKey) -> Key {
   let bind = @raw.get_method_bind("InputEventKey", "get_keycode", 1585896689L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn InputEventKey::set_physical_keycode(
   self : InputEventKey,
-  physical_keycode : Int64,
+  physical_keycode : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "InputEventKey", "set_physical_keycode", 888074362L,
   )
-  let physical_keycode_variant = @core.Variant::from_int(physical_keycode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let physical_keycode_storage = @core.encode_int64_storage(
+    physical_keycode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [physical_keycode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(physical_keycode_storage)],
+    ret_storage,
   )
-  physical_keycode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn InputEventKey::get_physical_keycode(self : InputEventKey) -> Int64 {
+pub fn InputEventKey::get_physical_keycode(self : InputEventKey) -> Key {
   let bind = @raw.get_method_bind(
     "InputEventKey", "get_physical_keycode", 1585896689L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn InputEventKey::set_key_label(
   self : InputEventKey,
-  key_label : Int64,
+  key_label : Key,
 ) -> Unit {
   let bind = @raw.get_method_bind("InputEventKey", "set_key_label", 888074362L)
-  let key_label_variant = @core.Variant::from_int(key_label)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let key_label_storage = @core.encode_int64_storage(key_label.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [key_label_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(key_label_storage)],
+    ret_storage,
   )
-  key_label_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn InputEventKey::get_key_label(self : InputEventKey) -> Int64 {
+pub fn InputEventKey::get_key_label(self : InputEventKey) -> Key {
   let bind = @raw.get_method_bind("InputEventKey", "get_key_label", 1585896689L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5300,34 +5366,25 @@ pub fn InputEventKey::get_unicode(self : InputEventKey) -> Int64 {
 ///|
 pub fn InputEventKey::set_location(
   self : InputEventKey,
-  location : Int64,
+  location : KeyLocation,
 ) -> Unit {
   let bind = @raw.get_method_bind("InputEventKey", "set_location", 634453155L)
-  let location_variant = @core.Variant::from_int(location)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let location_storage = @core.encode_int64_storage(location.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [location_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(location_storage)],
+    ret_storage,
   )
-  location_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn InputEventKey::get_location(self : InputEventKey) -> Int64 {
+pub fn InputEventKey::get_location(self : InputEventKey) -> KeyLocation {
   let bind = @raw.get_method_bind("InputEventKey", "get_location", 211810873L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  KeyLocation::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5344,58 +5401,35 @@ pub fn InputEventKey::set_echo(self : InputEventKey, echo : Bool) -> Unit {
 }
 
 ///|
-pub fn InputEventKey::get_keycode_with_modifiers(self : InputEventKey) -> Int64 {
+pub fn InputEventKey::get_keycode_with_modifiers(self : InputEventKey) -> Key {
   let bind = @raw.get_method_bind(
     "InputEventKey", "get_keycode_with_modifiers", 1585896689L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn InputEventKey::get_physical_keycode_with_modifiers(
   self : InputEventKey,
-) -> Int64 {
+) -> Key {
   let bind = @raw.get_method_bind(
     "InputEventKey", "get_physical_keycode_with_modifiers", 1585896689L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn InputEventKey::get_key_label_with_modifiers(
-  self : InputEventKey,
-) -> Int64 {
+pub fn InputEventKey::get_key_label_with_modifiers(self : InputEventKey) -> Key {
   let bind = @raw.get_method_bind(
     "InputEventKey", "get_key_label_with_modifiers", 1585896689L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  Key::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5471,6 +5505,49 @@ pub fn InputEventKey::as_text_location(self : InputEventKey) -> String {
 }
 
 ///|
+pub fn InputEventKey::pressed(self : InputEventKey) -> Bool {
+  self
+  .as_input_event_with_modifiers()
+  .as_input_event_from_window()
+  .as_input_event()
+  .is_pressed()
+}
+
+///|
+pub fn InputEventKey::keycode(self : InputEventKey) -> Key {
+  self.get_keycode()
+}
+
+///|
+pub fn InputEventKey::physical_keycode(self : InputEventKey) -> Key {
+  self.get_physical_keycode()
+}
+
+///|
+pub fn InputEventKey::key_label(self : InputEventKey) -> Key {
+  self.get_key_label()
+}
+
+///|
+pub fn InputEventKey::unicode(self : InputEventKey) -> Int64 {
+  self.get_unicode()
+}
+
+///|
+pub fn InputEventKey::location(self : InputEventKey) -> KeyLocation {
+  self.get_location()
+}
+
+///|
+pub fn InputEventKey::echo(self : InputEventKey) -> Bool {
+  self
+  .as_input_event_with_modifiers()
+  .as_input_event_from_window()
+  .as_input_event()
+  .is_echo()
+}
+
+///|
 pub struct InputEventMIDI {
   obj : @core.Gd
 }
@@ -5517,34 +5594,25 @@ pub fn InputEventMIDI::get_channel(self : InputEventMIDI) -> Int64 {
 ///|
 pub fn InputEventMIDI::set_message(
   self : InputEventMIDI,
-  message : Int64,
+  message : MIDIMessage,
 ) -> Unit {
   let bind = @raw.get_method_bind("InputEventMIDI", "set_message", 1064271510L)
-  let message_variant = @core.Variant::from_int(message)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let message_storage = @core.encode_int64_storage(message.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [message_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(message_storage)],
+    ret_storage,
   )
-  message_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn InputEventMIDI::get_message(self : InputEventMIDI) -> Int64 {
+pub fn InputEventMIDI::get_message(self : InputEventMIDI) -> MIDIMessage {
   let bind = @raw.get_method_bind("InputEventMIDI", "get_message", 1936512097L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MIDIMessage::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5701,6 +5769,46 @@ pub fn InputEventMIDI::get_controller_value(self : InputEventMIDI) -> Int64 {
 }
 
 ///|
+pub fn InputEventMIDI::channel(self : InputEventMIDI) -> Int64 {
+  self.get_channel()
+}
+
+///|
+pub fn InputEventMIDI::message(self : InputEventMIDI) -> MIDIMessage {
+  self.get_message()
+}
+
+///|
+pub fn InputEventMIDI::pitch(self : InputEventMIDI) -> Int64 {
+  self.get_pitch()
+}
+
+///|
+pub fn InputEventMIDI::velocity(self : InputEventMIDI) -> Int64 {
+  self.get_velocity()
+}
+
+///|
+pub fn InputEventMIDI::instrument(self : InputEventMIDI) -> Int64 {
+  self.get_instrument()
+}
+
+///|
+pub fn InputEventMIDI::pressure(self : InputEventMIDI) -> Int64 {
+  self.get_pressure()
+}
+
+///|
+pub fn InputEventMIDI::controller_number(self : InputEventMIDI) -> Int64 {
+  self.get_controller_number()
+}
+
+///|
+pub fn InputEventMIDI::controller_value(self : InputEventMIDI) -> Int64 {
+  self.get_controller_value()
+}
+
+///|
 pub struct InputEventMagnifyGesture {
   obj : @core.Gd
 }
@@ -5754,6 +5862,13 @@ pub fn InputEventMagnifyGesture::get_factor(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn InputEventMagnifyGesture::factor(
+  self : InputEventMagnifyGesture,
+) -> Double {
+  self.get_factor()
 }
 
 ///|
@@ -5878,6 +5993,23 @@ pub fn InputEventMouse::get_global_position(
 }
 
 ///|
+pub fn InputEventMouse::button_mask(self : InputEventMouse) -> Int64 {
+  self.get_button_mask()
+}
+
+///|
+pub fn InputEventMouse::position(self : InputEventMouse) -> @core.Vector2 {
+  self.get_position()
+}
+
+///|
+pub fn InputEventMouse::global_position(
+  self : InputEventMouse,
+) -> @core.Vector2 {
+  self.get_global_position()
+}
+
+///|
 pub struct InputEventMouseButton {
   obj : @core.Gd
 }
@@ -5932,40 +6064,31 @@ pub fn InputEventMouseButton::get_factor(
 ///|
 pub fn InputEventMouseButton::set_button_index(
   self : InputEventMouseButton,
-  button_index : Int64,
+  button_index : MouseButton,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "InputEventMouseButton", "set_button_index", 3624991109L,
   )
-  let button_index_variant = @core.Variant::from_int(button_index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let button_index_storage = @core.encode_int64_storage(button_index.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [button_index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(button_index_storage)],
+    ret_storage,
   )
-  button_index_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn InputEventMouseButton::get_button_index(
   self : InputEventMouseButton,
-) -> Int64 {
+) -> MouseButton {
   let bind = @raw.get_method_bind(
     "InputEventMouseButton", "get_button_index", 1132662608L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MouseButton::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6032,6 +6155,45 @@ pub fn InputEventMouseButton::is_double_click(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn InputEventMouseButton::factor(self : InputEventMouseButton) -> Double {
+  self.get_factor()
+}
+
+///|
+pub fn InputEventMouseButton::button_index(
+  self : InputEventMouseButton,
+) -> MouseButton {
+  self.get_button_index()
+}
+
+///|
+pub fn InputEventMouseButton::canceled(self : InputEventMouseButton) -> Bool {
+  self
+  .as_input_event_mouse()
+  .as_input_event_with_modifiers()
+  .as_input_event_from_window()
+  .as_input_event()
+  .is_canceled()
+}
+
+///|
+pub fn InputEventMouseButton::pressed(self : InputEventMouseButton) -> Bool {
+  self
+  .as_input_event_mouse()
+  .as_input_event_with_modifiers()
+  .as_input_event_from_window()
+  .as_input_event()
+  .is_pressed()
+}
+
+///|
+pub fn InputEventMouseButton::double_click(
+  self : InputEventMouseButton,
+) -> Bool {
+  self.is_double_click()
 }
 
 ///|
@@ -6282,6 +6444,53 @@ pub fn InputEventMouseMotion::get_screen_velocity(
 }
 
 ///|
+pub fn InputEventMouseMotion::tilt(
+  self : InputEventMouseMotion,
+) -> @core.Vector2 {
+  self.get_tilt()
+}
+
+///|
+pub fn InputEventMouseMotion::pressure(self : InputEventMouseMotion) -> Double {
+  self.get_pressure()
+}
+
+///|
+pub fn InputEventMouseMotion::pen_inverted(
+  self : InputEventMouseMotion,
+) -> Bool {
+  self.get_pen_inverted()
+}
+
+///|
+pub fn InputEventMouseMotion::relative(
+  self : InputEventMouseMotion,
+) -> @core.Vector2 {
+  self.get_relative()
+}
+
+///|
+pub fn InputEventMouseMotion::screen_relative(
+  self : InputEventMouseMotion,
+) -> @core.Vector2 {
+  self.get_screen_relative()
+}
+
+///|
+pub fn InputEventMouseMotion::velocity(
+  self : InputEventMouseMotion,
+) -> @core.Vector2 {
+  self.get_velocity()
+}
+
+///|
+pub fn InputEventMouseMotion::screen_velocity(
+  self : InputEventMouseMotion,
+) -> @core.Vector2 {
+  self.get_screen_velocity()
+}
+
+///|
 pub struct InputEventPanGesture {
   obj : @core.Gd
 }
@@ -6334,6 +6543,13 @@ pub fn InputEventPanGesture::get_delta(
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
+}
+
+///|
+pub fn InputEventPanGesture::delta(
+  self : InputEventPanGesture,
+) -> @core.Vector2 {
+  self.get_delta()
 }
 
 ///|
@@ -6645,6 +6861,61 @@ pub fn InputEventScreenDrag::get_screen_velocity(
 }
 
 ///|
+pub fn InputEventScreenDrag::index(self : InputEventScreenDrag) -> Int64 {
+  self.get_index()
+}
+
+///|
+pub fn InputEventScreenDrag::tilt(self : InputEventScreenDrag) -> @core.Vector2 {
+  self.get_tilt()
+}
+
+///|
+pub fn InputEventScreenDrag::pressure(self : InputEventScreenDrag) -> Double {
+  self.get_pressure()
+}
+
+///|
+pub fn InputEventScreenDrag::pen_inverted(self : InputEventScreenDrag) -> Bool {
+  self.get_pen_inverted()
+}
+
+///|
+pub fn InputEventScreenDrag::position(
+  self : InputEventScreenDrag,
+) -> @core.Vector2 {
+  self.get_position()
+}
+
+///|
+pub fn InputEventScreenDrag::relative(
+  self : InputEventScreenDrag,
+) -> @core.Vector2 {
+  self.get_relative()
+}
+
+///|
+pub fn InputEventScreenDrag::screen_relative(
+  self : InputEventScreenDrag,
+) -> @core.Vector2 {
+  self.get_screen_relative()
+}
+
+///|
+pub fn InputEventScreenDrag::velocity(
+  self : InputEventScreenDrag,
+) -> @core.Vector2 {
+  self.get_velocity()
+}
+
+///|
+pub fn InputEventScreenDrag::screen_velocity(
+  self : InputEventScreenDrag,
+) -> @core.Vector2 {
+  self.get_screen_velocity()
+}
+
+///|
 pub struct InputEventScreenTouch {
   obj : @core.Gd
 }
@@ -6794,6 +7065,33 @@ pub fn InputEventScreenTouch::is_double_tap(
 }
 
 ///|
+pub fn InputEventScreenTouch::index(self : InputEventScreenTouch) -> Int64 {
+  self.get_index()
+}
+
+///|
+pub fn InputEventScreenTouch::position(
+  self : InputEventScreenTouch,
+) -> @core.Vector2 {
+  self.get_position()
+}
+
+///|
+pub fn InputEventScreenTouch::canceled(self : InputEventScreenTouch) -> Bool {
+  self.as_input_event_from_window().as_input_event().is_canceled()
+}
+
+///|
+pub fn InputEventScreenTouch::pressed(self : InputEventScreenTouch) -> Bool {
+  self.as_input_event_from_window().as_input_event().is_pressed()
+}
+
+///|
+pub fn InputEventScreenTouch::double_tap(self : InputEventScreenTouch) -> Bool {
+  self.is_double_tap()
+}
+
+///|
 pub struct InputEventShortcut {
   obj : @core.Gd
 }
@@ -6841,6 +7139,11 @@ pub fn InputEventShortcut::get_shortcut(self : InputEventShortcut) -> Shortcut {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Shortcut::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn InputEventShortcut::shortcut(self : InputEventShortcut) -> Shortcut {
+  self.get_shortcut()
 }
 
 ///|
@@ -7046,6 +7349,41 @@ pub fn InputEventWithModifiers::get_modifiers_mask(
   let result = ret_variant.to_int()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn InputEventWithModifiers::command_or_control_autoremap(
+  self : InputEventWithModifiers,
+) -> Bool {
+  self.is_command_or_control_autoremap()
+}
+
+///|
+pub fn InputEventWithModifiers::alt_pressed(
+  self : InputEventWithModifiers,
+) -> Bool {
+  self.is_alt_pressed()
+}
+
+///|
+pub fn InputEventWithModifiers::shift_pressed(
+  self : InputEventWithModifiers,
+) -> Bool {
+  self.is_shift_pressed()
+}
+
+///|
+pub fn InputEventWithModifiers::ctrl_pressed(
+  self : InputEventWithModifiers,
+) -> Bool {
+  self.is_ctrl_pressed()
+}
+
+///|
+pub fn InputEventWithModifiers::meta_pressed(
+  self : InputEventWithModifiers,
+) -> Bool {
+  self.is_meta_pressed()
 }
 
 ///|
@@ -7623,42 +7961,39 @@ pub fn ItemList::get_item_icon(self : ItemList, idx : Int64) -> Texture2D {
 pub fn ItemList::set_item_text_direction(
   self : ItemList,
   idx : Int64,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ItemList", "set_item_text_direction", 1707680378L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ItemList::get_item_text_direction(self : ItemList, idx : Int64) -> Int64 {
+pub fn ItemList::get_item_text_direction(
+  self : ItemList,
+  idx : Int64,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "ItemList", "get_item_text_direction", 4235602388L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7715,45 +8050,39 @@ pub fn ItemList::get_item_language(self : ItemList, idx : Int64) -> String {
 pub fn ItemList::set_item_auto_translate_mode(
   self : ItemList,
   idx : Int64,
-  mode : Int64,
+  mode : NodeAutoTranslateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ItemList", "set_item_auto_translate_mode", 287402019L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn ItemList::get_item_auto_translate_mode(
   self : ItemList,
   idx : Int64,
-) -> Int64 {
+) -> NodeAutoTranslateMode {
   let bind = @raw.get_method_bind(
     "ItemList", "get_item_auto_translate_mode", 906302372L,
   )
-  let idx_variant = @core.Variant::from_int(idx)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let idx_storage = @core.encode_int64_storage(idx)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [idx_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(idx_storage)],
+    ret_storage,
   )
-  idx_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  NodeAutoTranslateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8385,63 +8714,51 @@ pub fn ItemList::get_max_columns(self : ItemList) -> Int64 {
 }
 
 ///|
-pub fn ItemList::set_select_mode(self : ItemList, mode : Int64) -> Unit {
+pub fn ItemList::set_select_mode(
+  self : ItemList,
+  mode : ItemListSelectMode,
+) -> Unit {
   let bind = @raw.get_method_bind("ItemList", "set_select_mode", 928267388L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ItemList::get_select_mode(self : ItemList) -> Int64 {
+pub fn ItemList::get_select_mode(self : ItemList) -> ItemListSelectMode {
   let bind = @raw.get_method_bind("ItemList", "get_select_mode", 1191945842L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ItemListSelectMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn ItemList::set_icon_mode(self : ItemList, mode : Int64) -> Unit {
+pub fn ItemList::set_icon_mode(
+  self : ItemList,
+  mode : ItemListIconMode,
+) -> Unit {
   let bind = @raw.get_method_bind("ItemList", "set_icon_mode", 2025053633L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ItemList::get_icon_mode(self : ItemList) -> Int64 {
+pub fn ItemList::get_icon_mode(self : ItemList) -> ItemListIconMode {
   let bind = @raw.get_method_bind("ItemList", "get_icon_mode", 3353929232L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ItemListIconMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8685,38 +9002,33 @@ pub fn ItemList::get_h_scroll_bar(self : ItemList) -> HScrollBar {
 ///|
 pub fn ItemList::set_scroll_hint_mode(
   self : ItemList,
-  scroll_hint_mode : Int64,
+  scroll_hint_mode : ItemListScrollHintMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ItemList", "set_scroll_hint_mode", 2917787337L,
   )
-  let scroll_hint_mode_variant = @core.Variant::from_int(scroll_hint_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scroll_hint_mode_storage = @core.encode_int64_storage(
+    scroll_hint_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scroll_hint_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scroll_hint_mode_storage)],
+    ret_storage,
   )
-  scroll_hint_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ItemList::get_scroll_hint_mode(self : ItemList) -> Int64 {
+pub fn ItemList::get_scroll_hint_mode(
+  self : ItemList,
+) -> ItemListScrollHintMode {
   let bind = @raw.get_method_bind(
     "ItemList", "get_scroll_hint_mode", 2522227939L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ItemListScrollHintMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8750,38 +9062,33 @@ pub fn ItemList::is_scroll_hint_tiled(self : ItemList) -> Bool {
 ///|
 pub fn ItemList::set_text_overrun_behavior(
   self : ItemList,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "ItemList", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn ItemList::get_text_overrun_behavior(self : ItemList) -> Int64 {
+pub fn ItemList::get_text_overrun_behavior(
+  self : ItemList,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "ItemList", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8949,6 +9256,98 @@ pub fn ItemList::signal_item_activated(self : ItemList) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn ItemList::select_mode(self : ItemList) -> ItemListSelectMode {
+  self.get_select_mode()
+}
+
+///|
+pub fn ItemList::allow_reselect(self : ItemList) -> Bool {
+  self.get_allow_reselect()
+}
+
+///|
+pub fn ItemList::allow_rmb_select(self : ItemList) -> Bool {
+  self.get_allow_rmb_select()
+}
+
+///|
+pub fn ItemList::allow_search(self : ItemList) -> Bool {
+  self.get_allow_search()
+}
+
+///|
+pub fn ItemList::max_text_lines(self : ItemList) -> Int64 {
+  self.get_max_text_lines()
+}
+
+///|
+pub fn ItemList::auto_width(self : ItemList) -> Bool {
+  self.has_auto_width()
+}
+
+///|
+pub fn ItemList::auto_height(self : ItemList) -> Bool {
+  self.has_auto_height()
+}
+
+///|
+pub fn ItemList::text_overrun_behavior(
+  self : ItemList,
+) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn ItemList::wraparound_items(self : ItemList) -> Bool {
+  self.has_wraparound_items()
+}
+
+///|
+pub fn ItemList::scroll_hint_mode(self : ItemList) -> ItemListScrollHintMode {
+  self.get_scroll_hint_mode()
+}
+
+///|
+pub fn ItemList::tile_scroll_hint(self : ItemList) -> Bool {
+  self.is_scroll_hint_tiled()
+}
+
+///|
+pub fn ItemList::item_count(self : ItemList) -> Int64 {
+  self.get_item_count()
+}
+
+///|
+pub fn ItemList::max_columns(self : ItemList) -> Int64 {
+  self.get_max_columns()
+}
+
+///|
+pub fn ItemList::same_column_width(self : ItemList) -> Bool {
+  self.is_same_column_width()
+}
+
+///|
+pub fn ItemList::fixed_column_width(self : ItemList) -> Int64 {
+  self.get_fixed_column_width()
+}
+
+///|
+pub fn ItemList::icon_mode(self : ItemList) -> ItemListIconMode {
+  self.get_icon_mode()
+}
+
+///|
+pub fn ItemList::icon_scale(self : ItemList) -> Double {
+  self.get_icon_scale()
+}
+
+///|
+pub fn ItemList::fixed_icon_size(self : ItemList) -> @core.Vector2i {
+  self.get_fixed_icon_size()
 }
 
 ///|
@@ -9124,25 +9523,25 @@ pub fn IterateIK3D::set_joint_rotation_axis(
   self : IterateIK3D,
   index : Int64,
   joint : Int64,
-  axis : Int64,
+  axis : SkeletonModifier3DRotationAxis,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "IterateIK3D", "set_joint_rotation_axis", 1391134969L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let joint_variant = @core.Variant::from_int(joint)
-  let axis_variant = @core.Variant::from_int(axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let joint_storage = @core.encode_int64_storage(joint)
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), joint_variant.raw_ptr(), axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(index_storage),
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(axis_storage),
+    ],
+    ret_storage,
   )
-  index_variant.dispose()
-  joint_variant.dispose()
-  axis_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9150,24 +9549,22 @@ pub fn IterateIK3D::get_joint_rotation_axis(
   self : IterateIK3D,
   index : Int64,
   joint : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DRotationAxis {
   let bind = @raw.get_method_bind(
     "IterateIK3D", "get_joint_rotation_axis", 3312594080L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let joint_storage = @core.encode_int64_storage(joint)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DRotationAxis::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -9272,29 +9669,25 @@ pub fn IterateIK3D::set_joint_limitation_right_axis(
   self : IterateIK3D,
   index : Int64,
   joint : Int64,
-  direction : Int64,
+  direction : SkeletonModifier3DSecondaryDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "IterateIK3D", "set_joint_limitation_right_axis", 3838967147L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let joint_variant = @core.Variant::from_int(joint)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let joint_storage = @core.encode_int64_storage(joint)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      index_variant.raw_ptr(),
-      joint_variant.raw_ptr(),
-      direction_variant.raw_ptr(),
+      @raw.storage_ptr(index_storage),
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(direction_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  index_variant.dispose()
-  joint_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -9302,24 +9695,22 @@ pub fn IterateIK3D::get_joint_limitation_right_axis(
   self : IterateIK3D,
   index : Int64,
   joint : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DSecondaryDirection {
   let bind = @raw.get_method_bind(
     "IterateIK3D", "get_joint_limitation_right_axis", 623936134L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let joint_variant = @core.Variant::from_int(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let joint_storage = @core.encode_int64_storage(joint)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DSecondaryDirection::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -9420,4 +9811,29 @@ pub fn IterateIK3D::get_joint_limitation_rotation_offset(
     ret_storage,
   )
   @core.Quaternion::from_storage(ret_storage)
+}
+
+///|
+pub fn IterateIK3D::max_iterations(self : IterateIK3D) -> Int64 {
+  self.get_max_iterations()
+}
+
+///|
+pub fn IterateIK3D::min_distance(self : IterateIK3D) -> Double {
+  self.get_min_distance()
+}
+
+///|
+pub fn IterateIK3D::angular_delta_limit(self : IterateIK3D) -> Double {
+  self.get_angular_delta_limit()
+}
+
+///|
+pub fn IterateIK3D::deterministic(self : IterateIK3D) -> Bool {
+  self.is_deterministic()
+}
+
+///|
+pub fn IterateIK3D::setting_count(self : IterateIK3D) -> Int64 {
+  self.as_chain_ik3d().as_ik_modifier3d().get_setting_count()
 }

@@ -26,11 +26,11 @@ pub fn ZIPPacker::as_ref_counted(self : ZIPPacker) -> RefCounted {
 pub fn ZIPPacker::open(
   self : ZIPPacker,
   path : String,
-  append : Int64,
+  append : ZIPPackerZipAppend,
 ) -> Int64 {
   let bind = @raw.get_method_bind("ZIPPacker", "open", 1936816515L)
   let path_variant = @core.Variant::from_string(path)
-  let append_variant = @core.Variant::from_int(append)
+  let append_variant = @core.Variant::from_int(append.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -181,6 +181,11 @@ pub fn ZIPPacker::close(self : ZIPPacker) -> Int64 {
   let result = ret_variant.to_int()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn ZIPPacker::compression_level(self : ZIPPacker) -> Int64 {
+  self.get_compression_level()
 }
 
 ///|

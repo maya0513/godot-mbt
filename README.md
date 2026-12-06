@@ -87,14 +87,16 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
 - enum: 786 件中 726 件を MoonBit の enum 型として生成、
   19 件を定数フォールバック、41 件の bitfield を定数化。
   クラス定数・enum 値などの定数 737 件はすべて `pub const`
+- enum 署名: 型のある enum はメソッド引数 1196 件・戻り値 687 件で
+  その enum 型を使い、ptrcall / Variant 境界で Int64 へ変換する
+- プロパティアクセサ: 4162 件中 4125 件に getter を呼ぶ
+  フィールド風アクセサを生成 (規則と対象外は bindgen/report.json)
 
 ## 既知の制限
 
 - Linux x86_64 のみ。他プラットフォーム・他 Godot バージョンは未対応
-- 生成シグネチャで enum 型の引数・戻り値は Int64 として扱う
-  (enum 型そのものは生成されるが、メソッド境界では数値で受け渡す)
-- クラスのプロパティは専用アクセサを生成せず、getter/setter
-  メソッド経由で読み書きする
+- 型として表現できない enum (負値・別名を持つもの) と bitfield は
+  シグネチャでも Int64 + 定数のまま (対象件数は bindgen/report.json)
 - 利用者クラスのメソッドは、Godot からの呼び出し時に C 側
   トランポリンで Variant へ変換してから MoonBit ハンドラへ渡る
   (Godot へ呼び出す方向は ptrcall が既定)

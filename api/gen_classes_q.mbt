@@ -68,3 +68,8 @@ pub fn QuadOccluder3D::get_size(self : QuadOccluder3D) -> @core.Vector2 {
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector2::from_storage(ret_storage)
 }
+
+///|
+pub fn QuadOccluder3D::size(self : QuadOccluder3D) -> @core.Vector2 {
+  self.get_size()
+}

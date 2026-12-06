@@ -17,11 +17,16 @@ let pos = node2d.get_position()
 ```
 
 - singleton は各クラスの `singleton()` から得る
-- enum は `@api` の enum 型、または Int64 定数として生成される
+- enum は `@api` の enum 型、または Int64 定数として生成される。
+  生成 enum 型がある引数・戻り値はその enum 型で受け渡し、境界で
+  Int64 へ変換する (`<Enum>::to_int64` / `from_int64`)。型として
+  表現できない enum (負値・別名など) と bitfield は Int64 + 定数
 - クラス定数は `@api` の `pub const` (例: `<クラス名>_<定数名>`)
 - utility 関数は `@api.utility_<名前>` (例: `utility_print`)
-- プロパティ専用のアクセサは生成されない。getter/setter メソッド
-  (例: `get_position` / `set_position`) を使う
+- プロパティには getter を呼ぶフィールド風アクセサも生成される
+  (例: `node2d.position()`)。使えない場合は getter/setter メソッド
+  (例: `get_position` / `set_position`) を使う。生成規則と対象外は
+  `bindgen/report.json` の `property_accessors` に記録されている
 
 ## 2. 値型 (core)
 

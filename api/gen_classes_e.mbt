@@ -240,18 +240,19 @@ pub fn ENetConnection::broadcast(
 }
 
 ///|
-pub fn ENetConnection::compress(self : ENetConnection, mode : Int64) -> Unit {
+pub fn ENetConnection::compress(
+  self : ENetConnection,
+  mode : ENetConnectionCompressionMode,
+) -> Unit {
   let bind = @raw.get_method_bind("ENetConnection", "compress", 2660215187L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -322,23 +323,20 @@ pub fn ENetConnection::refuse_new_connections(
 ///|
 pub fn ENetConnection::pop_statistic(
   self : ENetConnection,
-  statistic : Int64,
+  statistic : ENetConnectionHostStatistic,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "ENetConnection", "pop_statistic", 2166904170L,
   )
-  let statistic_variant = @core.Variant::from_int(statistic)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let statistic_storage = @core.encode_int64_storage(statistic.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [statistic_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(statistic_storage)],
+    ret_storage,
   )
-  statistic_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -625,6 +623,11 @@ pub fn ENetMultiplayerPeer::get_peer(
 }
 
 ///|
+pub fn ENetMultiplayerPeer::host(self : ENetMultiplayerPeer) -> ENetConnection {
+  self.get_host()
+}
+
+///|
 pub struct ENetPacketPeer {
   obj : @core.Gd
 }
@@ -851,38 +854,30 @@ pub fn ENetPacketPeer::get_remote_port(self : ENetPacketPeer) -> Int64 {
 ///|
 pub fn ENetPacketPeer::get_statistic(
   self : ENetPacketPeer,
-  statistic : Int64,
+  statistic : ENetPacketPeerPeerStatistic,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "ENetPacketPeer", "get_statistic", 1642578323L,
   )
-  let statistic_variant = @core.Variant::from_int(statistic)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let statistic_storage = @core.encode_int64_storage(statistic.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [statistic_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(statistic_storage)],
+    ret_storage,
   )
-  statistic_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
-pub fn ENetPacketPeer::get_state(self : ENetPacketPeer) -> Int64 {
+pub fn ENetPacketPeer::get_state(
+  self : ENetPacketPeer,
+) -> ENetPacketPeerPeerState {
   let bind = @raw.get_method_bind("ENetPacketPeer", "get_state", 711068532L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ENetPacketPeerPeerState::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2191,6 +2186,66 @@ pub fn EditorDock::signal_closed(self : EditorDock) -> @core.Signal {
 }
 
 ///|
+pub fn EditorDock::title(self : EditorDock) -> String {
+  self.get_title()
+}
+
+///|
+pub fn EditorDock::layout_key(self : EditorDock) -> String {
+  self.get_layout_key()
+}
+
+///|
+pub fn EditorDock::global(self : EditorDock) -> Bool {
+  self.is_global()
+}
+
+///|
+pub fn EditorDock::transient(self : EditorDock) -> Bool {
+  self.is_transient()
+}
+
+///|
+pub fn EditorDock::closable(self : EditorDock) -> Bool {
+  self.is_closable()
+}
+
+///|
+pub fn EditorDock::icon_name(self : EditorDock) -> @core.StringName {
+  self.get_icon_name()
+}
+
+///|
+pub fn EditorDock::dock_icon(self : EditorDock) -> Texture2D {
+  self.get_dock_icon()
+}
+
+///|
+pub fn EditorDock::force_show_icon(self : EditorDock) -> Bool {
+  self.get_force_show_icon()
+}
+
+///|
+pub fn EditorDock::title_color(self : EditorDock) -> @core.Color {
+  self.get_title_color()
+}
+
+///|
+pub fn EditorDock::dock_shortcut(self : EditorDock) -> Shortcut {
+  self.get_dock_shortcut()
+}
+
+///|
+pub fn EditorDock::default_slot(self : EditorDock) -> Int64 {
+  self.get_default_slot()
+}
+
+///|
+pub fn EditorDock::available_layouts(self : EditorDock) -> Int64 {
+  self.get_available_layouts()
+}
+
+///|
 pub struct EditorExportPlatform {
   obj : @core.Gd
 }
@@ -2718,31 +2773,47 @@ pub fn EditorExportPlatform::clear_messages(
 ///|
 pub fn EditorExportPlatform::add_message(
   self : EditorExportPlatform,
-  type_ : Int64,
+  type_ : EditorExportPlatformExportMessageType,
   category : String,
   message : String,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorExportPlatform", "add_message", 782767225L,
   )
-  let type__variant = @core.Variant::from_int(type_)
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
   let category_variant = @core.Variant::from_string(category)
+  let category_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    category_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    category_storage,
+  )
   let message_variant = @core.Variant::from_string(message)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let message_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    message_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    message_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      type__variant.raw_ptr(),
-      category_variant.raw_ptr(),
-      message_variant.raw_ptr(),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(category_storage),
+      @raw.storage_ptr(message_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  type__variant.dispose()
   category_variant.dispose()
   message_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -2761,22 +2832,21 @@ pub fn EditorExportPlatform::get_message_count(
 pub fn EditorExportPlatform::get_message_type(
   self : EditorExportPlatform,
   index : Int64,
-) -> Int64 {
+) -> EditorExportPlatformExportMessageType {
   let bind = @raw.get_method_bind(
     "EditorExportPlatform", "get_message_type", 2667287293L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  EditorExportPlatformExportMessageType::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -2836,20 +2906,15 @@ pub fn EditorExportPlatform::get_message_text(
 ///|
 pub fn EditorExportPlatform::get_worst_message_type(
   self : EditorExportPlatform,
-) -> Int64 {
+) -> EditorExportPlatformExportMessageType {
   let bind = @raw.get_method_bind(
     "EditorExportPlatform", "get_worst_message_type", 2580557466L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EditorExportPlatformExportMessageType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5414,25 +5479,33 @@ pub fn EditorExportPreset::has_export_file(
 pub fn EditorExportPreset::get_file_export_mode(
   self : EditorExportPreset,
   path : String,
-  default : Int64,
-) -> Int64 {
+  default : EditorExportPresetFileExportMode,
+) -> EditorExportPresetFileExportMode {
   let bind = @raw.get_method_bind(
     "EditorExportPreset", "get_file_export_mode", 407825436L,
   )
   let path_variant = @core.Variant::from_string(path)
-  let default_variant = @core.Variant::from_int(default)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let default_storage = @core.encode_int64_storage(default.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [path_variant.raw_ptr(), default_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(path_storage), @raw.storage_ptr(default_storage)],
+    ret_storage,
   )
   path_variant.dispose()
-  default_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  EditorExportPresetFileExportMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -5510,20 +5583,15 @@ pub fn EditorExportPreset::is_dedicated_server(
 ///|
 pub fn EditorExportPreset::get_export_filter(
   self : EditorExportPreset,
-) -> Int64 {
+) -> EditorExportPresetExportFilter {
   let bind = @raw.get_method_bind(
     "EditorExportPreset", "get_export_filter", 4227045696L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EditorExportPresetExportFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5704,20 +5772,15 @@ pub fn EditorExportPreset::get_encryption_key(
 ///|
 pub fn EditorExportPreset::get_script_export_mode(
   self : EditorExportPreset,
-) -> Int64 {
+) -> EditorExportPresetScriptExportMode {
   let bind = @raw.get_method_bind(
     "EditorExportPreset", "get_script_export_mode", 2835358398L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EditorExportPresetScriptExportMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5922,65 +5985,64 @@ pub fn EditorFeatureProfile::is_class_property_disabled(
 ///|
 pub fn EditorFeatureProfile::set_disable_feature(
   self : EditorFeatureProfile,
-  feature : Int64,
+  feature : EditorFeatureProfileFeature,
   disable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorFeatureProfile", "set_disable_feature", 1884871044L,
   )
-  let feature_variant = @core.Variant::from_int(feature)
-  let disable_variant = @core.Variant::from_bool(disable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let disable_storage = @core.encode_bool_storage(disable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr(), disable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage), @raw.storage_ptr(disable_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  disable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn EditorFeatureProfile::is_feature_disabled(
   self : EditorFeatureProfile,
-  feature : Int64,
+  feature : EditorFeatureProfileFeature,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "EditorFeatureProfile", "is_feature_disabled", 2974403161L,
   )
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn EditorFeatureProfile::get_feature_name(
   self : EditorFeatureProfile,
-  feature : Int64,
+  feature : EditorFeatureProfileFeature,
 ) -> String {
   let bind = @raw.get_method_bind(
     "EditorFeatureProfile", "get_feature_name", 3401335809L,
   )
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
+  let ret_variant = @core.Variant::from_raw(
+    @raw.variant_from_storage(@core.VARIANT_TYPE_STRING, ret_storage),
+  )
   let result = ret_variant.to_string()
   ret_variant.dispose()
   result
@@ -6108,6 +6170,13 @@ pub fn EditorFileDialog::is_overwrite_warning_disabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn EditorFileDialog::disable_overwrite_warning(
+  self : EditorFileDialog,
+) -> Bool {
+  self.is_overwrite_warning_disabled()
 }
 
 ///|
@@ -7292,9 +7361,9 @@ pub fn EditorInspector::expand_revertable(self : EditorInspector) -> Unit {
 ///|
 pub fn EditorInspector::instantiate_property_editor(
   object_ : Object,
-  type_ : Int64,
+  type_ : VariantType,
   path : String,
-  hint : Int64,
+  hint : PropertyHint,
   hint_text : String,
   usage : Int64,
   wide : Bool,
@@ -7302,38 +7371,49 @@ pub fn EditorInspector::instantiate_property_editor(
   let bind = @raw.get_method_bind(
     "EditorInspector", "instantiate_property_editor", 1429914152L,
   )
-  let object__variant = @core.Variant::from_object(object_.gd())
-  let type__variant = @core.Variant::from_int(type_)
+  let object__storage = @core.encode_object_storage(object_.gd())
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
   let path_variant = @core.Variant::from_string(path)
-  let hint_variant = @core.Variant::from_int(hint)
+  let path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    path_storage,
+  )
+  let hint_storage = @core.encode_int64_storage(hint.to_int64())
   let hint_text_variant = @core.Variant::from_string(hint_text)
-  let usage_variant = @core.Variant::from_int(usage)
-  let wide_variant = @core.Variant::from_bool(wide)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hint_text_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    hint_text_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    hint_text_storage,
+  )
+  let usage_storage = @core.encode_int64_storage(usage)
+  let wide_storage = @core.encode_bool_storage(wide)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     @raw.RawPtr::null(),
     [
-      object__variant.raw_ptr(),
-      type__variant.raw_ptr(),
-      path_variant.raw_ptr(),
-      hint_variant.raw_ptr(),
-      hint_text_variant.raw_ptr(),
-      usage_variant.raw_ptr(),
-      wide_variant.raw_ptr(),
+      @raw.storage_ptr(object__storage),
+      @raw.storage_ptr(type__storage),
+      @raw.storage_ptr(path_storage),
+      @raw.storage_ptr(hint_storage),
+      @raw.storage_ptr(hint_text_storage),
+      @raw.storage_ptr(usage_storage),
+      @raw.storage_ptr(wide_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  object__variant.dispose()
-  type__variant.dispose()
   path_variant.dispose()
-  hint_variant.dispose()
   hint_text_variant.dispose()
-  usage_variant.dispose()
-  wide_variant.dispose()
-  let result = EditorProperty::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  EditorProperty::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -7740,9 +7820,9 @@ pub fn EditorInspectorPlugin::_parse_group(
 pub fn EditorInspectorPlugin::_parse_property(
   self : EditorInspectorPlugin,
   object_ : Object,
-  type_ : Int64,
+  type_ : VariantType,
   name : String,
-  hint_type : Int64,
+  hint_type : PropertyHint,
   hint_string : String,
   usage_flags : Int64,
   wide : Bool,
@@ -7751,9 +7831,9 @@ pub fn EditorInspectorPlugin::_parse_property(
     "EditorInspectorPlugin", "_parse_property", 1087679910L,
   )
   let object__variant = @core.Variant::from_object(object_.gd())
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let name_variant = @core.Variant::from_string(name)
-  let hint_type_variant = @core.Variant::from_int(hint_type)
+  let hint_type_variant = @core.Variant::from_int(hint_type.to_int64())
   let hint_string_variant = @core.Variant::from_string(hint_string)
   let usage_flags_variant = @core.Variant::from_int(usage_flags)
   let wide_variant = @core.Variant::from_bool(wide)
@@ -9204,6 +9284,16 @@ pub fn EditorInterface::is_movie_maker_enabled(self : EditorInterface) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn EditorInterface::distraction_free_mode(self : EditorInterface) -> Bool {
+  self.is_distraction_free_mode_enabled()
+}
+
+///|
+pub fn EditorInterface::movie_maker_enabled(self : EditorInterface) -> Bool {
+  self.is_movie_maker_enabled()
 }
 
 ///|
@@ -10965,47 +11055,41 @@ pub fn EditorPlugin::remove_dock(
 ///|
 pub fn EditorPlugin::add_control_to_container(
   self : EditorPlugin,
-  container : Int64,
+  container : EditorPluginCustomControlContainer,
   control : Control,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorPlugin", "add_control_to_container", 3092750152L,
   )
-  let container_variant = @core.Variant::from_int(container)
-  let control_variant = @core.Variant::from_object(control.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let container_storage = @core.encode_int64_storage(container.to_int64())
+  let control_storage = @core.encode_object_storage(control.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [container_variant.raw_ptr(), control_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(container_storage), @raw.storage_ptr(control_storage)],
+    ret_storage,
   )
-  container_variant.dispose()
-  control_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn EditorPlugin::remove_control_from_container(
   self : EditorPlugin,
-  container : Int64,
+  container : EditorPluginCustomControlContainer,
   control : Control,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorPlugin", "remove_control_from_container", 3092750152L,
   )
-  let container_variant = @core.Variant::from_int(container)
-  let control_variant = @core.Variant::from_object(control.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let container_storage = @core.encode_int64_storage(container.to_int64())
+  let control_storage = @core.encode_object_storage(control.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [container_variant.raw_ptr(), control_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(container_storage), @raw.storage_ptr(control_storage)],
+    ret_storage,
   )
-  container_variant.dispose()
-  control_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -11838,24 +11922,21 @@ pub fn EditorPlugin::set_force_draw_over_forwarding_enabled(
 ///|
 pub fn EditorPlugin::add_context_menu_plugin(
   self : EditorPlugin,
-  slot : Int64,
+  slot : EditorContextMenuPluginContextMenuSlot,
   plugin : EditorContextMenuPlugin,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorPlugin", "add_context_menu_plugin", 1904221872L,
   )
-  let slot_variant = @core.Variant::from_int(slot)
-  let plugin_variant = @core.Variant::from_object(plugin.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let slot_storage = @core.encode_int64_storage(slot.to_int64())
+  let plugin_storage = @core.encode_object_storage(plugin.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [slot_variant.raw_ptr(), plugin_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(slot_storage), @raw.storage_ptr(plugin_storage)],
+    ret_storage,
   )
-  slot_variant.dispose()
-  plugin_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -13035,6 +13116,66 @@ pub fn EditorProperty::signal_selected(self : EditorProperty) -> @core.Signal {
 }
 
 ///|
+pub fn EditorProperty::label(self : EditorProperty) -> String {
+  self.get_label()
+}
+
+///|
+pub fn EditorProperty::read_only(self : EditorProperty) -> Bool {
+  self.is_read_only()
+}
+
+///|
+pub fn EditorProperty::draw_label(self : EditorProperty) -> Bool {
+  self.is_draw_label()
+}
+
+///|
+pub fn EditorProperty::draw_background(self : EditorProperty) -> Bool {
+  self.is_draw_background()
+}
+
+///|
+pub fn EditorProperty::checkable(self : EditorProperty) -> Bool {
+  self.is_checkable()
+}
+
+///|
+pub fn EditorProperty::checked(self : EditorProperty) -> Bool {
+  self.is_checked()
+}
+
+///|
+pub fn EditorProperty::draw_warning(self : EditorProperty) -> Bool {
+  self.is_draw_warning()
+}
+
+///|
+pub fn EditorProperty::keying(self : EditorProperty) -> Bool {
+  self.is_keying()
+}
+
+///|
+pub fn EditorProperty::deletable(self : EditorProperty) -> Bool {
+  self.is_deletable()
+}
+
+///|
+pub fn EditorProperty::selectable(self : EditorProperty) -> Bool {
+  self.is_selectable()
+}
+
+///|
+pub fn EditorProperty::use_folding(self : EditorProperty) -> Bool {
+  self.is_using_folding()
+}
+
+///|
+pub fn EditorProperty::name_split_ratio(self : EditorProperty) -> Double {
+  self.get_name_split_ratio()
+}
+
+///|
 pub struct EditorResourceConversionPlugin {
   obj : @core.Gd
 }
@@ -13402,6 +13543,28 @@ pub fn EditorResourcePicker::signal_resource_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn EditorResourcePicker::base_type(self : EditorResourcePicker) -> String {
+  self.get_base_type()
+}
+
+///|
+pub fn EditorResourcePicker::edited_resource(
+  self : EditorResourcePicker,
+) -> Resource {
+  self.get_edited_resource()
+}
+
+///|
+pub fn EditorResourcePicker::editable(self : EditorResourcePicker) -> Bool {
+  self.is_editable()
+}
+
+///|
+pub fn EditorResourcePicker::toggle_mode(self : EditorResourcePicker) -> Bool {
+  self.is_toggle_mode()
 }
 
 ///|
@@ -14024,19 +14187,19 @@ pub fn EditorSceneFormatImporter::add_import_option(
 ///|
 pub fn EditorSceneFormatImporter::add_import_option_advanced(
   self : EditorSceneFormatImporter,
-  type_ : Int64,
+  type_ : VariantType,
   name : String,
   default_value : @core.Variant,
-  hint : Int64,
+  hint : PropertyHint,
   hint_string : String,
   usage_flags : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorSceneFormatImporter", "add_import_option_advanced", 3674075649L,
   )
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let name_variant = @core.Variant::from_string(name)
-  let hint_variant = @core.Variant::from_int(hint)
+  let hint_variant = @core.Variant::from_int(hint.to_int64())
   let hint_string_variant = @core.Variant::from_string(hint_string)
   let usage_flags_variant = @core.Variant::from_int(usage_flags)
   let ret_variant = @core.Variant::nil()
@@ -14490,19 +14653,19 @@ pub fn EditorScenePostImportPlugin::add_import_option(
 ///|
 pub fn EditorScenePostImportPlugin::add_import_option_advanced(
   self : EditorScenePostImportPlugin,
-  type_ : Int64,
+  type_ : VariantType,
   name : String,
   default_value : @core.Variant,
-  hint : Int64,
+  hint : PropertyHint,
   hint_string : String,
   usage_flags : Int64,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorScenePostImportPlugin", "add_import_option_advanced", 3674075649L,
   )
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let name_variant = @core.Variant::from_string(name)
-  let hint_variant = @core.Variant::from_int(hint)
+  let hint_variant = @core.Variant::from_int(hint.to_int64())
   let hint_string_variant = @core.Variant::from_string(hint_string)
   let usage_flags_variant = @core.Variant::from_int(usage_flags)
   let ret_variant = @core.Variant::nil()
@@ -14635,6 +14798,11 @@ pub fn EditorScriptPicker::get_script_owner(self : EditorScriptPicker) -> Node {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Node::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn EditorScriptPicker::script_owner(self : EditorScriptPicker) -> Node {
+  self.get_script_owner()
 }
 
 ///|
@@ -15474,38 +15642,33 @@ pub fn EditorSpinSlider::is_flat(self : EditorSpinSlider) -> Bool {
 ///|
 pub fn EditorSpinSlider::set_control_state(
   self : EditorSpinSlider,
-  state : Int64,
+  state : EditorSpinSliderControlState,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "EditorSpinSlider", "set_control_state", 1324557109L,
   )
-  let state_variant = @core.Variant::from_int(state)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let state_storage = @core.encode_int64_storage(state.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [state_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(state_storage)],
+    ret_storage,
   )
-  state_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn EditorSpinSlider::get_control_state(self : EditorSpinSlider) -> Int64 {
+pub fn EditorSpinSlider::get_control_state(
+  self : EditorSpinSlider,
+) -> EditorSpinSliderControlState {
   let bind = @raw.get_method_bind(
     "EditorSpinSlider", "get_control_state", 3406006200L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EditorSpinSliderControlState::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -15740,6 +15903,48 @@ pub fn EditorSpinSlider::signal_value_focus_exited(
 }
 
 ///|
+pub fn EditorSpinSlider::label(self : EditorSpinSlider) -> String {
+  self.get_label()
+}
+
+///|
+pub fn EditorSpinSlider::suffix(self : EditorSpinSlider) -> String {
+  self.get_suffix()
+}
+
+///|
+pub fn EditorSpinSlider::read_only(self : EditorSpinSlider) -> Bool {
+  self.is_read_only()
+}
+
+///|
+pub fn EditorSpinSlider::flat(self : EditorSpinSlider) -> Bool {
+  self.is_flat()
+}
+
+///|
+pub fn EditorSpinSlider::control_state(
+  self : EditorSpinSlider,
+) -> EditorSpinSliderControlState {
+  self.get_control_state()
+}
+
+///|
+pub fn EditorSpinSlider::hide_slider(self : EditorSpinSlider) -> Bool {
+  self.is_hiding_slider()
+}
+
+///|
+pub fn EditorSpinSlider::editing_integer(self : EditorSpinSlider) -> Bool {
+  self.is_editing_integer()
+}
+
+///|
+pub fn EditorSpinSlider::deferred_drag_mode(self : EditorSpinSlider) -> Bool {
+  self.is_deferred_drag_mode_enabled()
+}
+
+///|
 pub struct EditorSyntaxHighlighter {
   obj : @core.Gd
 }
@@ -15834,28 +16039,44 @@ pub fn EditorToaster::as_h_box_container(self : EditorToaster) -> HBoxContainer 
 pub fn EditorToaster::push_toast(
   self : EditorToaster,
   message : String,
-  severity : Int64,
+  severity : EditorToasterSeverity,
   tooltip : String,
 ) -> Unit {
   let bind = @raw.get_method_bind("EditorToaster", "push_toast", 1813923476L)
   let message_variant = @core.Variant::from_string(message)
-  let severity_variant = @core.Variant::from_int(severity)
+  let message_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    message_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    message_storage,
+  )
+  let severity_storage = @core.encode_int64_storage(severity.to_int64())
   let tooltip_variant = @core.Variant::from_string(tooltip)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let tooltip_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    tooltip_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    tooltip_storage,
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      message_variant.raw_ptr(),
-      severity_variant.raw_ptr(),
-      tooltip_variant.raw_ptr(),
+      @raw.storage_ptr(message_storage),
+      @raw.storage_ptr(severity_storage),
+      @raw.storage_ptr(tooltip_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   message_variant.dispose()
-  severity_variant.dispose()
   tooltip_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -15967,7 +16188,7 @@ pub fn EditorUndoRedoManager::as_object(self : EditorUndoRedoManager) -> Object 
 pub fn EditorUndoRedoManager::create_action(
   self : EditorUndoRedoManager,
   name : String,
-  merge_mode : Int64,
+  merge_mode : UndoRedoMergeMode,
   custom_context : Object,
   backward_undo_ops : Bool,
   mark_unsaved : Bool,
@@ -15976,29 +16197,33 @@ pub fn EditorUndoRedoManager::create_action(
     "EditorUndoRedoManager", "create_action", 796197507L,
   )
   let name_variant = @core.Variant::from_string(name)
-  let merge_mode_variant = @core.Variant::from_int(merge_mode)
-  let custom_context_variant = @core.Variant::from_object(custom_context.gd())
-  let backward_undo_ops_variant = @core.Variant::from_bool(backward_undo_ops)
-  let mark_unsaved_variant = @core.Variant::from_bool(mark_unsaved)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let name_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    name_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    name_storage,
+  )
+  let merge_mode_storage = @core.encode_int64_storage(merge_mode.to_int64())
+  let custom_context_storage = @core.encode_object_storage(custom_context.gd())
+  let backward_undo_ops_storage = @core.encode_bool_storage(backward_undo_ops)
+  let mark_unsaved_storage = @core.encode_bool_storage(mark_unsaved)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      name_variant.raw_ptr(),
-      merge_mode_variant.raw_ptr(),
-      custom_context_variant.raw_ptr(),
-      backward_undo_ops_variant.raw_ptr(),
-      mark_unsaved_variant.raw_ptr(),
+      @raw.storage_ptr(name_storage),
+      @raw.storage_ptr(merge_mode_storage),
+      @raw.storage_ptr(custom_context_storage),
+      @raw.storage_ptr(backward_undo_ops_storage),
+      @raw.storage_ptr(mark_unsaved_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   name_variant.dispose()
-  merge_mode_variant.dispose()
-  custom_context_variant.dispose()
-  backward_undo_ops_variant.dispose()
-  mark_unsaved_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -17174,32 +17399,40 @@ pub fn EditorVCSInterface::create_commit(
 pub fn EditorVCSInterface::create_status_file(
   self : EditorVCSInterface,
   file_path : String,
-  change_type : Int64,
-  area : Int64,
+  change_type : EditorVCSInterfaceChangeType,
+  area : EditorVCSInterfaceTreeArea,
 ) -> @core.Dictionary {
   let bind = @raw.get_method_bind(
     "EditorVCSInterface", "create_status_file", 1083471673L,
   )
   let file_path_variant = @core.Variant::from_string(file_path)
-  let change_type_variant = @core.Variant::from_int(change_type)
-  let area_variant = @core.Variant::from_int(area)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let file_path_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_STRING),
+    0,
+  )
+  @raw.variant_to_storage(
+    file_path_variant.raw_ptr(),
+    @core.VARIANT_TYPE_STRING,
+    file_path_storage,
+  )
+  let change_type_storage = @core.encode_int64_storage(change_type.to_int64())
+  let area_storage = @core.encode_int64_storage(area.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_DICTIONARY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      file_path_variant.raw_ptr(),
-      change_type_variant.raw_ptr(),
-      area_variant.raw_ptr(),
+      @raw.storage_ptr(file_path_storage),
+      @raw.storage_ptr(change_type_storage),
+      @raw.storage_ptr(area_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
   file_path_variant.dispose()
-  change_type_variant.dispose()
-  area_variant.dispose()
-  let result = ret_variant.to_dictionary()
-  ret_variant.dispose()
-  result
+  @core.Dictionary::from_storage(ret_storage)
 }
 
 ///|
@@ -17328,6 +17561,11 @@ pub fn EncodedObjectAsID::get_object_id(self : EncodedObjectAsID) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn EncodedObjectAsID::object_id(self : EncodedObjectAsID) -> Int64 {
+  self.get_object_id()
 }
 
 ///|
@@ -17881,6 +18119,41 @@ pub fn Engine::is_printing_error_messages(self : Engine) -> Bool {
 }
 
 ///|
+pub fn Engine::print_error_messages(self : Engine) -> Bool {
+  self.is_printing_error_messages()
+}
+
+///|
+pub fn Engine::print_to_stdout(self : Engine) -> Bool {
+  self.is_printing_to_stdout()
+}
+
+///|
+pub fn Engine::physics_ticks_per_second(self : Engine) -> Int64 {
+  self.get_physics_ticks_per_second()
+}
+
+///|
+pub fn Engine::max_physics_steps_per_frame(self : Engine) -> Int64 {
+  self.get_max_physics_steps_per_frame()
+}
+
+///|
+pub fn Engine::max_fps(self : Engine) -> Int64 {
+  self.get_max_fps()
+}
+
+///|
+pub fn Engine::time_scale(self : Engine) -> Double {
+  self.get_time_scale()
+}
+
+///|
+pub fn Engine::physics_jitter_fix(self : Engine) -> Double {
+  self.get_physics_jitter_fix()
+}
+
+///|
 pub struct EngineDebugger {
   obj : @core.Gd
 }
@@ -18403,33 +18676,27 @@ pub fn Environment::as_resource(self : Environment) -> Resource {
 }
 
 ///|
-pub fn Environment::set_background(self : Environment, mode : Int64) -> Unit {
+pub fn Environment::set_background(
+  self : Environment,
+  mode : EnvironmentBGMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Environment", "set_background", 4071623990L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_background(self : Environment) -> Int64 {
+pub fn Environment::get_background(self : Environment) -> EnvironmentBGMode {
   let bind = @raw.get_method_bind("Environment", "get_background", 1843210413L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentBGMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18680,38 +18947,31 @@ pub fn Environment::get_ambient_light_color(self : Environment) -> @core.Color {
 ///|
 pub fn Environment::set_ambient_source(
   self : Environment,
-  source : Int64,
+  source : EnvironmentAmbientSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Environment", "set_ambient_source", 2607780160L,
   )
-  let source_variant = @core.Variant::from_int(source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let source_storage = @core.encode_int64_storage(source.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [source_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(source_storage)],
+    ret_storage,
   )
-  source_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_ambient_source(self : Environment) -> Int64 {
+pub fn Environment::get_ambient_source(
+  self : Environment,
+) -> EnvironmentAmbientSource {
   let bind = @raw.get_method_bind(
     "Environment", "get_ambient_source", 67453933L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentAmbientSource::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -18775,68 +19035,57 @@ pub fn Environment::get_ambient_light_sky_contribution(
 ///|
 pub fn Environment::set_reflection_source(
   self : Environment,
-  source : Int64,
+  source : EnvironmentReflectionSource,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Environment", "set_reflection_source", 299673197L,
   )
-  let source_variant = @core.Variant::from_int(source)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let source_storage = @core.encode_int64_storage(source.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [source_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(source_storage)],
+    ret_storage,
   )
-  source_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_reflection_source(self : Environment) -> Int64 {
+pub fn Environment::get_reflection_source(
+  self : Environment,
+) -> EnvironmentReflectionSource {
   let bind = @raw.get_method_bind(
     "Environment", "get_reflection_source", 777700713L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentReflectionSource::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
-pub fn Environment::set_tonemapper(self : Environment, mode : Int64) -> Unit {
+pub fn Environment::set_tonemapper(
+  self : Environment,
+  mode : EnvironmentToneMapper,
+) -> Unit {
   let bind = @raw.get_method_bind("Environment", "set_tonemapper", 1509116664L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_tonemapper(self : Environment) -> Int64 {
+pub fn Environment::get_tonemapper(self : Environment) -> EnvironmentToneMapper {
   let bind = @raw.get_method_bind("Environment", "get_tonemapper", 2908408137L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentToneMapper::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19586,38 +19835,31 @@ pub fn Environment::get_sdfgi_cascade0_distance(self : Environment) -> Double {
 ///|
 pub fn Environment::set_sdfgi_y_scale(
   self : Environment,
-  scale : Int64,
+  scale : EnvironmentSDFGIYScale,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Environment", "set_sdfgi_y_scale", 3608608372L,
   )
-  let scale_variant = @core.Variant::from_int(scale)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scale_storage = @core.encode_int64_storage(scale.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scale_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scale_storage)],
+    ret_storage,
   )
-  scale_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_sdfgi_y_scale(self : Environment) -> Int64 {
+pub fn Environment::get_sdfgi_y_scale(
+  self : Environment,
+) -> EnvironmentSDFGIYScale {
   let bind = @raw.get_method_bind(
     "Environment", "get_sdfgi_y_scale", 2568002245L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentSDFGIYScale::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19973,38 +20215,31 @@ pub fn Environment::get_glow_bloom(self : Environment) -> Double {
 ///|
 pub fn Environment::set_glow_blend_mode(
   self : Environment,
-  mode : Int64,
+  mode : EnvironmentGlowBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Environment", "set_glow_blend_mode", 2561587761L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_glow_blend_mode(self : Environment) -> Int64 {
+pub fn Environment::get_glow_blend_mode(
+  self : Environment,
+) -> EnvironmentGlowBlendMode {
   let bind = @raw.get_method_bind(
     "Environment", "get_glow_blend_mode", 1529667332L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentGlowBlendMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -20162,33 +20397,27 @@ pub fn Environment::is_fog_enabled(self : Environment) -> Bool {
 }
 
 ///|
-pub fn Environment::set_fog_mode(self : Environment, mode : Int64) -> Unit {
+pub fn Environment::set_fog_mode(
+  self : Environment,
+  mode : EnvironmentFogMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Environment", "set_fog_mode", 3059806579L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Environment::get_fog_mode(self : Environment) -> Int64 {
+pub fn Environment::get_fog_mode(self : Environment) -> EnvironmentFogMode {
   let bind = @raw.get_method_bind("Environment", "get_fog_mode", 2456062483L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  EnvironmentFogMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -21021,6 +21250,485 @@ pub fn Environment::get_adjustment_color_correction(
 }
 
 ///|
+pub fn Environment::background_mode(self : Environment) -> EnvironmentBGMode {
+  self.get_background()
+}
+
+///|
+pub fn Environment::background_color(self : Environment) -> @core.Color {
+  self.get_bg_color()
+}
+
+///|
+pub fn Environment::background_energy_multiplier(self : Environment) -> Double {
+  self.get_bg_energy_multiplier()
+}
+
+///|
+pub fn Environment::background_intensity(self : Environment) -> Double {
+  self.get_bg_intensity()
+}
+
+///|
+pub fn Environment::background_canvas_max_layer(self : Environment) -> Int64 {
+  self.get_canvas_max_layer()
+}
+
+///|
+pub fn Environment::background_camera_feed_id(self : Environment) -> Int64 {
+  self.get_camera_feed_id()
+}
+
+///|
+pub fn Environment::sky(self : Environment) -> Sky {
+  self.get_sky()
+}
+
+///|
+pub fn Environment::sky_custom_fov(self : Environment) -> Double {
+  self.get_sky_custom_fov()
+}
+
+///|
+pub fn Environment::sky_rotation(self : Environment) -> @core.Vector3 {
+  self.get_sky_rotation()
+}
+
+///|
+pub fn Environment::ambient_light_source(
+  self : Environment,
+) -> EnvironmentAmbientSource {
+  self.get_ambient_source()
+}
+
+///|
+pub fn Environment::ambient_light_color(self : Environment) -> @core.Color {
+  self.get_ambient_light_color()
+}
+
+///|
+pub fn Environment::ambient_light_sky_contribution(
+  self : Environment,
+) -> Double {
+  self.get_ambient_light_sky_contribution()
+}
+
+///|
+pub fn Environment::ambient_light_energy(self : Environment) -> Double {
+  self.get_ambient_light_energy()
+}
+
+///|
+pub fn Environment::reflected_light_source(
+  self : Environment,
+) -> EnvironmentReflectionSource {
+  self.get_reflection_source()
+}
+
+///|
+pub fn Environment::tonemap_mode(self : Environment) -> EnvironmentToneMapper {
+  self.get_tonemapper()
+}
+
+///|
+pub fn Environment::tonemap_exposure(self : Environment) -> Double {
+  self.get_tonemap_exposure()
+}
+
+///|
+pub fn Environment::tonemap_white(self : Environment) -> Double {
+  self.get_tonemap_white()
+}
+
+///|
+pub fn Environment::tonemap_agx_white(self : Environment) -> Double {
+  self.get_tonemap_agx_white()
+}
+
+///|
+pub fn Environment::tonemap_agx_contrast(self : Environment) -> Double {
+  self.get_tonemap_agx_contrast()
+}
+
+///|
+pub fn Environment::ssr_enabled(self : Environment) -> Bool {
+  self.is_ssr_enabled()
+}
+
+///|
+pub fn Environment::ssr_max_steps(self : Environment) -> Int64 {
+  self.get_ssr_max_steps()
+}
+
+///|
+pub fn Environment::ssr_fade_in(self : Environment) -> Double {
+  self.get_ssr_fade_in()
+}
+
+///|
+pub fn Environment::ssr_fade_out(self : Environment) -> Double {
+  self.get_ssr_fade_out()
+}
+
+///|
+pub fn Environment::ssr_depth_tolerance(self : Environment) -> Double {
+  self.get_ssr_depth_tolerance()
+}
+
+///|
+pub fn Environment::ssao_enabled(self : Environment) -> Bool {
+  self.is_ssao_enabled()
+}
+
+///|
+pub fn Environment::ssao_radius(self : Environment) -> Double {
+  self.get_ssao_radius()
+}
+
+///|
+pub fn Environment::ssao_intensity(self : Environment) -> Double {
+  self.get_ssao_intensity()
+}
+
+///|
+pub fn Environment::ssao_power(self : Environment) -> Double {
+  self.get_ssao_power()
+}
+
+///|
+pub fn Environment::ssao_detail(self : Environment) -> Double {
+  self.get_ssao_detail()
+}
+
+///|
+pub fn Environment::ssao_horizon(self : Environment) -> Double {
+  self.get_ssao_horizon()
+}
+
+///|
+pub fn Environment::ssao_sharpness(self : Environment) -> Double {
+  self.get_ssao_sharpness()
+}
+
+///|
+pub fn Environment::ssao_light_affect(self : Environment) -> Double {
+  self.get_ssao_direct_light_affect()
+}
+
+///|
+pub fn Environment::ssao_ao_channel_affect(self : Environment) -> Double {
+  self.get_ssao_ao_channel_affect()
+}
+
+///|
+pub fn Environment::ssil_enabled(self : Environment) -> Bool {
+  self.is_ssil_enabled()
+}
+
+///|
+pub fn Environment::ssil_radius(self : Environment) -> Double {
+  self.get_ssil_radius()
+}
+
+///|
+pub fn Environment::ssil_intensity(self : Environment) -> Double {
+  self.get_ssil_intensity()
+}
+
+///|
+pub fn Environment::ssil_sharpness(self : Environment) -> Double {
+  self.get_ssil_sharpness()
+}
+
+///|
+pub fn Environment::ssil_normal_rejection(self : Environment) -> Double {
+  self.get_ssil_normal_rejection()
+}
+
+///|
+pub fn Environment::sdfgi_enabled(self : Environment) -> Bool {
+  self.is_sdfgi_enabled()
+}
+
+///|
+pub fn Environment::sdfgi_use_occlusion(self : Environment) -> Bool {
+  self.is_sdfgi_using_occlusion()
+}
+
+///|
+pub fn Environment::sdfgi_read_sky_light(self : Environment) -> Bool {
+  self.is_sdfgi_reading_sky_light()
+}
+
+///|
+pub fn Environment::sdfgi_bounce_feedback(self : Environment) -> Double {
+  self.get_sdfgi_bounce_feedback()
+}
+
+///|
+pub fn Environment::sdfgi_cascades(self : Environment) -> Int64 {
+  self.get_sdfgi_cascades()
+}
+
+///|
+pub fn Environment::sdfgi_min_cell_size(self : Environment) -> Double {
+  self.get_sdfgi_min_cell_size()
+}
+
+///|
+pub fn Environment::sdfgi_cascade0_distance(self : Environment) -> Double {
+  self.get_sdfgi_cascade0_distance()
+}
+
+///|
+pub fn Environment::sdfgi_max_distance(self : Environment) -> Double {
+  self.get_sdfgi_max_distance()
+}
+
+///|
+pub fn Environment::sdfgi_y_scale(self : Environment) -> EnvironmentSDFGIYScale {
+  self.get_sdfgi_y_scale()
+}
+
+///|
+pub fn Environment::sdfgi_energy(self : Environment) -> Double {
+  self.get_sdfgi_energy()
+}
+
+///|
+pub fn Environment::sdfgi_normal_bias(self : Environment) -> Double {
+  self.get_sdfgi_normal_bias()
+}
+
+///|
+pub fn Environment::sdfgi_probe_bias(self : Environment) -> Double {
+  self.get_sdfgi_probe_bias()
+}
+
+///|
+pub fn Environment::glow_enabled(self : Environment) -> Bool {
+  self.is_glow_enabled()
+}
+
+///|
+pub fn Environment::glow_normalized(self : Environment) -> Bool {
+  self.is_glow_normalized()
+}
+
+///|
+pub fn Environment::glow_intensity(self : Environment) -> Double {
+  self.get_glow_intensity()
+}
+
+///|
+pub fn Environment::glow_strength(self : Environment) -> Double {
+  self.get_glow_strength()
+}
+
+///|
+pub fn Environment::glow_mix(self : Environment) -> Double {
+  self.get_glow_mix()
+}
+
+///|
+pub fn Environment::glow_bloom(self : Environment) -> Double {
+  self.get_glow_bloom()
+}
+
+///|
+pub fn Environment::glow_blend_mode(
+  self : Environment,
+) -> EnvironmentGlowBlendMode {
+  self.get_glow_blend_mode()
+}
+
+///|
+pub fn Environment::glow_hdr_threshold(self : Environment) -> Double {
+  self.get_glow_hdr_bleed_threshold()
+}
+
+///|
+pub fn Environment::glow_hdr_scale(self : Environment) -> Double {
+  self.get_glow_hdr_bleed_scale()
+}
+
+///|
+pub fn Environment::glow_hdr_luminance_cap(self : Environment) -> Double {
+  self.get_glow_hdr_luminance_cap()
+}
+
+///|
+pub fn Environment::glow_map_strength(self : Environment) -> Double {
+  self.get_glow_map_strength()
+}
+
+///|
+pub fn Environment::glow_map(self : Environment) -> Texture {
+  self.get_glow_map()
+}
+
+///|
+pub fn Environment::fog_enabled(self : Environment) -> Bool {
+  self.is_fog_enabled()
+}
+
+///|
+pub fn Environment::fog_mode(self : Environment) -> EnvironmentFogMode {
+  self.get_fog_mode()
+}
+
+///|
+pub fn Environment::fog_light_color(self : Environment) -> @core.Color {
+  self.get_fog_light_color()
+}
+
+///|
+pub fn Environment::fog_light_energy(self : Environment) -> Double {
+  self.get_fog_light_energy()
+}
+
+///|
+pub fn Environment::fog_sun_scatter(self : Environment) -> Double {
+  self.get_fog_sun_scatter()
+}
+
+///|
+pub fn Environment::fog_density(self : Environment) -> Double {
+  self.get_fog_density()
+}
+
+///|
+pub fn Environment::fog_aerial_perspective(self : Environment) -> Double {
+  self.get_fog_aerial_perspective()
+}
+
+///|
+pub fn Environment::fog_sky_affect(self : Environment) -> Double {
+  self.get_fog_sky_affect()
+}
+
+///|
+pub fn Environment::fog_height(self : Environment) -> Double {
+  self.get_fog_height()
+}
+
+///|
+pub fn Environment::fog_height_density(self : Environment) -> Double {
+  self.get_fog_height_density()
+}
+
+///|
+pub fn Environment::fog_depth_curve(self : Environment) -> Double {
+  self.get_fog_depth_curve()
+}
+
+///|
+pub fn Environment::fog_depth_begin(self : Environment) -> Double {
+  self.get_fog_depth_begin()
+}
+
+///|
+pub fn Environment::fog_depth_end(self : Environment) -> Double {
+  self.get_fog_depth_end()
+}
+
+///|
+pub fn Environment::volumetric_fog_enabled(self : Environment) -> Bool {
+  self.is_volumetric_fog_enabled()
+}
+
+///|
+pub fn Environment::volumetric_fog_density(self : Environment) -> Double {
+  self.get_volumetric_fog_density()
+}
+
+///|
+pub fn Environment::volumetric_fog_albedo(self : Environment) -> @core.Color {
+  self.get_volumetric_fog_albedo()
+}
+
+///|
+pub fn Environment::volumetric_fog_emission(self : Environment) -> @core.Color {
+  self.get_volumetric_fog_emission()
+}
+
+///|
+pub fn Environment::volumetric_fog_emission_energy(
+  self : Environment,
+) -> Double {
+  self.get_volumetric_fog_emission_energy()
+}
+
+///|
+pub fn Environment::volumetric_fog_gi_inject(self : Environment) -> Double {
+  self.get_volumetric_fog_gi_inject()
+}
+
+///|
+pub fn Environment::volumetric_fog_anisotropy(self : Environment) -> Double {
+  self.get_volumetric_fog_anisotropy()
+}
+
+///|
+pub fn Environment::volumetric_fog_length(self : Environment) -> Double {
+  self.get_volumetric_fog_length()
+}
+
+///|
+pub fn Environment::volumetric_fog_detail_spread(self : Environment) -> Double {
+  self.get_volumetric_fog_detail_spread()
+}
+
+///|
+pub fn Environment::volumetric_fog_ambient_inject(self : Environment) -> Double {
+  self.get_volumetric_fog_ambient_inject()
+}
+
+///|
+pub fn Environment::volumetric_fog_sky_affect(self : Environment) -> Double {
+  self.get_volumetric_fog_sky_affect()
+}
+
+///|
+pub fn Environment::volumetric_fog_temporal_reprojection_enabled(
+  self : Environment,
+) -> Bool {
+  self.is_volumetric_fog_temporal_reprojection_enabled()
+}
+
+///|
+pub fn Environment::volumetric_fog_temporal_reprojection_amount(
+  self : Environment,
+) -> Double {
+  self.get_volumetric_fog_temporal_reprojection_amount()
+}
+
+///|
+pub fn Environment::adjustment_enabled(self : Environment) -> Bool {
+  self.is_adjustment_enabled()
+}
+
+///|
+pub fn Environment::adjustment_brightness(self : Environment) -> Double {
+  self.get_adjustment_brightness()
+}
+
+///|
+pub fn Environment::adjustment_contrast(self : Environment) -> Double {
+  self.get_adjustment_contrast()
+}
+
+///|
+pub fn Environment::adjustment_saturation(self : Environment) -> Double {
+  self.get_adjustment_saturation()
+}
+
+///|
+pub fn Environment::adjustment_color_correction(self : Environment) -> Texture {
+  self.get_adjustment_color_correction()
+}
+
+///|
 pub struct Expression {
   obj : @core.Gd
 }
@@ -21185,4 +21893,9 @@ pub fn ExternalTexture::set_external_buffer_id(
     [@raw.storage_ptr(external_buffer_id_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn ExternalTexture::size(self : ExternalTexture) -> @core.Vector2 {
+  self.as_texture2d().get_size()
 }

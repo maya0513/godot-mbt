@@ -193,40 +193,31 @@ pub fn RDAccelerationStructureGeometry::get_vertex_count(
 ///|
 pub fn RDAccelerationStructureGeometry::set_vertex_format(
   self : RDAccelerationStructureGeometry,
-  p_member : Int64,
+  p_member : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDAccelerationStructureGeometry", "set_vertex_format", 565531219L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDAccelerationStructureGeometry::get_vertex_format(
   self : RDAccelerationStructureGeometry,
-) -> Int64 {
+) -> RenderingDeviceDataFormat {
   let bind = @raw.get_method_bind(
     "RDAccelerationStructureGeometry", "get_vertex_format", 2235804183L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDataFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -320,6 +311,69 @@ pub fn RDAccelerationStructureGeometry::get_index_count(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::flags(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_flags()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::vertex_buffer(
+  self : RDAccelerationStructureGeometry,
+) -> @core.RID {
+  self.get_vertex_buffer()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::vertex_offset(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_vertex_offset()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::vertex_stride(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_vertex_stride()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::vertex_count(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_vertex_count()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::vertex_format(
+  self : RDAccelerationStructureGeometry,
+) -> RenderingDeviceDataFormat {
+  self.get_vertex_format()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::index_buffer(
+  self : RDAccelerationStructureGeometry,
+) -> @core.RID {
+  self.get_index_buffer()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::index_offset(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_index_offset()
+}
+
+///|
+pub fn RDAccelerationStructureGeometry::index_count(
+  self : RDAccelerationStructureGeometry,
+) -> Int64 {
+  self.get_index_count()
 }
 
 ///|
@@ -544,6 +598,48 @@ pub fn RDAccelerationStructureInstance::get_blas(
 }
 
 ///|
+pub fn RDAccelerationStructureInstance::transform(
+  self : RDAccelerationStructureInstance,
+) -> @core.Transform3D {
+  self.get_transform()
+}
+
+///|
+pub fn RDAccelerationStructureInstance::id(
+  self : RDAccelerationStructureInstance,
+) -> Int64 {
+  self.get_id()
+}
+
+///|
+pub fn RDAccelerationStructureInstance::mask(
+  self : RDAccelerationStructureInstance,
+) -> Int64 {
+  self.get_mask()
+}
+
+///|
+pub fn RDAccelerationStructureInstance::hit_sbt_range(
+  self : RDAccelerationStructureInstance,
+) -> Int64 {
+  self.get_hit_sbt_range()
+}
+
+///|
+pub fn RDAccelerationStructureInstance::flags(
+  self : RDAccelerationStructureInstance,
+) -> Int64 {
+  self.get_flags()
+}
+
+///|
+pub fn RDAccelerationStructureInstance::blas(
+  self : RDAccelerationStructureInstance,
+) -> @core.RID {
+  self.get_blas()
+}
+
+///|
 pub struct RDAttachmentFormat {
   obj : @core.Gd
 }
@@ -568,75 +664,63 @@ pub fn RDAttachmentFormat::as_ref_counted(
 ///|
 pub fn RDAttachmentFormat::set_format(
   self : RDAttachmentFormat,
-  p_member : Int64,
+  p_member : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDAttachmentFormat", "set_format", 565531219L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDAttachmentFormat::get_format(self : RDAttachmentFormat) -> Int64 {
+pub fn RDAttachmentFormat::get_format(
+  self : RDAttachmentFormat,
+) -> RenderingDeviceDataFormat {
   let bind = @raw.get_method_bind(
     "RDAttachmentFormat", "get_format", 2235804183L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDataFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn RDAttachmentFormat::set_samples(
   self : RDAttachmentFormat,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSamples,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDAttachmentFormat", "set_samples", 3774171498L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDAttachmentFormat::get_samples(self : RDAttachmentFormat) -> Int64 {
+pub fn RDAttachmentFormat::get_samples(
+  self : RDAttachmentFormat,
+) -> RenderingDeviceTextureSamples {
   let bind = @raw.get_method_bind(
     "RDAttachmentFormat", "get_samples", 407791724L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSamples::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -665,6 +749,25 @@ pub fn RDAttachmentFormat::get_usage_flags(self : RDAttachmentFormat) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn RDAttachmentFormat::format(
+  self : RDAttachmentFormat,
+) -> RenderingDeviceDataFormat {
+  self.get_format()
+}
+
+///|
+pub fn RDAttachmentFormat::samples(
+  self : RDAttachmentFormat,
+) -> RenderingDeviceTextureSamples {
+  self.get_samples()
+}
+
+///|
+pub fn RDAttachmentFormat::usage_flags(self : RDAttachmentFormat) -> Int64 {
+  self.get_usage_flags()
 }
 
 ///|
@@ -852,6 +955,39 @@ pub fn RDFramebufferPass::get_depth_attachment(
 }
 
 ///|
+pub fn RDFramebufferPass::color_attachments(
+  self : RDFramebufferPass,
+) -> @core.PackedInt32Array {
+  self.get_color_attachments()
+}
+
+///|
+pub fn RDFramebufferPass::input_attachments(
+  self : RDFramebufferPass,
+) -> @core.PackedInt32Array {
+  self.get_input_attachments()
+}
+
+///|
+pub fn RDFramebufferPass::resolve_attachments(
+  self : RDFramebufferPass,
+) -> @core.PackedInt32Array {
+  self.get_resolve_attachments()
+}
+
+///|
+pub fn RDFramebufferPass::preserve_attachments(
+  self : RDFramebufferPass,
+) -> @core.PackedInt32Array {
+  self.get_preserve_attachments()
+}
+
+///|
+pub fn RDFramebufferPass::depth_attachment(self : RDFramebufferPass) -> Int64 {
+  self.get_depth_attachment()
+}
+
+///|
 pub struct RDHitGroup {
   obj : @core.Gd
 }
@@ -960,6 +1096,21 @@ pub fn RDHitGroup::get_intersection_shader(
 }
 
 ///|
+pub fn RDHitGroup::closest_hit_shader(self : RDHitGroup) -> RDPipelineShader {
+  self.get_closest_hit_shader()
+}
+
+///|
+pub fn RDHitGroup::any_hit_shader(self : RDHitGroup) -> RDPipelineShader {
+  self.get_any_hit_shader()
+}
+
+///|
+pub fn RDHitGroup::intersection_shader(self : RDHitGroup) -> RDPipelineShader {
+  self.get_intersection_shader()
+}
+
+///|
 pub struct RDPipelineColorBlendState {
   obj : @core.Gd
 }
@@ -1018,40 +1169,33 @@ pub fn RDPipelineColorBlendState::get_enable_logic_op(
 ///|
 pub fn RDPipelineColorBlendState::set_logic_op(
   self : RDPipelineColorBlendState,
-  p_member : Int64,
+  p_member : RenderingDeviceLogicOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendState", "set_logic_op", 3610841058L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendState::get_logic_op(
   self : RDPipelineColorBlendState,
-) -> Int64 {
+) -> RenderingDeviceLogicOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendState", "get_logic_op", 988254690L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceLogicOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1127,6 +1271,34 @@ pub fn RDPipelineColorBlendState::get_attachments(
 }
 
 ///|
+pub fn RDPipelineColorBlendState::enable_logic_op(
+  self : RDPipelineColorBlendState,
+) -> Bool {
+  self.get_enable_logic_op()
+}
+
+///|
+pub fn RDPipelineColorBlendState::logic_op(
+  self : RDPipelineColorBlendState,
+) -> RenderingDeviceLogicOperation {
+  self.get_logic_op()
+}
+
+///|
+pub fn RDPipelineColorBlendState::blend_constant(
+  self : RDPipelineColorBlendState,
+) -> @core.Color {
+  self.get_blend_constant()
+}
+
+///|
+pub fn RDPipelineColorBlendState::attachments(
+  self : RDPipelineColorBlendState,
+) -> @core.GArray {
+  self.get_attachments()
+}
+
+///|
 pub struct RDPipelineColorBlendStateAttachment {
   obj : @core.Gd
 }
@@ -1196,235 +1368,193 @@ pub fn RDPipelineColorBlendStateAttachment::get_enable_blend(
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_src_color_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendFactor,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_src_color_blend_factor", 2251019273L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_src_color_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendFactor {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_src_color_blend_factor", 3691288359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendFactor::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_dst_color_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendFactor,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_dst_color_blend_factor", 2251019273L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_dst_color_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendFactor {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_dst_color_blend_factor", 3691288359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendFactor::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_color_blend_op(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_color_blend_op", 3073022720L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_color_blend_op(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_color_blend_op", 1385093561L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_src_alpha_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendFactor,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_src_alpha_blend_factor", 2251019273L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_src_alpha_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendFactor {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_src_alpha_blend_factor", 3691288359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendFactor::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_dst_alpha_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendFactor,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_dst_alpha_blend_factor", 2251019273L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_dst_alpha_blend_factor(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendFactor {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_dst_alpha_blend_factor", 3691288359L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendFactor::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::set_alpha_blend_op(
   self : RDPipelineColorBlendStateAttachment,
-  p_member : Int64,
+  p_member : RenderingDeviceBlendOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "set_alpha_blend_op", 3073022720L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineColorBlendStateAttachment::get_alpha_blend_op(
   self : RDPipelineColorBlendStateAttachment,
-) -> Int64 {
+) -> RenderingDeviceBlendOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineColorBlendStateAttachment", "get_alpha_blend_op", 1385093561L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceBlendOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1548,6 +1678,83 @@ pub fn RDPipelineColorBlendStateAttachment::get_write_a(
 }
 
 ///|
+pub fn RDPipelineColorBlendStateAttachment::enable_blend(
+  self : RDPipelineColorBlendStateAttachment,
+) -> Bool {
+  self.get_enable_blend()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::src_color_blend_factor(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendFactor {
+  self.get_src_color_blend_factor()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::dst_color_blend_factor(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendFactor {
+  self.get_dst_color_blend_factor()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::color_blend_op(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendOperation {
+  self.get_color_blend_op()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::src_alpha_blend_factor(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendFactor {
+  self.get_src_alpha_blend_factor()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::dst_alpha_blend_factor(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendFactor {
+  self.get_dst_alpha_blend_factor()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::alpha_blend_op(
+  self : RDPipelineColorBlendStateAttachment,
+) -> RenderingDeviceBlendOperation {
+  self.get_alpha_blend_op()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::write_r(
+  self : RDPipelineColorBlendStateAttachment,
+) -> Bool {
+  self.get_write_r()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::write_g(
+  self : RDPipelineColorBlendStateAttachment,
+) -> Bool {
+  self.get_write_g()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::write_b(
+  self : RDPipelineColorBlendStateAttachment,
+) -> Bool {
+  self.get_write_b()
+}
+
+///|
+pub fn RDPipelineColorBlendStateAttachment::write_a(
+  self : RDPipelineColorBlendStateAttachment,
+) -> Bool {
+  self.get_write_a()
+}
+
+///|
 pub struct RDPipelineDepthStencilState {
   obj : @core.Gd
 }
@@ -1636,40 +1843,33 @@ pub fn RDPipelineDepthStencilState::get_enable_depth_write(
 ///|
 pub fn RDPipelineDepthStencilState::set_depth_compare_operator(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceCompareOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_depth_compare_operator", 2573711505L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_depth_compare_operator(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceCompareOperator {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_depth_compare_operator", 269730778L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceCompareOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1795,157 +1995,129 @@ pub fn RDPipelineDepthStencilState::get_enable_stencil(
 ///|
 pub fn RDPipelineDepthStencilState::set_front_op_fail(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_front_op_fail", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_front_op_fail(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_front_op_fail", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_front_op_pass(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_front_op_pass", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_front_op_pass(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_front_op_pass", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_front_op_depth_fail(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_front_op_depth_fail", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_front_op_depth_fail(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_front_op_depth_fail", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_front_op_compare(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceCompareOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_front_op_compare", 2573711505L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_front_op_compare(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceCompareOperator {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_front_op_compare", 269730778L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceCompareOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2041,157 +2213,129 @@ pub fn RDPipelineDepthStencilState::get_front_op_reference(
 ///|
 pub fn RDPipelineDepthStencilState::set_back_op_fail(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_back_op_fail", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_back_op_fail(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_back_op_fail", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_back_op_pass(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_back_op_pass", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_back_op_pass(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_back_op_pass", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_back_op_depth_fail(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceStencilOperation,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_back_op_depth_fail", 2092799566L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_back_op_depth_fail(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceStencilOperation {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_back_op_depth_fail", 1714732389L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceStencilOperation::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::set_back_op_compare(
   self : RDPipelineDepthStencilState,
-  p_member : Int64,
+  p_member : RenderingDeviceCompareOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "set_back_op_compare", 2573711505L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineDepthStencilState::get_back_op_compare(
   self : RDPipelineDepthStencilState,
-) -> Int64 {
+) -> RenderingDeviceCompareOperator {
   let bind = @raw.get_method_bind(
     "RDPipelineDepthStencilState", "get_back_op_compare", 269730778L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceCompareOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2285,6 +2429,153 @@ pub fn RDPipelineDepthStencilState::get_back_op_reference(
 }
 
 ///|
+pub fn RDPipelineDepthStencilState::enable_depth_test(
+  self : RDPipelineDepthStencilState,
+) -> Bool {
+  self.get_enable_depth_test()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::enable_depth_write(
+  self : RDPipelineDepthStencilState,
+) -> Bool {
+  self.get_enable_depth_write()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::depth_compare_operator(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceCompareOperator {
+  self.get_depth_compare_operator()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::enable_depth_range(
+  self : RDPipelineDepthStencilState,
+) -> Bool {
+  self.get_enable_depth_range()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::depth_range_min(
+  self : RDPipelineDepthStencilState,
+) -> Double {
+  self.get_depth_range_min()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::depth_range_max(
+  self : RDPipelineDepthStencilState,
+) -> Double {
+  self.get_depth_range_max()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::enable_stencil(
+  self : RDPipelineDepthStencilState,
+) -> Bool {
+  self.get_enable_stencil()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_fail(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_front_op_fail()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_pass(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_front_op_pass()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_depth_fail(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_front_op_depth_fail()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_compare(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceCompareOperator {
+  self.get_front_op_compare()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_compare_mask(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_front_op_compare_mask()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_write_mask(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_front_op_write_mask()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::front_op_reference(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_front_op_reference()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_fail(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_back_op_fail()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_pass(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_back_op_pass()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_depth_fail(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceStencilOperation {
+  self.get_back_op_depth_fail()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_compare(
+  self : RDPipelineDepthStencilState,
+) -> RenderingDeviceCompareOperator {
+  self.get_back_op_compare()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_compare_mask(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_back_op_compare_mask()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_write_mask(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_back_op_write_mask()
+}
+
+///|
+pub fn RDPipelineDepthStencilState::back_op_reference(
+  self : RDPipelineDepthStencilState,
+) -> Int64 {
+  self.get_back_op_reference()
+}
+
+///|
 pub struct RDPipelineMultisampleState {
   obj : @core.Gd
 }
@@ -2313,40 +2604,33 @@ pub fn RDPipelineMultisampleState::as_ref_counted(
 ///|
 pub fn RDPipelineMultisampleState::set_sample_count(
   self : RDPipelineMultisampleState,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSamples,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineMultisampleState", "set_sample_count", 3774171498L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineMultisampleState::get_sample_count(
   self : RDPipelineMultisampleState,
-) -> Int64 {
+) -> RenderingDeviceTextureSamples {
   let bind = @raw.get_method_bind(
     "RDPipelineMultisampleState", "get_sample_count", 407791724L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSamples::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2509,6 +2793,48 @@ pub fn RDPipelineMultisampleState::get_sample_masks(
 }
 
 ///|
+pub fn RDPipelineMultisampleState::sample_count(
+  self : RDPipelineMultisampleState,
+) -> RenderingDeviceTextureSamples {
+  self.get_sample_count()
+}
+
+///|
+pub fn RDPipelineMultisampleState::enable_sample_shading(
+  self : RDPipelineMultisampleState,
+) -> Bool {
+  self.get_enable_sample_shading()
+}
+
+///|
+pub fn RDPipelineMultisampleState::min_sample_shading(
+  self : RDPipelineMultisampleState,
+) -> Double {
+  self.get_min_sample_shading()
+}
+
+///|
+pub fn RDPipelineMultisampleState::enable_alpha_to_coverage(
+  self : RDPipelineMultisampleState,
+) -> Bool {
+  self.get_enable_alpha_to_coverage()
+}
+
+///|
+pub fn RDPipelineMultisampleState::enable_alpha_to_one(
+  self : RDPipelineMultisampleState,
+) -> Bool {
+  self.get_enable_alpha_to_one()
+}
+
+///|
+pub fn RDPipelineMultisampleState::sample_masks(
+  self : RDPipelineMultisampleState,
+) -> @core.GArray {
+  self.get_sample_masks()
+}
+
+///|
 pub struct RDPipelineRasterizationState {
   obj : @core.Gd
 }
@@ -2627,79 +2953,65 @@ pub fn RDPipelineRasterizationState::get_wireframe(
 ///|
 pub fn RDPipelineRasterizationState::set_cull_mode(
   self : RDPipelineRasterizationState,
-  p_member : Int64,
+  p_member : RenderingDevicePolygonCullMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineRasterizationState", "set_cull_mode", 2662586502L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineRasterizationState::get_cull_mode(
   self : RDPipelineRasterizationState,
-) -> Int64 {
+) -> RenderingDevicePolygonCullMode {
   let bind = @raw.get_method_bind(
     "RDPipelineRasterizationState", "get_cull_mode", 2192484313L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDevicePolygonCullMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDPipelineRasterizationState::set_front_face(
   self : RDPipelineRasterizationState,
-  p_member : Int64,
+  p_member : RenderingDevicePolygonFrontFace,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDPipelineRasterizationState", "set_front_face", 2637251213L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDPipelineRasterizationState::get_front_face(
   self : RDPipelineRasterizationState,
-) -> Int64 {
+) -> RenderingDevicePolygonFrontFace {
   let bind = @raw.get_method_bind(
     "RDPipelineRasterizationState", "get_front_face", 708793786L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDevicePolygonFrontFace::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2883,6 +3195,83 @@ pub fn RDPipelineRasterizationState::get_patch_control_points(
 }
 
 ///|
+pub fn RDPipelineRasterizationState::enable_depth_clamp(
+  self : RDPipelineRasterizationState,
+) -> Bool {
+  self.get_enable_depth_clamp()
+}
+
+///|
+pub fn RDPipelineRasterizationState::discard_primitives(
+  self : RDPipelineRasterizationState,
+) -> Bool {
+  self.get_discard_primitives()
+}
+
+///|
+pub fn RDPipelineRasterizationState::wireframe(
+  self : RDPipelineRasterizationState,
+) -> Bool {
+  self.get_wireframe()
+}
+
+///|
+pub fn RDPipelineRasterizationState::cull_mode(
+  self : RDPipelineRasterizationState,
+) -> RenderingDevicePolygonCullMode {
+  self.get_cull_mode()
+}
+
+///|
+pub fn RDPipelineRasterizationState::front_face(
+  self : RDPipelineRasterizationState,
+) -> RenderingDevicePolygonFrontFace {
+  self.get_front_face()
+}
+
+///|
+pub fn RDPipelineRasterizationState::depth_bias_enabled(
+  self : RDPipelineRasterizationState,
+) -> Bool {
+  self.get_depth_bias_enabled()
+}
+
+///|
+pub fn RDPipelineRasterizationState::depth_bias_constant_factor(
+  self : RDPipelineRasterizationState,
+) -> Double {
+  self.get_depth_bias_constant_factor()
+}
+
+///|
+pub fn RDPipelineRasterizationState::depth_bias_clamp(
+  self : RDPipelineRasterizationState,
+) -> Double {
+  self.get_depth_bias_clamp()
+}
+
+///|
+pub fn RDPipelineRasterizationState::depth_bias_slope_factor(
+  self : RDPipelineRasterizationState,
+) -> Double {
+  self.get_depth_bias_slope_factor()
+}
+
+///|
+pub fn RDPipelineRasterizationState::line_width(
+  self : RDPipelineRasterizationState,
+) -> Double {
+  self.get_line_width()
+}
+
+///|
+pub fn RDPipelineRasterizationState::patch_control_points(
+  self : RDPipelineRasterizationState,
+) -> Int64 {
+  self.get_patch_control_points()
+}
+
+///|
 pub struct RDPipelineShader {
   obj : @core.Gd
 }
@@ -2968,6 +3357,18 @@ pub fn RDPipelineShader::get_specialization_constants(
   let result = ret_variant.to_array()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn RDPipelineShader::shader(self : RDPipelineShader) -> @core.RID {
+  self.get_shader()
+}
+
+///|
+pub fn RDPipelineShader::specialization_constants(
+  self : RDPipelineShader,
+) -> @core.GArray {
+  self.get_specialization_constants()
 }
 
 ///|
@@ -3062,6 +3463,20 @@ pub fn RDPipelineSpecializationConstant::get_constant_id(
 }
 
 ///|
+pub fn RDPipelineSpecializationConstant::value(
+  self : RDPipelineSpecializationConstant,
+) -> @core.Variant {
+  self.get_value()
+}
+
+///|
+pub fn RDPipelineSpecializationConstant::constant_id(
+  self : RDPipelineSpecializationConstant,
+) -> Int64 {
+  self.get_constant_id()
+}
+
+///|
 pub struct RDSamplerState {
   obj : @core.Gd
 }
@@ -3084,211 +3499,181 @@ pub fn RDSamplerState::as_ref_counted(self : RDSamplerState) -> RefCounted {
 ///|
 pub fn RDSamplerState::set_mag_filter(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "set_mag_filter", 1493420382L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_mag_filter(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_mag_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "get_mag_filter", 2209202801L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDSamplerState::set_min_filter(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "set_min_filter", 1493420382L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_min_filter(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_min_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "get_min_filter", 2209202801L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDSamplerState::set_mip_filter(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "set_mip_filter", 1493420382L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_mip_filter(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_mip_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "get_mip_filter", 2209202801L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDSamplerState::set_repeat_u(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerRepeatMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDSamplerState", "set_repeat_u", 246127626L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_repeat_u(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_repeat_u(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
   let bind = @raw.get_method_bind("RDSamplerState", "get_repeat_u", 3227895872L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerRepeatMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDSamplerState::set_repeat_v(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerRepeatMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDSamplerState", "set_repeat_v", 246127626L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_repeat_v(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_repeat_v(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
   let bind = @raw.get_method_bind("RDSamplerState", "get_repeat_v", 3227895872L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerRepeatMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDSamplerState::set_repeat_w(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerRepeatMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDSamplerState", "set_repeat_w", 246127626L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_repeat_w(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_repeat_w(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
   let bind = @raw.get_method_bind("RDSamplerState", "get_repeat_w", 3227895872L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerRepeatMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3402,38 +3787,33 @@ pub fn RDSamplerState::get_enable_compare(self : RDSamplerState) -> Bool {
 ///|
 pub fn RDSamplerState::set_compare_op(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceCompareOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "set_compare_op", 2573711505L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_compare_op(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_compare_op(
+  self : RDSamplerState,
+) -> RenderingDeviceCompareOperator {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "get_compare_op", 269730778L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceCompareOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3487,38 +3867,33 @@ pub fn RDSamplerState::get_max_lod(self : RDSamplerState) -> Double {
 ///|
 pub fn RDSamplerState::set_border_color(
   self : RDSamplerState,
-  p_member : Int64,
+  p_member : RenderingDeviceSamplerBorderColor,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "set_border_color", 1115869595L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDSamplerState::get_border_color(self : RDSamplerState) -> Int64 {
+pub fn RDSamplerState::get_border_color(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerBorderColor {
   let bind = @raw.get_method_bind(
     "RDSamplerState", "get_border_color", 3514246478L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceSamplerBorderColor::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -3547,6 +3922,97 @@ pub fn RDSamplerState::get_unnormalized_uvw(self : RDSamplerState) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn RDSamplerState::mag_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
+  self.get_mag_filter()
+}
+
+///|
+pub fn RDSamplerState::min_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
+  self.get_min_filter()
+}
+
+///|
+pub fn RDSamplerState::mip_filter(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerFilter {
+  self.get_mip_filter()
+}
+
+///|
+pub fn RDSamplerState::repeat_u(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
+  self.get_repeat_u()
+}
+
+///|
+pub fn RDSamplerState::repeat_v(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
+  self.get_repeat_v()
+}
+
+///|
+pub fn RDSamplerState::repeat_w(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerRepeatMode {
+  self.get_repeat_w()
+}
+
+///|
+pub fn RDSamplerState::lod_bias(self : RDSamplerState) -> Double {
+  self.get_lod_bias()
+}
+
+///|
+pub fn RDSamplerState::use_anisotropy(self : RDSamplerState) -> Bool {
+  self.get_use_anisotropy()
+}
+
+///|
+pub fn RDSamplerState::anisotropy_max(self : RDSamplerState) -> Double {
+  self.get_anisotropy_max()
+}
+
+///|
+pub fn RDSamplerState::enable_compare(self : RDSamplerState) -> Bool {
+  self.get_enable_compare()
+}
+
+///|
+pub fn RDSamplerState::compare_op(
+  self : RDSamplerState,
+) -> RenderingDeviceCompareOperator {
+  self.get_compare_op()
+}
+
+///|
+pub fn RDSamplerState::min_lod(self : RDSamplerState) -> Double {
+  self.get_min_lod()
+}
+
+///|
+pub fn RDSamplerState::max_lod(self : RDSamplerState) -> Double {
+  self.get_max_lod()
+}
+
+///|
+pub fn RDSamplerState::border_color(
+  self : RDSamplerState,
+) -> RenderingDeviceSamplerBorderColor {
+  self.get_border_color()
+}
+
+///|
+pub fn RDSamplerState::unnormalized_uvw(self : RDSamplerState) -> Bool {
+  self.get_unnormalized_uvw()
 }
 
 ///|
@@ -3664,6 +4130,11 @@ pub fn RDShaderFile::get_base_error(self : RDShaderFile) -> String {
 }
 
 ///|
+pub fn RDShaderFile::base_error(self : RDShaderFile) -> String {
+  self.get_base_error()
+}
+
+///|
 pub struct RDShaderSPIRV {
   obj : @core.Gd
 }
@@ -3774,6 +4245,166 @@ pub fn RDShaderSPIRV::get_stage_compile_error(
 }
 
 ///|
+pub fn RDShaderSPIRV::bytecode_vertex(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_fragment(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_tesselation_control(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_tesselation_evaluation(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_compute(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_raygen(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_any_hit(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_closest_hit(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_miss(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::bytecode_intersection(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> @core.PackedByteArray {
+  self.get_stage_bytecode(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_vertex(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_fragment(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_tesselation_control(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_tesselation_evaluation(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_compute(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_raygen(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_any_hit(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_closest_hit(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_miss(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
+pub fn RDShaderSPIRV::compile_error_intersection(
+  self : RDShaderSPIRV,
+  stage : Int64,
+) -> String {
+  self.get_stage_compile_error(stage)
+}
+
+///|
 pub struct RDShaderSource {
   obj : @core.Gd
 }
@@ -3841,34 +4472,116 @@ pub fn RDShaderSource::get_stage_source(
 ///|
 pub fn RDShaderSource::set_language(
   self : RDShaderSource,
-  language : Int64,
+  language : RenderingDeviceShaderLanguage,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDShaderSource", "set_language", 3422186742L)
-  let language_variant = @core.Variant::from_int(language)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let language_storage = @core.encode_int64_storage(language.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [language_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(language_storage)],
+    ret_storage,
   )
-  language_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDShaderSource::get_language(self : RDShaderSource) -> Int64 {
+pub fn RDShaderSource::get_language(
+  self : RDShaderSource,
+) -> RenderingDeviceShaderLanguage {
   let bind = @raw.get_method_bind("RDShaderSource", "get_language", 1063538261L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceShaderLanguage::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn RDShaderSource::source_vertex(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_fragment(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_tesselation_control(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_tesselation_evaluation(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_compute(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_raygen(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_any_hit(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_closest_hit(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_miss(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::source_intersection(
+  self : RDShaderSource,
+  stage : Int64,
+) -> String {
+  self.get_stage_source(stage)
+}
+
+///|
+pub fn RDShaderSource::language(
+  self : RDShaderSource,
+) -> RenderingDeviceShaderLanguage {
+  self.get_language()
 }
 
 ///|
@@ -3894,34 +4607,27 @@ pub fn RDTextureFormat::as_ref_counted(self : RDTextureFormat) -> RefCounted {
 ///|
 pub fn RDTextureFormat::set_format(
   self : RDTextureFormat,
-  p_member : Int64,
+  p_member : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureFormat", "set_format", 565531219L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureFormat::get_format(self : RDTextureFormat) -> Int64 {
+pub fn RDTextureFormat::get_format(
+  self : RDTextureFormat,
+) -> RenderingDeviceDataFormat {
   let bind = @raw.get_method_bind("RDTextureFormat", "get_format", 2235804183L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDataFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4051,71 +4757,61 @@ pub fn RDTextureFormat::get_mipmaps(self : RDTextureFormat) -> Int64 {
 ///|
 pub fn RDTextureFormat::set_texture_type(
   self : RDTextureFormat,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDTextureFormat", "set_texture_type", 652343381L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureFormat::get_texture_type(self : RDTextureFormat) -> Int64 {
+pub fn RDTextureFormat::get_texture_type(
+  self : RDTextureFormat,
+) -> RenderingDeviceTextureType {
   let bind = @raw.get_method_bind(
     "RDTextureFormat", "get_texture_type", 4036357416L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDTextureFormat::set_samples(
   self : RDTextureFormat,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSamples,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureFormat", "set_samples", 3774171498L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureFormat::get_samples(self : RDTextureFormat) -> Int64 {
+pub fn RDTextureFormat::get_samples(
+  self : RDTextureFormat,
+) -> RenderingDeviceTextureSamples {
   let bind = @raw.get_method_bind("RDTextureFormat", "get_samples", 407791724L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSamples::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4214,41 +4910,98 @@ pub fn RDTextureFormat::get_is_discardable(self : RDTextureFormat) -> Bool {
 ///|
 pub fn RDTextureFormat::add_shareable_format(
   self : RDTextureFormat,
-  format : Int64,
+  format : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDTextureFormat", "add_shareable_format", 565531219L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn RDTextureFormat::remove_shareable_format(
   self : RDTextureFormat,
-  format : Int64,
+  format : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDTextureFormat", "remove_shareable_format", 565531219L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
+}
+
+///|
+pub fn RDTextureFormat::format(
+  self : RDTextureFormat,
+) -> RenderingDeviceDataFormat {
+  self.get_format()
+}
+
+///|
+pub fn RDTextureFormat::width(self : RDTextureFormat) -> Int64 {
+  self.get_width()
+}
+
+///|
+pub fn RDTextureFormat::height(self : RDTextureFormat) -> Int64 {
+  self.get_height()
+}
+
+///|
+pub fn RDTextureFormat::depth(self : RDTextureFormat) -> Int64 {
+  self.get_depth()
+}
+
+///|
+pub fn RDTextureFormat::array_layers(self : RDTextureFormat) -> Int64 {
+  self.get_array_layers()
+}
+
+///|
+pub fn RDTextureFormat::mipmaps(self : RDTextureFormat) -> Int64 {
+  self.get_mipmaps()
+}
+
+///|
+pub fn RDTextureFormat::texture_type(
+  self : RDTextureFormat,
+) -> RenderingDeviceTextureType {
+  self.get_texture_type()
+}
+
+///|
+pub fn RDTextureFormat::samples(
+  self : RDTextureFormat,
+) -> RenderingDeviceTextureSamples {
+  self.get_samples()
+}
+
+///|
+pub fn RDTextureFormat::usage_bits(self : RDTextureFormat) -> Int64 {
+  self.get_usage_bits()
+}
+
+///|
+pub fn RDTextureFormat::is_resolve_buffer(self : RDTextureFormat) -> Bool {
+  self.get_is_resolve_buffer()
+}
+
+///|
+pub fn RDTextureFormat::is_discardable(self : RDTextureFormat) -> Bool {
+  self.get_is_discardable()
 }
 
 ///|
@@ -4274,170 +5027,178 @@ pub fn RDTextureView::as_ref_counted(self : RDTextureView) -> RefCounted {
 ///|
 pub fn RDTextureView::set_format_override(
   self : RDTextureView,
-  p_member : Int64,
+  p_member : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDTextureView", "set_format_override", 565531219L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureView::get_format_override(self : RDTextureView) -> Int64 {
+pub fn RDTextureView::get_format_override(
+  self : RDTextureView,
+) -> RenderingDeviceDataFormat {
   let bind = @raw.get_method_bind(
     "RDTextureView", "get_format_override", 2235804183L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDataFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn RDTextureView::set_swizzle_r(
   self : RDTextureView,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureView", "set_swizzle_r", 3833362581L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureView::get_swizzle_r(self : RDTextureView) -> Int64 {
+pub fn RDTextureView::get_swizzle_r(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
   let bind = @raw.get_method_bind("RDTextureView", "get_swizzle_r", 4150792614L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDTextureView::set_swizzle_g(
   self : RDTextureView,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureView", "set_swizzle_g", 3833362581L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureView::get_swizzle_g(self : RDTextureView) -> Int64 {
+pub fn RDTextureView::get_swizzle_g(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
   let bind = @raw.get_method_bind("RDTextureView", "get_swizzle_g", 4150792614L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDTextureView::set_swizzle_b(
   self : RDTextureView,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureView", "set_swizzle_b", 3833362581L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureView::get_swizzle_b(self : RDTextureView) -> Int64 {
+pub fn RDTextureView::get_swizzle_b(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
   let bind = @raw.get_method_bind("RDTextureView", "get_swizzle_b", 4150792614L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn RDTextureView::set_swizzle_a(
   self : RDTextureView,
-  p_member : Int64,
+  p_member : RenderingDeviceTextureSwizzle,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDTextureView", "set_swizzle_a", 3833362581L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDTextureView::get_swizzle_a(self : RDTextureView) -> Int64 {
+pub fn RDTextureView::get_swizzle_a(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
   let bind = @raw.get_method_bind("RDTextureView", "get_swizzle_a", 4150792614L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceTextureSwizzle::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn RDTextureView::format_override(
+  self : RDTextureView,
+) -> RenderingDeviceDataFormat {
+  self.get_format_override()
+}
+
+///|
+pub fn RDTextureView::swizzle_r(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
+  self.get_swizzle_r()
+}
+
+///|
+pub fn RDTextureView::swizzle_g(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
+  self.get_swizzle_g()
+}
+
+///|
+pub fn RDTextureView::swizzle_b(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
+  self.get_swizzle_b()
+}
+
+///|
+pub fn RDTextureView::swizzle_a(
+  self : RDTextureView,
+) -> RenderingDeviceTextureSwizzle {
+  self.get_swizzle_a()
 }
 
 ///|
@@ -4461,33 +5222,31 @@ pub fn RDUniform::as_ref_counted(self : RDUniform) -> RefCounted {
 }
 
 ///|
-pub fn RDUniform::set_uniform_type(self : RDUniform, p_member : Int64) -> Unit {
+pub fn RDUniform::set_uniform_type(
+  self : RDUniform,
+  p_member : RenderingDeviceUniformType,
+) -> Unit {
   let bind = @raw.get_method_bind("RDUniform", "set_uniform_type", 1664894931L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDUniform::get_uniform_type(self : RDUniform) -> Int64 {
+pub fn RDUniform::get_uniform_type(
+  self : RDUniform,
+) -> RenderingDeviceUniformType {
   let bind = @raw.get_method_bind("RDUniform", "get_uniform_type", 475470040L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceUniformType::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4544,6 +5303,16 @@ pub fn RDUniform::get_ids(self : RDUniform) -> @core.GArray {
   let result = ret_variant.to_array()
   ret_variant.dispose()
   result
+}
+
+///|
+pub fn RDUniform::uniform_type(self : RDUniform) -> RenderingDeviceUniformType {
+  self.get_uniform_type()
+}
+
+///|
+pub fn RDUniform::binding(self : RDUniform) -> Int64 {
+  self.get_binding()
 }
 
 ///|
@@ -4655,36 +5424,29 @@ pub fn RDVertexAttribute::get_offset(self : RDVertexAttribute) -> Int64 {
 ///|
 pub fn RDVertexAttribute::set_format(
   self : RDVertexAttribute,
-  p_member : Int64,
+  p_member : RenderingDeviceDataFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind("RDVertexAttribute", "set_format", 565531219L)
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDVertexAttribute::get_format(self : RDVertexAttribute) -> Int64 {
+pub fn RDVertexAttribute::get_format(
+  self : RDVertexAttribute,
+) -> RenderingDeviceDataFormat {
   let bind = @raw.get_method_bind(
     "RDVertexAttribute", "get_format", 2235804183L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceDataFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4718,36 +5480,65 @@ pub fn RDVertexAttribute::get_stride(self : RDVertexAttribute) -> Int64 {
 ///|
 pub fn RDVertexAttribute::set_frequency(
   self : RDVertexAttribute,
-  p_member : Int64,
+  p_member : RenderingDeviceVertexFrequency,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "RDVertexAttribute", "set_frequency", 522141836L,
   )
-  let p_member_variant = @core.Variant::from_int(p_member)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let p_member_storage = @core.encode_int64_storage(p_member.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [p_member_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(p_member_storage)],
+    ret_storage,
   )
-  p_member_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn RDVertexAttribute::get_frequency(self : RDVertexAttribute) -> Int64 {
+pub fn RDVertexAttribute::get_frequency(
+  self : RDVertexAttribute,
+) -> RenderingDeviceVertexFrequency {
   let bind = @raw.get_method_bind(
     "RDVertexAttribute", "get_frequency", 4154106413L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  RenderingDeviceVertexFrequency::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+}
+
+///|
+pub fn RDVertexAttribute::binding(self : RDVertexAttribute) -> Int64 {
+  self.get_binding()
+}
+
+///|
+pub fn RDVertexAttribute::location(self : RDVertexAttribute) -> Int64 {
+  self.get_location()
+}
+
+///|
+pub fn RDVertexAttribute::offset(self : RDVertexAttribute) -> Int64 {
+  self.get_offset()
+}
+
+///|
+pub fn RDVertexAttribute::format(
+  self : RDVertexAttribute,
+) -> RenderingDeviceDataFormat {
+  self.get_format()
+}
+
+///|
+pub fn RDVertexAttribute::stride(self : RDVertexAttribute) -> Int64 {
+  self.get_stride()
+}
+
+///|
+pub fn RDVertexAttribute::frequency(
+  self : RDVertexAttribute,
+) -> RenderingDeviceVertexFrequency {
+  self.get_frequency()
 }

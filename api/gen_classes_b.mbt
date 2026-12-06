@@ -52,38 +52,43 @@ pub fn BackBufferCopy::get_rect(self : BackBufferCopy) -> @core.Rect2 {
 ///|
 pub fn BackBufferCopy::set_copy_mode(
   self : BackBufferCopy,
-  copy_mode : Int64,
+  copy_mode : BackBufferCopyCopyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BackBufferCopy", "set_copy_mode", 1713538590L,
   )
-  let copy_mode_variant = @core.Variant::from_int(copy_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let copy_mode_storage = @core.encode_int64_storage(copy_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [copy_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(copy_mode_storage)],
+    ret_storage,
   )
-  copy_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BackBufferCopy::get_copy_mode(self : BackBufferCopy) -> Int64 {
+pub fn BackBufferCopy::get_copy_mode(
+  self : BackBufferCopy,
+) -> BackBufferCopyCopyMode {
   let bind = @raw.get_method_bind(
     "BackBufferCopy", "get_copy_mode", 3271169440L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BackBufferCopyCopyMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn BackBufferCopy::copy_mode(
+  self : BackBufferCopy,
+) -> BackBufferCopyCopyMode {
+  self.get_copy_mode()
+}
+
+///|
+pub fn BackBufferCopy::rect(self : BackBufferCopy) -> @core.Rect2 {
+  self.get_rect()
 }
 
 ///|
@@ -244,33 +249,27 @@ pub fn BaseButton::is_disabled(self : BaseButton) -> Bool {
 }
 
 ///|
-pub fn BaseButton::set_action_mode(self : BaseButton, mode : Int64) -> Unit {
+pub fn BaseButton::set_action_mode(
+  self : BaseButton,
+  mode : BaseButtonActionMode,
+) -> Unit {
   let bind = @raw.get_method_bind("BaseButton", "set_action_mode", 1985162088L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseButton::get_action_mode(self : BaseButton) -> Int64 {
+pub fn BaseButton::get_action_mode(self : BaseButton) -> BaseButtonActionMode {
   let bind = @raw.get_method_bind("BaseButton", "get_action_mode", 2589712189L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseButtonActionMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -304,18 +303,11 @@ pub fn BaseButton::get_button_mask(self : BaseButton) -> Int64 {
 }
 
 ///|
-pub fn BaseButton::get_draw_mode(self : BaseButton) -> Int64 {
+pub fn BaseButton::get_draw_mode(self : BaseButton) -> BaseButtonDrawMode {
   let bind = @raw.get_method_bind("BaseButton", "get_draw_mode", 2492721305L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseButtonDrawMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -528,6 +520,56 @@ pub fn BaseButton::signal_toggled(self : BaseButton) -> @core.Signal {
 }
 
 ///|
+pub fn BaseButton::disabled(self : BaseButton) -> Bool {
+  self.is_disabled()
+}
+
+///|
+pub fn BaseButton::toggle_mode(self : BaseButton) -> Bool {
+  self.is_toggle_mode()
+}
+
+///|
+pub fn BaseButton::button_pressed(self : BaseButton) -> Bool {
+  self.is_pressed()
+}
+
+///|
+pub fn BaseButton::action_mode(self : BaseButton) -> BaseButtonActionMode {
+  self.get_action_mode()
+}
+
+///|
+pub fn BaseButton::button_mask(self : BaseButton) -> Int64 {
+  self.get_button_mask()
+}
+
+///|
+pub fn BaseButton::keep_pressed_outside(self : BaseButton) -> Bool {
+  self.is_keep_pressed_outside()
+}
+
+///|
+pub fn BaseButton::button_group(self : BaseButton) -> ButtonGroup {
+  self.get_button_group()
+}
+
+///|
+pub fn BaseButton::shortcut(self : BaseButton) -> Shortcut {
+  self.get_shortcut()
+}
+
+///|
+pub fn BaseButton::shortcut_feedback(self : BaseButton) -> Bool {
+  self.is_shortcut_feedback()
+}
+
+///|
+pub fn BaseButton::shortcut_in_tooltip(self : BaseButton) -> Bool {
+  self.is_shortcut_in_tooltip_enabled()
+}
+
+///|
 pub struct BaseMaterial3D {
   obj : @core.Gd
 }
@@ -577,75 +619,65 @@ pub fn BaseMaterial3D::get_albedo(self : BaseMaterial3D) -> @core.Color {
 ///|
 pub fn BaseMaterial3D::set_transparency(
   self : BaseMaterial3D,
-  transparency : Int64,
+  transparency : BaseMaterial3DTransparency,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_transparency", 3435651667L,
   )
-  let transparency_variant = @core.Variant::from_int(transparency)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let transparency_storage = @core.encode_int64_storage(transparency.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [transparency_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(transparency_storage)],
+    ret_storage,
   )
-  transparency_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_transparency(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_transparency(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTransparency {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_transparency", 990903061L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTransparency::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_alpha_antialiasing(
   self : BaseMaterial3D,
-  alpha_aa : Int64,
+  alpha_aa : BaseMaterial3DAlphaAntiAliasing,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_alpha_antialiasing", 3212649852L,
   )
-  let alpha_aa_variant = @core.Variant::from_int(alpha_aa)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alpha_aa_storage = @core.encode_int64_storage(alpha_aa.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alpha_aa_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alpha_aa_storage)],
+    ret_storage,
   )
-  alpha_aa_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_alpha_antialiasing(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_alpha_antialiasing(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DAlphaAntiAliasing {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_alpha_antialiasing", 2889939400L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DAlphaAntiAliasing::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -681,38 +713,31 @@ pub fn BaseMaterial3D::get_alpha_antialiasing_edge(
 ///|
 pub fn BaseMaterial3D::set_shading_mode(
   self : BaseMaterial3D,
-  shading_mode : Int64,
+  shading_mode : BaseMaterial3DShadingMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_shading_mode", 3368750322L,
   )
-  let shading_mode_variant = @core.Variant::from_int(shading_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shading_mode_storage = @core.encode_int64_storage(shading_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shading_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shading_mode_storage)],
+    ret_storage,
   )
-  shading_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_shading_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_shading_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DShadingMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_shading_mode", 2132070559L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DShadingMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1272,452 +1297,386 @@ pub fn BaseMaterial3D::get_point_size(self : BaseMaterial3D) -> Double {
 ///|
 pub fn BaseMaterial3D::set_detail_uv(
   self : BaseMaterial3D,
-  detail_uv : Int64,
+  detail_uv : BaseMaterial3DDetailUV,
 ) -> Unit {
   let bind = @raw.get_method_bind("BaseMaterial3D", "set_detail_uv", 456801921L)
-  let detail_uv_variant = @core.Variant::from_int(detail_uv)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let detail_uv_storage = @core.encode_int64_storage(detail_uv.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [detail_uv_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(detail_uv_storage)],
+    ret_storage,
   )
-  detail_uv_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_detail_uv(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_detail_uv(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDetailUV {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_detail_uv", 2306920512L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DDetailUV::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_blend_mode(
   self : BaseMaterial3D,
-  blend_mode : Int64,
+  blend_mode : BaseMaterial3DBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_blend_mode", 2830186259L,
   )
-  let blend_mode_variant = @core.Variant::from_int(blend_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_mode_storage = @core.encode_int64_storage(blend_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [blend_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(blend_mode_storage)],
+    ret_storage,
   )
-  blend_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_blend_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_blend_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBlendMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_blend_mode", 4022690962L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DBlendMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_depth_draw_mode(
   self : BaseMaterial3D,
-  depth_draw_mode : Int64,
+  depth_draw_mode : BaseMaterial3DDepthDrawMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_depth_draw_mode", 1456584748L,
   )
-  let depth_draw_mode_variant = @core.Variant::from_int(depth_draw_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let depth_draw_mode_storage = @core.encode_int64_storage(
+    depth_draw_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [depth_draw_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(depth_draw_mode_storage)],
+    ret_storage,
   )
-  depth_draw_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_depth_draw_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_depth_draw_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDepthDrawMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_depth_draw_mode", 2578197639L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DDepthDrawMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_depth_test(
   self : BaseMaterial3D,
-  depth_test : Int64,
+  depth_test : BaseMaterial3DDepthTest,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_depth_test", 3918692338L,
   )
-  let depth_test_variant = @core.Variant::from_int(depth_test)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let depth_test_storage = @core.encode_int64_storage(depth_test.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [depth_test_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(depth_test_storage)],
+    ret_storage,
   )
-  depth_test_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_depth_test(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_depth_test(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDepthTest {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_depth_test", 3434785811L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DDepthTest::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_cull_mode(
   self : BaseMaterial3D,
-  cull_mode : Int64,
+  cull_mode : BaseMaterial3DCullMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_cull_mode", 2338909218L,
   )
-  let cull_mode_variant = @core.Variant::from_int(cull_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let cull_mode_storage = @core.encode_int64_storage(cull_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [cull_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(cull_mode_storage)],
+    ret_storage,
   )
-  cull_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_cull_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_cull_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DCullMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_cull_mode", 1941499586L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DCullMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_diffuse_mode(
   self : BaseMaterial3D,
-  diffuse_mode : Int64,
+  diffuse_mode : BaseMaterial3DDiffuseMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_diffuse_mode", 1045299638L,
   )
-  let diffuse_mode_variant = @core.Variant::from_int(diffuse_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let diffuse_mode_storage = @core.encode_int64_storage(diffuse_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [diffuse_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(diffuse_mode_storage)],
+    ret_storage,
   )
-  diffuse_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_diffuse_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_diffuse_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDiffuseMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_diffuse_mode", 3973617136L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DDiffuseMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_specular_mode(
   self : BaseMaterial3D,
-  specular_mode : Int64,
+  specular_mode : BaseMaterial3DSpecularMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_specular_mode", 584737147L,
   )
-  let specular_mode_variant = @core.Variant::from_int(specular_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let specular_mode_storage = @core.encode_int64_storage(
+    specular_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [specular_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(specular_mode_storage)],
+    ret_storage,
   )
-  specular_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_specular_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_specular_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DSpecularMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_specular_mode", 2569953298L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DSpecularMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_flag(
   self : BaseMaterial3D,
-  flag : Int64,
+  flag : BaseMaterial3DFlags,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("BaseMaterial3D", "set_flag", 3070159527L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enable_storage = @core.encode_bool_storage(enable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), enable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(enable_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  enable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_flag(self : BaseMaterial3D, flag : Int64) -> Bool {
+pub fn BaseMaterial3D::get_flag(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
   let bind = @raw.get_method_bind("BaseMaterial3D", "get_flag", 1286410065L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn BaseMaterial3D::set_texture_filter(
   self : BaseMaterial3D,
-  mode : Int64,
+  mode : BaseMaterial3DTextureFilter,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_texture_filter", 22904437L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_texture_filter(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_texture_filter(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureFilter {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_texture_filter", 3289213076L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureFilter::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_feature(
   self : BaseMaterial3D,
-  feature : Int64,
+  feature : BaseMaterial3DFeature,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("BaseMaterial3D", "set_feature", 2819288693L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let enable_variant = @core.Variant::from_bool(enable)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let enable_storage = @core.encode_bool_storage(enable)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr(), enable_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage), @raw.storage_ptr(enable_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  enable_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BaseMaterial3D::get_feature(
   self : BaseMaterial3D,
-  feature : Int64,
+  feature : BaseMaterial3DFeature,
 ) -> Bool {
   let bind = @raw.get_method_bind("BaseMaterial3D", "get_feature", 1965241794L)
-  let feature_variant = @core.Variant::from_int(feature)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let feature_storage = @core.encode_int64_storage(feature.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [feature_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(feature_storage)],
+    ret_storage,
   )
-  feature_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn BaseMaterial3D::set_texture(
   self : BaseMaterial3D,
-  param : Int64,
+  param : BaseMaterial3DTextureParam,
   texture : Texture2D,
 ) -> Unit {
   let bind = @raw.get_method_bind("BaseMaterial3D", "set_texture", 464208135L)
-  let param_variant = @core.Variant::from_int(param)
-  let texture_variant = @core.Variant::from_object(texture.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let texture_storage = @core.encode_object_storage(texture.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), texture_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(texture_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  texture_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BaseMaterial3D::get_texture(
   self : BaseMaterial3D,
-  param : Int64,
+  param : BaseMaterial3DTextureParam,
 ) -> Texture2D {
   let bind = @raw.get_method_bind("BaseMaterial3D", "get_texture", 329605813L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = Texture2D::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  Texture2D::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn BaseMaterial3D::set_detail_blend_mode(
   self : BaseMaterial3D,
-  detail_blend_mode : Int64,
+  detail_blend_mode : BaseMaterial3DBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_detail_blend_mode", 2830186259L,
   )
-  let detail_blend_mode_variant = @core.Variant::from_int(detail_blend_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let detail_blend_mode_storage = @core.encode_int64_storage(
+    detail_blend_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [detail_blend_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(detail_blend_mode_storage)],
+    ret_storage,
   )
-  detail_blend_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_detail_blend_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_detail_blend_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBlendMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_detail_blend_mode", 4022690962L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DBlendMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1907,38 +1866,33 @@ pub fn BaseMaterial3D::get_uv2_triplanar_blend_sharpness(
 ///|
 pub fn BaseMaterial3D::set_billboard_mode(
   self : BaseMaterial3D,
-  mode : Int64,
+  mode : BaseMaterial3DBillboardMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_billboard_mode", 4202036497L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_billboard_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_billboard_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBillboardMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_billboard_mode", 1283840139L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DBillboardMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2203,38 +2157,33 @@ pub fn BaseMaterial3D::get_grow(self : BaseMaterial3D) -> Double {
 ///|
 pub fn BaseMaterial3D::set_emission_operator(
   self : BaseMaterial3D,
-  operator : Int64,
+  operator : BaseMaterial3DEmissionOperator,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_emission_operator", 3825128922L,
   )
-  let operator_variant = @core.Variant::from_int(operator)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let operator_storage = @core.encode_int64_storage(operator.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [operator_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(operator_storage)],
+    ret_storage,
   )
-  operator_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_emission_operator(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_emission_operator(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DEmissionOperator {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_emission_operator", 974205018L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DEmissionOperator::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2354,155 +2303,129 @@ pub fn BaseMaterial3D::is_grow_enabled(self : BaseMaterial3D) -> Bool {
 ///|
 pub fn BaseMaterial3D::set_metallic_texture_channel(
   self : BaseMaterial3D,
-  channel : Int64,
+  channel : BaseMaterial3DTextureChannel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_metallic_texture_channel", 744167988L,
   )
-  let channel_variant = @core.Variant::from_int(channel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let channel_storage = @core.encode_int64_storage(channel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [channel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(channel_storage)],
+    ret_storage,
   )
-  channel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BaseMaterial3D::get_metallic_texture_channel(
   self : BaseMaterial3D,
-) -> Int64 {
+) -> BaseMaterial3DTextureChannel {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_metallic_texture_channel", 568133867L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureChannel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_roughness_texture_channel(
   self : BaseMaterial3D,
-  channel : Int64,
+  channel : BaseMaterial3DTextureChannel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_roughness_texture_channel", 744167988L,
   )
-  let channel_variant = @core.Variant::from_int(channel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let channel_storage = @core.encode_int64_storage(channel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [channel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(channel_storage)],
+    ret_storage,
   )
-  channel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BaseMaterial3D::get_roughness_texture_channel(
   self : BaseMaterial3D,
-) -> Int64 {
+) -> BaseMaterial3DTextureChannel {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_roughness_texture_channel", 568133867L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureChannel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_ao_texture_channel(
   self : BaseMaterial3D,
-  channel : Int64,
+  channel : BaseMaterial3DTextureChannel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_ao_texture_channel", 744167988L,
   )
-  let channel_variant = @core.Variant::from_int(channel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let channel_storage = @core.encode_int64_storage(channel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [channel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(channel_storage)],
+    ret_storage,
   )
-  channel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_ao_texture_channel(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_ao_texture_channel(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureChannel {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_ao_texture_channel", 568133867L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureChannel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
 pub fn BaseMaterial3D::set_refraction_texture_channel(
   self : BaseMaterial3D,
-  channel : Int64,
+  channel : BaseMaterial3DTextureChannel,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_refraction_texture_channel", 744167988L,
   )
-  let channel_variant = @core.Variant::from_int(channel)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let channel_storage = @core.encode_int64_storage(channel.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [channel_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(channel_storage)],
+    ret_storage,
   )
-  channel_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BaseMaterial3D::get_refraction_texture_channel(
   self : BaseMaterial3D,
-) -> Int64 {
+) -> BaseMaterial3DTextureChannel {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_refraction_texture_channel", 568133867L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DTextureChannel::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2622,38 +2545,33 @@ pub fn BaseMaterial3D::get_msdf_outline_size(self : BaseMaterial3D) -> Double {
 ///|
 pub fn BaseMaterial3D::set_distance_fade(
   self : BaseMaterial3D,
-  mode : Int64,
+  mode : BaseMaterial3DDistanceFadeMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_distance_fade", 1379478617L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_distance_fade(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_distance_fade(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDistanceFadeMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_distance_fade", 2694575734L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DDistanceFadeMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2775,38 +2693,31 @@ pub fn BaseMaterial3D::get_fov_override(self : BaseMaterial3D) -> Double {
 ///|
 pub fn BaseMaterial3D::set_stencil_mode(
   self : BaseMaterial3D,
-  stencil_mode : Int64,
+  stencil_mode : BaseMaterial3DStencilMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_stencil_mode", 2272367200L,
   )
-  let stencil_mode_variant = @core.Variant::from_int(stencil_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stencil_mode_storage = @core.encode_int64_storage(stencil_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [stencil_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(stencil_mode_storage)],
+    ret_storage,
   )
-  stencil_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_stencil_mode(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_stencil_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DStencilMode {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_stencil_mode", 2908443456L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DStencilMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2840,38 +2751,35 @@ pub fn BaseMaterial3D::get_stencil_flags(self : BaseMaterial3D) -> Int64 {
 ///|
 pub fn BaseMaterial3D::set_stencil_compare(
   self : BaseMaterial3D,
-  stencil_compare : Int64,
+  stencil_compare : BaseMaterial3DStencilCompare,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "set_stencil_compare", 3741726481L,
   )
-  let stencil_compare_variant = @core.Variant::from_int(stencil_compare)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let stencil_compare_storage = @core.encode_int64_storage(
+    stencil_compare.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [stencil_compare_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(stencil_compare_storage)],
+    ret_storage,
   )
-  stencil_compare_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BaseMaterial3D::get_stencil_compare(self : BaseMaterial3D) -> Int64 {
+pub fn BaseMaterial3D::get_stencil_compare(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DStencilCompare {
   let bind = @raw.get_method_bind(
     "BaseMaterial3D", "get_stencil_compare", 2824600492L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BaseMaterial3DStencilCompare::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -2965,6 +2873,890 @@ pub fn BaseMaterial3D::get_stencil_effect_outline_thickness(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn BaseMaterial3D::transparency(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTransparency {
+  self.get_transparency()
+}
+
+///|
+pub fn BaseMaterial3D::alpha_scissor_threshold(self : BaseMaterial3D) -> Double {
+  self.get_alpha_scissor_threshold()
+}
+
+///|
+pub fn BaseMaterial3D::alpha_hash_scale(self : BaseMaterial3D) -> Double {
+  self.get_alpha_hash_scale()
+}
+
+///|
+pub fn BaseMaterial3D::alpha_antialiasing_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DAlphaAntiAliasing {
+  self.get_alpha_antialiasing()
+}
+
+///|
+pub fn BaseMaterial3D::alpha_antialiasing_edge(self : BaseMaterial3D) -> Double {
+  self.get_alpha_antialiasing_edge()
+}
+
+///|
+pub fn BaseMaterial3D::blend_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBlendMode {
+  self.get_blend_mode()
+}
+
+///|
+pub fn BaseMaterial3D::cull_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DCullMode {
+  self.get_cull_mode()
+}
+
+///|
+pub fn BaseMaterial3D::depth_draw_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDepthDrawMode {
+  self.get_depth_draw_mode()
+}
+
+///|
+pub fn BaseMaterial3D::no_depth_test(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::depth_test(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDepthTest {
+  self.get_depth_test()
+}
+
+///|
+pub fn BaseMaterial3D::shading_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DShadingMode {
+  self.get_shading_mode()
+}
+
+///|
+pub fn BaseMaterial3D::diffuse_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDiffuseMode {
+  self.get_diffuse_mode()
+}
+
+///|
+pub fn BaseMaterial3D::specular_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DSpecularMode {
+  self.get_specular_mode()
+}
+
+///|
+pub fn BaseMaterial3D::disable_ambient_light(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::disable_fog(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::disable_specular_occlusion(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::vertex_color_use_as_albedo(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::vertex_color_is_srgb(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::albedo_color(self : BaseMaterial3D) -> @core.Color {
+  self.get_albedo()
+}
+
+///|
+pub fn BaseMaterial3D::albedo_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::albedo_texture_force_srgb(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::albedo_texture_msdf(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::orm_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::metallic(self : BaseMaterial3D) -> Double {
+  self.get_metallic()
+}
+
+///|
+pub fn BaseMaterial3D::metallic_specular(self : BaseMaterial3D) -> Double {
+  self.get_specular()
+}
+
+///|
+pub fn BaseMaterial3D::metallic_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::metallic_texture_channel(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureChannel {
+  self.get_metallic_texture_channel()
+}
+
+///|
+pub fn BaseMaterial3D::roughness(self : BaseMaterial3D) -> Double {
+  self.get_roughness()
+}
+
+///|
+pub fn BaseMaterial3D::roughness_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::roughness_texture_channel(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureChannel {
+  self.get_roughness_texture_channel()
+}
+
+///|
+pub fn BaseMaterial3D::emission_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::emission(self : BaseMaterial3D) -> @core.Color {
+  self.get_emission()
+}
+
+///|
+pub fn BaseMaterial3D::emission_energy_multiplier(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_emission_energy_multiplier()
+}
+
+///|
+pub fn BaseMaterial3D::emission_intensity(self : BaseMaterial3D) -> Double {
+  self.get_emission_intensity()
+}
+
+///|
+pub fn BaseMaterial3D::emission_operator(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DEmissionOperator {
+  self.get_emission_operator()
+}
+
+///|
+pub fn BaseMaterial3D::emission_on_uv2(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::emission_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::normal_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::normal_scale(self : BaseMaterial3D) -> Double {
+  self.get_normal_scale()
+}
+
+///|
+pub fn BaseMaterial3D::normal_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::bent_normal_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::bent_normal_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::rim_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::rim(self : BaseMaterial3D) -> Double {
+  self.get_rim()
+}
+
+///|
+pub fn BaseMaterial3D::rim_tint(self : BaseMaterial3D) -> Double {
+  self.get_rim_tint()
+}
+
+///|
+pub fn BaseMaterial3D::rim_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::clearcoat_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::clearcoat(self : BaseMaterial3D) -> Double {
+  self.get_clearcoat()
+}
+
+///|
+pub fn BaseMaterial3D::clearcoat_roughness(self : BaseMaterial3D) -> Double {
+  self.get_clearcoat_roughness()
+}
+
+///|
+pub fn BaseMaterial3D::clearcoat_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::anisotropy_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::anisotropy(self : BaseMaterial3D) -> Double {
+  self.get_anisotropy()
+}
+
+///|
+pub fn BaseMaterial3D::anisotropy_flowmap(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::ao_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::ao_light_affect(self : BaseMaterial3D) -> Double {
+  self.get_ao_light_affect()
+}
+
+///|
+pub fn BaseMaterial3D::ao_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::ao_on_uv2(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::ao_texture_channel(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureChannel {
+  self.get_ao_texture_channel()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_scale(self : BaseMaterial3D) -> Double {
+  self.get_heightmap_scale()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_deep_parallax(self : BaseMaterial3D) -> Bool {
+  self.is_heightmap_deep_parallax_enabled()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_min_layers(self : BaseMaterial3D) -> Int64 {
+  self.get_heightmap_deep_parallax_min_layers()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_max_layers(self : BaseMaterial3D) -> Int64 {
+  self.get_heightmap_deep_parallax_max_layers()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_flip_tangent(self : BaseMaterial3D) -> Bool {
+  self.get_heightmap_deep_parallax_flip_tangent()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_flip_binormal(self : BaseMaterial3D) -> Bool {
+  self.get_heightmap_deep_parallax_flip_binormal()
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::heightmap_flip_texture(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_strength(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_subsurface_scattering_strength()
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_skin_mode(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_transmittance_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_transmittance_color(
+  self : BaseMaterial3D,
+) -> @core.Color {
+  self.get_transmittance_color()
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_transmittance_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_transmittance_depth(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_transmittance_depth()
+}
+
+///|
+pub fn BaseMaterial3D::subsurf_scatter_transmittance_boost(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_transmittance_boost()
+}
+
+///|
+pub fn BaseMaterial3D::backlight_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::backlight(self : BaseMaterial3D) -> @core.Color {
+  self.get_backlight()
+}
+
+///|
+pub fn BaseMaterial3D::backlight_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::refraction_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::refraction_scale(self : BaseMaterial3D) -> Double {
+  self.get_refraction()
+}
+
+///|
+pub fn BaseMaterial3D::refraction_texture(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::refraction_texture_channel(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureChannel {
+  self.get_refraction_texture_channel()
+}
+
+///|
+pub fn BaseMaterial3D::detail_enabled(
+  self : BaseMaterial3D,
+  feature : BaseMaterial3DFeature,
+) -> Bool {
+  self.get_feature(feature)
+}
+
+///|
+pub fn BaseMaterial3D::detail_mask(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::detail_blend_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBlendMode {
+  self.get_detail_blend_mode()
+}
+
+///|
+pub fn BaseMaterial3D::detail_uv_layer(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDetailUV {
+  self.get_detail_uv()
+}
+
+///|
+pub fn BaseMaterial3D::detail_albedo(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::detail_normal(
+  self : BaseMaterial3D,
+  param : BaseMaterial3DTextureParam,
+) -> Texture2D {
+  self.get_texture(param)
+}
+
+///|
+pub fn BaseMaterial3D::uv1_scale(self : BaseMaterial3D) -> @core.Vector3 {
+  self.get_uv1_scale()
+}
+
+///|
+pub fn BaseMaterial3D::uv1_offset(self : BaseMaterial3D) -> @core.Vector3 {
+  self.get_uv1_offset()
+}
+
+///|
+pub fn BaseMaterial3D::uv1_triplanar(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::uv1_triplanar_sharpness(self : BaseMaterial3D) -> Double {
+  self.get_uv1_triplanar_blend_sharpness()
+}
+
+///|
+pub fn BaseMaterial3D::uv1_world_triplanar(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::uv2_scale(self : BaseMaterial3D) -> @core.Vector3 {
+  self.get_uv2_scale()
+}
+
+///|
+pub fn BaseMaterial3D::uv2_offset(self : BaseMaterial3D) -> @core.Vector3 {
+  self.get_uv2_offset()
+}
+
+///|
+pub fn BaseMaterial3D::uv2_triplanar(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::uv2_triplanar_sharpness(self : BaseMaterial3D) -> Double {
+  self.get_uv2_triplanar_blend_sharpness()
+}
+
+///|
+pub fn BaseMaterial3D::uv2_world_triplanar(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::texture_filter(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DTextureFilter {
+  self.get_texture_filter()
+}
+
+///|
+pub fn BaseMaterial3D::texture_repeat(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::disable_receive_shadows(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::shadow_to_opacity(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::billboard_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DBillboardMode {
+  self.get_billboard_mode()
+}
+
+///|
+pub fn BaseMaterial3D::billboard_keep_scale(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::particles_anim_h_frames(self : BaseMaterial3D) -> Int64 {
+  self.get_particles_anim_h_frames()
+}
+
+///|
+pub fn BaseMaterial3D::particles_anim_v_frames(self : BaseMaterial3D) -> Int64 {
+  self.get_particles_anim_v_frames()
+}
+
+///|
+pub fn BaseMaterial3D::particles_anim_loop(self : BaseMaterial3D) -> Bool {
+  self.get_particles_anim_loop()
+}
+
+///|
+pub fn BaseMaterial3D::grow(self : BaseMaterial3D) -> Bool {
+  self.is_grow_enabled()
+}
+
+///|
+pub fn BaseMaterial3D::grow_amount(self : BaseMaterial3D) -> Double {
+  self.get_grow()
+}
+
+///|
+pub fn BaseMaterial3D::fixed_size(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::use_point_size(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::point_size(self : BaseMaterial3D) -> Double {
+  self.get_point_size()
+}
+
+///|
+pub fn BaseMaterial3D::use_particle_trails(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::use_z_clip_scale(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::z_clip_scale(self : BaseMaterial3D) -> Double {
+  self.get_z_clip_scale()
+}
+
+///|
+pub fn BaseMaterial3D::use_fov_override(
+  self : BaseMaterial3D,
+  flag : BaseMaterial3DFlags,
+) -> Bool {
+  self.get_flag(flag)
+}
+
+///|
+pub fn BaseMaterial3D::fov_override(self : BaseMaterial3D) -> Double {
+  self.get_fov_override()
+}
+
+///|
+pub fn BaseMaterial3D::proximity_fade_enabled(self : BaseMaterial3D) -> Bool {
+  self.is_proximity_fade_enabled()
+}
+
+///|
+pub fn BaseMaterial3D::proximity_fade_distance(self : BaseMaterial3D) -> Double {
+  self.get_proximity_fade_distance()
+}
+
+///|
+pub fn BaseMaterial3D::msdf_pixel_range(self : BaseMaterial3D) -> Double {
+  self.get_msdf_pixel_range()
+}
+
+///|
+pub fn BaseMaterial3D::msdf_outline_size(self : BaseMaterial3D) -> Double {
+  self.get_msdf_outline_size()
+}
+
+///|
+pub fn BaseMaterial3D::distance_fade_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DDistanceFadeMode {
+  self.get_distance_fade()
+}
+
+///|
+pub fn BaseMaterial3D::distance_fade_min_distance(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_distance_fade_min_distance()
+}
+
+///|
+pub fn BaseMaterial3D::distance_fade_max_distance(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_distance_fade_max_distance()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_mode(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DStencilMode {
+  self.get_stencil_mode()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_flags(self : BaseMaterial3D) -> Int64 {
+  self.get_stencil_flags()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_compare(
+  self : BaseMaterial3D,
+) -> BaseMaterial3DStencilCompare {
+  self.get_stencil_compare()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_reference(self : BaseMaterial3D) -> Int64 {
+  self.get_stencil_reference()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_color(self : BaseMaterial3D) -> @core.Color {
+  self.get_stencil_effect_color()
+}
+
+///|
+pub fn BaseMaterial3D::stencil_outline_thickness(
+  self : BaseMaterial3D,
+) -> Double {
+  self.get_stencil_effect_outline_thickness()
 }
 
 ///|
@@ -3208,34 +4000,32 @@ pub fn BlitMaterial::as_material(self : BlitMaterial) -> Material {
 ///|
 pub fn BlitMaterial::set_blend_mode(
   self : BlitMaterial,
-  blend_mode : Int64,
+  blend_mode : BlitMaterialBlendMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("BlitMaterial", "set_blend_mode", 80206916L)
-  let blend_mode_variant = @core.Variant::from_int(blend_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let blend_mode_storage = @core.encode_int64_storage(blend_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [blend_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(blend_mode_storage)],
+    ret_storage,
   )
-  blend_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BlitMaterial::get_blend_mode(self : BlitMaterial) -> Int64 {
+pub fn BlitMaterial::get_blend_mode(
+  self : BlitMaterial,
+) -> BlitMaterialBlendMode {
   let bind = @raw.get_method_bind("BlitMaterial", "get_blend_mode", 4234246416L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BlitMaterialBlendMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn BlitMaterial::blend_mode(self : BlitMaterial) -> BlitMaterialBlendMode {
+  self.get_blend_mode()
 }
 
 ///|
@@ -3378,6 +4168,11 @@ pub fn Bone2D::get_bone_angle(self : Bone2D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn Bone2D::rest(self : Bone2D) -> @core.Transform2D {
+  self.get_rest()
 }
 
 ///|
@@ -3587,6 +4382,33 @@ pub fn BoneAttachment3D::get_external_skeleton(
 }
 
 ///|
+pub fn BoneAttachment3D::bone_name(self : BoneAttachment3D) -> String {
+  self.get_bone_name()
+}
+
+///|
+pub fn BoneAttachment3D::bone_idx(self : BoneAttachment3D) -> Int64 {
+  self.get_bone_idx()
+}
+
+///|
+pub fn BoneAttachment3D::override_pose(self : BoneAttachment3D) -> Bool {
+  self.get_override_pose()
+}
+
+///|
+pub fn BoneAttachment3D::use_external_skeleton(self : BoneAttachment3D) -> Bool {
+  self.get_use_external_skeleton()
+}
+
+///|
+pub fn BoneAttachment3D::external_skeleton(
+  self : BoneAttachment3D,
+) -> @core.NodePath {
+  self.get_external_skeleton()
+}
+
+///|
 pub struct BoneConstraint3D {
   obj : @core.Gd
 }
@@ -3743,45 +4565,41 @@ pub fn BoneConstraint3D::get_apply_bone(
 pub fn BoneConstraint3D::set_reference_type(
   self : BoneConstraint3D,
   index : Int64,
-  type_ : Int64,
+  type_ : BoneConstraint3DReferenceType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BoneConstraint3D", "set_reference_type", 1830520418L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), type__variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(type__storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BoneConstraint3D::get_reference_type(
   self : BoneConstraint3D,
   index : Int64,
-) -> Int64 {
+) -> BoneConstraint3DReferenceType {
   let bind = @raw.get_method_bind(
     "BoneConstraint3D", "get_reference_type", 3456416152L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  BoneConstraint3DReferenceType::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -4119,6 +4937,11 @@ pub fn BoneMap::signal_profile_updated(self : BoneMap) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn BoneMap::profile(self : BoneMap) -> SkeletonProfile {
+  self.get_profile()
 }
 
 ///|
@@ -4495,45 +5318,43 @@ pub fn BoneTwistDisperser3D::is_end_bone_extended(
 pub fn BoneTwistDisperser3D::set_end_bone_direction(
   self : BoneTwistDisperser3D,
   index : Int64,
-  bone_direction : Int64,
+  bone_direction : SkeletonModifier3DBoneDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BoneTwistDisperser3D", "set_end_bone_direction", 2838484201L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let bone_direction_variant = @core.Variant::from_int(bone_direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let bone_direction_storage = @core.encode_int64_storage(
+    bone_direction.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), bone_direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(bone_direction_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  bone_direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BoneTwistDisperser3D::get_end_bone_direction(
   self : BoneTwistDisperser3D,
   index : Int64,
-) -> Int64 {
+) -> SkeletonModifier3DBoneDirection {
   let bind = @raw.get_method_bind(
     "BoneTwistDisperser3D", "get_end_bone_direction", 1843036459L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  SkeletonModifier3DBoneDirection::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -4621,45 +5442,43 @@ pub fn BoneTwistDisperser3D::get_twist_from(
 pub fn BoneTwistDisperser3D::set_disperse_mode(
   self : BoneTwistDisperser3D,
   index : Int64,
-  disperse_mode : Int64,
+  disperse_mode : BoneTwistDisperser3DDisperseMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "BoneTwistDisperser3D", "set_disperse_mode", 2954194337L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let disperse_mode_variant = @core.Variant::from_int(disperse_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let disperse_mode_storage = @core.encode_int64_storage(
+    disperse_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), disperse_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(disperse_mode_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  disperse_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn BoneTwistDisperser3D::get_disperse_mode(
   self : BoneTwistDisperser3D,
   index : Int64,
-) -> Int64 {
+) -> BoneTwistDisperser3DDisperseMode {
   let bind = @raw.get_method_bind(
     "BoneTwistDisperser3D", "get_disperse_mode", 1326397005L,
   )
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  BoneTwistDisperser3DDisperseMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -4857,6 +5676,20 @@ pub fn BoneTwistDisperser3D::get_joint_count(
 }
 
 ///|
+pub fn BoneTwistDisperser3D::mutable_bone_axes(
+  self : BoneTwistDisperser3D,
+) -> Bool {
+  self.are_bone_axes_mutable()
+}
+
+///|
+pub fn BoneTwistDisperser3D::setting_count(
+  self : BoneTwistDisperser3D,
+) -> Int64 {
+  self.get_setting_count()
+}
+
+///|
 pub struct BoxContainer {
   obj : @core.Gd
 }
@@ -4893,34 +5726,27 @@ pub fn BoxContainer::add_spacer(self : BoxContainer, begin : Bool) -> Control {
 ///|
 pub fn BoxContainer::set_alignment(
   self : BoxContainer,
-  alignment : Int64,
+  alignment : BoxContainerAlignmentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("BoxContainer", "set_alignment", 2456745134L)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn BoxContainer::get_alignment(self : BoxContainer) -> Int64 {
+pub fn BoxContainer::get_alignment(
+  self : BoxContainer,
+) -> BoxContainerAlignmentMode {
   let bind = @raw.get_method_bind("BoxContainer", "get_alignment", 1915476527L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  BoxContainerAlignmentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4942,6 +5768,18 @@ pub fn BoxContainer::is_vertical(self : BoxContainer) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn BoxContainer::alignment(
+  self : BoxContainer,
+) -> BoxContainerAlignmentMode {
+  self.get_alignment()
+}
+
+///|
+pub fn BoxContainer::vertical(self : BoxContainer) -> Bool {
+  self.is_vertical()
 }
 
 ///|
@@ -5056,6 +5894,26 @@ pub fn BoxMesh::get_subdivide_depth(self : BoxMesh) -> Int64 {
 }
 
 ///|
+pub fn BoxMesh::size(self : BoxMesh) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn BoxMesh::subdivide_width(self : BoxMesh) -> Int64 {
+  self.get_subdivide_width()
+}
+
+///|
+pub fn BoxMesh::subdivide_height(self : BoxMesh) -> Int64 {
+  self.get_subdivide_height()
+}
+
+///|
+pub fn BoxMesh::subdivide_depth(self : BoxMesh) -> Int64 {
+  self.get_subdivide_depth()
+}
+
+///|
 pub struct BoxOccluder3D {
   obj : @core.Gd
 }
@@ -5103,6 +5961,11 @@ pub fn BoxOccluder3D::get_size(self : BoxOccluder3D) -> @core.Vector3 {
 }
 
 ///|
+pub fn BoxOccluder3D::size(self : BoxOccluder3D) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
 pub struct BoxShape3D {
   obj : @core.Gd
 }
@@ -5144,6 +6007,11 @@ pub fn BoxShape3D::get_size(self : BoxShape3D) -> @core.Vector3 {
   )
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.Vector3::from_storage(ret_storage)
+}
+
+///|
+pub fn BoxShape3D::size(self : BoxShape3D) -> @core.Vector3 {
+  self.get_size()
 }
 
 ///|
@@ -5208,68 +6076,59 @@ pub fn Button::get_text(self : Button) -> String {
 ///|
 pub fn Button::set_text_overrun_behavior(
   self : Button,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Button", "set_text_overrun_behavior", 1008890932L,
   )
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(overrun_behavior_storage)],
+    ret_storage,
   )
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_text_overrun_behavior(self : Button) -> Int64 {
+pub fn Button::get_text_overrun_behavior(
+  self : Button,
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "Button", "get_text_overrun_behavior", 3779142101L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Button::set_autowrap_mode(self : Button, autowrap_mode : Int64) -> Unit {
+pub fn Button::set_autowrap_mode(
+  self : Button,
+  autowrap_mode : TextServerAutowrapMode,
+) -> Unit {
   let bind = @raw.get_method_bind("Button", "set_autowrap_mode", 3289138044L)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_autowrap_mode(self : Button) -> Int64 {
+pub fn Button::get_autowrap_mode(self : Button) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("Button", "get_autowrap_mode", 1549071663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5310,33 +6169,27 @@ pub fn Button::get_autowrap_trim_flags(self : Button) -> Int64 {
 }
 
 ///|
-pub fn Button::set_text_direction(self : Button, direction : Int64) -> Unit {
+pub fn Button::set_text_direction(
+  self : Button,
+  direction : ControlTextDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("Button", "set_text_direction", 119160795L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_text_direction(self : Button) -> Int64 {
+pub fn Button::get_text_direction(self : Button) -> ControlTextDirection {
   let bind = @raw.get_method_bind("Button", "get_text_direction", 797257663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5442,105 +6295,83 @@ pub fn Button::get_clip_text(self : Button) -> Bool {
 }
 
 ///|
-pub fn Button::set_text_alignment(self : Button, alignment : Int64) -> Unit {
+pub fn Button::set_text_alignment(
+  self : Button,
+  alignment : HorizontalAlignment,
+) -> Unit {
   let bind = @raw.get_method_bind("Button", "set_text_alignment", 2312603777L)
-  let alignment_variant = @core.Variant::from_int(alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let alignment_storage = @core.encode_int64_storage(alignment.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(alignment_storage)],
+    ret_storage,
   )
-  alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_text_alignment(self : Button) -> Int64 {
+pub fn Button::get_text_alignment(self : Button) -> HorizontalAlignment {
   let bind = @raw.get_method_bind("Button", "get_text_alignment", 341400642L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Button::set_icon_alignment(
   self : Button,
-  icon_alignment : Int64,
+  icon_alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind("Button", "set_icon_alignment", 2312603777L)
-  let icon_alignment_variant = @core.Variant::from_int(icon_alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let icon_alignment_storage = @core.encode_int64_storage(
+    icon_alignment.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [icon_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(icon_alignment_storage)],
+    ret_storage,
   )
-  icon_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_icon_alignment(self : Button) -> Int64 {
+pub fn Button::get_icon_alignment(self : Button) -> HorizontalAlignment {
   let bind = @raw.get_method_bind("Button", "get_icon_alignment", 341400642L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Button::set_vertical_icon_alignment(
   self : Button,
-  vertical_icon_alignment : Int64,
+  vertical_icon_alignment : VerticalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Button", "set_vertical_icon_alignment", 1796458609L,
   )
-  let vertical_icon_alignment_variant = @core.Variant::from_int(
-    vertical_icon_alignment,
+  let vertical_icon_alignment_storage = @core.encode_int64_storage(
+    vertical_icon_alignment.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [vertical_icon_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(vertical_icon_alignment_storage)],
+    ret_storage,
   )
-  vertical_icon_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Button::get_vertical_icon_alignment(self : Button) -> Int64 {
+pub fn Button::get_vertical_icon_alignment(self : Button) -> VerticalAlignment {
   let bind = @raw.get_method_bind(
     "Button", "get_vertical_icon_alignment", 3274884059L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  VerticalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5562,6 +6393,73 @@ pub fn Button::is_expand_icon(self : Button) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn Button::text(self : Button) -> String {
+  self.get_text()
+}
+
+///|
+pub fn Button::icon(self : Button) -> Texture2D {
+  self.get_button_icon()
+}
+
+///|
+pub fn Button::flat(self : Button) -> Bool {
+  self.is_flat()
+}
+
+///|
+pub fn Button::alignment(self : Button) -> HorizontalAlignment {
+  self.get_text_alignment()
+}
+
+///|
+pub fn Button::text_overrun_behavior(
+  self : Button,
+) -> TextServerOverrunBehavior {
+  self.get_text_overrun_behavior()
+}
+
+///|
+pub fn Button::autowrap_mode(self : Button) -> TextServerAutowrapMode {
+  self.get_autowrap_mode()
+}
+
+///|
+pub fn Button::autowrap_trim_flags(self : Button) -> Int64 {
+  self.get_autowrap_trim_flags()
+}
+
+///|
+pub fn Button::clip_text(self : Button) -> Bool {
+  self.get_clip_text()
+}
+
+///|
+pub fn Button::icon_alignment(self : Button) -> HorizontalAlignment {
+  self.get_icon_alignment()
+}
+
+///|
+pub fn Button::vertical_icon_alignment(self : Button) -> VerticalAlignment {
+  self.get_vertical_icon_alignment()
+}
+
+///|
+pub fn Button::expand_icon(self : Button) -> Bool {
+  self.is_expand_icon()
+}
+
+///|
+pub fn Button::text_direction(self : Button) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn Button::language(self : Button) -> String {
+  self.get_language()
 }
 
 ///|
@@ -5662,4 +6560,9 @@ pub fn ButtonGroup::signal_pressed(self : ButtonGroup) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn ButtonGroup::allow_unpress(self : ButtonGroup) -> Bool {
+  self.is_allow_unpress()
 }

@@ -119,61 +119,57 @@ pub fn Crypto::generate_self_signed_certificate(
 ///|
 pub fn Crypto::sign(
   self : Crypto,
-  hash_type : Int64,
+  hash_type : HashingContextHashType,
   hash : @core.PackedByteArray,
   key : CryptoKey,
 ) -> @core.PackedByteArray {
   let bind = @raw.get_method_bind("Crypto", "sign", 1673662703L)
-  let hash_type_variant = @core.Variant::from_int(hash_type)
-  let hash_variant = @core.Variant::from_packed_byte_array(hash)
-  let key_variant = @core.Variant::from_object(key.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hash_type_storage = @core.encode_int64_storage(hash_type.to_int64())
+  let hash_storage = hash.storage()
+  let key_storage = @core.encode_object_storage(key.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_BYTE_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hash_type_variant.raw_ptr(), hash_variant.raw_ptr(), key_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(hash_type_storage),
+      @raw.storage_ptr(hash_storage),
+      @raw.storage_ptr(key_storage),
+    ],
+    ret_storage,
   )
-  hash_type_variant.dispose()
-  hash_variant.dispose()
-  key_variant.dispose()
-  let result = ret_variant.to_packed_byte_array()
-  ret_variant.dispose()
-  result
+  @core.PackedByteArray::from_storage(ret_storage)
 }
 
 ///|
 pub fn Crypto::verify(
   self : Crypto,
-  hash_type : Int64,
+  hash_type : HashingContextHashType,
   hash : @core.PackedByteArray,
   signature : @core.PackedByteArray,
   key : CryptoKey,
 ) -> Bool {
   let bind = @raw.get_method_bind("Crypto", "verify", 2805902225L)
-  let hash_type_variant = @core.Variant::from_int(hash_type)
-  let hash_variant = @core.Variant::from_packed_byte_array(hash)
-  let signature_variant = @core.Variant::from_packed_byte_array(signature)
-  let key_variant = @core.Variant::from_object(key.gd())
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hash_type_storage = @core.encode_int64_storage(hash_type.to_int64())
+  let hash_storage = hash.storage()
+  let signature_storage = signature.storage()
+  let key_storage = @core.encode_object_storage(key.gd())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      hash_type_variant.raw_ptr(),
-      hash_variant.raw_ptr(),
-      signature_variant.raw_ptr(),
-      key_variant.raw_ptr(),
+      @raw.storage_ptr(hash_type_storage),
+      @raw.storage_ptr(hash_storage),
+      @raw.storage_ptr(signature_storage),
+      @raw.storage_ptr(key_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  hash_type_variant.dispose()
-  hash_variant.dispose()
-  signature_variant.dispose()
-  key_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -223,27 +219,29 @@ pub fn Crypto::decrypt(
 ///|
 pub fn Crypto::hmac_digest(
   self : Crypto,
-  hash_type : Int64,
+  hash_type : HashingContextHashType,
   key : @core.PackedByteArray,
   msg : @core.PackedByteArray,
 ) -> @core.PackedByteArray {
   let bind = @raw.get_method_bind("Crypto", "hmac_digest", 2368951203L)
-  let hash_type_variant = @core.Variant::from_int(hash_type)
-  let key_variant = @core.Variant::from_packed_byte_array(key)
-  let msg_variant = @core.Variant::from_packed_byte_array(msg)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let hash_type_storage = @core.encode_int64_storage(hash_type.to_int64())
+  let key_storage = key.storage()
+  let msg_storage = msg.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(
+    @raw.type_storage_size(@core.VARIANT_TYPE_PACKED_BYTE_ARRAY),
+    0,
+  )
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [hash_type_variant.raw_ptr(), key_variant.raw_ptr(), msg_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(hash_type_storage),
+      @raw.storage_ptr(key_storage),
+      @raw.storage_ptr(msg_storage),
+    ],
+    ret_storage,
   )
-  hash_type_variant.dispose()
-  key_variant.dispose()
-  msg_variant.dispose()
-  let result = ret_variant.to_packed_byte_array()
-  ret_variant.dispose()
-  result
+  @core.PackedByteArray::from_storage(ret_storage)
 }
 
 ///|

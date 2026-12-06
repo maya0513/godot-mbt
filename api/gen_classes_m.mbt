@@ -155,6 +155,11 @@ pub fn Marker2D::get_gizmo_extents(self : Marker2D) -> Double {
 }
 
 ///|
+pub fn Marker2D::gizmo_extents(self : Marker2D) -> Double {
+  self.get_gizmo_extents()
+}
+
+///|
 pub struct Marker3D {
   obj : @core.Gd
 }
@@ -193,6 +198,11 @@ pub fn Marker3D::get_gizmo_extents(self : Marker3D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn Marker3D::gizmo_extents(self : Marker3D) -> Double {
+  self.get_gizmo_extents()
 }
 
 ///|
@@ -418,18 +428,11 @@ pub fn Material::_get_shader_rid(self : Material) -> @core.RID {
 }
 
 ///|
-pub fn Material::_get_shader_mode(self : Material) -> Int64 {
+pub fn Material::_get_shader_mode(self : Material) -> ShaderMode {
   let bind = @raw.get_method_bind("Material", "_get_shader_mode", 3392948163L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ShaderMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -511,6 +514,16 @@ pub fn Material::create_placeholder(self : Material) -> Resource {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Resource::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn Material::render_priority(self : Material) -> Int64 {
+  self.get_render_priority()
+}
+
+///|
+pub fn Material::next_pass(self : Material) -> Material {
+  self.get_next_pass()
 }
 
 ///|
@@ -609,33 +622,27 @@ pub fn MenuBar::get_menu_count(self : MenuBar) -> Int64 {
 }
 
 ///|
-pub fn MenuBar::set_text_direction(self : MenuBar, direction : Int64) -> Unit {
+pub fn MenuBar::set_text_direction(
+  self : MenuBar,
+  direction : ControlTextDirection,
+) -> Unit {
   let bind = @raw.get_method_bind("MenuBar", "set_text_direction", 119160795L)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn MenuBar::get_text_direction(self : MenuBar) -> Int64 {
+pub fn MenuBar::get_text_direction(self : MenuBar) -> ControlTextDirection {
   let bind = @raw.get_method_bind("MenuBar", "get_text_direction", 797257663L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -898,6 +905,36 @@ pub fn MenuBar::get_menu_popup(self : MenuBar, menu : Int64) -> PopupMenu {
 }
 
 ///|
+pub fn MenuBar::flat(self : MenuBar) -> Bool {
+  self.is_flat()
+}
+
+///|
+pub fn MenuBar::start_index(self : MenuBar) -> Int64 {
+  self.get_start_index()
+}
+
+///|
+pub fn MenuBar::switch_on_hover(self : MenuBar) -> Bool {
+  self.is_switch_on_hover()
+}
+
+///|
+pub fn MenuBar::prefer_global_menu(self : MenuBar) -> Bool {
+  self.is_prefer_global_menu()
+}
+
+///|
+pub fn MenuBar::text_direction(self : MenuBar) -> ControlTextDirection {
+  self.get_text_direction()
+}
+
+///|
+pub fn MenuBar::language(self : MenuBar) -> String {
+  self.get_language()
+}
+
+///|
 pub struct MenuButton {
   obj : @core.Gd
 }
@@ -1024,6 +1061,16 @@ pub fn MenuButton::signal_about_to_popup(self : MenuButton) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn MenuButton::switch_on_hover(self : MenuButton) -> Bool {
+  self.is_switch_on_hover()
+}
+
+///|
+pub fn MenuButton::item_count(self : MenuButton) -> Int64 {
+  self.get_item_count()
 }
 
 ///|
@@ -1442,6 +1489,11 @@ pub fn Mesh::generate_triangle_mesh(self : Mesh) -> TriangleMesh {
 }
 
 ///|
+pub fn Mesh::lightmap_size_hint(self : Mesh) -> @core.Vector2i {
+  self.get_lightmap_size_hint()
+}
+
+///|
 pub struct MeshConvexDecompositionSettings {
   obj : @core.Gd
 }
@@ -1754,40 +1806,33 @@ pub fn MeshConvexDecompositionSettings::get_normalize_mesh(
 ///|
 pub fn MeshConvexDecompositionSettings::set_mode(
   self : MeshConvexDecompositionSettings,
-  mode : Int64,
+  mode : MeshConvexDecompositionSettingsMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MeshConvexDecompositionSettings", "set_mode", 1668072869L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn MeshConvexDecompositionSettings::get_mode(
   self : MeshConvexDecompositionSettings,
-) -> Int64 {
+) -> MeshConvexDecompositionSettingsMode {
   let bind = @raw.get_method_bind(
     "MeshConvexDecompositionSettings", "get_mode", 23479454L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MeshConvexDecompositionSettingsMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -1882,6 +1927,97 @@ pub fn MeshConvexDecompositionSettings::get_project_hull_vertices(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::max_concavity(
+  self : MeshConvexDecompositionSettings,
+) -> Double {
+  self.get_max_concavity()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::symmetry_planes_clipping_bias(
+  self : MeshConvexDecompositionSettings,
+) -> Double {
+  self.get_symmetry_planes_clipping_bias()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::revolution_axes_clipping_bias(
+  self : MeshConvexDecompositionSettings,
+) -> Double {
+  self.get_revolution_axes_clipping_bias()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::min_volume_per_convex_hull(
+  self : MeshConvexDecompositionSettings,
+) -> Double {
+  self.get_min_volume_per_convex_hull()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::resolution(
+  self : MeshConvexDecompositionSettings,
+) -> Int64 {
+  self.get_resolution()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::max_num_vertices_per_convex_hull(
+  self : MeshConvexDecompositionSettings,
+) -> Int64 {
+  self.get_max_num_vertices_per_convex_hull()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::plane_downsampling(
+  self : MeshConvexDecompositionSettings,
+) -> Int64 {
+  self.get_plane_downsampling()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::convex_hull_downsampling(
+  self : MeshConvexDecompositionSettings,
+) -> Int64 {
+  self.get_convex_hull_downsampling()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::normalize_mesh(
+  self : MeshConvexDecompositionSettings,
+) -> Bool {
+  self.get_normalize_mesh()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::mode(
+  self : MeshConvexDecompositionSettings,
+) -> MeshConvexDecompositionSettingsMode {
+  self.get_mode()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::convex_hull_approximation(
+  self : MeshConvexDecompositionSettings,
+) -> Bool {
+  self.get_convex_hull_approximation()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::max_convex_hulls(
+  self : MeshConvexDecompositionSettings,
+) -> Int64 {
+  self.get_max_convex_hulls()
+}
+
+///|
+pub fn MeshConvexDecompositionSettings::project_hull_vertices(
+  self : MeshConvexDecompositionSettings,
+) -> Bool {
+  self.get_project_hull_vertices()
 }
 
 ///|
@@ -2698,6 +2834,16 @@ pub fn MeshInstance2D::signal_texture_changed(
 }
 
 ///|
+pub fn MeshInstance2D::mesh(self : MeshInstance2D) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn MeshInstance2D::texture(self : MeshInstance2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
 pub struct MeshInstance3D {
   obj : @core.Gd
 }
@@ -3039,6 +3185,21 @@ pub fn MeshInstance3D::bake_mesh_from_current_skeleton_pose(
 }
 
 ///|
+pub fn MeshInstance3D::mesh(self : MeshInstance3D) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn MeshInstance3D::skin(self : MeshInstance3D) -> Skin {
+  self.get_skin()
+}
+
+///|
+pub fn MeshInstance3D::skeleton(self : MeshInstance3D) -> @core.NodePath {
+  self.get_skeleton_path()
+}
+
+///|
 pub struct MeshLibrary {
   obj : @core.Gd
 }
@@ -3141,25 +3302,25 @@ pub fn MeshLibrary::set_item_mesh_transform(
 pub fn MeshLibrary::set_item_mesh_cast_shadow(
   self : MeshLibrary,
   id : Int64,
-  shadow_casting_setting : Int64,
+  shadow_casting_setting : RenderingServerShadowCastingSetting,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MeshLibrary", "set_item_mesh_cast_shadow", 3923400443L,
   )
-  let id_variant = @core.Variant::from_int(id)
-  let shadow_casting_setting_variant = @core.Variant::from_int(
-    shadow_casting_setting,
+  let id_storage = @core.encode_int64_storage(id)
+  let shadow_casting_setting_storage = @core.encode_int64_storage(
+    shadow_casting_setting.to_int64(),
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr(), shadow_casting_setting_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(shadow_casting_setting_storage),
+    ],
+    ret_storage,
   )
-  id_variant.dispose()
-  shadow_casting_setting_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -3322,22 +3483,21 @@ pub fn MeshLibrary::get_item_mesh_transform(
 pub fn MeshLibrary::get_item_mesh_cast_shadow(
   self : MeshLibrary,
   id : Int64,
-) -> Int64 {
+) -> RenderingServerShadowCastingSetting {
   let bind = @raw.get_method_bind(
     "MeshLibrary", "get_item_mesh_cast_shadow", 1841766007L,
   )
-  let id_variant = @core.Variant::from_int(id)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = @core.encode_int64_storage(id)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [id_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(id_storage)],
+    ret_storage,
   )
-  id_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  RenderingServerShadowCastingSetting::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -3614,6 +3774,21 @@ pub fn MeshTexture::get_base_texture(self : MeshTexture) -> Texture2D {
 }
 
 ///|
+pub fn MeshTexture::mesh(self : MeshTexture) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn MeshTexture::base_texture(self : MeshTexture) -> Texture2D {
+  self.get_base_texture()
+}
+
+///|
+pub fn MeshTexture::image_size(self : MeshTexture) -> @core.Vector2 {
+  self.get_image_size()
+}
+
+///|
 pub struct MethodTweener {
   obj : @core.Gd
 }
@@ -3653,41 +3828,35 @@ pub fn MethodTweener::set_delay(
 ///|
 pub fn MethodTweener::set_trans(
   self : MethodTweener,
-  trans : Int64,
+  trans : TweenTransitionType,
 ) -> MethodTweener {
   let bind = @raw.get_method_bind("MethodTweener", "set_trans", 3740975367L)
-  let trans_variant = @core.Variant::from_int(trans)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let trans_storage = @core.encode_int64_storage(trans.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [trans_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(trans_storage)],
+    ret_storage,
   )
-  trans_variant.dispose()
-  let result = MethodTweener::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  MethodTweener::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn MethodTweener::set_ease(
   self : MethodTweener,
-  ease : Int64,
+  ease : TweenEaseType,
 ) -> MethodTweener {
   let bind = @raw.get_method_bind("MethodTweener", "set_ease", 315540545L)
-  let ease_variant = @core.Variant::from_int(ease)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ease_storage = @core.encode_int64_storage(ease.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ease_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ease_storage)],
+    ret_storage,
   )
-  ease_variant.dispose()
-  let result = MethodTweener::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  MethodTweener::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
@@ -3859,6 +4028,26 @@ pub fn MissingNode::is_recording_signals(self : MissingNode) -> Bool {
 }
 
 ///|
+pub fn MissingNode::original_class(self : MissingNode) -> String {
+  self.get_original_class()
+}
+
+///|
+pub fn MissingNode::original_scene(self : MissingNode) -> String {
+  self.get_original_scene()
+}
+
+///|
+pub fn MissingNode::recording_properties(self : MissingNode) -> Bool {
+  self.is_recording_properties()
+}
+
+///|
+pub fn MissingNode::recording_signals(self : MissingNode) -> Bool {
+  self.is_recording_signals()
+}
+
+///|
 pub struct MissingResource {
   obj : @core.Gd
 }
@@ -3950,6 +4139,16 @@ pub fn MissingResource::is_recording_properties(self : MissingResource) -> Bool 
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn MissingResource::original_class(self : MissingResource) -> String {
+  self.get_original_class()
+}
+
+///|
+pub fn MissingResource::recording_properties(self : MissingResource) -> Bool {
+  self.is_recording_properties()
 }
 
 ///|
@@ -4246,6 +4445,56 @@ pub fn MobileVRInterface::set_vrs_strength(
 }
 
 ///|
+pub fn MobileVRInterface::eye_height(self : MobileVRInterface) -> Double {
+  self.get_eye_height()
+}
+
+///|
+pub fn MobileVRInterface::iod(self : MobileVRInterface) -> Double {
+  self.get_iod()
+}
+
+///|
+pub fn MobileVRInterface::display_width(self : MobileVRInterface) -> Double {
+  self.get_display_width()
+}
+
+///|
+pub fn MobileVRInterface::display_to_lens(self : MobileVRInterface) -> Double {
+  self.get_display_to_lens()
+}
+
+///|
+pub fn MobileVRInterface::offset_rect(self : MobileVRInterface) -> @core.Rect2 {
+  self.get_offset_rect()
+}
+
+///|
+pub fn MobileVRInterface::oversample(self : MobileVRInterface) -> Double {
+  self.get_oversample()
+}
+
+///|
+pub fn MobileVRInterface::k1(self : MobileVRInterface) -> Double {
+  self.get_k1()
+}
+
+///|
+pub fn MobileVRInterface::k2(self : MobileVRInterface) -> Double {
+  self.get_k2()
+}
+
+///|
+pub fn MobileVRInterface::vrs_min_radius(self : MobileVRInterface) -> Double {
+  self.get_vrs_min_radius()
+}
+
+///|
+pub fn MobileVRInterface::vrs_strength(self : MobileVRInterface) -> Double {
+  self.get_vrs_strength()
+}
+
+///|
 pub struct ModifierBoneTarget3D {
   obj : @core.Gd
 }
@@ -4344,6 +4593,16 @@ pub fn ModifierBoneTarget3D::get_bone(self : ModifierBoneTarget3D) -> Int64 {
 }
 
 ///|
+pub fn ModifierBoneTarget3D::bone_name(self : ModifierBoneTarget3D) -> String {
+  self.get_bone_name()
+}
+
+///|
+pub fn ModifierBoneTarget3D::bone(self : ModifierBoneTarget3D) -> Int64 {
+  self.get_bone()
+}
+
+///|
 pub struct MovieWriter {
   obj : @core.Gd
 }
@@ -4374,20 +4633,15 @@ pub fn MovieWriter::_get_audio_mix_rate(self : MovieWriter) -> Int64 {
 }
 
 ///|
-pub fn MovieWriter::_get_audio_speaker_mode(self : MovieWriter) -> Int64 {
+pub fn MovieWriter::_get_audio_speaker_mode(
+  self : MovieWriter,
+) -> AudioServerSpeakerMode {
   let bind = @raw.get_method_bind(
     "MovieWriter", "_get_audio_speaker_mode", 2549190337L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  AudioServerSpeakerMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4569,38 +4823,31 @@ pub fn MultiMesh::is_using_custom_data(self : MultiMesh) -> Bool {
 ///|
 pub fn MultiMesh::set_transform_format(
   self : MultiMesh,
-  format : Int64,
+  format : MultiMeshTransformFormat,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MultiMesh", "set_transform_format", 2404750322L,
   )
-  let format_variant = @core.Variant::from_int(format)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let format_storage = @core.encode_int64_storage(format.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [format_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(format_storage)],
+    ret_storage,
   )
-  format_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn MultiMesh::get_transform_format(self : MultiMesh) -> Int64 {
+pub fn MultiMesh::get_transform_format(
+  self : MultiMesh,
+) -> MultiMeshTransformFormat {
   let bind = @raw.get_method_bind(
     "MultiMesh", "get_transform_format", 2444156481L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiMeshTransformFormat::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -4659,38 +4906,33 @@ pub fn MultiMesh::get_visible_instance_count(self : MultiMesh) -> Int64 {
 ///|
 pub fn MultiMesh::set_physics_interpolation_quality(
   self : MultiMesh,
-  quality : Int64,
+  quality : MultiMeshPhysicsInterpolationQuality,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MultiMesh", "set_physics_interpolation_quality", 1819488408L,
   )
-  let quality_variant = @core.Variant::from_int(quality)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let quality_storage = @core.encode_int64_storage(quality.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [quality_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(quality_storage)],
+    ret_storage,
   )
-  quality_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn MultiMesh::get_physics_interpolation_quality(self : MultiMesh) -> Int64 {
+pub fn MultiMesh::get_physics_interpolation_quality(
+  self : MultiMesh,
+) -> MultiMeshPhysicsInterpolationQuality {
   let bind = @raw.get_method_bind(
     "MultiMesh", "get_physics_interpolation_quality", 1465701882L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiMeshPhysicsInterpolationQuality::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -4976,6 +5218,55 @@ pub fn MultiMesh::set_buffer_interpolated(
 }
 
 ///|
+pub fn MultiMesh::transform_format(
+  self : MultiMesh,
+) -> MultiMeshTransformFormat {
+  self.get_transform_format()
+}
+
+///|
+pub fn MultiMesh::use_colors(self : MultiMesh) -> Bool {
+  self.is_using_colors()
+}
+
+///|
+pub fn MultiMesh::use_custom_data(self : MultiMesh) -> Bool {
+  self.is_using_custom_data()
+}
+
+///|
+pub fn MultiMesh::custom_aabb(self : MultiMesh) -> @core.AABB {
+  self.get_custom_aabb()
+}
+
+///|
+pub fn MultiMesh::instance_count(self : MultiMesh) -> Int64 {
+  self.get_instance_count()
+}
+
+///|
+pub fn MultiMesh::visible_instance_count(self : MultiMesh) -> Int64 {
+  self.get_visible_instance_count()
+}
+
+///|
+pub fn MultiMesh::mesh(self : MultiMesh) -> Mesh {
+  self.get_mesh()
+}
+
+///|
+pub fn MultiMesh::buffer(self : MultiMesh) -> @core.PackedFloat32Array {
+  self.get_buffer()
+}
+
+///|
+pub fn MultiMesh::physics_interpolation_quality(
+  self : MultiMesh,
+) -> MultiMeshPhysicsInterpolationQuality {
+  self.get_physics_interpolation_quality()
+}
+
+///|
 pub struct MultiMeshInstance2D {
   obj : @core.Gd
 }
@@ -5085,6 +5376,16 @@ pub fn MultiMeshInstance2D::signal_texture_changed(
 }
 
 ///|
+pub fn MultiMeshInstance2D::multimesh(self : MultiMeshInstance2D) -> MultiMesh {
+  self.get_multimesh()
+}
+
+///|
+pub fn MultiMeshInstance2D::texture(self : MultiMeshInstance2D) -> Texture2D {
+  self.get_texture()
+}
+
+///|
 pub struct MultiMeshInstance3D {
   obj : @core.Gd
 }
@@ -5134,6 +5435,11 @@ pub fn MultiMeshInstance3D::get_multimesh(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   MultiMesh::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn MultiMeshInstance3D::multimesh(self : MultiMeshInstance3D) -> MultiMesh {
+  self.get_multimesh()
 }
 
 ///|
@@ -5518,6 +5824,13 @@ pub fn MultiplayerAPI::signal_server_disconnected(
 }
 
 ///|
+pub fn MultiplayerAPI::multiplayer_peer(
+  self : MultiplayerAPI,
+) -> MultiplayerPeer {
+  self.get_multiplayer_peer()
+}
+
+///|
 pub struct MultiplayerAPIExtension {
   obj : @core.Gd
 }
@@ -5762,38 +6075,33 @@ pub fn MultiplayerPeer::get_transfer_channel(self : MultiplayerPeer) -> Int64 {
 ///|
 pub fn MultiplayerPeer::set_transfer_mode(
   self : MultiplayerPeer,
-  mode : Int64,
+  mode : MultiplayerPeerTransferMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MultiplayerPeer", "set_transfer_mode", 950411049L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn MultiplayerPeer::get_transfer_mode(self : MultiplayerPeer) -> Int64 {
+pub fn MultiplayerPeer::get_transfer_mode(
+  self : MultiplayerPeer,
+) -> MultiplayerPeerTransferMode {
   let bind = @raw.get_method_bind(
     "MultiplayerPeer", "get_transfer_mode", 3369852622L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerTransferMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5835,20 +6143,17 @@ pub fn MultiplayerPeer::get_packet_channel(self : MultiplayerPeer) -> Int64 {
 }
 
 ///|
-pub fn MultiplayerPeer::get_packet_mode(self : MultiplayerPeer) -> Int64 {
+pub fn MultiplayerPeer::get_packet_mode(
+  self : MultiplayerPeer,
+) -> MultiplayerPeerTransferMode {
   let bind = @raw.get_method_bind(
     "MultiplayerPeer", "get_packet_mode", 3369852622L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerTransferMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -5886,20 +6191,17 @@ pub fn MultiplayerPeer::disconnect_peer(
 }
 
 ///|
-pub fn MultiplayerPeer::get_connection_status(self : MultiplayerPeer) -> Int64 {
+pub fn MultiplayerPeer::get_connection_status(
+  self : MultiplayerPeer,
+) -> MultiplayerPeerConnectionStatus {
   let bind = @raw.get_method_bind(
     "MultiplayerPeer", "get_connection_status", 2147374275L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerConnectionStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6023,6 +6325,23 @@ pub fn MultiplayerPeer::signal_peer_disconnected(
 }
 
 ///|
+pub fn MultiplayerPeer::refuse_new_connections(self : MultiplayerPeer) -> Bool {
+  self.is_refusing_new_connections()
+}
+
+///|
+pub fn MultiplayerPeer::transfer_mode(
+  self : MultiplayerPeer,
+) -> MultiplayerPeerTransferMode {
+  self.get_transfer_mode()
+}
+
+///|
+pub fn MultiplayerPeer::transfer_channel(self : MultiplayerPeer) -> Int64 {
+  self.get_transfer_channel()
+}
+
+///|
 pub struct MultiplayerPeerExtension {
   obj : @core.Gd
 }
@@ -6124,20 +6443,15 @@ pub fn MultiplayerPeerExtension::_get_packet_channel(
 ///|
 pub fn MultiplayerPeerExtension::_get_packet_mode(
   self : MultiplayerPeerExtension,
-) -> Int64 {
+) -> MultiplayerPeerTransferMode {
   let bind = @raw.get_method_bind(
     "MultiplayerPeerExtension", "_get_packet_mode", 3369852622L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerTransferMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6173,40 +6487,33 @@ pub fn MultiplayerPeerExtension::_get_transfer_channel(
 ///|
 pub fn MultiplayerPeerExtension::_set_transfer_mode(
   self : MultiplayerPeerExtension,
-  mode : Int64,
+  mode : MultiplayerPeerTransferMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MultiplayerPeerExtension", "_set_transfer_mode", 950411049L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn MultiplayerPeerExtension::_get_transfer_mode(
   self : MultiplayerPeerExtension,
-) -> Int64 {
+) -> MultiplayerPeerTransferMode {
   let bind = @raw.get_method_bind(
     "MultiplayerPeerExtension", "_get_transfer_mode", 3369852622L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerTransferMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6348,20 +6655,15 @@ pub fn MultiplayerPeerExtension::_is_server_relay_supported(
 ///|
 pub fn MultiplayerPeerExtension::_get_connection_status(
   self : MultiplayerPeerExtension,
-) -> Int64 {
+) -> MultiplayerPeerConnectionStatus {
   let bind = @raw.get_method_bind(
     "MultiplayerPeerExtension", "_get_connection_status", 2147374275L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerPeerConnectionStatus::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -6633,6 +6935,25 @@ pub fn MultiplayerSpawner::signal_spawned(
 }
 
 ///|
+pub fn MultiplayerSpawner::spawn_path(
+  self : MultiplayerSpawner,
+) -> @core.NodePath {
+  self.get_spawn_path()
+}
+
+///|
+pub fn MultiplayerSpawner::spawn_limit(self : MultiplayerSpawner) -> Int64 {
+  self.get_spawn_limit()
+}
+
+///|
+pub fn MultiplayerSpawner::spawn_function(
+  self : MultiplayerSpawner,
+) -> @core.Callable {
+  self.get_spawn_function()
+}
+
+///|
 pub struct MultiplayerSynchronizer {
   obj : @core.Gd
 }
@@ -6780,40 +7101,33 @@ pub fn MultiplayerSynchronizer::get_replication_config(
 ///|
 pub fn MultiplayerSynchronizer::set_visibility_update_mode(
   self : MultiplayerSynchronizer,
-  mode : Int64,
+  mode : MultiplayerSynchronizerVisibilityUpdateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "MultiplayerSynchronizer", "set_visibility_update_mode", 3494860300L,
   )
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn MultiplayerSynchronizer::get_visibility_update_mode(
   self : MultiplayerSynchronizer,
-) -> Int64 {
+) -> MultiplayerSynchronizerVisibilityUpdateMode {
   let bind = @raw.get_method_bind(
     "MultiplayerSynchronizer", "get_visibility_update_mode", 3352241418L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  MultiplayerSynchronizerVisibilityUpdateMode::from_int64(
+    @core.decode_int64_storage(ret_storage),
   )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
 }
 
 ///|
@@ -7024,6 +7338,48 @@ pub fn MultiplayerSynchronizer::signal_visibility_changed(
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn MultiplayerSynchronizer::root_path(
+  self : MultiplayerSynchronizer,
+) -> @core.NodePath {
+  self.get_root_path()
+}
+
+///|
+pub fn MultiplayerSynchronizer::replication_interval(
+  self : MultiplayerSynchronizer,
+) -> Double {
+  self.get_replication_interval()
+}
+
+///|
+pub fn MultiplayerSynchronizer::delta_interval(
+  self : MultiplayerSynchronizer,
+) -> Double {
+  self.get_delta_interval()
+}
+
+///|
+pub fn MultiplayerSynchronizer::replication_config(
+  self : MultiplayerSynchronizer,
+) -> SceneReplicationConfig {
+  self.get_replication_config()
+}
+
+///|
+pub fn MultiplayerSynchronizer::visibility_update_mode(
+  self : MultiplayerSynchronizer,
+) -> MultiplayerSynchronizerVisibilityUpdateMode {
+  self.get_visibility_update_mode()
+}
+
+///|
+pub fn MultiplayerSynchronizer::public_visibility(
+  self : MultiplayerSynchronizer,
+) -> Bool {
+  self.is_visibility_public()
 }
 
 ///|

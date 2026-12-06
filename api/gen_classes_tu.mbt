@@ -218,3 +218,43 @@ pub fn TubeTrailMesh::get_curve(self : TubeTrailMesh) -> Curve {
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Curve::from_gd(@core.decode_object_storage(ret_storage))
 }
+
+///|
+pub fn TubeTrailMesh::radius(self : TubeTrailMesh) -> Double {
+  self.get_radius()
+}
+
+///|
+pub fn TubeTrailMesh::radial_steps(self : TubeTrailMesh) -> Int64 {
+  self.get_radial_steps()
+}
+
+///|
+pub fn TubeTrailMesh::sections(self : TubeTrailMesh) -> Int64 {
+  self.get_sections()
+}
+
+///|
+pub fn TubeTrailMesh::section_length(self : TubeTrailMesh) -> Double {
+  self.get_section_length()
+}
+
+///|
+pub fn TubeTrailMesh::section_rings(self : TubeTrailMesh) -> Int64 {
+  self.get_section_rings()
+}
+
+///|
+pub fn TubeTrailMesh::cap_top(self : TubeTrailMesh) -> Bool {
+  self.is_cap_top()
+}
+
+///|
+pub fn TubeTrailMesh::cap_bottom(self : TubeTrailMesh) -> Bool {
+  self.is_cap_bottom()
+}
+
+///|
+pub fn TubeTrailMesh::curve(self : TubeTrailMesh) -> Curve {
+  self.get_curve()
+}

@@ -190,6 +190,33 @@ pub fn PhysicalBone2D::get_follow_bone_when_simulating(
 }
 
 ///|
+pub fn PhysicalBone2D::bone2d_nodepath(self : PhysicalBone2D) -> @core.NodePath {
+  self.get_bone2d_nodepath()
+}
+
+///|
+pub fn PhysicalBone2D::bone2d_index(self : PhysicalBone2D) -> Int64 {
+  self.get_bone2d_index()
+}
+
+///|
+pub fn PhysicalBone2D::auto_configure_joint(self : PhysicalBone2D) -> Bool {
+  self.get_auto_configure_joint()
+}
+
+///|
+pub fn PhysicalBone2D::simulate_physics(self : PhysicalBone2D) -> Bool {
+  self.get_simulate_physics()
+}
+
+///|
+pub fn PhysicalBone2D::follow_bone_when_simulating(
+  self : PhysicalBone2D,
+) -> Bool {
+  self.get_follow_bone_when_simulating()
+}
+
+///|
 pub struct PhysicalBone3D {
   obj : @core.Gd
 }
@@ -270,38 +297,31 @@ pub fn PhysicalBone3D::apply_impulse(
 ///|
 pub fn PhysicalBone3D::set_joint_type(
   self : PhysicalBone3D,
-  joint_type : Int64,
+  joint_type : PhysicalBone3DJointType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "set_joint_type", 2289552604L,
   )
-  let joint_type_variant = @core.Variant::from_int(joint_type)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_type_storage = @core.encode_int64_storage(joint_type.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_type_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_type_storage)],
+    ret_storage,
   )
-  joint_type_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PhysicalBone3D::get_joint_type(self : PhysicalBone3D) -> Int64 {
+pub fn PhysicalBone3D::get_joint_type(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DJointType {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "get_joint_type", 931347320L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PhysicalBone3DJointType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -531,75 +551,65 @@ pub fn PhysicalBone3D::get_gravity_scale(self : PhysicalBone3D) -> Double {
 ///|
 pub fn PhysicalBone3D::set_linear_damp_mode(
   self : PhysicalBone3D,
-  linear_damp_mode : Int64,
+  linear_damp_mode : PhysicalBone3DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "set_linear_damp_mode", 1244972221L,
   )
-  let linear_damp_mode_variant = @core.Variant::from_int(linear_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let linear_damp_mode_storage = @core.encode_int64_storage(
+    linear_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [linear_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(linear_damp_mode_storage)],
+    ret_storage,
   )
-  linear_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PhysicalBone3D::get_linear_damp_mode(self : PhysicalBone3D) -> Int64 {
+pub fn PhysicalBone3D::get_linear_damp_mode(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DDampMode {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "get_linear_damp_mode", 205884699L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PhysicalBone3DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn PhysicalBone3D::set_angular_damp_mode(
   self : PhysicalBone3D,
-  angular_damp_mode : Int64,
+  angular_damp_mode : PhysicalBone3DDampMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "set_angular_damp_mode", 1244972221L,
   )
-  let angular_damp_mode_variant = @core.Variant::from_int(angular_damp_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let angular_damp_mode_storage = @core.encode_int64_storage(
+    angular_damp_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [angular_damp_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(angular_damp_mode_storage)],
+    ret_storage,
   )
-  angular_damp_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PhysicalBone3D::get_angular_damp_mode(self : PhysicalBone3D) -> Int64 {
+pub fn PhysicalBone3D::get_angular_damp_mode(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DDampMode {
   let bind = @raw.get_method_bind(
     "PhysicalBone3D", "get_angular_damp_mode", 205884699L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PhysicalBone3DDampMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -780,6 +790,92 @@ pub fn PhysicalBone3D::is_able_to_sleep(self : PhysicalBone3D) -> Bool {
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn PhysicalBone3D::joint_type(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DJointType {
+  self.get_joint_type()
+}
+
+///|
+pub fn PhysicalBone3D::joint_offset(self : PhysicalBone3D) -> @core.Transform3D {
+  self.get_joint_offset()
+}
+
+///|
+pub fn PhysicalBone3D::joint_rotation(self : PhysicalBone3D) -> @core.Vector3 {
+  self.get_joint_rotation()
+}
+
+///|
+pub fn PhysicalBone3D::body_offset(self : PhysicalBone3D) -> @core.Transform3D {
+  self.get_body_offset()
+}
+
+///|
+pub fn PhysicalBone3D::mass(self : PhysicalBone3D) -> Double {
+  self.get_mass()
+}
+
+///|
+pub fn PhysicalBone3D::friction(self : PhysicalBone3D) -> Double {
+  self.get_friction()
+}
+
+///|
+pub fn PhysicalBone3D::bounce(self : PhysicalBone3D) -> Double {
+  self.get_bounce()
+}
+
+///|
+pub fn PhysicalBone3D::gravity_scale(self : PhysicalBone3D) -> Double {
+  self.get_gravity_scale()
+}
+
+///|
+pub fn PhysicalBone3D::custom_integrator(self : PhysicalBone3D) -> Bool {
+  self.is_using_custom_integrator()
+}
+
+///|
+pub fn PhysicalBone3D::linear_damp_mode(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DDampMode {
+  self.get_linear_damp_mode()
+}
+
+///|
+pub fn PhysicalBone3D::linear_damp(self : PhysicalBone3D) -> Double {
+  self.get_linear_damp()
+}
+
+///|
+pub fn PhysicalBone3D::angular_damp_mode(
+  self : PhysicalBone3D,
+) -> PhysicalBone3DDampMode {
+  self.get_angular_damp_mode()
+}
+
+///|
+pub fn PhysicalBone3D::angular_damp(self : PhysicalBone3D) -> Double {
+  self.get_angular_damp()
+}
+
+///|
+pub fn PhysicalBone3D::linear_velocity(self : PhysicalBone3D) -> @core.Vector3 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn PhysicalBone3D::angular_velocity(self : PhysicalBone3D) -> @core.Vector3 {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn PhysicalBone3D::can_sleep(self : PhysicalBone3D) -> Bool {
+  self.is_able_to_sleep()
 }
 
 ///|
@@ -1243,6 +1339,77 @@ pub fn PhysicalSkyMaterial::get_night_sky(
 }
 
 ///|
+pub fn PhysicalSkyMaterial::rayleigh_coefficient(
+  self : PhysicalSkyMaterial,
+) -> Double {
+  self.get_rayleigh_coefficient()
+}
+
+///|
+pub fn PhysicalSkyMaterial::rayleigh_color(
+  self : PhysicalSkyMaterial,
+) -> @core.Color {
+  self.get_rayleigh_color()
+}
+
+///|
+pub fn PhysicalSkyMaterial::mie_coefficient(
+  self : PhysicalSkyMaterial,
+) -> Double {
+  self.get_mie_coefficient()
+}
+
+///|
+pub fn PhysicalSkyMaterial::mie_eccentricity(
+  self : PhysicalSkyMaterial,
+) -> Double {
+  self.get_mie_eccentricity()
+}
+
+///|
+pub fn PhysicalSkyMaterial::mie_color(
+  self : PhysicalSkyMaterial,
+) -> @core.Color {
+  self.get_mie_color()
+}
+
+///|
+pub fn PhysicalSkyMaterial::turbidity(self : PhysicalSkyMaterial) -> Double {
+  self.get_turbidity()
+}
+
+///|
+pub fn PhysicalSkyMaterial::sun_disk_scale(
+  self : PhysicalSkyMaterial,
+) -> Double {
+  self.get_sun_disk_scale()
+}
+
+///|
+pub fn PhysicalSkyMaterial::ground_color(
+  self : PhysicalSkyMaterial,
+) -> @core.Color {
+  self.get_ground_color()
+}
+
+///|
+pub fn PhysicalSkyMaterial::energy_multiplier(
+  self : PhysicalSkyMaterial,
+) -> Double {
+  self.get_energy_multiplier()
+}
+
+///|
+pub fn PhysicalSkyMaterial::use_debanding(self : PhysicalSkyMaterial) -> Bool {
+  self.get_use_debanding()
+}
+
+///|
+pub fn PhysicalSkyMaterial::night_sky(self : PhysicalSkyMaterial) -> Texture2D {
+  self.get_night_sky()
+}
+
+///|
 pub struct PhysicsBody2D {
   obj : @core.Gd
 }
@@ -1502,39 +1669,36 @@ pub fn PhysicsBody3D::get_gravity(self : PhysicsBody3D) -> @core.Vector3 {
 ///|
 pub fn PhysicsBody3D::set_axis_lock(
   self : PhysicsBody3D,
-  axis : Int64,
+  axis : PhysicsServer3DBodyAxis,
   lock : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("PhysicsBody3D", "set_axis_lock", 1787895195L)
-  let axis_variant = @core.Variant::from_int(axis)
-  let lock_variant = @core.Variant::from_bool(lock)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let lock_storage = @core.encode_bool_storage(lock)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [axis_variant.raw_ptr(), lock_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(axis_storage), @raw.storage_ptr(lock_storage)],
+    ret_storage,
   )
-  axis_variant.dispose()
-  lock_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PhysicsBody3D::get_axis_lock(self : PhysicsBody3D, axis : Int64) -> Bool {
+pub fn PhysicsBody3D::get_axis_lock(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
   let bind = @raw.get_method_bind("PhysicsBody3D", "get_axis_lock", 2264617709L)
-  let axis_variant = @core.Variant::from_int(axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(axis_storage)],
+    ret_storage,
   )
-  axis_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -1590,6 +1754,54 @@ pub fn PhysicsBody3D::remove_collision_exception_with(
     [@raw.storage_ptr(body_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_linear_x(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_linear_y(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_linear_z(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_angular_x(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_angular_y(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
+}
+
+///|
+pub fn PhysicsBody3D::axis_lock_angular_z(
+  self : PhysicsBody3D,
+  axis : PhysicsServer3DBodyAxis,
+) -> Bool {
+  self.get_axis_lock(axis)
 }
 
 ///|
@@ -2425,6 +2637,104 @@ pub fn PhysicsDirectBodyState2D::get_space_state(
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   PhysicsDirectSpaceState2D::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::step(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_step()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::inverse_mass(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_inverse_mass()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::inverse_inertia(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_inverse_inertia()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::total_angular_damp(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_total_angular_damp()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::total_linear_damp(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_total_linear_damp()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::total_gravity(
+  self : PhysicsDirectBodyState2D,
+) -> @core.Vector2 {
+  self.get_total_gravity()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::center_of_mass(
+  self : PhysicsDirectBodyState2D,
+) -> @core.Vector2 {
+  self.get_center_of_mass()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::center_of_mass_local(
+  self : PhysicsDirectBodyState2D,
+) -> @core.Vector2 {
+  self.get_center_of_mass_local()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::angular_velocity(
+  self : PhysicsDirectBodyState2D,
+) -> Double {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::linear_velocity(
+  self : PhysicsDirectBodyState2D,
+) -> @core.Vector2 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::sleeping(
+  self : PhysicsDirectBodyState2D,
+) -> Bool {
+  self.is_sleeping()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::collision_layer(
+  self : PhysicsDirectBodyState2D,
+) -> Int64 {
+  self.get_collision_layer()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::collision_mask(
+  self : PhysicsDirectBodyState2D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsDirectBodyState2D::transform(
+  self : PhysicsDirectBodyState2D,
+) -> @core.Transform2D {
+  self.get_transform()
 }
 
 ///|
@@ -4139,6 +4449,118 @@ pub fn PhysicsDirectBodyState3D::get_space_state(
 }
 
 ///|
+pub fn PhysicsDirectBodyState3D::step(
+  self : PhysicsDirectBodyState3D,
+) -> Double {
+  self.get_step()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::inverse_mass(
+  self : PhysicsDirectBodyState3D,
+) -> Double {
+  self.get_inverse_mass()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::total_angular_damp(
+  self : PhysicsDirectBodyState3D,
+) -> Double {
+  self.get_total_angular_damp()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::total_linear_damp(
+  self : PhysicsDirectBodyState3D,
+) -> Double {
+  self.get_total_linear_damp()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::inverse_inertia(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_inverse_inertia()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::inverse_inertia_tensor(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Basis {
+  self.get_inverse_inertia_tensor()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::total_gravity(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_total_gravity()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::center_of_mass(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_center_of_mass()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::center_of_mass_local(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_center_of_mass_local()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::principal_inertia_axes(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Basis {
+  self.get_principal_inertia_axes()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::angular_velocity(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_angular_velocity()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::linear_velocity(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Vector3 {
+  self.get_linear_velocity()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::sleeping(
+  self : PhysicsDirectBodyState3D,
+) -> Bool {
+  self.is_sleeping()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::collision_layer(
+  self : PhysicsDirectBodyState3D,
+) -> Int64 {
+  self.get_collision_layer()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::collision_mask(
+  self : PhysicsDirectBodyState3D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsDirectBodyState3D::transform(
+  self : PhysicsDirectBodyState3D,
+) -> @core.Transform3D {
+  self.get_transform()
+}
+
+///|
 pub struct PhysicsDirectBodyState3DExtension {
   obj : @core.Gd
 }
@@ -5581,6 +6003,26 @@ pub fn PhysicsMaterial::is_absorbent(self : PhysicsMaterial) -> Bool {
 }
 
 ///|
+pub fn PhysicsMaterial::friction(self : PhysicsMaterial) -> Double {
+  self.get_friction()
+}
+
+///|
+pub fn PhysicsMaterial::rough(self : PhysicsMaterial) -> Bool {
+  self.is_rough()
+}
+
+///|
+pub fn PhysicsMaterial::bounce(self : PhysicsMaterial) -> Double {
+  self.get_bounce()
+}
+
+///|
+pub fn PhysicsMaterial::absorbent(self : PhysicsMaterial) -> Bool {
+  self.is_absorbent()
+}
+
+///|
 pub struct PhysicsPointQueryParameters2D {
   obj : @core.Gd
 }
@@ -5801,6 +6243,48 @@ pub fn PhysicsPointQueryParameters2D::is_collide_with_areas_enabled(
 }
 
 ///|
+pub fn PhysicsPointQueryParameters2D::position(
+  self : PhysicsPointQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_position()
+}
+
+///|
+pub fn PhysicsPointQueryParameters2D::canvas_instance_id(
+  self : PhysicsPointQueryParameters2D,
+) -> Int64 {
+  self.get_canvas_instance_id()
+}
+
+///|
+pub fn PhysicsPointQueryParameters2D::collision_mask(
+  self : PhysicsPointQueryParameters2D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsPointQueryParameters2D::exclude(
+  self : PhysicsPointQueryParameters2D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsPointQueryParameters2D::collide_with_bodies(
+  self : PhysicsPointQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsPointQueryParameters2D::collide_with_areas(
+  self : PhysicsPointQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
 pub struct PhysicsPointQueryParameters3D {
   obj : @core.Gd
 }
@@ -5986,6 +6470,41 @@ pub fn PhysicsPointQueryParameters3D::is_collide_with_areas_enabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn PhysicsPointQueryParameters3D::position(
+  self : PhysicsPointQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_position()
+}
+
+///|
+pub fn PhysicsPointQueryParameters3D::collision_mask(
+  self : PhysicsPointQueryParameters3D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsPointQueryParameters3D::exclude(
+  self : PhysicsPointQueryParameters3D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsPointQueryParameters3D::collide_with_bodies(
+  self : PhysicsPointQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsPointQueryParameters3D::collide_with_areas(
+  self : PhysicsPointQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
 }
 
 ///|
@@ -6272,6 +6791,55 @@ pub fn PhysicsRayQueryParameters2D::is_hit_from_inside_enabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::from(
+  self : PhysicsRayQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_from()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::to(
+  self : PhysicsRayQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_to()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::collision_mask(
+  self : PhysicsRayQueryParameters2D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::exclude(
+  self : PhysicsRayQueryParameters2D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::collide_with_bodies(
+  self : PhysicsRayQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::collide_with_areas(
+  self : PhysicsRayQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
+pub fn PhysicsRayQueryParameters2D::hit_from_inside(
+  self : PhysicsRayQueryParameters2D,
+) -> Bool {
+  self.is_hit_from_inside_enabled()
 }
 
 ///|
@@ -6591,6 +7159,62 @@ pub fn PhysicsRayQueryParameters3D::is_hit_back_faces_enabled(
 }
 
 ///|
+pub fn PhysicsRayQueryParameters3D::from(
+  self : PhysicsRayQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_from()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::to(
+  self : PhysicsRayQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_to()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::collision_mask(
+  self : PhysicsRayQueryParameters3D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::exclude(
+  self : PhysicsRayQueryParameters3D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::collide_with_bodies(
+  self : PhysicsRayQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::collide_with_areas(
+  self : PhysicsRayQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::hit_from_inside(
+  self : PhysicsRayQueryParameters3D,
+) -> Bool {
+  self.is_hit_from_inside_enabled()
+}
+
+///|
+pub fn PhysicsRayQueryParameters3D::hit_back_faces(
+  self : PhysicsRayQueryParameters3D,
+) -> Bool {
+  self.is_hit_back_faces_enabled()
+}
+
+///|
 pub struct PhysicsServer2D {
   obj : @core.Gd
 }
@@ -6762,22 +7386,19 @@ pub fn PhysicsServer2D::shape_set_data(
 pub fn PhysicsServer2D::shape_get_type(
   self : PhysicsServer2D,
   shape : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DShapeType {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "shape_get_type", 1240598777L,
   )
-  let shape_variant = @core.Variant::from_rid(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = shape.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DShapeType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -6854,51 +7475,47 @@ pub fn PhysicsServer2D::space_is_active(
 pub fn PhysicsServer2D::space_set_param(
   self : PhysicsServer2D,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DSpaceParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "space_set_param", 949194586L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(space_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::space_get_param(
   self : PhysicsServer2D,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DSpaceParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "space_get_param", 874111783L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -7267,14 +7884,14 @@ pub fn PhysicsServer2D::area_get_collision_mask(
 pub fn PhysicsServer2D::area_set_param(
   self : PhysicsServer2D,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DAreaParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "area_set_param", 1257146028L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -7311,13 +7928,13 @@ pub fn PhysicsServer2D::area_set_transform(
 pub fn PhysicsServer2D::area_get_param(
   self : PhysicsServer2D,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DAreaParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "area_get_param", 3047435120L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -7547,45 +8164,39 @@ pub fn PhysicsServer2D::body_get_space(
 pub fn PhysicsServer2D::body_set_mode(
   self : PhysicsServer2D,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer2DBodyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_set_mode", 1658067650L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::body_get_mode(
   self : PhysicsServer2D,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DBodyMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_get_mode", 3261702585L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DBodyMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -7914,45 +8525,39 @@ pub fn PhysicsServer2D::body_get_canvas_instance_id(
 pub fn PhysicsServer2D::body_set_continuous_collision_detection_mode(
   self : PhysicsServer2D,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer2DCCDMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_set_continuous_collision_detection_mode", 1882257015L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::body_get_continuous_collision_detection_mode(
   self : PhysicsServer2D,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DCCDMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_get_continuous_collision_detection_mode", 2661282217L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DCCDMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -8076,14 +8681,14 @@ pub fn PhysicsServer2D::body_get_collision_priority(
 pub fn PhysicsServer2D::body_set_param(
   self : PhysicsServer2D,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DBodyParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_set_param", 2715630609L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -8100,13 +8705,13 @@ pub fn PhysicsServer2D::body_set_param(
 pub fn PhysicsServer2D::body_get_param(
   self : PhysicsServer2D,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DBodyParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_get_param", 3208033526L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -8141,14 +8746,14 @@ pub fn PhysicsServer2D::body_reset_mass_properties(
 pub fn PhysicsServer2D::body_set_state(
   self : PhysicsServer2D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer2DBodyState,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_set_state", 1706355209L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -8165,13 +8770,13 @@ pub fn PhysicsServer2D::body_set_state(
 pub fn PhysicsServer2D::body_get_state(
   self : PhysicsServer2D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer2DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "body_get_state", 4036367961L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -8722,51 +9327,47 @@ pub fn PhysicsServer2D::joint_clear(
 pub fn PhysicsServer2D::joint_set_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "joint_set_param", 3972556514L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::joint_get_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "joint_get_param", 4016448949L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -8908,175 +9509,160 @@ pub fn PhysicsServer2D::joint_make_damped_spring(
 pub fn PhysicsServer2D::pin_joint_set_flag(
   self : PhysicsServer2D,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer2DPinJointFlag,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "pin_joint_set_flag", 3520002352L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::pin_joint_get_flag(
   self : PhysicsServer2D,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer2DPinJointFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "pin_joint_get_flag", 2647867364L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2D::pin_joint_set_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DPinJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "pin_joint_set_param", 550574241L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::pin_joint_get_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DPinJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "pin_joint_get_param", 348281383L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2D::damped_spring_joint_set_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DDampedSpringParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "damped_spring_joint_set_param", 220564071L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2D::damped_spring_joint_get_param(
   self : PhysicsServer2D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DDampedSpringParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "damped_spring_joint_get_param", 2075871277L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2D::joint_get_type(
   self : PhysicsServer2D,
   joint : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DJointType {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "joint_get_type", 4262502231L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DJointType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -9114,23 +9700,20 @@ pub fn PhysicsServer2D::set_active(
 ///|
 pub fn PhysicsServer2D::get_process_info(
   self : PhysicsServer2D,
-  process_info : Int64,
+  process_info : PhysicsServer2DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "PhysicsServer2D", "get_process_info", 576496006L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -9324,22 +9907,19 @@ pub fn PhysicsServer2DExtension::_shape_set_custom_solver_bias(
 pub fn PhysicsServer2DExtension::_shape_get_type(
   self : PhysicsServer2DExtension,
   shape : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DShapeType {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_shape_get_type", 1240598777L,
   )
-  let shape_variant = @core.Variant::from_rid(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = shape.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DShapeType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -9439,51 +10019,47 @@ pub fn PhysicsServer2DExtension::_space_is_active(
 pub fn PhysicsServer2DExtension::_space_set_param(
   self : PhysicsServer2DExtension,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DSpaceParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_space_set_param", 949194586L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(space_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_space_get_param(
   self : PhysicsServer2DExtension,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DSpaceParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_space_get_param", 874111783L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -9917,14 +10493,14 @@ pub fn PhysicsServer2DExtension::_area_get_canvas_instance_id(
 pub fn PhysicsServer2DExtension::_area_set_param(
   self : PhysicsServer2DExtension,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DAreaParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_area_set_param", 1257146028L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -9961,13 +10537,13 @@ pub fn PhysicsServer2DExtension::_area_set_transform(
 pub fn PhysicsServer2DExtension::_area_get_param(
   self : PhysicsServer2DExtension,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DAreaParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_area_get_param", 3047435120L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -10221,45 +10797,39 @@ pub fn PhysicsServer2DExtension::_body_get_space(
 pub fn PhysicsServer2DExtension::_body_set_mode(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer2DBodyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_set_mode", 1658067650L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_body_get_mode(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DBodyMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_get_mode", 3261702585L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DBodyMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -10588,47 +11158,41 @@ pub fn PhysicsServer2DExtension::_body_get_canvas_instance_id(
 pub fn PhysicsServer2DExtension::_body_set_continuous_collision_detection_mode(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer2DCCDMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_set_continuous_collision_detection_mode",
     1882257015L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_body_get_continuous_collision_detection_mode(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DCCDMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_get_continuous_collision_detection_mode",
     2661282217L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DCCDMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -10752,14 +11316,14 @@ pub fn PhysicsServer2DExtension::_body_get_collision_priority(
 pub fn PhysicsServer2DExtension::_body_set_param(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DBodyParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_set_param", 2715630609L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -10776,13 +11340,13 @@ pub fn PhysicsServer2DExtension::_body_set_param(
 pub fn PhysicsServer2DExtension::_body_get_param(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DBodyParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_get_param", 3208033526L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -10817,14 +11381,14 @@ pub fn PhysicsServer2DExtension::_body_reset_mass_properties(
 pub fn PhysicsServer2DExtension::_body_set_state(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer2DBodyState,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_set_state", 1706355209L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -10841,13 +11405,13 @@ pub fn PhysicsServer2DExtension::_body_set_state(
 pub fn PhysicsServer2DExtension::_body_get_state(
   self : PhysicsServer2DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer2DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_body_get_state", 4036367961L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -11458,51 +12022,47 @@ pub fn PhysicsServer2DExtension::_joint_clear(
 pub fn PhysicsServer2DExtension::_joint_set_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_joint_set_param", 3972556514L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_joint_get_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_joint_get_param", 4016448949L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -11644,175 +12204,160 @@ pub fn PhysicsServer2DExtension::_joint_make_damped_spring(
 pub fn PhysicsServer2DExtension::_pin_joint_set_flag(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer2DPinJointFlag,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_pin_joint_set_flag", 3520002352L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_pin_joint_get_flag(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer2DPinJointFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_pin_joint_get_flag", 2647867364L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_pin_joint_set_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DPinJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_pin_joint_set_param", 550574241L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_pin_joint_get_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DPinJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_pin_joint_get_param", 348281383L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_damped_spring_joint_set_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DDampedSpringParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_damped_spring_joint_set_param", 220564071L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_damped_spring_joint_get_param(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer2DDampedSpringParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_damped_spring_joint_get_param", 2075871277L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer2DExtension::_joint_get_type(
   self : PhysicsServer2DExtension,
   joint : @core.RID,
-) -> Int64 {
+) -> PhysicsServer2DJointType {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_joint_get_type", 4262502231L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer2DJointType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -11935,23 +12480,20 @@ pub fn PhysicsServer2DExtension::_is_flushing_queries(
 ///|
 pub fn PhysicsServer2DExtension::_get_process_info(
   self : PhysicsServer2DExtension,
-  process_info : Int64,
+  process_info : PhysicsServer2DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "PhysicsServer2DExtension", "_get_process_info", 576496006L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -12301,22 +12843,19 @@ pub fn PhysicsServer3D::shape_set_margin(
 pub fn PhysicsServer3D::shape_get_type(
   self : PhysicsServer3D,
   shape : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DShapeType {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "shape_get_type", 3418923367L,
   )
-  let shape_variant = @core.Variant::from_rid(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = shape.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DShapeType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -12412,51 +12951,47 @@ pub fn PhysicsServer3D::space_is_active(
 pub fn PhysicsServer3D::space_set_param(
   self : PhysicsServer3D,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSpaceParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "space_set_param", 2406017470L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(space_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::space_get_param(
   self : PhysicsServer3D,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSpaceParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "space_get_param", 1523206731L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -12825,14 +13360,14 @@ pub fn PhysicsServer3D::area_get_collision_mask(
 pub fn PhysicsServer3D::area_set_param(
   self : PhysicsServer3D,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DAreaParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "area_set_param", 2980114638L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -12869,13 +13404,13 @@ pub fn PhysicsServer3D::area_set_transform(
 pub fn PhysicsServer3D::area_get_param(
   self : PhysicsServer3D,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DAreaParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "area_get_param", 890056067L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -13086,45 +13621,39 @@ pub fn PhysicsServer3D::body_get_space(
 pub fn PhysicsServer3D::body_set_mode(
   self : PhysicsServer3D,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer3DBodyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_set_mode", 606803466L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::body_get_mode(
   self : PhysicsServer3D,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DBodyMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_get_mode", 2488819728L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DBodyMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -13538,14 +14067,14 @@ pub fn PhysicsServer3D::body_is_continuous_collision_detection_enabled(
 pub fn PhysicsServer3D::body_set_param(
   self : PhysicsServer3D,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DBodyParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_set_param", 910941953L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -13562,13 +14091,13 @@ pub fn PhysicsServer3D::body_set_param(
 pub fn PhysicsServer3D::body_get_param(
   self : PhysicsServer3D,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DBodyParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_get_param", 3385027841L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -13603,14 +14132,14 @@ pub fn PhysicsServer3D::body_reset_mass_properties(
 pub fn PhysicsServer3D::body_set_state(
   self : PhysicsServer3D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_set_state", 599977762L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -13627,13 +14156,13 @@ pub fn PhysicsServer3D::body_set_state(
 pub fn PhysicsServer3D::body_get_state(
   self : PhysicsServer3D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_get_state", 1850449534L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -13952,51 +14481,47 @@ pub fn PhysicsServer3D::body_set_axis_velocity(
 pub fn PhysicsServer3D::body_set_axis_lock(
   self : PhysicsServer3D,
   body : @core.RID,
-  axis : Int64,
+  axis : PhysicsServer3DBodyAxis,
   lock : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_set_axis_lock", 2020836892L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let axis_variant = @core.Variant::from_int(axis)
-  let lock_variant = @core.Variant::from_bool(lock)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let lock_storage = @core.encode_bool_storage(lock)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), axis_variant.raw_ptr(), lock_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(body_storage),
+      @raw.storage_ptr(axis_storage),
+      @raw.storage_ptr(lock_storage),
+    ],
+    ret_storage,
   )
-  body_variant.dispose()
-  axis_variant.dispose()
-  lock_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::body_is_axis_locked(
   self : PhysicsServer3D,
   body : @core.RID,
-  axis : Int64,
+  axis : PhysicsServer3DBodyAxis,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "body_is_axis_locked", 587853580L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let axis_variant = @core.Variant::from_int(axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(axis_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  axis_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -14471,14 +14996,14 @@ pub fn PhysicsServer3D::soft_body_remove_collision_exception(
 pub fn PhysicsServer3D::soft_body_set_state(
   self : PhysicsServer3D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
   variant : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "soft_body_set_state", 599977762L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -14495,13 +15020,13 @@ pub fn PhysicsServer3D::soft_body_set_state(
 pub fn PhysicsServer3D::soft_body_get_state(
   self : PhysicsServer3D,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "soft_body_get_state", 1850449534L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -15112,51 +15637,47 @@ pub fn PhysicsServer3D::joint_make_pin(
 pub fn PhysicsServer3D::pin_joint_set_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DPinJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "pin_joint_set_param", 810685294L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::pin_joint_get_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DPinJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "pin_joint_get_param", 2817972347L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -15279,102 +15800,94 @@ pub fn PhysicsServer3D::joint_make_hinge(
 pub fn PhysicsServer3D::hinge_joint_set_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DHingeJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "hinge_joint_set_param", 3165502333L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::hinge_joint_get_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DHingeJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "hinge_joint_get_param", 2129207581L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer3D::hinge_joint_set_flag(
   self : PhysicsServer3D,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer3DHingeJointFlag,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "hinge_joint_set_flag", 1601626188L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::hinge_joint_get_flag(
   self : PhysicsServer3D,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer3DHingeJointFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "hinge_joint_get_flag", 4165147865L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -15413,51 +15926,47 @@ pub fn PhysicsServer3D::joint_make_slider(
 pub fn PhysicsServer3D::slider_joint_set_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSliderJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "slider_joint_set_param", 2264833593L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::slider_joint_get_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSliderJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "slider_joint_get_param", 3498644957L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -15496,73 +16005,66 @@ pub fn PhysicsServer3D::joint_make_cone_twist(
 pub fn PhysicsServer3D::cone_twist_joint_set_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DConeTwistJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "cone_twist_joint_set_param", 808587618L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3D::cone_twist_joint_get_param(
   self : PhysicsServer3D,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DConeTwistJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "cone_twist_joint_get_param", 1134789658L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer3D::joint_get_type(
   self : PhysicsServer3D,
   joint : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DJointType {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "joint_get_type", 4290791900L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DJointType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -15680,7 +16182,7 @@ pub fn PhysicsServer3D::generic_6dof_joint_set_param(
   self : PhysicsServer3D,
   joint : @core.RID,
   axis : Int64,
-  param : Int64,
+  param : PhysicsServer3DG6DOFJointAxisParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -15688,7 +16190,7 @@ pub fn PhysicsServer3D::generic_6dof_joint_set_param(
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let value_variant = @core.Variant::from_double(value)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -15714,14 +16216,14 @@ pub fn PhysicsServer3D::generic_6dof_joint_get_param(
   self : PhysicsServer3D,
   joint : @core.RID,
   axis : Int64,
-  param : Int64,
+  param : PhysicsServer3DG6DOFJointAxisParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "generic_6dof_joint_get_param", 467122058L,
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -15742,7 +16244,7 @@ pub fn PhysicsServer3D::generic_6dof_joint_set_flag(
   self : PhysicsServer3D,
   joint : @core.RID,
   axis : Int64,
-  flag : Int64,
+  flag : PhysicsServer3DG6DOFJointAxisFlag,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -15750,7 +16252,7 @@ pub fn PhysicsServer3D::generic_6dof_joint_set_flag(
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let flag_variant = @core.Variant::from_int(flag)
+  let flag_variant = @core.Variant::from_int(flag.to_int64())
   let enable_variant = @core.Variant::from_bool(enable)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -15776,14 +16278,14 @@ pub fn PhysicsServer3D::generic_6dof_joint_get_flag(
   self : PhysicsServer3D,
   joint : @core.RID,
   axis : Int64,
-  flag : Int64,
+  flag : PhysicsServer3DG6DOFJointAxisFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "generic_6dof_joint_get_flag", 4158090196L,
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let flag_variant = @core.Variant::from_int(flag)
+  let flag_variant = @core.Variant::from_int(flag.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -15834,23 +16336,20 @@ pub fn PhysicsServer3D::set_active(
 ///|
 pub fn PhysicsServer3D::get_process_info(
   self : PhysicsServer3D,
-  process_info : Int64,
+  process_info : PhysicsServer3DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "PhysicsServer3D", "get_process_info", 1332958745L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -16113,22 +16612,19 @@ pub fn PhysicsServer3DExtension::_shape_get_margin(
 pub fn PhysicsServer3DExtension::_shape_get_type(
   self : PhysicsServer3DExtension,
   shape : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DShapeType {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_shape_get_type", 3418923367L,
   )
-  let shape_variant = @core.Variant::from_rid(shape)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let shape_storage = shape.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [shape_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(shape_storage)],
+    ret_storage,
   )
-  shape_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DShapeType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -16228,51 +16724,47 @@ pub fn PhysicsServer3DExtension::_space_is_active(
 pub fn PhysicsServer3DExtension::_space_set_param(
   self : PhysicsServer3DExtension,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSpaceParameter,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_space_set_param", 2406017470L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(space_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_space_get_param(
   self : PhysicsServer3DExtension,
   space : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSpaceParameter,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_space_get_param", 1523206731L,
   )
-  let space_variant = @core.Variant::from_rid(space)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let space_storage = space.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [space_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(space_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  space_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -16667,14 +17159,14 @@ pub fn PhysicsServer3DExtension::_area_get_object_instance_id(
 pub fn PhysicsServer3DExtension::_area_set_param(
   self : PhysicsServer3DExtension,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DAreaParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_area_set_param", 2980114638L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -16711,13 +17203,13 @@ pub fn PhysicsServer3DExtension::_area_set_transform(
 pub fn PhysicsServer3DExtension::_area_get_param(
   self : PhysicsServer3DExtension,
   area : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DAreaParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_area_get_param", 890056067L,
   )
   let area_variant = @core.Variant::from_rid(area)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -16971,45 +17463,39 @@ pub fn PhysicsServer3DExtension::_body_get_space(
 pub fn PhysicsServer3DExtension::_body_set_mode(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  mode : Int64,
+  mode : PhysicsServer3DBodyMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_set_mode", 606803466L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_body_get_mode(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DBodyMode {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_get_mode", 2488819728L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DBodyMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -17464,14 +17950,14 @@ pub fn PhysicsServer3DExtension::_body_get_user_flags(
 pub fn PhysicsServer3DExtension::_body_set_param(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DBodyParameter,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_set_param", 910941953L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -17488,13 +17974,13 @@ pub fn PhysicsServer3DExtension::_body_set_param(
 pub fn PhysicsServer3DExtension::_body_get_param(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DBodyParameter,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_get_param", 3385027841L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -17529,14 +18015,14 @@ pub fn PhysicsServer3DExtension::_body_reset_mass_properties(
 pub fn PhysicsServer3DExtension::_body_set_state(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
   value : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_set_state", 599977762L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -17553,13 +18039,13 @@ pub fn PhysicsServer3DExtension::_body_set_state(
 pub fn PhysicsServer3DExtension::_body_get_state(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_get_state", 1850449534L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -17878,51 +18364,47 @@ pub fn PhysicsServer3DExtension::_body_set_axis_velocity(
 pub fn PhysicsServer3DExtension::_body_set_axis_lock(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  axis : Int64,
+  axis : PhysicsServer3DBodyAxis,
   lock : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_set_axis_lock", 2020836892L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let axis_variant = @core.Variant::from_int(axis)
-  let lock_variant = @core.Variant::from_bool(lock)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let lock_storage = @core.encode_bool_storage(lock)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), axis_variant.raw_ptr(), lock_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(body_storage),
+      @raw.storage_ptr(axis_storage),
+      @raw.storage_ptr(lock_storage),
+    ],
+    ret_storage,
   )
-  body_variant.dispose()
-  axis_variant.dispose()
-  lock_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_body_is_axis_locked(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  axis : Int64,
+  axis : PhysicsServer3DBodyAxis,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_body_is_axis_locked", 587853580L,
   )
-  let body_variant = @core.Variant::from_rid(body)
-  let axis_variant = @core.Variant::from_int(axis)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let body_storage = body.storage()
+  let axis_storage = @core.encode_int64_storage(axis.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [body_variant.raw_ptr(), axis_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(body_storage), @raw.storage_ptr(axis_storage)],
+    ret_storage,
   )
-  body_variant.dispose()
-  axis_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -18433,14 +18915,14 @@ pub fn PhysicsServer3DExtension::_soft_body_get_collision_exceptions(
 pub fn PhysicsServer3DExtension::_soft_body_set_state(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
   variant : @core.Variant,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_soft_body_set_state", 599977762L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -18457,13 +18939,13 @@ pub fn PhysicsServer3DExtension::_soft_body_set_state(
 pub fn PhysicsServer3DExtension::_soft_body_get_state(
   self : PhysicsServer3DExtension,
   body : @core.RID,
-  state : Int64,
+  state : PhysicsServer3DBodyState,
 ) -> @core.Variant {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_soft_body_get_state", 1850449534L,
   )
   let body_variant = @core.Variant::from_rid(body)
-  let state_variant = @core.Variant::from_int(state)
+  let state_variant = @core.Variant::from_int(state.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -19102,51 +19584,47 @@ pub fn PhysicsServer3DExtension::_joint_make_pin(
 pub fn PhysicsServer3DExtension::_pin_joint_set_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DPinJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_pin_joint_set_param", 810685294L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_pin_joint_get_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DPinJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_pin_joint_get_param", 2817972347L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -19307,102 +19785,94 @@ pub fn PhysicsServer3DExtension::_joint_make_hinge_simple(
 pub fn PhysicsServer3DExtension::_hinge_joint_set_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DHingeJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_hinge_joint_set_param", 3165502333L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_hinge_joint_get_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DHingeJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_hinge_joint_get_param", 2129207581L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_hinge_joint_set_flag(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer3DHingeJointFlag,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_hinge_joint_set_flag", 1601626188L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(flag_storage),
+      @raw.storage_ptr(enabled_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_hinge_joint_get_flag(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  flag : Int64,
+  flag : PhysicsServer3DHingeJointFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_hinge_joint_get_flag", 4165147865L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }
 
 ///|
@@ -19441,51 +19911,47 @@ pub fn PhysicsServer3DExtension::_joint_make_slider(
 pub fn PhysicsServer3DExtension::_slider_joint_set_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSliderJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_slider_joint_set_param", 2264833593L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_slider_joint_get_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DSliderJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_slider_joint_get_param", 3498644957L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -19524,51 +19990,47 @@ pub fn PhysicsServer3DExtension::_joint_make_cone_twist(
 pub fn PhysicsServer3DExtension::_cone_twist_joint_set_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DConeTwistJointParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_cone_twist_joint_set_param", 808587618L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(joint_storage),
+      @raw.storage_ptr(param_storage),
+      @raw.storage_ptr(value_storage),
+    ],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn PhysicsServer3DExtension::_cone_twist_joint_get_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-  param : Int64,
+  param : PhysicsServer3DConeTwistJointParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_cone_twist_joint_get_param", 1134789658L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr(), param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage), @raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -19608,7 +20070,7 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
   axis : Int64,
-  param : Int64,
+  param : PhysicsServer3DG6DOFJointAxisParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -19616,7 +20078,7 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_param(
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let value_variant = @core.Variant::from_double(value)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -19642,14 +20104,14 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_param(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
   axis : Int64,
-  param : Int64,
+  param : PhysicsServer3DG6DOFJointAxisParam,
 ) -> Double {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_generic_6dof_joint_get_param", 467122058L,
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let param_variant = @core.Variant::from_int(param)
+  let param_variant = @core.Variant::from_int(param.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -19670,7 +20132,7 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_flag(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
   axis : Int64,
-  flag : Int64,
+  flag : PhysicsServer3DG6DOFJointAxisFlag,
   enable : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind(
@@ -19678,7 +20140,7 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_flag(
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let flag_variant = @core.Variant::from_int(flag)
+  let flag_variant = @core.Variant::from_int(flag.to_int64())
   let enable_variant = @core.Variant::from_bool(enable)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -19704,14 +20166,14 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_flag(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
   axis : Int64,
-  flag : Int64,
+  flag : PhysicsServer3DG6DOFJointAxisFlag,
 ) -> Bool {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_generic_6dof_joint_get_flag", 4158090196L,
   )
   let joint_variant = @core.Variant::from_rid(joint)
   let axis_variant = @core.Variant::from_int(axis)
-  let flag_variant = @core.Variant::from_int(flag)
+  let flag_variant = @core.Variant::from_int(flag.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -19731,22 +20193,19 @@ pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_flag(
 pub fn PhysicsServer3DExtension::_joint_get_type(
   self : PhysicsServer3DExtension,
   joint : @core.RID,
-) -> Int64 {
+) -> PhysicsServer3DJointType {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_joint_get_type", 4290791900L,
   )
-  let joint_variant = @core.Variant::from_rid(joint)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let joint_storage = joint.storage()
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [joint_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(joint_storage)],
+    ret_storage,
   )
-  joint_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  PhysicsServer3DJointType::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -19947,23 +20406,20 @@ pub fn PhysicsServer3DExtension::_is_flushing_queries(
 ///|
 pub fn PhysicsServer3DExtension::_get_process_info(
   self : PhysicsServer3DExtension,
-  process_info : Int64,
+  process_info : PhysicsServer3DProcessInfo,
 ) -> Int64 {
   let bind = @raw.get_method_bind(
     "PhysicsServer3DExtension", "_get_process_info", 1332958745L,
   )
-  let process_info_variant = @core.Variant::from_int(process_info)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let process_info_storage = @core.encode_int64_storage(process_info.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [process_info_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(process_info_storage)],
+    ret_storage,
   )
-  process_info_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -20550,6 +21006,69 @@ pub fn PhysicsShapeQueryParameters2D::is_collide_with_areas_enabled(
 }
 
 ///|
+pub fn PhysicsShapeQueryParameters2D::collision_mask(
+  self : PhysicsShapeQueryParameters2D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::exclude(
+  self : PhysicsShapeQueryParameters2D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::margin(
+  self : PhysicsShapeQueryParameters2D,
+) -> Double {
+  self.get_margin()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::motion(
+  self : PhysicsShapeQueryParameters2D,
+) -> @core.Vector2 {
+  self.get_motion()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::shape(
+  self : PhysicsShapeQueryParameters2D,
+) -> Resource {
+  self.get_shape()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::shape_rid(
+  self : PhysicsShapeQueryParameters2D,
+) -> @core.RID {
+  self.get_shape_rid()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::transform(
+  self : PhysicsShapeQueryParameters2D,
+) -> @core.Transform2D {
+  self.get_transform()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::collide_with_bodies(
+  self : PhysicsShapeQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters2D::collide_with_areas(
+  self : PhysicsShapeQueryParameters2D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
 pub struct PhysicsShapeQueryParameters3D {
   obj : @core.Gd
 }
@@ -20864,6 +21383,69 @@ pub fn PhysicsShapeQueryParameters3D::is_collide_with_areas_enabled(
 }
 
 ///|
+pub fn PhysicsShapeQueryParameters3D::collision_mask(
+  self : PhysicsShapeQueryParameters3D,
+) -> Int64 {
+  self.get_collision_mask()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::exclude(
+  self : PhysicsShapeQueryParameters3D,
+) -> @core.GArray {
+  self.get_exclude()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::margin(
+  self : PhysicsShapeQueryParameters3D,
+) -> Double {
+  self.get_margin()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::motion(
+  self : PhysicsShapeQueryParameters3D,
+) -> @core.Vector3 {
+  self.get_motion()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::shape(
+  self : PhysicsShapeQueryParameters3D,
+) -> Resource {
+  self.get_shape()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::shape_rid(
+  self : PhysicsShapeQueryParameters3D,
+) -> @core.RID {
+  self.get_shape_rid()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::transform(
+  self : PhysicsShapeQueryParameters3D,
+) -> @core.Transform3D {
+  self.get_transform()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::collide_with_bodies(
+  self : PhysicsShapeQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_bodies_enabled()
+}
+
+///|
+pub fn PhysicsShapeQueryParameters3D::collide_with_areas(
+  self : PhysicsShapeQueryParameters3D,
+) -> Bool {
+  self.is_collide_with_areas_enabled()
+}
+
+///|
 pub struct PhysicsTestMotionParameters2D {
   obj : @core.Gd
 }
@@ -21121,6 +21703,55 @@ pub fn PhysicsTestMotionParameters2D::set_recovery_as_collision_enabled(
     [@raw.storage_ptr(enabled_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::from(
+  self : PhysicsTestMotionParameters2D,
+) -> @core.Transform2D {
+  self.get_from()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::motion(
+  self : PhysicsTestMotionParameters2D,
+) -> @core.Vector2 {
+  self.get_motion()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::margin(
+  self : PhysicsTestMotionParameters2D,
+) -> Double {
+  self.get_margin()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::collide_separation_ray(
+  self : PhysicsTestMotionParameters2D,
+) -> Bool {
+  self.is_collide_separation_ray_enabled()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::exclude_bodies(
+  self : PhysicsTestMotionParameters2D,
+) -> @core.GArray {
+  self.get_exclude_bodies()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::exclude_objects(
+  self : PhysicsTestMotionParameters2D,
+) -> @core.GArray {
+  self.get_exclude_objects()
+}
+
+///|
+pub fn PhysicsTestMotionParameters2D::recovery_as_collision(
+  self : PhysicsTestMotionParameters2D,
+) -> Bool {
+  self.is_recovery_as_collision_enabled()
 }
 
 ///|
@@ -21411,6 +22042,62 @@ pub fn PhysicsTestMotionParameters3D::set_recovery_as_collision_enabled(
     [@raw.storage_ptr(enabled_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::from(
+  self : PhysicsTestMotionParameters3D,
+) -> @core.Transform3D {
+  self.get_from()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::motion(
+  self : PhysicsTestMotionParameters3D,
+) -> @core.Vector3 {
+  self.get_motion()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::margin(
+  self : PhysicsTestMotionParameters3D,
+) -> Double {
+  self.get_margin()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::max_collisions(
+  self : PhysicsTestMotionParameters3D,
+) -> Int64 {
+  self.get_max_collisions()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::collide_separation_ray(
+  self : PhysicsTestMotionParameters3D,
+) -> Bool {
+  self.is_collide_separation_ray_enabled()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::exclude_bodies(
+  self : PhysicsTestMotionParameters3D,
+) -> @core.GArray {
+  self.get_exclude_bodies()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::exclude_objects(
+  self : PhysicsTestMotionParameters3D,
+) -> @core.GArray {
+  self.get_exclude_objects()
+}
+
+///|
+pub fn PhysicsTestMotionParameters3D::recovery_as_collision(
+  self : PhysicsTestMotionParameters3D,
+) -> Bool {
+  self.is_recovery_as_collision_enabled()
 }
 
 ///|

@@ -326,6 +326,16 @@ pub fn Translation::get_plural_rules_override(self : Translation) -> String {
 }
 
 ///|
+pub fn Translation::locale(self : Translation) -> String {
+  self.get_locale()
+}
+
+///|
+pub fn Translation::plural_rules_override(self : Translation) -> String {
+  self.get_plural_rules_override()
+}
+
+///|
 pub struct TranslationDomain {
   obj : @core.Gd
 }
@@ -968,6 +978,74 @@ pub fn TranslationDomain::pseudolocalize(
     ret_storage,
   )
   @core.StringName::from_storage(ret_storage)
+}
+
+///|
+pub fn TranslationDomain::enabled(self : TranslationDomain) -> Bool {
+  self.is_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_accents_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_accents_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_double_vowels_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_double_vowels_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_fake_bidi_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_fake_bidi_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_override_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_override_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_skip_placeholders_enabled(
+  self : TranslationDomain,
+) -> Bool {
+  self.is_pseudolocalization_skip_placeholders_enabled()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_expansion_ratio(
+  self : TranslationDomain,
+) -> Double {
+  self.get_pseudolocalization_expansion_ratio()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_prefix(
+  self : TranslationDomain,
+) -> String {
+  self.get_pseudolocalization_prefix()
+}
+
+///|
+pub fn TranslationDomain::pseudolocalization_suffix(
+  self : TranslationDomain,
+) -> String {
+  self.get_pseudolocalization_suffix()
 }
 
 ///|
@@ -1858,6 +1936,13 @@ pub fn TranslationServer::pseudolocalize(
 }
 
 ///|
+pub fn TranslationServer::pseudolocalization_enabled(
+  self : TranslationServer,
+) -> Bool {
+  self.is_pseudolocalization_enabled()
+}
+
+///|
 pub struct Tree {
   obj : @core.Gd
 }
@@ -2132,33 +2217,24 @@ pub fn Tree::get_pressed_button(self : Tree) -> Int64 {
 }
 
 ///|
-pub fn Tree::set_select_mode(self : Tree, mode : Int64) -> Unit {
+pub fn Tree::set_select_mode(self : Tree, mode : TreeSelectMode) -> Unit {
   let bind = @raw.get_method_bind("Tree", "set_select_mode", 3223887270L)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Tree::get_select_mode(self : Tree) -> Int64 {
+pub fn Tree::get_select_mode(self : Tree) -> TreeSelectMode {
   let bind = @raw.get_method_bind("Tree", "get_select_mode", 100748571L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TreeSelectMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2475,84 +2551,83 @@ pub fn Tree::get_column_title_tooltip_text(
 pub fn Tree::set_column_title_alignment(
   self : Tree,
   column : Int64,
-  title_alignment : Int64,
+  title_alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Tree", "set_column_title_alignment", 3276431499L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let title_alignment_variant = @core.Variant::from_int(title_alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let title_alignment_storage = @core.encode_int64_storage(
+    title_alignment.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), title_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(column_storage),
+      @raw.storage_ptr(title_alignment_storage),
+    ],
+    ret_storage,
   )
-  column_variant.dispose()
-  title_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Tree::get_column_title_alignment(self : Tree, column : Int64) -> Int64 {
+pub fn Tree::get_column_title_alignment(
+  self : Tree,
+  column : Int64,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind(
     "Tree", "get_column_title_alignment", 4171562184L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn Tree::set_column_title_direction(
   self : Tree,
   column : Int64,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Tree", "set_column_title_direction", 1707680378L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Tree::get_column_title_direction(self : Tree, column : Int64) -> Int64 {
+pub fn Tree::get_column_title_direction(
+  self : Tree,
+  column : Int64,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind(
     "Tree", "get_column_title_direction", 4235602388L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -2683,34 +2758,27 @@ pub fn Tree::is_v_scroll_enabled(self : Tree) -> Bool {
 ///|
 pub fn Tree::set_scroll_hint_mode(
   self : Tree,
-  scroll_hint_mode : Int64,
+  scroll_hint_mode : TreeScrollHintMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("Tree", "set_scroll_hint_mode", 415911924L)
-  let scroll_hint_mode_variant = @core.Variant::from_int(scroll_hint_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let scroll_hint_mode_storage = @core.encode_int64_storage(
+    scroll_hint_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [scroll_hint_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(scroll_hint_mode_storage)],
+    ret_storage,
   )
-  scroll_hint_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn Tree::get_scroll_hint_mode(self : Tree) -> Int64 {
+pub fn Tree::get_scroll_hint_mode(self : Tree) -> TreeScrollHintMode {
   let bind = @raw.get_method_bind("Tree", "get_scroll_hint_mode", 553087187L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  TreeScrollHintMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3316,6 +3384,86 @@ pub fn Tree::signal_nothing_selected(self : Tree) -> @core.Signal {
 }
 
 ///|
+pub fn Tree::columns(self : Tree) -> Int64 {
+  self.get_columns()
+}
+
+///|
+pub fn Tree::column_titles_visible(self : Tree) -> Bool {
+  self.are_column_titles_visible()
+}
+
+///|
+pub fn Tree::allow_reselect(self : Tree) -> Bool {
+  self.get_allow_reselect()
+}
+
+///|
+pub fn Tree::allow_rmb_select(self : Tree) -> Bool {
+  self.get_allow_rmb_select()
+}
+
+///|
+pub fn Tree::allow_search(self : Tree) -> Bool {
+  self.get_allow_search()
+}
+
+///|
+pub fn Tree::hide_folding(self : Tree) -> Bool {
+  self.is_folding_hidden()
+}
+
+///|
+pub fn Tree::enable_recursive_folding(self : Tree) -> Bool {
+  self.is_recursive_folding_enabled()
+}
+
+///|
+pub fn Tree::enable_drag_unfolding(self : Tree) -> Bool {
+  self.is_drag_unfolding_enabled()
+}
+
+///|
+pub fn Tree::hide_root(self : Tree) -> Bool {
+  self.is_root_hidden()
+}
+
+///|
+pub fn Tree::drop_mode_flags(self : Tree) -> Int64 {
+  self.get_drop_mode_flags()
+}
+
+///|
+pub fn Tree::select_mode(self : Tree) -> TreeSelectMode {
+  self.get_select_mode()
+}
+
+///|
+pub fn Tree::auto_tooltip(self : Tree) -> Bool {
+  self.is_auto_tooltip_enabled()
+}
+
+///|
+pub fn Tree::scroll_horizontal_enabled(self : Tree) -> Bool {
+  self.is_h_scroll_enabled()
+}
+
+///|
+pub fn Tree::scroll_vertical_enabled(self : Tree) -> Bool {
+  self.is_v_scroll_enabled()
+}
+
+///|
+pub fn Tree::scroll_hint_mode(self : Tree) -> TreeScrollHintMode {
+  self.get_scroll_hint_mode()
+}
+
+///|
+pub fn Tree::tile_scroll_hint(self : Tree) -> Bool {
+  self.is_scroll_hint_tiled()
+}
+
+///|
 pub struct TreeItem {
   obj : @core.Gd
 }
@@ -3339,83 +3487,74 @@ pub fn TreeItem::as_object(self : TreeItem) -> Object {
 pub fn TreeItem::set_cell_mode(
   self : TreeItem,
   column : Int64,
-  mode : Int64,
+  mode : TreeItemTreeCellMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TreeItem", "set_cell_mode", 289920701L)
-  let column_variant = @core.Variant::from_int(column)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TreeItem::get_cell_mode(self : TreeItem, column : Int64) -> Int64 {
+pub fn TreeItem::get_cell_mode(
+  self : TreeItem,
+  column : Int64,
+) -> TreeItemTreeCellMode {
   let bind = @raw.get_method_bind("TreeItem", "get_cell_mode", 3406114978L)
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TreeItemTreeCellMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TreeItem::set_auto_translate_mode(
   self : TreeItem,
   column : Int64,
-  mode : Int64,
+  mode : NodeAutoTranslateMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TreeItem", "set_auto_translate_mode", 287402019L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TreeItem::get_auto_translate_mode(
   self : TreeItem,
   column : Int64,
-) -> Int64 {
+) -> NodeAutoTranslateMode {
   let bind = @raw.get_method_bind(
     "TreeItem", "get_auto_translate_mode", 906302372L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  NodeAutoTranslateMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3636,76 +3775,72 @@ pub fn TreeItem::get_description(self : TreeItem, column : Int64) -> String {
 pub fn TreeItem::set_text_direction(
   self : TreeItem,
   column : Int64,
-  direction : Int64,
+  direction : ControlTextDirection,
 ) -> Unit {
   let bind = @raw.get_method_bind("TreeItem", "set_text_direction", 1707680378L)
-  let column_variant = @core.Variant::from_int(column)
-  let direction_variant = @core.Variant::from_int(direction)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let direction_storage = @core.encode_int64_storage(direction.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), direction_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(direction_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  direction_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TreeItem::get_text_direction(self : TreeItem, column : Int64) -> Int64 {
+pub fn TreeItem::get_text_direction(
+  self : TreeItem,
+  column : Int64,
+) -> ControlTextDirection {
   let bind = @raw.get_method_bind("TreeItem", "get_text_direction", 4235602388L)
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  ControlTextDirection::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TreeItem::set_autowrap_mode(
   self : TreeItem,
   column : Int64,
-  autowrap_mode : Int64,
+  autowrap_mode : TextServerAutowrapMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("TreeItem", "set_autowrap_mode", 3633006561L)
-  let column_variant = @core.Variant::from_int(column)
-  let autowrap_mode_variant = @core.Variant::from_int(autowrap_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let autowrap_mode_storage = @core.encode_int64_storage(
+    autowrap_mode.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), autowrap_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(autowrap_mode_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  autowrap_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TreeItem::get_autowrap_mode(self : TreeItem, column : Int64) -> Int64 {
+pub fn TreeItem::get_autowrap_mode(
+  self : TreeItem,
+  column : Int64,
+) -> TextServerAutowrapMode {
   let bind = @raw.get_method_bind("TreeItem", "get_autowrap_mode", 2902757236L)
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerAutowrapMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -3757,90 +3892,85 @@ pub fn TreeItem::get_autowrap_trim_flags(
 pub fn TreeItem::set_text_overrun_behavior(
   self : TreeItem,
   column : Int64,
-  overrun_behavior : Int64,
+  overrun_behavior : TextServerOverrunBehavior,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TreeItem", "set_text_overrun_behavior", 1940772195L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let overrun_behavior_variant = @core.Variant::from_int(overrun_behavior)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let overrun_behavior_storage = @core.encode_int64_storage(
+    overrun_behavior.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), overrun_behavior_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [
+      @raw.storage_ptr(column_storage),
+      @raw.storage_ptr(overrun_behavior_storage),
+    ],
+    ret_storage,
   )
-  column_variant.dispose()
-  overrun_behavior_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TreeItem::get_text_overrun_behavior(
   self : TreeItem,
   column : Int64,
-) -> Int64 {
+) -> TextServerOverrunBehavior {
   let bind = @raw.get_method_bind(
     "TreeItem", "get_text_overrun_behavior", 3782727860L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerOverrunBehavior::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
 pub fn TreeItem::set_structured_text_bidi_override(
   self : TreeItem,
   column : Int64,
-  parser : Int64,
+  parser : TextServerStructuredTextParser,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "TreeItem", "set_structured_text_bidi_override", 868756907L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let parser_variant = @core.Variant::from_int(parser)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let parser_storage = @core.encode_int64_storage(parser.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), parser_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(parser_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  parser_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn TreeItem::get_structured_text_bidi_override(
   self : TreeItem,
   column : Int64,
-) -> Int64 {
+) -> TextServerStructuredTextParser {
   let bind = @raw.get_method_bind(
     "TreeItem", "get_structured_text_bidi_override", 3377823772L,
   )
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  TextServerStructuredTextParser::from_int64(
+    @core.decode_int64_storage(ret_storage),
+  )
 }
 
 ///|
@@ -5242,38 +5372,37 @@ pub fn TreeItem::get_tooltip_text(self : TreeItem, column : Int64) -> String {
 pub fn TreeItem::set_text_alignment(
   self : TreeItem,
   column : Int64,
-  text_alignment : Int64,
+  text_alignment : HorizontalAlignment,
 ) -> Unit {
   let bind = @raw.get_method_bind("TreeItem", "set_text_alignment", 3276431499L)
-  let column_variant = @core.Variant::from_int(column)
-  let text_alignment_variant = @core.Variant::from_int(text_alignment)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let text_alignment_storage = @core.encode_int64_storage(
+    text_alignment.to_int64(),
+  )
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr(), text_alignment_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage), @raw.storage_ptr(text_alignment_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  text_alignment_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn TreeItem::get_text_alignment(self : TreeItem, column : Int64) -> Int64 {
+pub fn TreeItem::get_text_alignment(
+  self : TreeItem,
+  column : Int64,
+) -> HorizontalAlignment {
   let bind = @raw.get_method_bind("TreeItem", "get_text_alignment", 4171562184L)
-  let column_variant = @core.Variant::from_int(column)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let column_storage = @core.encode_int64_storage(column)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [column_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(column_storage)],
+    ret_storage,
   )
-  column_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  HorizontalAlignment::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -5584,6 +5713,26 @@ pub fn TreeItem::call_recursive(
   )
   method__variant.dispose()
   ret_variant.dispose()
+}
+
+///|
+pub fn TreeItem::collapsed(self : TreeItem) -> Bool {
+  self.is_collapsed()
+}
+
+///|
+pub fn TreeItem::visible(self : TreeItem) -> Bool {
+  self.is_visible()
+}
+
+///|
+pub fn TreeItem::disable_folding(self : TreeItem) -> Bool {
+  self.is_folding_disabled()
+}
+
+///|
+pub fn TreeItem::custom_minimum_height(self : TreeItem) -> Int64 {
+  self.get_custom_minimum_height()
 }
 
 ///|

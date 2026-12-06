@@ -42,3 +42,8 @@ pub fn CircleShape2D::get_radius(self : CircleShape2D) -> Double {
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
 }
+
+///|
+pub fn CircleShape2D::radius(self : CircleShape2D) -> Double {
+  self.get_radius()
+}

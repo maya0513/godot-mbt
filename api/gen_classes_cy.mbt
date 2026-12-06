@@ -190,6 +190,41 @@ pub fn CylinderMesh::is_cap_bottom(self : CylinderMesh) -> Bool {
 }
 
 ///|
+pub fn CylinderMesh::top_radius(self : CylinderMesh) -> Double {
+  self.get_top_radius()
+}
+
+///|
+pub fn CylinderMesh::bottom_radius(self : CylinderMesh) -> Double {
+  self.get_bottom_radius()
+}
+
+///|
+pub fn CylinderMesh::height(self : CylinderMesh) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CylinderMesh::radial_segments(self : CylinderMesh) -> Int64 {
+  self.get_radial_segments()
+}
+
+///|
+pub fn CylinderMesh::rings(self : CylinderMesh) -> Int64 {
+  self.get_rings()
+}
+
+///|
+pub fn CylinderMesh::cap_top(self : CylinderMesh) -> Bool {
+  self.is_cap_top()
+}
+
+///|
+pub fn CylinderMesh::cap_bottom(self : CylinderMesh) -> Bool {
+  self.is_cap_bottom()
+}
+
+///|
 pub struct CylinderShape3D {
   obj : @core.Gd
 }
@@ -255,4 +290,14 @@ pub fn CylinderShape3D::get_height(self : CylinderShape3D) -> Double {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_double_storage(ret_storage)
+}
+
+///|
+pub fn CylinderShape3D::height(self : CylinderShape3D) -> Double {
+  self.get_height()
+}
+
+///|
+pub fn CylinderShape3D::radius(self : CylinderShape3D) -> Double {
+  self.get_radius()
 }

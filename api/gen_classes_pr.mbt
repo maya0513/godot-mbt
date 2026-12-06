@@ -188,6 +188,31 @@ pub fn PrimitiveMesh::request_update(self : PrimitiveMesh) -> Unit {
 }
 
 ///|
+pub fn PrimitiveMesh::material(self : PrimitiveMesh) -> Material {
+  self.get_material()
+}
+
+///|
+pub fn PrimitiveMesh::custom_aabb(self : PrimitiveMesh) -> @core.AABB {
+  self.get_custom_aabb()
+}
+
+///|
+pub fn PrimitiveMesh::flip_faces(self : PrimitiveMesh) -> Bool {
+  self.get_flip_faces()
+}
+
+///|
+pub fn PrimitiveMesh::add_uv2(self : PrimitiveMesh) -> Bool {
+  self.get_add_uv2()
+}
+
+///|
+pub fn PrimitiveMesh::uv2_padding(self : PrimitiveMesh) -> Double {
+  self.get_uv2_padding()
+}
+
+///|
 pub struct PrismMesh {
   obj : @core.Gd
 }
@@ -337,6 +362,31 @@ pub fn PrismMesh::get_subdivide_depth(self : PrismMesh) -> Int64 {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_int64_storage(ret_storage)
+}
+
+///|
+pub fn PrismMesh::left_to_right(self : PrismMesh) -> Double {
+  self.get_left_to_right()
+}
+
+///|
+pub fn PrismMesh::size(self : PrismMesh) -> @core.Vector3 {
+  self.get_size()
+}
+
+///|
+pub fn PrismMesh::subdivide_width(self : PrismMesh) -> Int64 {
+  self.get_subdivide_width()
+}
+
+///|
+pub fn PrismMesh::subdivide_height(self : PrismMesh) -> Int64 {
+  self.get_subdivide_height()
+}
+
+///|
+pub fn PrismMesh::subdivide_depth(self : PrismMesh) -> Int64 {
+  self.get_subdivide_depth()
 }
 
 ///|
@@ -797,6 +847,100 @@ pub fn ProceduralSkyMaterial::get_energy_multiplier(
 }
 
 ///|
+pub fn ProceduralSkyMaterial::sky_top_color(
+  self : ProceduralSkyMaterial,
+) -> @core.Color {
+  self.get_sky_top_color()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sky_horizon_color(
+  self : ProceduralSkyMaterial,
+) -> @core.Color {
+  self.get_sky_horizon_color()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sky_curve(self : ProceduralSkyMaterial) -> Double {
+  self.get_sky_curve()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sky_energy_multiplier(
+  self : ProceduralSkyMaterial,
+) -> Double {
+  self.get_sky_energy_multiplier()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sky_cover(
+  self : ProceduralSkyMaterial,
+) -> Texture2D {
+  self.get_sky_cover()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sky_cover_modulate(
+  self : ProceduralSkyMaterial,
+) -> @core.Color {
+  self.get_sky_cover_modulate()
+}
+
+///|
+pub fn ProceduralSkyMaterial::ground_bottom_color(
+  self : ProceduralSkyMaterial,
+) -> @core.Color {
+  self.get_ground_bottom_color()
+}
+
+///|
+pub fn ProceduralSkyMaterial::ground_horizon_color(
+  self : ProceduralSkyMaterial,
+) -> @core.Color {
+  self.get_ground_horizon_color()
+}
+
+///|
+pub fn ProceduralSkyMaterial::ground_curve(
+  self : ProceduralSkyMaterial,
+) -> Double {
+  self.get_ground_curve()
+}
+
+///|
+pub fn ProceduralSkyMaterial::ground_energy_multiplier(
+  self : ProceduralSkyMaterial,
+) -> Double {
+  self.get_ground_energy_multiplier()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sun_angle_max(
+  self : ProceduralSkyMaterial,
+) -> Double {
+  self.get_sun_angle_max()
+}
+
+///|
+pub fn ProceduralSkyMaterial::sun_curve(self : ProceduralSkyMaterial) -> Double {
+  self.get_sun_curve()
+}
+
+///|
+pub fn ProceduralSkyMaterial::use_debanding(
+  self : ProceduralSkyMaterial,
+) -> Bool {
+  self.get_use_debanding()
+}
+
+///|
+pub fn ProceduralSkyMaterial::energy_multiplier(
+  self : ProceduralSkyMaterial,
+) -> Double {
+  self.get_energy_multiplier()
+}
+
+///|
 pub struct ProgressBar {
   obj : @core.Gd
 }
@@ -921,6 +1065,26 @@ pub fn ProgressBar::is_editor_preview_indeterminate_enabled(
   let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   @core.decode_bool_storage(ret_storage)
+}
+
+///|
+pub fn ProgressBar::fill_mode(self : ProgressBar) -> Int64 {
+  self.get_fill_mode()
+}
+
+///|
+pub fn ProgressBar::show_percentage(self : ProgressBar) -> Bool {
+  self.is_percentage_shown()
+}
+
+///|
+pub fn ProgressBar::indeterminate(self : ProgressBar) -> Bool {
+  self.is_indeterminate()
+}
+
+///|
+pub fn ProgressBar::editor_preview_indeterminate(self : ProgressBar) -> Bool {
+  self.is_editor_preview_indeterminate_enabled()
 }
 
 ///|
@@ -1562,41 +1726,35 @@ pub fn PropertyTweener::as_relative(self : PropertyTweener) -> PropertyTweener {
 ///|
 pub fn PropertyTweener::set_trans(
   self : PropertyTweener,
-  trans : Int64,
+  trans : TweenTransitionType,
 ) -> PropertyTweener {
   let bind = @raw.get_method_bind("PropertyTweener", "set_trans", 1899107404L)
-  let trans_variant = @core.Variant::from_int(trans)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let trans_storage = @core.encode_int64_storage(trans.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [trans_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(trans_storage)],
+    ret_storage,
   )
-  trans_variant.dispose()
-  let result = PropertyTweener::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  PropertyTweener::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|
 pub fn PropertyTweener::set_ease(
   self : PropertyTweener,
-  ease : Int64,
+  ease : TweenEaseType,
 ) -> PropertyTweener {
   let bind = @raw.get_method_bind("PropertyTweener", "set_ease", 1080455622L)
-  let ease_variant = @core.Variant::from_int(ease)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let ease_storage = @core.encode_int64_storage(ease.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [ease_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(ease_storage)],
+    ret_storage,
   )
-  ease_variant.dispose()
-  let result = PropertyTweener::from_gd(ret_variant.to_object())
-  ret_variant.dispose()
-  result
+  PropertyTweener::from_gd(@core.decode_object_storage(ret_storage))
 }
 
 ///|

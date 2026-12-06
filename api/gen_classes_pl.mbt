@@ -105,6 +105,11 @@ pub fn PlaceholderMesh::set_aabb(
 }
 
 ///|
+pub fn PlaceholderMesh::aabb(self : PlaceholderMesh) -> @core.AABB {
+  self.as_mesh().get_aabb()
+}
+
+///|
 pub struct PlaceholderTexture2D {
   obj : @core.Gd
 }
@@ -142,6 +147,11 @@ pub fn PlaceholderTexture2D::set_size(
     [@raw.storage_ptr(size_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn PlaceholderTexture2D::size(self : PlaceholderTexture2D) -> @core.Vector2 {
+  self.as_texture2d().get_size()
 }
 
 ///|
@@ -226,6 +236,13 @@ pub fn PlaceholderTexture3D::get_size(
 }
 
 ///|
+pub fn PlaceholderTexture3D::size(
+  self : PlaceholderTexture3D,
+) -> @core.Vector3i {
+  self.get_size()
+}
+
+///|
 pub struct PlaceholderTextureLayered {
   obj : @core.Gd
 }
@@ -300,6 +317,20 @@ pub fn PlaceholderTextureLayered::set_layers(
     [@raw.storage_ptr(layers_storage)],
     ret_storage,
   )
+}
+
+///|
+pub fn PlaceholderTextureLayered::size(
+  self : PlaceholderTextureLayered,
+) -> @core.Vector2i {
+  self.get_size()
+}
+
+///|
+pub fn PlaceholderTextureLayered::layers(
+  self : PlaceholderTextureLayered,
+) -> Int64 {
+  self.as_texture_layered().get_layers()
 }
 
 ///|
@@ -432,32 +463,48 @@ pub fn PlaneMesh::get_center_offset(self : PlaneMesh) -> @core.Vector3 {
 ///|
 pub fn PlaneMesh::set_orientation(
   self : PlaneMesh,
-  orientation : Int64,
+  orientation : PlaneMeshOrientation,
 ) -> Unit {
   let bind = @raw.get_method_bind("PlaneMesh", "set_orientation", 2751399687L)
-  let orientation_variant = @core.Variant::from_int(orientation)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let orientation_storage = @core.encode_int64_storage(orientation.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [orientation_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(orientation_storage)],
+    ret_storage,
   )
-  orientation_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn PlaneMesh::get_orientation(self : PlaneMesh) -> Int64 {
+pub fn PlaneMesh::get_orientation(self : PlaneMesh) -> PlaneMeshOrientation {
   let bind = @raw.get_method_bind("PlaneMesh", "get_orientation", 3227599250L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  PlaneMeshOrientation::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn PlaneMesh::size(self : PlaneMesh) -> @core.Vector2 {
+  self.get_size()
+}
+
+///|
+pub fn PlaneMesh::subdivide_width(self : PlaneMesh) -> Int64 {
+  self.get_subdivide_width()
+}
+
+///|
+pub fn PlaneMesh::subdivide_depth(self : PlaneMesh) -> Int64 {
+  self.get_subdivide_depth()
+}
+
+///|
+pub fn PlaneMesh::center_offset(self : PlaneMesh) -> @core.Vector3 {
+  self.get_center_offset()
+}
+
+///|
+pub fn PlaneMesh::orientation(self : PlaneMesh) -> PlaneMeshOrientation {
+  self.get_orientation()
 }

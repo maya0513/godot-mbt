@@ -67,11 +67,11 @@ pub fn HMACContext::as_ref_counted(self : HMACContext) -> RefCounted {
 ///|
 pub fn HMACContext::start(
   self : HMACContext,
-  hash_type : Int64,
+  hash_type : HashingContextHashType,
   key : @core.PackedByteArray,
 ) -> Int64 {
   let bind = @raw.get_method_bind("HMACContext", "start", 3537364598L)
-  let hash_type_variant = @core.Variant::from_int(hash_type)
+  let hash_type_variant = @core.Variant::from_int(hash_type.to_int64())
   let key_variant = @core.Variant::from_packed_byte_array(key)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -277,13 +277,13 @@ pub fn HTTPClient::get_connection(self : HTTPClient) -> StreamPeer {
 ///|
 pub fn HTTPClient::request_raw(
   self : HTTPClient,
-  method_ : Int64,
+  method_ : HTTPClientMethod,
   url : String,
   headers : @core.PackedStringArray,
   body : @core.PackedByteArray,
 ) -> Int64 {
   let bind = @raw.get_method_bind("HTTPClient", "request_raw", 540161961L)
-  let method__variant = @core.Variant::from_int(method_)
+  let method__variant = @core.Variant::from_int(method_.to_int64())
   let url_variant = @core.Variant::from_string(url)
   let headers_variant = @core.Variant::from_packed_string_array(headers)
   let body_variant = @core.Variant::from_packed_byte_array(body)
@@ -311,13 +311,13 @@ pub fn HTTPClient::request_raw(
 ///|
 pub fn HTTPClient::request(
   self : HTTPClient,
-  method_ : Int64,
+  method_ : HTTPClientMethod,
   url : String,
   headers : @core.PackedStringArray,
   body : String,
 ) -> Int64 {
   let bind = @raw.get_method_bind("HTTPClient", "request", 3778990155L)
-  let method__variant = @core.Variant::from_int(method_)
+  let method__variant = @core.Variant::from_int(method_.to_int64())
   let url_variant = @core.Variant::from_string(url)
   let headers_variant = @core.Variant::from_packed_string_array(headers)
   let body_variant = @core.Variant::from_string(body)
@@ -486,18 +486,11 @@ pub fn HTTPClient::is_blocking_mode_enabled(self : HTTPClient) -> Bool {
 }
 
 ///|
-pub fn HTTPClient::get_status(self : HTTPClient) -> Int64 {
+pub fn HTTPClient::get_status(self : HTTPClient) -> HTTPClientStatus {
   let bind = @raw.get_method_bind("HTTPClient", "get_status", 1426656811L)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HTTPClientStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -599,6 +592,21 @@ pub fn HTTPClient::query_string_from_dict(
 }
 
 ///|
+pub fn HTTPClient::blocking_mode_enabled(self : HTTPClient) -> Bool {
+  self.is_blocking_mode_enabled()
+}
+
+///|
+pub fn HTTPClient::connection(self : HTTPClient) -> StreamPeer {
+  self.get_connection()
+}
+
+///|
+pub fn HTTPClient::read_chunk_size(self : HTTPClient) -> Int64 {
+  self.get_read_chunk_size()
+}
+
+///|
 pub struct HTTPRequest {
   obj : @core.Gd
 }
@@ -623,7 +631,7 @@ pub fn HTTPRequest::request(
   self : HTTPRequest,
   url : String,
   custom_headers : @core.PackedStringArray,
-  method_ : Int64,
+  method_ : HTTPClientMethod,
   request_data : String,
 ) -> Int64 {
   let bind = @raw.get_method_bind("HTTPRequest", "request", 3215244323L)
@@ -631,7 +639,7 @@ pub fn HTTPRequest::request(
   let custom_headers_variant = @core.Variant::from_packed_string_array(
     custom_headers,
   )
-  let method__variant = @core.Variant::from_int(method_)
+  let method__variant = @core.Variant::from_int(method_.to_int64())
   let request_data_variant = @core.Variant::from_string(request_data)
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
@@ -659,7 +667,7 @@ pub fn HTTPRequest::request_raw(
   self : HTTPRequest,
   url : String,
   custom_headers : @core.PackedStringArray,
-  method_ : Int64,
+  method_ : HTTPClientMethod,
   request_data_raw : @core.PackedByteArray,
 ) -> Int64 {
   let bind = @raw.get_method_bind("HTTPRequest", "request_raw", 2714829993L)
@@ -667,7 +675,7 @@ pub fn HTTPRequest::request_raw(
   let custom_headers_variant = @core.Variant::from_packed_string_array(
     custom_headers,
   )
-  let method__variant = @core.Variant::from_int(method_)
+  let method__variant = @core.Variant::from_int(method_.to_int64())
   let request_data_raw_variant = @core.Variant::from_packed_byte_array(
     request_data_raw,
   )
@@ -716,20 +724,15 @@ pub fn HTTPRequest::set_tls_options(
 }
 
 ///|
-pub fn HTTPRequest::get_http_client_status(self : HTTPRequest) -> Int64 {
+pub fn HTTPRequest::get_http_client_status(
+  self : HTTPRequest,
+) -> HTTPClientStatus {
   let bind = @raw.get_method_bind(
     "HTTPRequest", "get_http_client_status", 1426656811L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  HTTPClientStatus::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -1027,6 +1030,41 @@ pub fn HTTPRequest::signal_request_completed(
 }
 
 ///|
+pub fn HTTPRequest::download_file(self : HTTPRequest) -> String {
+  self.get_download_file()
+}
+
+///|
+pub fn HTTPRequest::download_chunk_size(self : HTTPRequest) -> Int64 {
+  self.get_download_chunk_size()
+}
+
+///|
+pub fn HTTPRequest::use_threads(self : HTTPRequest) -> Bool {
+  self.is_using_threads()
+}
+
+///|
+pub fn HTTPRequest::accept_gzip(self : HTTPRequest) -> Bool {
+  self.is_accepting_gzip()
+}
+
+///|
+pub fn HTTPRequest::body_size_limit(self : HTTPRequest) -> Int64 {
+  self.get_body_size_limit()
+}
+
+///|
+pub fn HTTPRequest::max_redirects(self : HTTPRequest) -> Int64 {
+  self.get_max_redirects()
+}
+
+///|
+pub fn HTTPRequest::timeout(self : HTTPRequest) -> Double {
+  self.get_timeout()
+}
+
+///|
 pub struct HashingContext {
   obj : @core.Gd
 }
@@ -1047,9 +1085,12 @@ pub fn HashingContext::as_ref_counted(self : HashingContext) -> RefCounted {
 }
 
 ///|
-pub fn HashingContext::start(self : HashingContext, type_ : Int64) -> Int64 {
+pub fn HashingContext::start(
+  self : HashingContext,
+  type_ : HashingContextHashType,
+) -> Int64 {
   let bind = @raw.get_method_bind("HashingContext", "start", 3940338335L)
-  let type__variant = @core.Variant::from_int(type_)
+  let type__variant = @core.Variant::from_int(type_.to_int64())
   let ret_variant = @core.Variant::nil()
   let _ = @raw.method_bind_call(
     bind,
@@ -1250,6 +1291,23 @@ pub fn HeightMapShape3D::update_map_data_from_image(
 }
 
 ///|
+pub fn HeightMapShape3D::map_width(self : HeightMapShape3D) -> Int64 {
+  self.get_map_width()
+}
+
+///|
+pub fn HeightMapShape3D::map_depth(self : HeightMapShape3D) -> Int64 {
+  self.get_map_depth()
+}
+
+///|
+pub fn HeightMapShape3D::map_data(
+  self : HeightMapShape3D,
+) -> @core.PackedFloat32Array {
+  self.get_map_data()
+}
+
+///|
 pub struct HingeJoint3D {
   obj : @core.Gd
 }
@@ -1272,75 +1330,69 @@ pub fn HingeJoint3D::as_joint3d(self : HingeJoint3D) -> Joint3D {
 ///|
 pub fn HingeJoint3D::set_param(
   self : HingeJoint3D,
-  param : Int64,
+  param : HingeJoint3DParam,
   value : Double,
 ) -> Unit {
   let bind = @raw.get_method_bind("HingeJoint3D", "set_param", 3082977519L)
-  let param_variant = @core.Variant::from_int(param)
-  let value_variant = @core.Variant::from_double(value)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let value_storage = @core.encode_double_storage(value)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr(), value_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage), @raw.storage_ptr(value_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  value_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn HingeJoint3D::get_param(self : HingeJoint3D, param : Int64) -> Double {
+pub fn HingeJoint3D::get_param(
+  self : HingeJoint3D,
+  param : HingeJoint3DParam,
+) -> Double {
   let bind = @raw.get_method_bind("HingeJoint3D", "get_param", 4066002676L)
-  let param_variant = @core.Variant::from_int(param)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let param_storage = @core.encode_int64_storage(param.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [param_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(param_storage)],
+    ret_storage,
   )
-  param_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
 pub fn HingeJoint3D::set_flag(
   self : HingeJoint3D,
-  flag : Int64,
+  flag : HingeJoint3DFlag,
   enabled : Bool,
 ) -> Unit {
   let bind = @raw.get_method_bind("HingeJoint3D", "set_flag", 1083494620L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let enabled_variant = @core.Variant::from_bool(enabled)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let enabled_storage = @core.encode_bool_storage(enabled)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr(), enabled_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage), @raw.storage_ptr(enabled_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  enabled_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn HingeJoint3D::get_flag(self : HingeJoint3D, flag : Int64) -> Bool {
+pub fn HingeJoint3D::get_flag(
+  self : HingeJoint3D,
+  flag : HingeJoint3DFlag,
+) -> Bool {
   let bind = @raw.get_method_bind("HingeJoint3D", "get_flag", 2841369610L)
-  let flag_variant = @core.Variant::from_int(flag)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let flag_storage = @core.encode_int64_storage(flag.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(1, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [flag_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(flag_storage)],
+    ret_storage,
   )
-  flag_variant.dispose()
-  let result = ret_variant.to_bool()
-  ret_variant.dispose()
-  result
+  @core.decode_bool_storage(ret_storage)
 }

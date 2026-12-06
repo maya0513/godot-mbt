@@ -109,36 +109,29 @@ pub fn Curve::add_point(
   position : @core.Vector2,
   left_tangent : Double,
   right_tangent : Double,
-  left_mode : Int64,
-  right_mode : Int64,
+  left_mode : CurveTangentMode,
+  right_mode : CurveTangentMode,
 ) -> Int64 {
   let bind = @raw.get_method_bind("Curve", "add_point", 434072736L)
-  let position_variant = @core.Variant::from_vector2(position)
-  let left_tangent_variant = @core.Variant::from_double(left_tangent)
-  let right_tangent_variant = @core.Variant::from_double(right_tangent)
-  let left_mode_variant = @core.Variant::from_int(left_mode)
-  let right_mode_variant = @core.Variant::from_int(right_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let position_storage = position.storage()
+  let left_tangent_storage = @core.encode_double_storage(left_tangent)
+  let right_tangent_storage = @core.encode_double_storage(right_tangent)
+  let left_mode_storage = @core.encode_int64_storage(left_mode.to_int64())
+  let right_mode_storage = @core.encode_int64_storage(right_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      position_variant.raw_ptr(),
-      left_tangent_variant.raw_ptr(),
-      right_tangent_variant.raw_ptr(),
-      left_mode_variant.raw_ptr(),
-      right_mode_variant.raw_ptr(),
+      @raw.storage_ptr(position_storage),
+      @raw.storage_ptr(left_tangent_storage),
+      @raw.storage_ptr(right_tangent_storage),
+      @raw.storage_ptr(left_mode_storage),
+      @raw.storage_ptr(right_mode_storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  position_variant.dispose()
-  left_tangent_variant.dispose()
-  right_tangent_variant.dispose()
-  left_mode_variant.dispose()
-  right_mode_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  @core.decode_int64_storage(ret_storage)
 }
 
 ///|
@@ -272,37 +265,37 @@ pub fn Curve::get_point_right_tangent(self : Curve, index : Int64) -> Double {
 }
 
 ///|
-pub fn Curve::get_point_left_mode(self : Curve, index : Int64) -> Int64 {
+pub fn Curve::get_point_left_mode(
+  self : Curve,
+  index : Int64,
+) -> CurveTangentMode {
   let bind = @raw.get_method_bind("Curve", "get_point_left_mode", 426950354L)
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  CurveTangentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
-pub fn Curve::get_point_right_mode(self : Curve, index : Int64) -> Int64 {
+pub fn Curve::get_point_right_mode(
+  self : Curve,
+  index : Int64,
+) -> CurveTangentMode {
   let bind = @raw.get_method_bind("Curve", "get_point_right_mode", 426950354L)
-  let index_variant = @core.Variant::from_int(index)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  CurveTangentMode::from_int64(@core.decode_int64_storage(ret_storage))
 }
 
 ///|
@@ -349,42 +342,36 @@ pub fn Curve::set_point_right_tangent(
 pub fn Curve::set_point_left_mode(
   self : Curve,
   index : Int64,
-  mode : Int64,
+  mode : CurveTangentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("Curve", "set_point_left_mode", 1217242874L)
-  let index_variant = @core.Variant::from_int(index)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
 pub fn Curve::set_point_right_mode(
   self : Curve,
   index : Int64,
-  mode : Int64,
+  mode : CurveTangentMode,
 ) -> Unit {
   let bind = @raw.get_method_bind("Curve", "set_point_right_mode", 1217242874L)
-  let index_variant = @core.Variant::from_int(index)
-  let mode_variant = @core.Variant::from_int(mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let index_storage = @core.encode_int64_storage(index)
+  let mode_storage = @core.encode_int64_storage(mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [index_variant.raw_ptr(), mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(index_storage), @raw.storage_ptr(mode_storage)],
+    ret_storage,
   )
-  index_variant.dispose()
-  mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
@@ -574,6 +561,36 @@ pub fn Curve::signal_domain_changed(self : Curve) -> @core.Signal {
     out_storage,
   )
   @core.Signal::from_storage(out_storage)
+}
+
+///|
+pub fn Curve::min_domain(self : Curve) -> Double {
+  self.get_min_domain()
+}
+
+///|
+pub fn Curve::max_domain(self : Curve) -> Double {
+  self.get_max_domain()
+}
+
+///|
+pub fn Curve::min_value(self : Curve) -> Double {
+  self.get_min_value()
+}
+
+///|
+pub fn Curve::max_value(self : Curve) -> Double {
+  self.get_max_value()
+}
+
+///|
+pub fn Curve::bake_resolution(self : Curve) -> Int64 {
+  self.get_bake_resolution()
+}
+
+///|
+pub fn Curve::point_count(self : Curve) -> Int64 {
+  self.get_point_count()
 }
 
 ///|
@@ -984,6 +1001,16 @@ pub fn Curve2D::tessellate_even_length(
     ret_storage,
   )
   @core.PackedVector2Array::from_storage(ret_storage)
+}
+
+///|
+pub fn Curve2D::bake_interval(self : Curve2D) -> Double {
+  self.get_bake_interval()
+}
+
+///|
+pub fn Curve2D::point_count(self : Curve2D) -> Int64 {
+  self.get_point_count()
 }
 
 ///|
@@ -1527,6 +1554,26 @@ pub fn Curve3D::tessellate_even_length(
 }
 
 ///|
+pub fn Curve3D::closed(self : Curve3D) -> Bool {
+  self.is_closed()
+}
+
+///|
+pub fn Curve3D::bake_interval(self : Curve3D) -> Double {
+  self.get_bake_interval()
+}
+
+///|
+pub fn Curve3D::point_count(self : Curve3D) -> Int64 {
+  self.get_point_count()
+}
+
+///|
+pub fn Curve3D::up_vector_enabled(self : Curve3D) -> Bool {
+  self.is_up_vector_enabled()
+}
+
+///|
 pub struct CurveTexture {
   obj : @core.Gd
 }
@@ -1583,38 +1630,48 @@ pub fn CurveTexture::get_curve(self : CurveTexture) -> Curve {
 ///|
 pub fn CurveTexture::set_texture_mode(
   self : CurveTexture,
-  texture_mode : Int64,
+  texture_mode : CurveTextureTextureMode,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "CurveTexture", "set_texture_mode", 1321955367L,
   )
-  let texture_mode_variant = @core.Variant::from_int(texture_mode)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let texture_mode_storage = @core.encode_int64_storage(texture_mode.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [texture_mode_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(texture_mode_storage)],
+    ret_storage,
   )
-  texture_mode_variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
-pub fn CurveTexture::get_texture_mode(self : CurveTexture) -> Int64 {
+pub fn CurveTexture::get_texture_mode(
+  self : CurveTexture,
+) -> CurveTextureTextureMode {
   let bind = @raw.get_method_bind(
     "CurveTexture", "get_texture_mode", 715756376L,
   )
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
-    bind,
-    self.obj.raw_ptr(),
-    [],
-    ret_variant.raw_ptr(),
-  )
-  let result = ret_variant.to_int()
-  ret_variant.dispose()
-  result
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
+  CurveTextureTextureMode::from_int64(@core.decode_int64_storage(ret_storage))
+}
+
+///|
+pub fn CurveTexture::width(self : CurveTexture) -> Int64 {
+  self.as_texture2d().get_width()
+}
+
+///|
+pub fn CurveTexture::texture_mode(
+  self : CurveTexture,
+) -> CurveTextureTextureMode {
+  self.get_texture_mode()
+}
+
+///|
+pub fn CurveTexture::curve(self : CurveTexture) -> Curve {
+  self.get_curve()
 }
 
 ///|
@@ -1723,4 +1780,24 @@ pub fn CurveXYZTexture::get_curve_z(self : CurveXYZTexture) -> Curve {
   let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
   @raw.method_bind_ptrcall(bind, self.obj.raw_ptr(), [], ret_storage)
   Curve::from_gd(@core.decode_object_storage(ret_storage))
+}
+
+///|
+pub fn CurveXYZTexture::width(self : CurveXYZTexture) -> Int64 {
+  self.as_texture2d().get_width()
+}
+
+///|
+pub fn CurveXYZTexture::curve_x(self : CurveXYZTexture) -> Curve {
+  self.get_curve_x()
+}
+
+///|
+pub fn CurveXYZTexture::curve_y(self : CurveXYZTexture) -> Curve {
+  self.get_curve_y()
+}
+
+///|
+pub fn CurveXYZTexture::curve_z(self : CurveXYZTexture) -> Curve {
+  self.get_curve_z()
 }

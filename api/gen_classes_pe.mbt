@@ -30,20 +30,20 @@ pub fn Performance::singleton() -> Performance {
 }
 
 ///|
-pub fn Performance::get_monitor(self : Performance, monitor : Int64) -> Double {
+pub fn Performance::get_monitor(
+  self : Performance,
+  monitor : PerformanceMonitor,
+) -> Double {
   let bind = @raw.get_method_bind("Performance", "get_monitor", 1943275655L)
-  let monitor_variant = @core.Variant::from_int(monitor)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let monitor_storage = @core.encode_int64_storage(monitor.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(8, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
-    [monitor_variant.raw_ptr()],
-    ret_variant.raw_ptr(),
+    [@raw.storage_ptr(monitor_storage)],
+    ret_storage,
   )
-  monitor_variant.dispose()
-  let result = ret_variant.to_double()
-  ret_variant.dispose()
-  result
+  @core.decode_double_storage(ret_storage)
 }
 
 ///|
@@ -52,32 +52,27 @@ pub fn Performance::add_custom_monitor(
   id : @core.StringName,
   callable : @core.Callable,
   arguments : @core.GArray,
-  type_ : Int64,
+  type_ : PerformanceMonitorType,
 ) -> Unit {
   let bind = @raw.get_method_bind(
     "Performance", "add_custom_monitor", 3655788610L,
   )
-  let id_variant = @core.Variant::from_string_name(id)
-  let callable_variant = @core.Variant::from_callable(callable)
-  let arguments_variant = @core.Variant::from_array(arguments)
-  let type__variant = @core.Variant::from_int(type_)
-  let ret_variant = @core.Variant::nil()
-  let _ = @raw.method_bind_call(
+  let id_storage = id.storage()
+  let callable_storage = callable.storage()
+  let arguments_storage = arguments.storage()
+  let type__storage = @core.encode_int64_storage(type_.to_int64())
+  let ret_storage : FixedArray[Byte] = FixedArray::make(0, 0)
+  @raw.method_bind_ptrcall(
     bind,
     self.obj.raw_ptr(),
     [
-      id_variant.raw_ptr(),
-      callable_variant.raw_ptr(),
-      arguments_variant.raw_ptr(),
-      type__variant.raw_ptr(),
+      @raw.storage_ptr(id_storage),
+      @raw.storage_ptr(callable_storage),
+      @raw.storage_ptr(arguments_storage),
+      @raw.storage_ptr(type__storage),
     ],
-    ret_variant.raw_ptr(),
+    ret_storage,
   )
-  id_variant.dispose()
-  callable_variant.dispose()
-  arguments_variant.dispose()
-  type__variant.dispose()
-  ret_variant.dispose()
 }
 
 ///|
