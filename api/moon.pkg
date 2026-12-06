@@ -1,1 +1,4 @@
-
+import {
+  "maya0513/godot-mbt/core",
+  "maya0513/godot-mbt/raw",
+}

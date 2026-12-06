@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "maya0513/godot-mbt/demo_game"
+
+import {
+  "maya0513/godot-mbt/api",
+  "maya0513/godot-mbt/core",
+}
+
+// Values
+pub fn register_all() -> Unit
+
+pub fn register_moon_player() -> Unit
+
+// Errors
+
+// Types and methods
+pub struct MoonPlayer {
+  mut speed : Double
+  mut x : Double
+  mut frames : Int64
+  mut obj : @core.Gd
+}
+pub fn MoonPlayer::new() -> Self
+pub impl @api.NodeBehaviour for MoonPlayer
+
+// Type aliases
+
+// Traits
