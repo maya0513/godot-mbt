@@ -1,1 +1,3 @@
-
+options(
+  "native-stub": [ "raw_stub.c", "gen_interface_stub.c" ],
+)
