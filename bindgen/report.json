@@ -1,0 +1,590 @@
+{
+  "generator": "bindgen/bindgen.py",
+  "godot_version": "Godot Engine v4.7.2.stable.official",
+  "variant_type_ids": {
+    "Nil": 0,
+    "bool": 1,
+    "int": 2,
+    "float": 3,
+    "String": 4,
+    "Vector2": 5,
+    "Vector2i": 6,
+    "Rect2": 7,
+    "Rect2i": 8,
+    "Vector3": 9,
+    "Vector3i": 10,
+    "Transform2D": 11,
+    "Vector4": 12,
+    "Vector4i": 13,
+    "Plane": 14,
+    "Quaternion": 15,
+    "AABB": 16,
+    "Basis": 17,
+    "Transform3D": 18,
+    "Projection": 19,
+    "Color": 20,
+    "StringName": 21,
+    "NodePath": 22,
+    "RID": 23,
+    "Object": 24,
+    "Callable": 25,
+    "Signal": 26,
+    "Dictionary": 27,
+    "Array": 28,
+    "PackedByteArray": 29,
+    "PackedInt32Array": 30,
+    "PackedInt64Array": 31,
+    "PackedFloat32Array": 32,
+    "PackedFloat64Array": 33,
+    "PackedStringArray": 34,
+    "PackedVector2Array": 35,
+    "PackedVector3Array": 36,
+    "PackedColorArray": 37,
+    "PackedVector4Array": 38
+  },
+  "interface": {
+    "total": 179,
+    "generated": 179,
+    "skipped": []
+  },
+  "classes": {
+    "total": 1036,
+    "generated": 1036,
+    "files": [
+      "gen_classes_a.mbt",
+      "gen_classes_b.mbt",
+      "gen_classes_ca.mbt",
+      "gen_classes_cc.mbt",
+      "gen_classes_ce.mbt",
+      "gen_classes_ch.mbt",
+      "gen_classes_ci.mbt",
+      "gen_classes_cl.mbt",
+      "gen_classes_co.mbt",
+      "gen_classes_cp.mbt",
+      "gen_classes_cr.mbt",
+      "gen_classes_cs.mbt",
+      "gen_classes_cu.mbt",
+      "gen_classes_cy.mbt",
+      "gen_classes_d.mbt",
+      "gen_classes_e.mbt",
+      "gen_classes_f.mbt",
+      "gen_classes_g.mbt",
+      "gen_classes_h.mbt",
+      "gen_classes_i.mbt",
+      "gen_classes_j.mbt",
+      "gen_classes_k.mbt",
+      "gen_classes_l.mbt",
+      "gen_classes_m.mbt",
+      "gen_classes_n.mbt",
+      "gen_classes_o.mbt",
+      "gen_classes_pa.mbt",
+      "gen_classes_pc.mbt",
+      "gen_classes_pe.mbt",
+      "gen_classes_ph.mbt",
+      "gen_classes_pi.mbt",
+      "gen_classes_pl.mbt",
+      "gen_classes_po.mbt",
+      "gen_classes_pr.mbt",
+      "gen_classes_q.mbt",
+      "gen_classes_ra.mbt",
+      "gen_classes_rd.mbt",
+      "gen_classes_re.mbt",
+      "gen_classes_ri.mbt",
+      "gen_classes_ro.mbt",
+      "gen_classes_s.mbt",
+      "gen_classes_ta.mbt",
+      "gen_classes_tc.mbt",
+      "gen_classes_te.mbt",
+      "gen_classes_th.mbt",
+      "gen_classes_ti.mbt",
+      "gen_classes_tl.mbt",
+      "gen_classes_to.mbt",
+      "gen_classes_tr.mbt",
+      "gen_classes_tu.mbt",
+      "gen_classes_tw.mbt",
+      "gen_classes_u.mbt",
+      "gen_classes_v.mbt",
+      "gen_classes_w.mbt",
+      "gen_classes_x.mbt",
+      "gen_classes_z.mbt"
+    ]
+  },
+  "class_methods": {
+    "total": 16822,
+    "generated": 16762,
+    "ptrcall": 13946,
+    "variant": 2816,
+    "skipped": [
+      {
+        "class": "AudioEffectInstance",
+        "method": "_process",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "AudioStreamPlayback",
+        "method": "_mix",
+        "reason": "pointer type 'AudioFrame*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "AudioStreamPlaybackResampled",
+        "method": "_mix_resampled",
+        "reason": "pointer type 'AudioFrame*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "GDExtensionManager",
+        "method": "load_extension_from_function",
+        "reason": "pointer type 'const GDExtensionInitializationFunction*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "MovieWriter",
+        "method": "_write_frame",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "MultiplayerPeerExtension",
+        "method": "_get_packet",
+        "reason": "pointer type 'const uint8_t **' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "MultiplayerPeerExtension",
+        "method": "_put_packet",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRAPIExtension",
+        "method": "transform_from_pose",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRAPIExtension",
+        "method": "set_custom_play_space",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_system_properties_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_instance_create_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_session_create_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_swapchain_create_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_hand_joint_locations_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_projection_views_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_frame_wait_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_frame_end_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_projection_layer_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_view_locate_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_reference_space_create_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_view_configuration_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_on_event_polled",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_viewport_composition_layer_and_get_next_pointer",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_on_viewport_composition_layer_destroyed",
+        "reason": "pointer type 'const void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "OpenXRExtensionWrapper",
+        "method": "_set_android_surface_swapchain_create_info_and_get_next_pointer",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PacketPeerExtension",
+        "method": "_get_packet",
+        "reason": "pointer type 'const uint8_t **' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PacketPeerExtension",
+        "method": "_put_packet",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_intersect_ray",
+        "reason": "pointer type 'PhysicsServer2DExtensionRayResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_intersect_point",
+        "reason": "pointer type 'PhysicsServer2DExtensionShapeResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_intersect_shape",
+        "reason": "pointer type 'PhysicsServer2DExtensionShapeResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_cast_motion",
+        "reason": "pointer type 'float*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_collide_shape",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState2DExtension",
+        "method": "_rest_info",
+        "reason": "pointer type 'PhysicsServer2DExtensionShapeRestInfo*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_intersect_ray",
+        "reason": "pointer type 'PhysicsServer3DExtensionRayResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_intersect_point",
+        "reason": "pointer type 'PhysicsServer3DExtensionShapeResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_intersect_shape",
+        "reason": "pointer type 'PhysicsServer3DExtensionShapeResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_cast_motion",
+        "reason": "pointer type 'float*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_collide_shape",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsDirectSpaceState3DExtension",
+        "method": "_rest_info",
+        "reason": "pointer type 'PhysicsServer3DExtensionShapeRestInfo*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsServer2DExtension",
+        "method": "_shape_collide",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsServer2DExtension",
+        "method": "_body_collide_shape",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsServer2DExtension",
+        "method": "_body_test_motion",
+        "reason": "pointer type 'PhysicsServer2DExtensionMotionResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "PhysicsServer3DExtension",
+        "method": "_body_test_motion",
+        "reason": "pointer type 'PhysicsServer3DExtensionMotionResult*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptExtension",
+        "method": "_placeholder_erased",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptExtension",
+        "method": "_instance_create",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptExtension",
+        "method": "_placeholder_instance_create",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptLanguageExtension",
+        "method": "_debug_get_stack_level_instance",
+        "reason": "pointer type 'void*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptLanguageExtension",
+        "method": "_profiling_get_accumulated_data",
+        "reason": "pointer type 'ScriptLanguageExtensionProfilingInfo*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "ScriptLanguageExtension",
+        "method": "_profiling_get_frame_data",
+        "reason": "pointer type 'ScriptLanguageExtensionProfilingInfo*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "StreamPeerExtension",
+        "method": "_get_data",
+        "reason": "pointer type 'uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "StreamPeerExtension",
+        "method": "_get_partial_data",
+        "reason": "pointer type 'uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "StreamPeerExtension",
+        "method": "_put_data",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "StreamPeerExtension",
+        "method": "_put_partial_data",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "TextServerExtension",
+        "method": "_font_set_data_ptr",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "TextServerExtension",
+        "method": "_shaped_text_get_glyphs",
+        "reason": "pointer type 'const Glyph*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "TextServerExtension",
+        "method": "_shaped_text_sort_logical",
+        "reason": "pointer type 'const Glyph*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "TextServerExtension",
+        "method": "_shaped_text_get_ellipsis_glyphs",
+        "reason": "pointer type 'const Glyph*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "TextServerExtension",
+        "method": "_shaped_text_get_carets",
+        "reason": "pointer type 'CaretInfo*' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "WebRTCDataChannelExtension",
+        "method": "_get_packet",
+        "reason": "pointer type 'const uint8_t **' has no storage/Variant conversion in the core/raw contract"
+      },
+      {
+        "class": "WebRTCDataChannelExtension",
+        "method": "_put_packet",
+        "reason": "pointer type 'const uint8_t*' has no storage/Variant conversion in the core/raw contract"
+      }
+    ]
+  },
+  "signals": {
+    "generated": 503
+  },
+  "singletons": {
+    "total": 41,
+    "generated": 41
+  },
+  "utility": {
+    "total": 114,
+    "generated": 114,
+    "ptrcall": 81,
+    "variant": 33,
+    "skipped": []
+  },
+  "enums": {
+    "total": 786,
+    "as_enum": 726,
+    "as_constants": 19,
+    "bitfield_as_constants": 41,
+    "fallback": [
+      {
+        "enum": "InlineAlignment",
+        "owner": "global",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "JoyButton",
+        "owner": "global",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "JoyAxis",
+        "owner": "global",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "Error",
+        "owner": "global",
+        "reasons": [
+          "type name 'Error' is reserved in MoonBit and cannot be declared"
+        ]
+      },
+      {
+        "enum": "CameraServerFeedImage",
+        "owner": "CameraServer",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "ColorPickerColorModeType",
+        "owner": "ColorPicker",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "ControlLayoutDirection",
+        "owner": "Control",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "ENetConnectionEventType",
+        "owner": "ENetConnection",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "EditorDockDockSlot",
+        "owner": "EditorDock",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "EditorPluginDockSlot",
+        "owner": "EditorPlugin",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "EditorUndoRedoManagerSpecialHistory",
+        "owner": "EditorUndoRedoManager",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "JSONRPCErrorCode",
+        "owner": "JSONRPC",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "RenderingDeviceDriverResource",
+        "owner": "RenderingDevice",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "RenderingDeviceInitialAction",
+        "owner": "RenderingDevice",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "RenderingDeviceFinalAction",
+        "owner": "RenderingDevice",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "RenderingDeviceShaderStage",
+        "owner": "RenderingDevice",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "RenderingServerCompositorEffectCallbackType",
+        "owner": "RenderingServer",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      },
+      {
+        "enum": "WindowLayoutDirection",
+        "owner": "Window",
+        "reasons": [
+          "duplicate values (aliases) cannot be expressed as MoonBit enum constructors"
+        ]
+      },
+      {
+        "enum": "ZIPPackerCompressionLevel",
+        "owner": "ZIPPacker",
+        "reasons": [
+          "negative value (MoonBit enum tags cannot be negative)"
+        ]
+      }
+    ]
+  },
+  "constants": {
+    "total": 737,
+    "renamed_collisions": []
+  },
+  "builtins": {
+    "total": 38,
+    "handwritten": 34,
+    "generated": 0,
+    "primitive_no_wrapper": [
+      "Nil",
+      "bool",
+      "int",
+      "float"
+    ]
+  }
+}
