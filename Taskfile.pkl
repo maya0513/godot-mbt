@@ -74,7 +74,7 @@ local gen = new Task {
 local demo = new Task {
   name = "demo"
   description = "Godot ヘッドレスで demo を実行し、MoonPlayer の期待出力を照合する"
-  cmd = "godot --headless --path demo --import > /tmp/gmb_demo_import.log 2>&1; godot --headless --path demo --quit-after 40 > /tmp/gmb_demo.log 2>&1; grep -q 'Hello, Maya, from MoonBit!' /tmp/gmb_demo.log && grep -q 'speed via property: 200' /tmp/gmb_demo.log && grep -q 'moved signal received' /tmp/gmb_demo.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_demo.log"
+  cmd = "godot --headless --path demo --import > /tmp/gmb_demo_import.log 2>&1; godot --headless --path demo --quit-after 40 > /tmp/gmb_demo.log 2>&1; grep -q 'Hello, Maya, from MoonBit!' /tmp/gmb_demo.log && grep -q 'speed via property: 200' /tmp/gmb_demo.log && grep -q 'moved signal received' /tmp/gmb_demo.log && grep -q 'TYPED_CHILDREN builtin=24 class=Node size=2 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_FONT class=Font size=1 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_PLAIN typed=false' /tmp/gmb_demo.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_demo.log"
   cache = false
   deps { build }
 }

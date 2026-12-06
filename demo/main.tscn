@@ -4,3 +4,9 @@
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
+
+[node name="TypedProbe" type="MoonTypedProbe" parent="."]
+
+[node name="ChildA" type="Node" parent="TypedProbe"]
+
+[node name="ChildB" type="Node" parent="TypedProbe"]

@@ -255,11 +255,16 @@ pub fn GArray::from_variants(Array[Variant]) -> Self
 pub fn GArray::get_at(Self, Int64) -> Variant
 pub fn GArray::has(Self, Variant) -> Bool
 pub fn GArray::is_empty(Self) -> Bool
+pub fn GArray::is_typed(Self) -> Bool
 pub fn GArray::new() -> Self
+pub fn GArray::new_typed(TypedArrayInfo) -> Self
+pub fn GArray::new_typed_builtin(Int32) -> Self
+pub fn GArray::new_typed_class(String) -> Self
 pub fn GArray::push_back(Self, Variant) -> Unit
 pub fn GArray::set_at(Self, Int64, Variant) -> Unit
 pub fn GArray::size(Self) -> Int64
 pub fn GArray::storage(Self) -> FixedArray[Byte]
+pub fn GArray::typed_info(Self) -> TypedArrayInfo
 
 pub struct GString {
   data : FixedArray[Byte]
@@ -570,6 +575,17 @@ pub fn Transform3D::identity() -> Self
 pub fn Transform3D::new(Basis, Vector3) -> Self
 pub fn Transform3D::storage(Self) -> FixedArray[Byte]
 pub fn Transform3D::transform_point(Self, Vector3) -> Vector3
+
+pub struct TypedArrayInfo {
+  builtin_type : Int32
+  class_name : StringName
+  script : Variant
+}
+pub fn TypedArrayInfo::dispose(Self) -> Unit
+pub fn TypedArrayInfo::for_builtin(Int32) -> Self
+pub fn TypedArrayInfo::for_class(StringName) -> Self
+pub fn TypedArrayInfo::is_typed(Self) -> Bool
+pub fn TypedArrayInfo::untyped() -> Self
 
 pub struct Variant {
   ptr : @raw.RawPtr

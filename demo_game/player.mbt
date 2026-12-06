@@ -120,5 +120,6 @@ pub fn register_moon_player() -> Unit {
 /// 全ユーザー定義クラスを登録する (bridge の初期化から呼ばれる)。
 pub fn register_all() -> Unit {
   register_moon_player()
+  register_moon_typed_probe()
   @core.godot_print("[godot-mbt] user classes registered")
 }

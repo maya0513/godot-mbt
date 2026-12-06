@@ -93,7 +93,6 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
 - Linux x86_64 のみ。他プラットフォーム・他 Godot バージョンは未対応
 - 生成シグネチャで enum 型の引数・戻り値は Int64 として扱う
   (enum 型そのものは生成されるが、メソッド境界では数値で受け渡す)
-- 型付き配列 (Typed Array) は要素型情報を保持しない
 - クラスのプロパティは専用アクセサを生成せず、getter/setter
   メソッド経由で読み書きする
 - 利用者クラスのメソッドは、Godot からの呼び出し時に C 側

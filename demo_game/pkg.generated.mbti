@@ -11,6 +11,8 @@ pub fn register_all() -> Unit
 
 pub fn register_moon_player() -> Unit
 
+pub fn register_moon_typed_probe() -> Unit
+
 // Errors
 
 // Types and methods
@@ -22,6 +24,12 @@ pub struct MoonPlayer {
 }
 pub fn MoonPlayer::new() -> Self
 pub impl @api.NodeBehaviour for MoonPlayer
+
+pub struct MoonTypedProbe {
+  dummy : Int64
+}
+pub fn MoonTypedProbe::new() -> Self
+pub impl @api.NodeBehaviour for MoonTypedProbe
 
 // Type aliases
 

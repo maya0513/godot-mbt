@@ -218,3 +218,120 @@ pub fn Dictionary::keys(self : Dictionary) -> GArray {
   v.dispose()
   arr
 }
+
+///|
+/// 型付き配列 (Typed Array) の要素型情報。Godot の Array が保持する
+/// (builtin 型 ID, クラス名, script) の組をそのまま保持する。
+/// builtin 型 ID が 0 (NIL) のものは無型を表す。
+pub struct TypedArrayInfo {
+  builtin_type : Int32
+  class_name : StringName
+  script : Variant
+}
+
+///|
+/// builtin 型だけで型付けする情報 (クラス名・script なし)。
+pub fn TypedArrayInfo::for_builtin(builtin_type : Int32) -> TypedArrayInfo {
+  {
+    builtin_type,
+    class_name: StringName::from_storage(FixedArray::make(8, 0)),
+    script: Variant::borrowed(@raw.null_ptr()),
+  }
+}
+
+///|
+/// クラス名で型付けする情報 (builtin 型は OBJECT になる)。
+pub fn TypedArrayInfo::for_class(class_name : StringName) -> TypedArrayInfo {
+  {
+    builtin_type: VARIANT_TYPE_OBJECT,
+    class_name,
+    script: Variant::borrowed(@raw.null_ptr()),
+  }
+}
+
+///|
+/// 無型を表す情報。
+pub fn TypedArrayInfo::untyped() -> TypedArrayInfo {
+  TypedArrayInfo::for_builtin(VARIANT_TYPE_NIL)
+}
+
+///|
+/// 型付きかどうか。
+pub fn TypedArrayInfo::is_typed(self : TypedArrayInfo) -> Bool {
+  self.builtin_type != VARIANT_TYPE_NIL
+}
+
+///|
+/// 保持する script Variant とクラス名ストレージを破棄する。
+pub fn TypedArrayInfo::dispose(self : TypedArrayInfo) -> Unit {
+  self.script.dispose()
+  self.class_name.dispose()
+}
+
+///|
+/// 配列が型付きかどうかを Godot へ問い合わせる。
+pub fn GArray::is_typed(self : GArray) -> Bool {
+  let v = self.as_variant()
+  let r = v.call("is_typed", [])
+  let b = r.to_bool()
+  r.dispose()
+  v.dispose()
+  b
+}
+
+///|
+/// 配列の要素型情報を Godot から読み取る。無型配列では
+/// `TypedArrayInfo::untyped()` 相当 (builtin 型 NIL) が返る。
+pub fn GArray::typed_info(self : GArray) -> TypedArrayInfo {
+  let v = self.as_variant()
+  let rb = v.call("get_typed_builtin", [])
+  let builtin_type : Int32 = rb.to_int().to_int()
+  rb.dispose()
+  let rc = v.call("get_typed_class_name", [])
+  let class_name = rc.to_string_name()
+  rc.dispose()
+  let rs = v.call("get_typed_script", [])
+  v.dispose()
+  { builtin_type, class_name, script: rs, }
+}
+
+///|
+/// 要素型を指定して空の型付き配列を作る。型情報は
+/// `array_set_typed` インターフェースで Godot 側へ設定する。
+pub fn GArray::new_typed(info : TypedArrayInfo) -> GArray {
+  let arr = GArray::new()
+  // array_set_typed は script 引数を常に参照するため、script が無い
+  // 場合は NULL ではなく nil Variant へのポインタを渡す。
+  let nil_script = Variant::nil()
+  let script_ptr = if info.script.is_null() {
+    nil_script.raw_ptr()
+  } else {
+    info.script.raw_ptr()
+  }
+  @raw.gen_array_set_typed(
+    @raw.storage_ptr(arr.data),
+    info.builtin_type,
+    @raw.storage_ptr(info.class_name.storage()),
+    script_ptr,
+  )
+  nil_script.dispose()
+  arr
+}
+
+///|
+/// builtin 型で型付けした空配列を作る。
+pub fn GArray::new_typed_builtin(builtin_type : Int32) -> GArray {
+  let info = TypedArrayInfo::for_builtin(builtin_type)
+  let arr = GArray::new_typed(info)
+  info.dispose()
+  arr
+}
+
+///|
+/// クラス名で型付けした空配列を作る (要素はそのクラスのオブジェクト)。
+pub fn GArray::new_typed_class(class_name : String) -> GArray {
+  let info = TypedArrayInfo::for_class(StringName::new(class_name))
+  let arr = GArray::new_typed(info)
+  info.dispose()
+  arr
+}
