@@ -1,0 +1,72 @@
+/// godot-mbt のタスク定義 (pkfire / pkf).
+/// スキーマは mizchi/pkfire の公開パッケージを参照する (A2: 型付き DAG)。
+amends "package://pkg.pkl-lang.org/github.com/mizchi/pkfire/pkfire@0.16.0#/Taskfile.pkl"
+
+local mbtSources: Listing<String> = new {
+  "raw/**/*.mbt"
+  "core/**/*.mbt"
+  "api/**/*.mbt"
+  "bindgen/**/*.mbt"
+  "**/moon.pkg"
+  "moon.mod"
+}
+
+local check = new Task {
+  name = "check"
+  description = "moon check --target native"
+  cmd = "moon check --target native"
+  inputs = mbtSources
+  cache = false
+}
+
+local fmt = new Task {
+  name = "fmt"
+  description = "moon fmt (書き込み)"
+  cmd = "moon fmt"
+  inputs = mbtSources
+  cache = false
+}
+
+local fmtCheck = new Task {
+  name = "fmt-check"
+  description = "moon fmt --check"
+  cmd = "moon fmt --check"
+  inputs = mbtSources
+  cache = false
+}
+
+local test = new Task {
+  name = "test"
+  description = "moon test --target native"
+  cmd = "moon test --target native"
+  inputs = mbtSources
+  cache = false
+}
+
+local build = new Task {
+  name = "build"
+  description = "GDExtension の共有ライブラリ (.so) をビルドして demo/bin へ置く"
+  cmd = "cc -fPIC -shared -Ihost host/godot_mbt.c -o demo/bin/godot_mbt.so"
+  inputs {
+    "host/godot_mbt.c"
+    "host/gdextension_interface.h"
+  }
+  outputs { "demo/bin/godot_mbt.so" }
+}
+
+local demo = new Task {
+  name = "demo"
+  description = "Godot ヘッドレスで demo プロジェクトを読み込み、拡張が読めることを確認する"
+  cmd = "godot --headless --path demo --import && godot --headless --path demo --quit"
+  cache = false
+  deps { build }
+}
+
+local ci = new Task {
+  name = "ci"
+  description = "check + fmt-check + test + build + demo"
+  cache = false
+  deps { check; fmtCheck; test; build; demo }
+}
+
+tasks { check; fmt; fmtCheck; test; build; demo; ci }
