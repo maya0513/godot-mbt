@@ -45,28 +45,60 @@ local test = new Task {
 
 local build = new Task {
   name = "build"
-  description = "GDExtension の共有ライブラリ (.so) をビルドして demo/bin へ置く"
-  cmd = "cc -fPIC -shared -Ihost host/godot_mbt.c -o demo/bin/godot_mbt.so"
+  description = "MoonBit bridge を foreign_library としてビルドし、C ホストとリンクして demo/bin/godot_mbt.so を作る"
+  cmd = "MOON_CC_WRAPPER=$PWD/scripts/ccwrap-pic.sh moon build --target native --release bridge && cc -fPIC -shared -Ihost host/godot_mbt.c _build/native/release/build/bridge/bridge.a -o demo/bin/godot_mbt.so -lm && cp demo/bin/godot_mbt.so sample/bin/godot_mbt.so"
   inputs {
     "host/godot_mbt.c"
     "host/gdextension_interface.h"
+    "raw/**/*.c"
+    "raw/**/*.mbt"
+    "core/**/*.mbt"
+    "api/**/*.mbt"
+    "bridge/**/*.mbt"
+    "demo_game/**/*.mbt"
   }
   outputs { "demo/bin/godot_mbt.so" }
 }
 
+local gen = new Task {
+  name = "gen"
+  description = "bindgen を実行してバインディングを再生成する (冪等)"
+  cmd = "python3 bindgen/bindgen.py && moon fmt"
+  inputs {
+    "bindgen/bindgen.py"
+    "bindgen/data/*.json"
+  }
+  cache = false
+}
+
 local demo = new Task {
   name = "demo"
-  description = "Godot ヘッドレスで demo プロジェクトを読み込み、拡張が読めることを確認する"
-  cmd = "godot --headless --path demo --import && godot --headless --path demo --quit"
+  description = "Godot ヘッドレスで demo を実行し、MoonPlayer の期待出力を照合する"
+  cmd = "godot --headless --path demo --import > /tmp/gmb_demo_import.log 2>&1; godot --headless --path demo --quit-after 40 > /tmp/gmb_demo.log 2>&1; grep -q 'Hello, Maya, from MoonBit!' /tmp/gmb_demo.log && grep -q 'speed via property: 200' /tmp/gmb_demo.log && grep -q 'moved signal received' /tmp/gmb_demo.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_demo.log"
   cache = false
   deps { build }
 }
 
-local ci = new Task {
-  name = "ci"
-  description = "check + fmt-check + test + build + demo"
+local sample = new Task {
+  name = "sample"
+  description = "Godot ヘッドレスで sample (ゲーム風デモ) を実行し、期待出力を照合する"
+  cmd = "godot --headless --path sample --import > /tmp/gmb_sample_import.log 2>&1; godot --headless --path sample --quit-after 400 > /tmp/gmb_sample.log 2>&1; grep -q 'SAMPLE_GOAL_REACHED' /tmp/gmb_sample.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_sample.log"
   cache = false
-  deps { check; fmtCheck; test; build; demo }
+  deps { build }
 }
 
-tasks { check; fmt; fmtCheck; test; build; demo; ci }
+local integration = new Task {
+  name = "integration"
+  description = "統合テスト: demo と sample のヘッドレス実行と期待出力照合"
+  cache = false
+  deps { demo; sample }
+}
+
+local ci = new Task {
+  name = "ci"
+  description = "check + fmt-check + test + build + demo + sample (統合テスト込み)"
+  cache = false
+  deps { check; fmtCheck; test; build; demo; sample }
+}
+
+tasks { check; fmt; fmtCheck; test; build; gen; demo; sample; integration; ci }

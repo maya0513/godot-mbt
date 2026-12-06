@@ -3,3 +3,5 @@ _build/
 .repos/
 demo/bin/*.so
 demo/.godot/
+sample/bin/*.so
+sample/.godot/

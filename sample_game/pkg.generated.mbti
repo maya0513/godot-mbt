@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "maya0513/godot-mbt/sample_game"
+
+import {
+  "maya0513/godot-mbt/api",
+  "maya0513/godot-mbt/core",
+}
+
+// Values
+pub fn register_all() -> Unit
+
+pub fn register_moon_mover() -> Unit
+
+// Errors
+
+// Types and methods
+pub struct MoonMover {
+  mut x : Double
+  mut dir : Double
+  mut frames : Int64
+  mut goal_reported : Bool
+  mut obj : @core.Gd
+}
+pub fn MoonMover::new() -> Self
+pub impl @api.NodeBehaviour for MoonMover
+
+// Type aliases
+
+// Traits

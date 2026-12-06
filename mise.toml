@@ -1,5 +1,4 @@
 [tools]
 "vfox:maya0513/vfox-moonbit" = "1.0.0-rc1+3c0520448"
-"aqua:godotengine/godot" = "4.7.2-stable"
 "aqua:apple/pkl" = "0.33.1"
 "github:mizchi/pkfire" = "0.16.0"
