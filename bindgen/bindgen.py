@@ -748,6 +748,17 @@ def gen_interface(iface, type_entries, stats):
 #include <stddef.h>
 #include <stdint.h>
 """]
+    # Interface functions that raw/raw_stub.c implements by hand (they
+    # need custom logic, e.g. error handling) must not get a generated
+    # C forwarder: the duplicate symbol would fail the link as soon as
+    # any generated-only forwarder pulls this file into the link.
+    handwritten = set()
+    stub_path = ROOT / "raw" / "raw_stub.c"
+    if stub_path.exists():
+        handwritten = set(re.findall(
+            r"(?m)^[A-Za-z_][\w \*]*?\b(gmb_[a-z0-9_]+)\s*\(",
+            stub_path.read_text()))
+    stats["interface_handwritten"] = []
     forwards = []
     for f in iface:
         name = f["name"]
@@ -776,6 +787,8 @@ def gen_interface(iface, type_entries, stats):
                 {"name": name, "reason": skip_reason})
             continue
         stats["interface_generated"] += 1
+        if f"gmb_{name}" in handwritten:
+            stats["interface_handwritten"].append(name)
         # ---- MoonBit declaration
         used = set()
         params, borrows = [], []
@@ -791,7 +804,9 @@ def gen_interface(iface, type_entries, stats):
         mbt.append(
             f"pub extern \"C\" fn gen_{name}({', '.join(params)}) "
             f"-> {mb_ret} = \"gmb_{name}\"")
-        # ---- C forwarder
+        # ---- C forwarder (skipped for handwritten functions)
+        if f"gmb_{name}" in handwritten:
+            continue
         c_ret = ret_raw
         c_arg_sig = ", ".join(
             f"{a['type']} {a['name']}" for a in args) or "void"
@@ -843,6 +858,8 @@ void gmb_gen_load(void *get_proc_address) {
     }""")
     for f in iface:
         if any(s["name"] == f["name"] for s in stats["interface_skipped"]):
+            continue
+        if f"gmb_{f['name']}" in handwritten:
             continue
         args = f.get("arguments", [])
         ret_raw = f.get("return_value", {}).get("type", "void")
@@ -968,6 +985,10 @@ def main():
         "total": len(iface_doc["interface"]),
         "generated": stats["interface_generated"],
         "skipped": stats["interface_skipped"],
+        # MoonBit declarations are generated for these too, but the C
+        # forwarder is handwritten in raw/raw_stub.c and is therefore
+        # not emitted into raw/gen_interface_stub.c.
+        "handwritten_c": stats["interface_handwritten"],
     }
 
     # ---- classes, bucketed by first letter (subdivided when large)

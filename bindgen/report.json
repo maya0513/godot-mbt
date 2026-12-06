@@ -45,7 +45,27 @@
   "interface": {
     "total": 179,
     "generated": 179,
-    "skipped": []
+    "skipped": [],
+    "handwritten_c": [
+      "mem_alloc",
+      "mem_free",
+      "variant_new_copy",
+      "variant_new_nil",
+      "variant_destroy",
+      "variant_call",
+      "variant_evaluate",
+      "variant_set_keyed",
+      "variant_set_indexed",
+      "variant_get_keyed",
+      "variant_get_indexed",
+      "variant_get_type",
+      "variant_has_key",
+      "object_destroy",
+      "global_get_singleton",
+      "object_set_instance",
+      "object_get_instance_id",
+      "classdb_construct_object"
+    ]
   },
   "classes": {
     "total": 1036,

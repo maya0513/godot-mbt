@@ -26,15 +26,6 @@ void gmb_get_godot_version2(void * r_godot_version) {
     }
 }
 
-static void* (*fp_mem_alloc)(size_t p_bytes);
-
-void * gmb_mem_alloc(uint64_t p_bytes) {
-    if (fp_mem_alloc == NULL) {
-        return NULL;
-    }
-    return (void *)fp_mem_alloc((size_t)p_bytes);
-}
-
 static void* (*fp_mem_realloc)(void* p_ptr, size_t p_bytes);
 
 void * gmb_mem_realloc(void * p_ptr, uint64_t p_bytes) {
@@ -42,14 +33,6 @@ void * gmb_mem_realloc(void * p_ptr, uint64_t p_bytes) {
         return NULL;
     }
     return (void *)fp_mem_realloc((void*)p_ptr, (size_t)p_bytes);
-}
-
-static void (*fp_mem_free)(void* p_ptr);
-
-void gmb_mem_free(void * p_ptr) {
-    if (fp_mem_free != NULL) {
-        fp_mem_free((void*)p_ptr);
-    }
 }
 
 static void* (*fp_mem_alloc2)(size_t p_bytes, GDExtensionBool p_pad_align);
@@ -135,51 +118,11 @@ uint64_t gmb_get_native_struct_size(void * p_name) {
     return (uint64_t)fp_get_native_struct_size((GDExtensionConstStringNamePtr)p_name);
 }
 
-static void (*fp_variant_new_copy)(GDExtensionUninitializedVariantPtr r_dest, GDExtensionConstVariantPtr p_src);
-
-void gmb_variant_new_copy(void * r_dest, void * p_src) {
-    if (fp_variant_new_copy != NULL) {
-        fp_variant_new_copy((GDExtensionUninitializedVariantPtr)r_dest, (GDExtensionConstVariantPtr)p_src);
-    }
-}
-
-static void (*fp_variant_new_nil)(GDExtensionUninitializedVariantPtr r_dest);
-
-void gmb_variant_new_nil(void * r_dest) {
-    if (fp_variant_new_nil != NULL) {
-        fp_variant_new_nil((GDExtensionUninitializedVariantPtr)r_dest);
-    }
-}
-
-static void (*fp_variant_destroy)(GDExtensionVariantPtr p_self);
-
-void gmb_variant_destroy(void * p_self) {
-    if (fp_variant_destroy != NULL) {
-        fp_variant_destroy((GDExtensionVariantPtr)p_self);
-    }
-}
-
-static void (*fp_variant_call)(GDExtensionVariantPtr p_self, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_argument_count, GDExtensionUninitializedVariantPtr r_return, GDExtensionCallError* r_error);
-
-void gmb_variant_call(void * p_self, void * p_method, void * p_args, int64_t p_argument_count, void * r_return, void * r_error) {
-    if (fp_variant_call != NULL) {
-        fp_variant_call((GDExtensionVariantPtr)p_self, (GDExtensionConstStringNamePtr)p_method, (const GDExtensionConstVariantPtr*)p_args, (GDExtensionInt)p_argument_count, (GDExtensionUninitializedVariantPtr)r_return, (GDExtensionCallError*)r_error);
-    }
-}
-
 static void (*fp_variant_call_static)(GDExtensionVariantType p_type, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_argument_count, GDExtensionUninitializedVariantPtr r_return, GDExtensionCallError* r_error);
 
 void gmb_variant_call_static(int32_t p_type, void * p_method, void * p_args, int64_t p_argument_count, void * r_return, void * r_error) {
     if (fp_variant_call_static != NULL) {
         fp_variant_call_static((GDExtensionVariantType)p_type, (GDExtensionConstStringNamePtr)p_method, (const GDExtensionConstVariantPtr*)p_args, (GDExtensionInt)p_argument_count, (GDExtensionUninitializedVariantPtr)r_return, (GDExtensionCallError*)r_error);
-    }
-}
-
-static void (*fp_variant_evaluate)(GDExtensionVariantOperator p_op, GDExtensionConstVariantPtr p_a, GDExtensionConstVariantPtr p_b, GDExtensionUninitializedVariantPtr r_return, GDExtensionBool* r_valid);
-
-void gmb_variant_evaluate(int32_t p_op, void * p_a, void * p_b, void * r_return, void * r_valid) {
-    if (fp_variant_evaluate != NULL) {
-        fp_variant_evaluate((GDExtensionVariantOperator)p_op, (GDExtensionConstVariantPtr)p_a, (GDExtensionConstVariantPtr)p_b, (GDExtensionUninitializedVariantPtr)r_return, (GDExtensionBool*)r_valid);
     }
 }
 
@@ -199,22 +142,6 @@ void gmb_variant_set_named(void * p_self, void * p_key, void * p_value, void * r
     }
 }
 
-static void (*fp_variant_set_keyed)(GDExtensionVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid);
-
-void gmb_variant_set_keyed(void * p_self, void * p_key, void * p_value, void * r_valid) {
-    if (fp_variant_set_keyed != NULL) {
-        fp_variant_set_keyed((GDExtensionVariantPtr)p_self, (GDExtensionConstVariantPtr)p_key, (GDExtensionConstVariantPtr)p_value, (GDExtensionBool*)r_valid);
-    }
-}
-
-static void (*fp_variant_set_indexed)(GDExtensionVariantPtr p_self, GDExtensionInt p_index, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid, GDExtensionBool* r_oob);
-
-void gmb_variant_set_indexed(void * p_self, int64_t p_index, void * p_value, void * r_valid, void * r_oob) {
-    if (fp_variant_set_indexed != NULL) {
-        fp_variant_set_indexed((GDExtensionVariantPtr)p_self, (GDExtensionInt)p_index, (GDExtensionConstVariantPtr)p_value, (GDExtensionBool*)r_valid, (GDExtensionBool*)r_oob);
-    }
-}
-
 static void (*fp_variant_get)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid);
 
 void gmb_variant_get(void * p_self, void * p_key, void * r_ret, void * r_valid) {
@@ -228,22 +155,6 @@ static void (*fp_variant_get_named)(GDExtensionConstVariantPtr p_self, GDExtensi
 void gmb_variant_get_named(void * p_self, void * p_key, void * r_ret, void * r_valid) {
     if (fp_variant_get_named != NULL) {
         fp_variant_get_named((GDExtensionConstVariantPtr)p_self, (GDExtensionConstStringNamePtr)p_key, (GDExtensionUninitializedVariantPtr)r_ret, (GDExtensionBool*)r_valid);
-    }
-}
-
-static void (*fp_variant_get_keyed)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid);
-
-void gmb_variant_get_keyed(void * p_self, void * p_key, void * r_ret, void * r_valid) {
-    if (fp_variant_get_keyed != NULL) {
-        fp_variant_get_keyed((GDExtensionConstVariantPtr)p_self, (GDExtensionConstVariantPtr)p_key, (GDExtensionUninitializedVariantPtr)r_ret, (GDExtensionBool*)r_valid);
-    }
-}
-
-static void (*fp_variant_get_indexed)(GDExtensionConstVariantPtr p_self, GDExtensionInt p_index, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid, GDExtensionBool* r_oob);
-
-void gmb_variant_get_indexed(void * p_self, int64_t p_index, void * r_ret, void * r_valid, void * r_oob) {
-    if (fp_variant_get_indexed != NULL) {
-        fp_variant_get_indexed((GDExtensionConstVariantPtr)p_self, (GDExtensionInt)p_index, (GDExtensionUninitializedVariantPtr)r_ret, (GDExtensionBool*)r_valid, (GDExtensionBool*)r_oob);
     }
 }
 
@@ -325,15 +236,6 @@ void gmb_variant_stringify(void * p_self, void * r_ret) {
     }
 }
 
-static GDExtensionVariantType (*fp_variant_get_type)(GDExtensionConstVariantPtr p_self);
-
-int32_t gmb_variant_get_type(void * p_self) {
-    if (fp_variant_get_type == NULL) {
-        return 0;
-    }
-    return (int32_t)fp_variant_get_type((GDExtensionConstVariantPtr)p_self);
-}
-
 static GDExtensionBool (*fp_variant_has_method)(GDExtensionConstVariantPtr p_self, GDExtensionConstStringNamePtr p_method);
 
 int32_t gmb_variant_has_method(void * p_self, void * p_method) {
@@ -350,15 +252,6 @@ int32_t gmb_variant_has_member(int32_t p_type, void * p_member) {
         return 0;
     }
     return (int32_t)fp_variant_has_member((GDExtensionVariantType)p_type, (GDExtensionConstStringNamePtr)p_member);
-}
-
-static GDExtensionBool (*fp_variant_has_key)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionBool* r_valid);
-
-int32_t gmb_variant_has_key(void * p_self, void * p_key, void * r_valid) {
-    if (fp_variant_has_key == NULL) {
-        return 0;
-    }
-    return (int32_t)fp_variant_has_key((GDExtensionConstVariantPtr)p_self, (GDExtensionConstVariantPtr)p_key, (GDExtensionBool*)r_valid);
 }
 
 static GDObjectInstanceID (*fp_variant_get_object_instance_id)(GDExtensionConstVariantPtr p_self);
@@ -1108,23 +1001,6 @@ void gmb_object_method_bind_ptrcall(void * p_method_bind, void * p_instance, voi
     }
 }
 
-static void (*fp_object_destroy)(GDExtensionObjectPtr p_o);
-
-void gmb_object_destroy(void * p_o) {
-    if (fp_object_destroy != NULL) {
-        fp_object_destroy((GDExtensionObjectPtr)p_o);
-    }
-}
-
-static GDExtensionObjectPtr (*fp_global_get_singleton)(GDExtensionConstStringNamePtr p_name);
-
-void * gmb_global_get_singleton(void * p_name) {
-    if (fp_global_get_singleton == NULL) {
-        return NULL;
-    }
-    return (void *)fp_global_get_singleton((GDExtensionConstStringNamePtr)p_name);
-}
-
 static void* (*fp_object_get_instance_binding)(GDExtensionObjectPtr p_o, void* p_token, const GDExtensionInstanceBindingCallbacks* p_callbacks);
 
 void * gmb_object_get_instance_binding(void * p_o, void * p_token, void * p_callbacks) {
@@ -1147,14 +1023,6 @@ static void (*fp_object_free_instance_binding)(GDExtensionObjectPtr p_o, void* p
 void gmb_object_free_instance_binding(void * p_o, void * p_token) {
     if (fp_object_free_instance_binding != NULL) {
         fp_object_free_instance_binding((GDExtensionObjectPtr)p_o, (void*)p_token);
-    }
-}
-
-static void (*fp_object_set_instance)(GDExtensionObjectPtr p_o, GDExtensionConstStringNamePtr p_classname, GDExtensionClassInstancePtr p_instance);
-
-void gmb_object_set_instance(void * p_o, void * p_classname, void * p_instance) {
-    if (fp_object_set_instance != NULL) {
-        fp_object_set_instance((GDExtensionObjectPtr)p_o, (GDExtensionConstStringNamePtr)p_classname, (GDExtensionClassInstancePtr)p_instance);
     }
 }
 
@@ -1183,15 +1051,6 @@ void * gmb_object_get_instance_from_id(uint64_t p_instance_id) {
         return NULL;
     }
     return (void *)fp_object_get_instance_from_id((GDObjectInstanceID)p_instance_id);
-}
-
-static GDObjectInstanceID (*fp_object_get_instance_id)(GDExtensionConstObjectPtr p_object);
-
-uint64_t gmb_object_get_instance_id(void * p_object) {
-    if (fp_object_get_instance_id == NULL) {
-        return 0;
-    }
-    return (uint64_t)fp_object_get_instance_id((GDExtensionConstObjectPtr)p_object);
 }
 
 static GDExtensionBool (*fp_object_has_script_method)(GDExtensionConstObjectPtr p_object, GDExtensionConstStringNamePtr p_method);
@@ -1312,15 +1171,6 @@ void * gmb_callable_custom_get_userdata(void * p_callable, void * p_token) {
         return NULL;
     }
     return (void *)fp_callable_custom_get_userdata((GDExtensionConstTypePtr)p_callable, (void*)p_token);
-}
-
-static GDExtensionObjectPtr (*fp_classdb_construct_object)(GDExtensionConstStringNamePtr p_classname);
-
-void * gmb_classdb_construct_object(void * p_classname) {
-    if (fp_classdb_construct_object == NULL) {
-        return NULL;
-    }
-    return (void *)fp_classdb_construct_object((GDExtensionConstStringNamePtr)p_classname);
 }
 
 static GDExtensionObjectPtr (*fp_classdb_construct_object2)(GDExtensionConstStringNamePtr p_classname);
@@ -1547,9 +1397,7 @@ void gmb_gen_load(void *get_proc_address) {
     }
     fp_get_godot_version = (void (*)(GDExtensionGodotVersion* r_godot_version))gmb_load_one(get_proc_address, "get_godot_version");
     fp_get_godot_version2 = (void (*)(GDExtensionGodotVersion2* r_godot_version))gmb_load_one(get_proc_address, "get_godot_version2");
-    fp_mem_alloc = (void* (*)(size_t p_bytes))gmb_load_one(get_proc_address, "mem_alloc");
     fp_mem_realloc = (void* (*)(void* p_ptr, size_t p_bytes))gmb_load_one(get_proc_address, "mem_realloc");
-    fp_mem_free = (void (*)(void* p_ptr))gmb_load_one(get_proc_address, "mem_free");
     fp_mem_alloc2 = (void* (*)(size_t p_bytes, GDExtensionBool p_pad_align))gmb_load_one(get_proc_address, "mem_alloc2");
     fp_mem_realloc2 = (void* (*)(void* p_ptr, size_t p_bytes, GDExtensionBool p_pad_align))gmb_load_one(get_proc_address, "mem_realloc2");
     fp_mem_free2 = (void (*)(void* p_ptr, GDExtensionBool p_pad_align))gmb_load_one(get_proc_address, "mem_free2");
@@ -1560,20 +1408,11 @@ void gmb_gen_load(void *get_proc_address) {
     fp_print_script_error = (void (*)(const char* p_description, const char* p_function, const char* p_file, int32_t p_line, GDExtensionBool p_editor_notify))gmb_load_one(get_proc_address, "print_script_error");
     fp_print_script_error_with_message = (void (*)(const char* p_description, const char* p_message, const char* p_function, const char* p_file, int32_t p_line, GDExtensionBool p_editor_notify))gmb_load_one(get_proc_address, "print_script_error_with_message");
     fp_get_native_struct_size = (uint64_t (*)(GDExtensionConstStringNamePtr p_name))gmb_load_one(get_proc_address, "get_native_struct_size");
-    fp_variant_new_copy = (void (*)(GDExtensionUninitializedVariantPtr r_dest, GDExtensionConstVariantPtr p_src))gmb_load_one(get_proc_address, "variant_new_copy");
-    fp_variant_new_nil = (void (*)(GDExtensionUninitializedVariantPtr r_dest))gmb_load_one(get_proc_address, "variant_new_nil");
-    fp_variant_destroy = (void (*)(GDExtensionVariantPtr p_self))gmb_load_one(get_proc_address, "variant_destroy");
-    fp_variant_call = (void (*)(GDExtensionVariantPtr p_self, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_argument_count, GDExtensionUninitializedVariantPtr r_return, GDExtensionCallError* r_error))gmb_load_one(get_proc_address, "variant_call");
     fp_variant_call_static = (void (*)(GDExtensionVariantType p_type, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_argument_count, GDExtensionUninitializedVariantPtr r_return, GDExtensionCallError* r_error))gmb_load_one(get_proc_address, "variant_call_static");
-    fp_variant_evaluate = (void (*)(GDExtensionVariantOperator p_op, GDExtensionConstVariantPtr p_a, GDExtensionConstVariantPtr p_b, GDExtensionUninitializedVariantPtr r_return, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_evaluate");
     fp_variant_set = (void (*)(GDExtensionVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_set");
     fp_variant_set_named = (void (*)(GDExtensionVariantPtr p_self, GDExtensionConstStringNamePtr p_key, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_set_named");
-    fp_variant_set_keyed = (void (*)(GDExtensionVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_set_keyed");
-    fp_variant_set_indexed = (void (*)(GDExtensionVariantPtr p_self, GDExtensionInt p_index, GDExtensionConstVariantPtr p_value, GDExtensionBool* r_valid, GDExtensionBool* r_oob))gmb_load_one(get_proc_address, "variant_set_indexed");
     fp_variant_get = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_get");
     fp_variant_get_named = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionConstStringNamePtr p_key, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_get_named");
-    fp_variant_get_keyed = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_get_keyed");
-    fp_variant_get_indexed = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionInt p_index, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid, GDExtensionBool* r_oob))gmb_load_one(get_proc_address, "variant_get_indexed");
     fp_variant_iter_init = (GDExtensionBool (*)(GDExtensionConstVariantPtr p_self, GDExtensionUninitializedVariantPtr r_iter, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_iter_init");
     fp_variant_iter_next = (GDExtensionBool (*)(GDExtensionConstVariantPtr p_self, GDExtensionVariantPtr r_iter, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_iter_next");
     fp_variant_iter_get = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionVariantPtr r_iter, GDExtensionUninitializedVariantPtr r_ret, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_iter_get");
@@ -1583,10 +1422,8 @@ void gmb_gen_load(void *get_proc_address) {
     fp_variant_booleanize = (GDExtensionBool (*)(GDExtensionConstVariantPtr p_self))gmb_load_one(get_proc_address, "variant_booleanize");
     fp_variant_duplicate = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionVariantPtr r_ret, GDExtensionBool p_deep))gmb_load_one(get_proc_address, "variant_duplicate");
     fp_variant_stringify = (void (*)(GDExtensionConstVariantPtr p_self, GDExtensionStringPtr r_ret))gmb_load_one(get_proc_address, "variant_stringify");
-    fp_variant_get_type = (GDExtensionVariantType (*)(GDExtensionConstVariantPtr p_self))gmb_load_one(get_proc_address, "variant_get_type");
     fp_variant_has_method = (GDExtensionBool (*)(GDExtensionConstVariantPtr p_self, GDExtensionConstStringNamePtr p_method))gmb_load_one(get_proc_address, "variant_has_method");
     fp_variant_has_member = (GDExtensionBool (*)(GDExtensionVariantType p_type, GDExtensionConstStringNamePtr p_member))gmb_load_one(get_proc_address, "variant_has_member");
-    fp_variant_has_key = (GDExtensionBool (*)(GDExtensionConstVariantPtr p_self, GDExtensionConstVariantPtr p_key, GDExtensionBool* r_valid))gmb_load_one(get_proc_address, "variant_has_key");
     fp_variant_get_object_instance_id = (GDObjectInstanceID (*)(GDExtensionConstVariantPtr p_self))gmb_load_one(get_proc_address, "variant_get_object_instance_id");
     fp_variant_get_type_name = (void (*)(GDExtensionVariantType p_type, GDExtensionUninitializedStringPtr r_name))gmb_load_one(get_proc_address, "variant_get_type_name");
     fp_variant_get_type_by_name = (GDExtensionVariantType (*)(GDExtensionConstStringPtr p_type_name))gmb_load_one(get_proc_address, "variant_get_type_by_name");
@@ -1673,16 +1510,12 @@ void gmb_gen_load(void *get_proc_address) {
     fp_dictionary_set_typed = (void (*)(GDExtensionTypePtr p_self, GDExtensionVariantType p_key_type, GDExtensionConstStringNamePtr p_key_class_name, GDExtensionConstVariantPtr p_key_script, GDExtensionVariantType p_value_type, GDExtensionConstStringNamePtr p_value_class_name, GDExtensionConstVariantPtr p_value_script))gmb_load_one(get_proc_address, "dictionary_set_typed");
     fp_object_method_bind_call = (void (*)(GDExtensionMethodBindPtr p_method_bind, GDExtensionObjectPtr p_instance, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_arg_count, GDExtensionUninitializedVariantPtr r_ret, GDExtensionCallError* r_error))gmb_load_one(get_proc_address, "object_method_bind_call");
     fp_object_method_bind_ptrcall = (void (*)(GDExtensionMethodBindPtr p_method_bind, GDExtensionObjectPtr p_instance, const GDExtensionConstTypePtr* p_args, GDExtensionTypePtr r_ret))gmb_load_one(get_proc_address, "object_method_bind_ptrcall");
-    fp_object_destroy = (void (*)(GDExtensionObjectPtr p_o))gmb_load_one(get_proc_address, "object_destroy");
-    fp_global_get_singleton = (GDExtensionObjectPtr (*)(GDExtensionConstStringNamePtr p_name))gmb_load_one(get_proc_address, "global_get_singleton");
     fp_object_get_instance_binding = (void* (*)(GDExtensionObjectPtr p_o, void* p_token, const GDExtensionInstanceBindingCallbacks* p_callbacks))gmb_load_one(get_proc_address, "object_get_instance_binding");
     fp_object_set_instance_binding = (void (*)(GDExtensionObjectPtr p_o, void* p_token, void* p_binding, const GDExtensionInstanceBindingCallbacks* p_callbacks))gmb_load_one(get_proc_address, "object_set_instance_binding");
     fp_object_free_instance_binding = (void (*)(GDExtensionObjectPtr p_o, void* p_token))gmb_load_one(get_proc_address, "object_free_instance_binding");
-    fp_object_set_instance = (void (*)(GDExtensionObjectPtr p_o, GDExtensionConstStringNamePtr p_classname, GDExtensionClassInstancePtr p_instance))gmb_load_one(get_proc_address, "object_set_instance");
     fp_object_get_class_name = (GDExtensionBool (*)(GDExtensionConstObjectPtr p_object, GDExtensionClassLibraryPtr p_library, GDExtensionUninitializedStringNamePtr r_class_name))gmb_load_one(get_proc_address, "object_get_class_name");
     fp_object_cast_to = (GDExtensionObjectPtr (*)(GDExtensionConstObjectPtr p_object, void* p_class_tag))gmb_load_one(get_proc_address, "object_cast_to");
     fp_object_get_instance_from_id = (GDExtensionObjectPtr (*)(GDObjectInstanceID p_instance_id))gmb_load_one(get_proc_address, "object_get_instance_from_id");
-    fp_object_get_instance_id = (GDObjectInstanceID (*)(GDExtensionConstObjectPtr p_object))gmb_load_one(get_proc_address, "object_get_instance_id");
     fp_object_has_script_method = (GDExtensionBool (*)(GDExtensionConstObjectPtr p_object, GDExtensionConstStringNamePtr p_method))gmb_load_one(get_proc_address, "object_has_script_method");
     fp_object_call_script_method = (void (*)(GDExtensionObjectPtr p_object, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr* p_args, GDExtensionInt p_argument_count, GDExtensionUninitializedVariantPtr r_return, GDExtensionCallError* r_error))gmb_load_one(get_proc_address, "object_call_script_method");
     fp_ref_get_object = (GDExtensionObjectPtr (*)(GDExtensionConstRefPtr p_ref))gmb_load_one(get_proc_address, "ref_get_object");
@@ -1697,7 +1530,6 @@ void gmb_gen_load(void *get_proc_address) {
     fp_callable_custom_create = (void (*)(GDExtensionUninitializedTypePtr r_callable, GDExtensionCallableCustomInfo* p_callable_custom_info))gmb_load_one(get_proc_address, "callable_custom_create");
     fp_callable_custom_create2 = (void (*)(GDExtensionUninitializedTypePtr r_callable, GDExtensionCallableCustomInfo2* p_callable_custom_info))gmb_load_one(get_proc_address, "callable_custom_create2");
     fp_callable_custom_get_userdata = (void* (*)(GDExtensionConstTypePtr p_callable, void* p_token))gmb_load_one(get_proc_address, "callable_custom_get_userdata");
-    fp_classdb_construct_object = (GDExtensionObjectPtr (*)(GDExtensionConstStringNamePtr p_classname))gmb_load_one(get_proc_address, "classdb_construct_object");
     fp_classdb_construct_object2 = (GDExtensionObjectPtr (*)(GDExtensionConstStringNamePtr p_classname))gmb_load_one(get_proc_address, "classdb_construct_object2");
     fp_classdb_construct_object3 = (GDExtensionObjectPtr (*)(GDExtensionConstStringNamePtr p_classname))gmb_load_one(get_proc_address, "classdb_construct_object3");
     fp_classdb_get_method_bind = (GDExtensionMethodBindPtr (*)(GDExtensionConstStringNamePtr p_classname, GDExtensionConstStringNamePtr p_methodname, GDExtensionInt p_hash))gmb_load_one(get_proc_address, "classdb_get_method_bind");
