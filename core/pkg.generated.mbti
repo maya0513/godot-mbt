@@ -1,12 +1,771 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "maya0513/godot-mbt/core"
 
+import {
+  "maya0513/godot-mbt/raw",
+}
+
 // Values
+pub const CALL_ERROR_INSTANCE_IS_NULL : Int32 = 5
+
+pub const CALL_ERROR_INVALID_ARGUMENT : Int32 = 2
+
+pub const CALL_ERROR_INVALID_METHOD : Int32 = 1
+
+pub const CALL_ERROR_TOO_FEW_ARGUMENTS : Int32 = 4
+
+pub const CALL_ERROR_TOO_MANY_ARGUMENTS : Int32 = 3
+
+pub const CALL_OK : Int32 = 0
+
+pub const OP_ADD : Int32 = 6
+
+pub const OP_AND : Int32 = 20
+
+pub const OP_BIT_AND : Int32 = 16
+
+pub const OP_BIT_NEGATE : Int32 = 19
+
+pub const OP_BIT_OR : Int32 = 17
+
+pub const OP_BIT_XOR : Int32 = 18
+
+pub const OP_DIVIDE : Int32 = 9
+
+pub const OP_EQUAL : Int32 = 0
+
+pub const OP_GREATER : Int32 = 4
+
+pub const OP_GREATER_EQUAL : Int32 = 5
+
+pub const OP_IN : Int32 = 24
+
+pub const OP_LESS : Int32 = 2
+
+pub const OP_LESS_EQUAL : Int32 = 3
+
+pub const OP_MODULE : Int32 = 12
+
+pub const OP_MULTIPLY : Int32 = 8
+
+pub const OP_NEGATE : Int32 = 10
+
+pub const OP_NOT : Int32 = 23
+
+pub const OP_NOT_EQUAL : Int32 = 1
+
+pub const OP_OR : Int32 = 21
+
+pub const OP_POSITIVE : Int32 = 11
+
+pub const OP_POWER : Int32 = 13
+
+pub const OP_SHIFT_LEFT : Int32 = 14
+
+pub const OP_SHIFT_RIGHT : Int32 = 15
+
+pub const OP_SUBTRACT : Int32 = 7
+
+pub const OP_XOR : Int32 = 22
+
+pub const VARIANT_TYPE_AABB : Int32 = 16
+
+pub const VARIANT_TYPE_ARRAY : Int32 = 28
+
+pub const VARIANT_TYPE_BASIS : Int32 = 17
+
+pub const VARIANT_TYPE_BOOL : Int32 = 1
+
+pub const VARIANT_TYPE_CALLABLE : Int32 = 25
+
+pub const VARIANT_TYPE_COLOR : Int32 = 20
+
+pub const VARIANT_TYPE_DICTIONARY : Int32 = 27
+
+pub const VARIANT_TYPE_FLOAT : Int32 = 3
+
+pub const VARIANT_TYPE_INT : Int32 = 2
+
+pub const VARIANT_TYPE_NIL : Int32 = 0
+
+pub const VARIANT_TYPE_NODE_PATH : Int32 = 22
+
+pub const VARIANT_TYPE_OBJECT : Int32 = 24
+
+pub const VARIANT_TYPE_PACKED_BYTE_ARRAY : Int32 = 29
+
+pub const VARIANT_TYPE_PACKED_COLOR_ARRAY : Int32 = 37
+
+pub const VARIANT_TYPE_PACKED_FLOAT32_ARRAY : Int32 = 32
+
+pub const VARIANT_TYPE_PACKED_FLOAT64_ARRAY : Int32 = 33
+
+pub const VARIANT_TYPE_PACKED_INT32_ARRAY : Int32 = 30
+
+pub const VARIANT_TYPE_PACKED_INT64_ARRAY : Int32 = 31
+
+pub const VARIANT_TYPE_PACKED_STRING_ARRAY : Int32 = 34
+
+pub const VARIANT_TYPE_PACKED_VECTOR2_ARRAY : Int32 = 35
+
+pub const VARIANT_TYPE_PACKED_VECTOR3_ARRAY : Int32 = 36
+
+pub const VARIANT_TYPE_PACKED_VECTOR4_ARRAY : Int32 = 38
+
+pub const VARIANT_TYPE_PLANE : Int32 = 14
+
+pub const VARIANT_TYPE_PROJECTION : Int32 = 19
+
+pub const VARIANT_TYPE_QUATERNION : Int32 = 15
+
+pub const VARIANT_TYPE_RECT2 : Int32 = 7
+
+pub const VARIANT_TYPE_RECT2I : Int32 = 8
+
+pub const VARIANT_TYPE_RID : Int32 = 23
+
+pub const VARIANT_TYPE_SIGNAL : Int32 = 26
+
+pub const VARIANT_TYPE_STRING : Int32 = 4
+
+pub const VARIANT_TYPE_STRING_NAME : Int32 = 21
+
+pub const VARIANT_TYPE_TRANSFORM2D : Int32 = 11
+
+pub const VARIANT_TYPE_TRANSFORM3D : Int32 = 18
+
+pub const VARIANT_TYPE_VECTOR2 : Int32 = 5
+
+pub const VARIANT_TYPE_VECTOR2I : Int32 = 6
+
+pub const VARIANT_TYPE_VECTOR3 : Int32 = 9
+
+pub const VARIANT_TYPE_VECTOR3I : Int32 = 10
+
+pub const VARIANT_TYPE_VECTOR4 : Int32 = 12
+
+pub const VARIANT_TYPE_VECTOR4I : Int32 = 13
+
 pub fn core_layer_name() -> String
+
+pub fn decode_bool_storage(FixedArray[Byte]) -> Bool
+
+pub fn decode_double_storage(FixedArray[Byte]) -> Double
+
+pub fn decode_int64_storage(FixedArray[Byte]) -> Int64
+
+pub fn decode_object_storage(FixedArray[Byte]) -> Gd
+
+pub fn dispatch_callable(Int64, Array[Variant]) -> Variant
+
+pub fn dispatch_callable_free(Int64) -> Unit
+
+pub fn encode_bool_storage(Bool) -> FixedArray[Byte]
+
+pub fn encode_double_storage(Double) -> FixedArray[Byte]
+
+pub fn encode_int64_storage(Int64) -> FixedArray[Byte]
+
+pub fn encode_object_storage(Gd) -> FixedArray[Byte]
+
+pub fn godot_print(String) -> Unit
+
+pub fn godot_print_many(Array[Variant]) -> Unit
 
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub struct AABB {
+  position : Vector3
+  size : Vector3
+}
+pub fn AABB::dispose(Self) -> Unit
+pub fn AABB::from_storage(FixedArray[Byte]) -> Self
+pub fn AABB::get_volume(Self) -> Double
+pub fn AABB::has_point(Self, Vector3) -> Bool
+pub fn AABB::new(Vector3, Vector3) -> Self
+pub fn AABB::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Basis {
+  x : Vector3
+  y : Vector3
+  z : Vector3
+}
+pub fn Basis::dispose(Self) -> Unit
+pub fn Basis::from_storage(FixedArray[Byte]) -> Self
+pub fn Basis::identity() -> Self
+pub fn Basis::new(Vector3, Vector3, Vector3) -> Self
+pub fn Basis::storage(Self) -> FixedArray[Byte]
+pub fn Basis::transform(Self, Vector3) -> Vector3
+
+pub struct Callable {
+  data : FixedArray[Byte]
+}
+pub fn Callable::call(Self, Array[Variant]) -> Variant
+pub fn Callable::clone(Self) -> Self
+pub fn Callable::dispose(Self) -> Unit
+pub fn Callable::from_function((Array[Variant]) -> Variant) -> Self
+pub fn Callable::from_object_method(Gd, String) -> Self
+pub fn Callable::from_storage(FixedArray[Byte]) -> Self
+pub fn Callable::is_valid(Self) -> Bool
+pub fn Callable::new() -> Self
+pub fn Callable::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Color {
+  r : Double
+  g : Double
+  b : Double
+  a : Double
+}
+pub fn Color::dispose(Self) -> Unit
+pub fn Color::from_storage(FixedArray[Byte]) -> Self
+pub fn Color::lerp(Self, Self, Double) -> Self
+pub fn Color::new(Double, Double, Double, Double) -> Self
+pub fn Color::rgb(Double, Double, Double) -> Self
+pub fn Color::storage(Self) -> FixedArray[Byte]
+
+pub struct Dictionary {
+  data : FixedArray[Byte]
+}
+pub fn Dictionary::clear(Self) -> Unit
+pub fn Dictionary::clone(Self) -> Self
+pub fn Dictionary::dispose(Self) -> Unit
+pub fn Dictionary::erase(Self, Variant) -> Unit
+pub fn Dictionary::from_storage(FixedArray[Byte]) -> Self
+pub fn Dictionary::get(Self, Variant) -> Variant
+pub fn Dictionary::has(Self, Variant) -> Bool
+pub fn Dictionary::keys(Self) -> GArray
+pub fn Dictionary::new() -> Self
+pub fn Dictionary::set(Self, Variant, Variant) -> Unit
+pub fn Dictionary::size(Self) -> Int64
+pub fn Dictionary::storage(Self) -> FixedArray[Byte]
+
+pub struct GArray {
+  data : FixedArray[Byte]
+}
+pub fn GArray::append(Self, Variant) -> Unit
+pub fn GArray::clear(Self) -> Unit
+pub fn GArray::clone(Self) -> Self
+pub fn GArray::dispose(Self) -> Unit
+pub fn GArray::from_storage(FixedArray[Byte]) -> Self
+pub fn GArray::from_variants(Array[Variant]) -> Self
+pub fn GArray::get_at(Self, Int64) -> Variant
+pub fn GArray::has(Self, Variant) -> Bool
+pub fn GArray::is_empty(Self) -> Bool
+pub fn GArray::new() -> Self
+pub fn GArray::push_back(Self, Variant) -> Unit
+pub fn GArray::set_at(Self, Int64, Variant) -> Unit
+pub fn GArray::size(Self) -> Int64
+pub fn GArray::storage(Self) -> FixedArray[Byte]
+
+pub struct GString {
+  data : FixedArray[Byte]
+}
+pub fn GString::clone(Self) -> Self
+pub fn GString::dispose(Self) -> Unit
+pub fn GString::from_storage(FixedArray[Byte]) -> Self
+pub fn GString::length(Self) -> Int64
+pub fn GString::new(String) -> Self
+pub fn GString::storage(Self) -> FixedArray[Byte]
+pub fn GString::to_moonbit(Self) -> String
+
+pub struct Gd {
+  ptr : @raw.RawPtr
+}
+pub fn Gd::call(Self, String, Array[Variant]) -> Variant
+pub fn Gd::connect_signal(Self, String, Callable) -> Int64
+pub fn Gd::construct(String) -> Self
+pub fn Gd::emit_signal(Self, String, Array[Variant]) -> Unit
+pub fn Gd::free(Self) -> Unit
+pub fn Gd::from_raw_ptr(@raw.RawPtr) -> Self
+pub fn Gd::from_storage(FixedArray[Byte]) -> Self
+pub fn Gd::get_class_name(Self) -> String
+pub fn Gd::get_property(Self, String) -> Variant
+pub fn Gd::instance_id(Self) -> Int64
+pub fn Gd::is_class(Self, String) -> Bool
+pub fn Gd::is_null(Self) -> Bool
+pub fn Gd::null() -> Self
+pub fn Gd::raw_ptr(Self) -> @raw.RawPtr
+pub fn Gd::ref_dec(Self) -> Bool
+pub fn Gd::ref_inc(Self) -> Bool
+pub fn Gd::ref_init(Self) -> Bool
+pub fn Gd::set_property(Self, String, Variant) -> Unit
+pub fn Gd::storage(Self) -> FixedArray[Byte]
+
+pub struct NodePath {
+  data : FixedArray[Byte]
+}
+pub fn NodePath::clone(Self) -> Self
+pub fn NodePath::dispose(Self) -> Unit
+pub fn NodePath::from_storage(FixedArray[Byte]) -> Self
+pub fn NodePath::new(String) -> Self
+pub fn NodePath::storage(Self) -> FixedArray[Byte]
+pub fn NodePath::to_moonbit(Self) -> String
+
+pub struct PackedByteArray {
+  data : FixedArray[Byte]
+}
+pub fn PackedByteArray::dispose(Self) -> Unit
+pub fn PackedByteArray::from_bytes(Bytes) -> Self
+pub fn PackedByteArray::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedByteArray::get(Self, Int64) -> Byte
+pub fn PackedByteArray::new() -> Self
+pub fn PackedByteArray::push_back(Self, Byte) -> Unit
+pub fn PackedByteArray::resize(Self, Int64) -> Unit
+pub fn PackedByteArray::set(Self, Int64, Byte) -> Unit
+pub fn PackedByteArray::size(Self) -> Int64
+pub fn PackedByteArray::storage(Self) -> FixedArray[Byte]
+pub fn PackedByteArray::to_array(Self) -> Array[Byte]
+
+pub struct PackedColorArray {
+  data : FixedArray[Byte]
+}
+pub fn PackedColorArray::dispose(Self) -> Unit
+pub fn PackedColorArray::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedColorArray::get(Self, Int64) -> Color
+pub fn PackedColorArray::new() -> Self
+pub fn PackedColorArray::push_back(Self, Color) -> Unit
+pub fn PackedColorArray::resize(Self, Int64) -> Unit
+pub fn PackedColorArray::set(Self, Int64, Color) -> Unit
+pub fn PackedColorArray::size(Self) -> Int64
+pub fn PackedColorArray::storage(Self) -> FixedArray[Byte]
+
+pub struct PackedFloat32Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedFloat32Array::dispose(Self) -> Unit
+pub fn PackedFloat32Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedFloat32Array::get(Self, Int64) -> Double
+pub fn PackedFloat32Array::new() -> Self
+pub fn PackedFloat32Array::push_back(Self, Double) -> Unit
+pub fn PackedFloat32Array::resize(Self, Int64) -> Unit
+pub fn PackedFloat32Array::set(Self, Int64, Double) -> Unit
+pub fn PackedFloat32Array::size(Self) -> Int64
+pub fn PackedFloat32Array::storage(Self) -> FixedArray[Byte]
+
+pub struct PackedFloat64Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedFloat64Array::dispose(Self) -> Unit
+pub fn PackedFloat64Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedFloat64Array::get(Self, Int64) -> Double
+pub fn PackedFloat64Array::new() -> Self
+pub fn PackedFloat64Array::push_back(Self, Double) -> Unit
+pub fn PackedFloat64Array::resize(Self, Int64) -> Unit
+pub fn PackedFloat64Array::set(Self, Int64, Double) -> Unit
+pub fn PackedFloat64Array::size(Self) -> Int64
+pub fn PackedFloat64Array::storage(Self) -> FixedArray[Byte]
+
+pub struct PackedInt32Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedInt32Array::dispose(Self) -> Unit
+pub fn PackedInt32Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedInt32Array::get(Self, Int64) -> Int32
+pub fn PackedInt32Array::new() -> Self
+pub fn PackedInt32Array::push_back(Self, Int32) -> Unit
+pub fn PackedInt32Array::resize(Self, Int64) -> Unit
+pub fn PackedInt32Array::set(Self, Int64, Int32) -> Unit
+pub fn PackedInt32Array::size(Self) -> Int64
+pub fn PackedInt32Array::storage(Self) -> FixedArray[Byte]
+pub fn PackedInt32Array::to_array(Self) -> Array[Int32]
+
+pub struct PackedInt64Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedInt64Array::dispose(Self) -> Unit
+pub fn PackedInt64Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedInt64Array::get(Self, Int64) -> Int64
+pub fn PackedInt64Array::new() -> Self
+pub fn PackedInt64Array::push_back(Self, Int64) -> Unit
+pub fn PackedInt64Array::resize(Self, Int64) -> Unit
+pub fn PackedInt64Array::set(Self, Int64, Int64) -> Unit
+pub fn PackedInt64Array::size(Self) -> Int64
+pub fn PackedInt64Array::storage(Self) -> FixedArray[Byte]
+pub fn PackedInt64Array::to_array(Self) -> Array[Int64]
+
+pub struct PackedStringArray {
+  data : FixedArray[Byte]
+}
+pub fn PackedStringArray::dispose(Self) -> Unit
+pub fn PackedStringArray::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedStringArray::get(Self, Int64) -> String
+pub fn PackedStringArray::new() -> Self
+pub fn PackedStringArray::push_back(Self, String) -> Unit
+pub fn PackedStringArray::resize(Self, Int64) -> Unit
+pub fn PackedStringArray::set(Self, Int64, String) -> Unit
+pub fn PackedStringArray::size(Self) -> Int64
+pub fn PackedStringArray::storage(Self) -> FixedArray[Byte]
+pub fn PackedStringArray::to_array(Self) -> Array[String]
+
+pub struct PackedVector2Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedVector2Array::dispose(Self) -> Unit
+pub fn PackedVector2Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedVector2Array::get(Self, Int64) -> Vector2
+pub fn PackedVector2Array::new() -> Self
+pub fn PackedVector2Array::push_back(Self, Vector2) -> Unit
+pub fn PackedVector2Array::resize(Self, Int64) -> Unit
+pub fn PackedVector2Array::set(Self, Int64, Vector2) -> Unit
+pub fn PackedVector2Array::size(Self) -> Int64
+pub fn PackedVector2Array::storage(Self) -> FixedArray[Byte]
+
+pub struct PackedVector3Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedVector3Array::dispose(Self) -> Unit
+pub fn PackedVector3Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedVector3Array::get(Self, Int64) -> Vector3
+pub fn PackedVector3Array::new() -> Self
+pub fn PackedVector3Array::push_back(Self, Vector3) -> Unit
+pub fn PackedVector3Array::resize(Self, Int64) -> Unit
+pub fn PackedVector3Array::set(Self, Int64, Vector3) -> Unit
+pub fn PackedVector3Array::size(Self) -> Int64
+pub fn PackedVector3Array::storage(Self) -> FixedArray[Byte]
+
+pub struct PackedVector4Array {
+  data : FixedArray[Byte]
+}
+pub fn PackedVector4Array::dispose(Self) -> Unit
+pub fn PackedVector4Array::from_storage(FixedArray[Byte]) -> Self
+pub fn PackedVector4Array::get(Self, Int64) -> Vector4
+pub fn PackedVector4Array::new() -> Self
+pub fn PackedVector4Array::push_back(Self, Vector4) -> Unit
+pub fn PackedVector4Array::resize(Self, Int64) -> Unit
+pub fn PackedVector4Array::set(Self, Int64, Vector4) -> Unit
+pub fn PackedVector4Array::size(Self) -> Int64
+pub fn PackedVector4Array::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Plane {
+  normal : Vector3
+  d : Double
+}
+pub fn Plane::dispose(Self) -> Unit
+pub fn Plane::distance_to(Self, Vector3) -> Double
+pub fn Plane::from_storage(FixedArray[Byte]) -> Self
+pub fn Plane::new(Vector3, Double) -> Self
+pub fn Plane::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Projection {
+  columns : Array[Vector4]
+}
+pub fn Projection::dispose(Self) -> Unit
+pub fn Projection::from_storage(FixedArray[Byte]) -> Self
+pub fn Projection::identity() -> Self
+pub fn Projection::new(Array[Vector4]) -> Self
+pub fn Projection::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Quaternion {
+  x : Double
+  y : Double
+  z : Double
+  w : Double
+}
+pub fn Quaternion::dispose(Self) -> Unit
+pub fn Quaternion::from_storage(FixedArray[Byte]) -> Self
+pub fn Quaternion::identity() -> Self
+pub fn Quaternion::length(Self) -> Double
+pub fn Quaternion::multiply(Self, Self) -> Self
+pub fn Quaternion::new(Double, Double, Double, Double) -> Self
+pub fn Quaternion::normalized(Self) -> Self
+pub fn Quaternion::storage(Self) -> FixedArray[Byte]
+
+pub struct RID {
+  id : Int64
+}
+pub fn RID::dispose(Self) -> Unit
+pub fn RID::from_storage(FixedArray[Byte]) -> Self
+pub fn RID::is_valid(Self) -> Bool
+pub fn RID::new(Int64) -> Self
+pub fn RID::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Rect2 {
+  position : Vector2
+  size : Vector2
+}
+pub fn Rect2::dispose(Self) -> Unit
+pub fn Rect2::from_storage(FixedArray[Byte]) -> Self
+pub fn Rect2::from_xywh(Double, Double, Double, Double) -> Self
+pub fn Rect2::get_area(Self) -> Double
+pub fn Rect2::has_point(Self, Vector2) -> Bool
+pub fn Rect2::new(Vector2, Vector2) -> Self
+pub fn Rect2::storage(Self) -> FixedArray[Byte]
+
+#derive(Eq)
+pub struct Rect2i {
+  position : Vector2i
+  size : Vector2i
+}
+pub fn Rect2i::dispose(Self) -> Unit
+pub fn Rect2i::from_storage(FixedArray[Byte]) -> Self
+pub fn Rect2i::has_point(Self, Vector2i) -> Bool
+pub fn Rect2i::new(Vector2i, Vector2i) -> Self
+pub fn Rect2i::storage(Self) -> FixedArray[Byte]
+
+pub struct Signal {
+  data : FixedArray[Byte]
+}
+pub fn Signal::clone(Self) -> Self
+pub fn Signal::dispose(Self) -> Unit
+pub fn Signal::emit(Self, Array[Variant]) -> Unit
+pub fn Signal::from_object(Gd, String) -> Self
+pub fn Signal::from_storage(FixedArray[Byte]) -> Self
+pub fn Signal::get_name(Self) -> String
+pub fn Signal::get_object(Self) -> Gd
+pub fn Signal::new() -> Self
+pub fn Signal::storage(Self) -> FixedArray[Byte]
+
+pub struct StorageValue {
+  type_id : Int32
+  data : FixedArray[Byte]
+}
+pub fn StorageValue::dispose(Self) -> Unit
+pub fn StorageValue::from_storage(Int32, FixedArray[Byte]) -> Self
+pub fn StorageValue::from_variant(Int32, Variant) -> Self
+pub fn StorageValue::get_type_id(Self) -> Int32
+pub fn StorageValue::new(Int32) -> Self
+pub fn StorageValue::storage(Self) -> FixedArray[Byte]
+pub fn StorageValue::to_variant(Self) -> Variant
+
+pub struct StringName {
+  data : FixedArray[Byte]
+}
+pub fn StringName::clone(Self) -> Self
+pub fn StringName::dispose(Self) -> Unit
+pub fn StringName::from_storage(FixedArray[Byte]) -> Self
+pub fn StringName::new(String) -> Self
+pub fn StringName::storage(Self) -> FixedArray[Byte]
+pub fn StringName::to_moonbit(Self) -> String
+
+#derive(Eq)
+pub struct Transform2D {
+  x : Vector2
+  y : Vector2
+  origin : Vector2
+}
+pub fn Transform2D::dispose(Self) -> Unit
+pub fn Transform2D::from_position(Vector2) -> Self
+pub fn Transform2D::from_storage(FixedArray[Byte]) -> Self
+pub fn Transform2D::identity() -> Self
+pub fn Transform2D::new(Vector2, Vector2, Vector2) -> Self
+pub fn Transform2D::storage(Self) -> FixedArray[Byte]
+pub fn Transform2D::transform_point(Self, Vector2) -> Vector2
+
+#derive(Eq)
+pub struct Transform3D {
+  basis : Basis
+  origin : Vector3
+}
+pub fn Transform3D::dispose(Self) -> Unit
+pub fn Transform3D::from_storage(FixedArray[Byte]) -> Self
+pub fn Transform3D::identity() -> Self
+pub fn Transform3D::new(Basis, Vector3) -> Self
+pub fn Transform3D::storage(Self) -> FixedArray[Byte]
+pub fn Transform3D::transform_point(Self, Vector3) -> Vector3
+
+pub struct Variant {
+  ptr : @raw.RawPtr
+  owned : Bool
+}
+pub fn Variant::borrowed(@raw.RawPtr) -> Self
+pub fn Variant::call(Self, String, Array[Self]) -> Self
+pub fn Variant::clone(Self) -> Self
+pub fn Variant::dispose(Self) -> Unit
+pub fn Variant::evaluate(Self, Int32, Self) -> Self?
+pub fn Variant::from_aabb(AABB) -> Self
+pub fn Variant::from_array(GArray) -> Self
+pub fn Variant::from_basis(Basis) -> Self
+pub fn Variant::from_bool(Bool) -> Self
+pub fn Variant::from_callable(Callable) -> Self
+pub fn Variant::from_color(Color) -> Self
+pub fn Variant::from_dictionary(Dictionary) -> Self
+pub fn Variant::from_double(Double) -> Self
+pub fn Variant::from_gstring(GString) -> Self
+pub fn Variant::from_int(Int64) -> Self
+pub fn Variant::from_node_path(NodePath) -> Self
+pub fn Variant::from_object(Gd) -> Self
+pub fn Variant::from_packed_byte_array(PackedByteArray) -> Self
+pub fn Variant::from_packed_color_array(PackedColorArray) -> Self
+pub fn Variant::from_packed_float32_array(PackedFloat32Array) -> Self
+pub fn Variant::from_packed_float64_array(PackedFloat64Array) -> Self
+pub fn Variant::from_packed_int32_array(PackedInt32Array) -> Self
+pub fn Variant::from_packed_int64_array(PackedInt64Array) -> Self
+pub fn Variant::from_packed_string_array(PackedStringArray) -> Self
+pub fn Variant::from_packed_vector2_array(PackedVector2Array) -> Self
+pub fn Variant::from_packed_vector3_array(PackedVector3Array) -> Self
+pub fn Variant::from_packed_vector4_array(PackedVector4Array) -> Self
+pub fn Variant::from_plane(Plane) -> Self
+pub fn Variant::from_projection(Projection) -> Self
+pub fn Variant::from_quaternion(Quaternion) -> Self
+pub fn Variant::from_raw(@raw.RawPtr) -> Self
+pub fn Variant::from_rect2(Rect2) -> Self
+pub fn Variant::from_rect2i(Rect2i) -> Self
+pub fn Variant::from_rid(RID) -> Self
+pub fn Variant::from_signal(Signal) -> Self
+pub fn Variant::from_storage(type_id~ : Int32, FixedArray[Byte]) -> Self
+pub fn Variant::from_string(String) -> Self
+pub fn Variant::from_string_name(StringName) -> Self
+pub fn Variant::from_transform2d(Transform2D) -> Self
+pub fn Variant::from_transform3d(Transform3D) -> Self
+pub fn Variant::from_vector2(Vector2) -> Self
+pub fn Variant::from_vector2i(Vector2i) -> Self
+pub fn Variant::from_vector3(Vector3) -> Self
+pub fn Variant::from_vector3i(Vector3i) -> Self
+pub fn Variant::from_vector4(Vector4) -> Self
+pub fn Variant::from_vector4i(Vector4i) -> Self
+pub fn Variant::is_nil(Self) -> Bool
+pub fn Variant::is_null(Self) -> Bool
+pub fn Variant::nil() -> Self
+pub fn Variant::print(Self) -> Unit
+pub fn Variant::raw_ptr(Self) -> @raw.RawPtr
+pub fn Variant::to_aabb(Self) -> AABB
+pub fn Variant::to_array(Self) -> GArray
+pub fn Variant::to_basis(Self) -> Basis
+pub fn Variant::to_bool(Self) -> Bool
+pub fn Variant::to_callable(Self) -> Callable
+pub fn Variant::to_color(Self) -> Color
+pub fn Variant::to_dictionary(Self) -> Dictionary
+pub fn Variant::to_double(Self) -> Double
+pub fn Variant::to_gstring(Self) -> GString
+pub fn Variant::to_int(Self) -> Int64
+pub fn Variant::to_node_path(Self) -> NodePath
+pub fn Variant::to_object(Self) -> Gd
+pub fn Variant::to_packed_byte_array(Self) -> PackedByteArray
+pub fn Variant::to_packed_color_array(Self) -> PackedColorArray
+pub fn Variant::to_packed_float32_array(Self) -> PackedFloat32Array
+pub fn Variant::to_packed_float64_array(Self) -> PackedFloat64Array
+pub fn Variant::to_packed_int32_array(Self) -> PackedInt32Array
+pub fn Variant::to_packed_int64_array(Self) -> PackedInt64Array
+pub fn Variant::to_packed_string_array(Self) -> PackedStringArray
+pub fn Variant::to_packed_vector2_array(Self) -> PackedVector2Array
+pub fn Variant::to_packed_vector3_array(Self) -> PackedVector3Array
+pub fn Variant::to_packed_vector4_array(Self) -> PackedVector4Array
+pub fn Variant::to_plane(Self) -> Plane
+pub fn Variant::to_projection(Self) -> Projection
+pub fn Variant::to_quaternion(Self) -> Quaternion
+pub fn Variant::to_rect2(Self) -> Rect2
+pub fn Variant::to_rect2i(Self) -> Rect2i
+pub fn Variant::to_rid(Self) -> RID
+pub fn Variant::to_signal(Self) -> Signal
+pub fn Variant::to_storage(Self, type_id~ : Int32) -> FixedArray[Byte]
+pub fn Variant::to_string(Self) -> String
+pub fn Variant::to_string_name(Self) -> StringName
+pub fn Variant::to_transform2d(Self) -> Transform2D
+pub fn Variant::to_transform3d(Self) -> Transform3D
+pub fn Variant::to_vector2(Self) -> Vector2
+pub fn Variant::to_vector2i(Self) -> Vector2i
+pub fn Variant::to_vector3(Self) -> Vector3
+pub fn Variant::to_vector3i(Self) -> Vector3i
+pub fn Variant::to_vector4(Self) -> Vector4
+pub fn Variant::to_vector4i(Self) -> Vector4i
+pub fn Variant::type_id(Self) -> Int32
+
+#derive(Eq)
+pub struct Vector2 {
+  x : Double
+  y : Double
+}
+pub fn Vector2::add(Self, Self) -> Self
+pub fn Vector2::dispose(Self) -> Unit
+pub fn Vector2::distance_to(Self, Self) -> Double
+pub fn Vector2::dot(Self, Self) -> Double
+pub fn Vector2::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector2::length(Self) -> Double
+pub fn Vector2::length_squared(Self) -> Double
+pub fn Vector2::lerp(Self, Self, Double) -> Self
+pub fn Vector2::neg(Self) -> Self
+pub fn Vector2::new(Double, Double) -> Self
+pub fn Vector2::normalized(Self) -> Self
+pub fn Vector2::scale(Self, Double) -> Self
+pub fn Vector2::storage(Self) -> FixedArray[Byte]
+pub fn Vector2::sub(Self, Self) -> Self
+pub fn Vector2::zero() -> Self
+
+#derive(Eq)
+pub struct Vector2i {
+  x : Int32
+  y : Int32
+}
+pub fn Vector2i::add(Self, Self) -> Self
+pub fn Vector2i::dispose(Self) -> Unit
+pub fn Vector2i::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector2i::new(Int32, Int32) -> Self
+pub fn Vector2i::storage(Self) -> FixedArray[Byte]
+pub fn Vector2i::sub(Self, Self) -> Self
+pub fn Vector2i::zero() -> Self
+
+#derive(Eq)
+pub struct Vector3 {
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Vector3::add(Self, Self) -> Self
+pub fn Vector3::cross(Self, Self) -> Self
+pub fn Vector3::dispose(Self) -> Unit
+pub fn Vector3::distance_to(Self, Self) -> Double
+pub fn Vector3::dot(Self, Self) -> Double
+pub fn Vector3::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector3::length(Self) -> Double
+pub fn Vector3::length_squared(Self) -> Double
+pub fn Vector3::lerp(Self, Self, Double) -> Self
+pub fn Vector3::new(Double, Double, Double) -> Self
+pub fn Vector3::normalized(Self) -> Self
+pub fn Vector3::scale(Self, Double) -> Self
+pub fn Vector3::storage(Self) -> FixedArray[Byte]
+pub fn Vector3::sub(Self, Self) -> Self
+pub fn Vector3::zero() -> Self
+
+#derive(Eq)
+pub struct Vector3i {
+  x : Int32
+  y : Int32
+  z : Int32
+}
+pub fn Vector3i::add(Self, Self) -> Self
+pub fn Vector3i::dispose(Self) -> Unit
+pub fn Vector3i::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector3i::new(Int32, Int32, Int32) -> Self
+pub fn Vector3i::storage(Self) -> FixedArray[Byte]
+pub fn Vector3i::sub(Self, Self) -> Self
+pub fn Vector3i::zero() -> Self
+
+#derive(Eq)
+pub struct Vector4 {
+  x : Double
+  y : Double
+  z : Double
+  w : Double
+}
+pub fn Vector4::add(Self, Self) -> Self
+pub fn Vector4::dispose(Self) -> Unit
+pub fn Vector4::dot(Self, Self) -> Double
+pub fn Vector4::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector4::length(Self) -> Double
+pub fn Vector4::new(Double, Double, Double, Double) -> Self
+pub fn Vector4::storage(Self) -> FixedArray[Byte]
+pub fn Vector4::zero() -> Self
+
+#derive(Eq)
+pub struct Vector4i {
+  x : Int32
+  y : Int32
+  z : Int32
+  w : Int32
+}
+pub fn Vector4i::dispose(Self) -> Unit
+pub fn Vector4i::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector4i::new(Int32, Int32, Int32, Int32) -> Self
+pub fn Vector4i::storage(Self) -> FixedArray[Byte]
+pub fn Vector4i::zero() -> Self
 
 // Type aliases
 
