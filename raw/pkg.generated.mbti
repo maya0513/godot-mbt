@@ -1,12 +1,630 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "maya0513/godot-mbt/raw"
 
+import {
+  "moonbitlang/core/ref",
+}
+
 // Values
-pub fn raw_layer_name() -> String
+pub fn builtin_construct(Int32, Int32, Array[RawPtr], FixedArray[Byte]) -> Bool
+
+pub fn builtin_copy(Int32, FixedArray[Byte], FixedArray[Byte]) -> Unit
+
+pub fn builtin_destroy(Int32, FixedArray[Byte]) -> Unit
+
+pub fn builtin_method_ptrcall(Int32, String, Int64, FixedArray[Byte], Array[RawPtr], FixedArray[Byte]) -> Bool
+
+pub fn builtin_operator(Int32, Int32, Int32, FixedArray[Byte], FixedArray[Byte], FixedArray[Byte]) -> Bool
+
+pub fn c_builtin_construct(Int32, Int32, FixedArray[RawPtr], RawPtr) -> Int32
+
+pub fn c_builtin_copy(Int32, RawPtr, RawPtr) -> Unit
+
+pub fn c_builtin_destroy(Int32, RawPtr) -> Unit
+
+pub fn c_builtin_method_ptrcall(Int32, String, Int64, RawPtr, FixedArray[RawPtr], RawPtr) -> Int32
+
+pub fn c_builtin_operator(Int32, Int32, Int32, RawPtr, RawPtr, RawPtr) -> Int32
+
+pub fn c_call_utility(String, Int64, FixedArray[RawPtr], RawPtr) -> Int32
+
+pub fn c_callable_call(RawPtr, FixedArray[RawPtr], Int32, RawPtr) -> Int32
+
+pub fn c_callable_custom_new(Int64, RawPtr) -> Unit
+
+pub fn c_callable_from_object_method(RawPtr, String, RawPtr) -> Unit
+
+pub fn c_interface_loaded() -> Bool
+
+pub fn c_load_interface() -> Bool
+
+pub fn c_mem_alloc(Int32) -> RawPtr
+
+pub fn c_mem_free(RawPtr) -> Unit
+
+pub fn c_method_bind_call(RawPtr, RawPtr, FixedArray[RawPtr], Int32, RawPtr) -> Int32
+
+pub fn c_method_bind_ptrcall(RawPtr, RawPtr, FixedArray[RawPtr], RawPtr) -> Unit
+
+pub fn c_node_path_new(String, RawPtr) -> Unit
+
+pub fn c_node_path_to_moonbit(RawPtr) -> String
+
+pub fn c_register_class_method(Int64, Int64, String, Int32, FixedArray[Int32], FixedArray[String], Int32) -> Bool
+
+pub fn c_register_class_signal(Int64, String, FixedArray[Int32], FixedArray[String]) -> Bool
+
+pub fn c_signal_from_object(RawPtr, String, RawPtr) -> Unit
+
+pub fn c_string_name_new(String, RawPtr) -> Unit
+
+pub fn c_string_name_to_moonbit(RawPtr) -> String
+
+pub fn c_string_new(String, RawPtr) -> Unit
+
+pub fn c_string_to_moonbit(RawPtr) -> String
+
+pub fn c_type_storage_size(Int32) -> Int32
+
+pub fn c_variant_call(RawPtr, String, FixedArray[RawPtr], Int32, RawPtr) -> Int32
+
+pub fn c_variant_evaluate(Int32, RawPtr, RawPtr, RawPtr) -> Int32
+
+pub fn c_variant_from_storage(Int32, RawPtr) -> RawPtr
+
+pub fn c_variant_get_indexed(RawPtr, Int64, RawPtr, @ref.Ref[Int32]) -> Unit
+
+pub fn c_variant_get_keyed(RawPtr, RawPtr, RawPtr, @ref.Ref[Int32]) -> Unit
+
+pub fn c_variant_set_indexed(RawPtr, Int64, RawPtr, @ref.Ref[Int32]) -> Unit
+
+pub fn c_variant_set_keyed(RawPtr, RawPtr, RawPtr, @ref.Ref[Int32]) -> Unit
+
+pub fn c_variant_to_storage(RawPtr, Int32, RawPtr) -> Unit
+
+pub fn c_version_major() -> Int32
+
+pub fn c_version_minor() -> Int32
+
+pub fn c_version_patch() -> Int32
+
+pub fn call_utility(String, Int64, Array[RawPtr], FixedArray[Byte]) -> Bool
+
+pub fn callable_call(FixedArray[Byte], Array[RawPtr], RawPtr) -> Int32
+
+pub fn callable_custom_new(Int64, FixedArray[Byte]) -> Unit
+
+pub fn callable_from_object_method(RawPtr, String, FixedArray[Byte]) -> Unit
+
+pub fn classdb_construct_object(String) -> RawPtr
+
+pub fn dispatch_args_storage(RawPtr, Int32) -> RawPtr
+
+pub fn dispatch_args_variant(RawPtr, Int32) -> RawPtr
+
+pub fn dispatch_copy_variant(RawPtr, RawPtr) -> Unit
+
+pub fn dispatch_set_error(RawPtr, Int32, Int32, Int32) -> Unit
+
+pub fn dispatch_write_string(RawPtr, String) -> Unit
+
+pub fn gen_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_array_ref(RawPtr, RawPtr) -> Unit
+
+pub fn gen_array_set_typed(RawPtr, Int32, RawPtr, RawPtr) -> Unit
+
+pub fn gen_callable_custom_create(RawPtr, RawPtr) -> Unit
+
+pub fn gen_callable_custom_create2(RawPtr, RawPtr) -> Unit
+
+pub fn gen_callable_custom_get_userdata(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_classdb_construct_object(RawPtr) -> RawPtr
+
+pub fn gen_classdb_construct_object2(RawPtr) -> RawPtr
+
+pub fn gen_classdb_construct_object3(RawPtr) -> RawPtr
+
+pub fn gen_classdb_get_class_tag(RawPtr) -> RawPtr
+
+pub fn gen_classdb_get_method_bind(RawPtr, RawPtr, Int64) -> RawPtr
+
+pub fn gen_classdb_register_extension_class(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class2(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class3(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class4(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class5(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class6(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class_integer_constant(RawPtr, RawPtr, RawPtr, RawPtr, Int64, Bool) -> Unit
+
+pub fn gen_classdb_register_extension_class_method(RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class_property(RawPtr, RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class_property_group(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class_property_indexed(RawPtr, RawPtr, RawPtr, RawPtr, RawPtr, Int64) -> Unit
+
+pub fn gen_classdb_register_extension_class_property_subgroup(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_register_extension_class_signal(RawPtr, RawPtr, RawPtr, RawPtr, Int64) -> Unit
+
+pub fn gen_classdb_register_extension_class_virtual_method(RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_classdb_unregister_extension_class(RawPtr, RawPtr) -> Unit
+
+pub fn gen_dictionary_operator_index(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_dictionary_operator_index_const(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_dictionary_set_typed(RawPtr, Int32, RawPtr, RawPtr, Int32, RawPtr, RawPtr) -> Unit
+
+pub fn gen_editor_add_plugin(RawPtr) -> Unit
+
+pub fn gen_editor_help_load_xml_from_utf8_chars(Bytes) -> Unit
+
+pub fn gen_editor_help_load_xml_from_utf8_chars_and_len(Bytes, Int64) -> Unit
+
+pub fn gen_editor_register_get_classes_used_callback(RawPtr, RawPtr) -> Unit
+
+pub fn gen_editor_remove_plugin(RawPtr) -> Unit
+
+pub fn gen_file_access_get_buffer(RawPtr, RawPtr, UInt64) -> UInt64
+
+pub fn gen_file_access_store_buffer(RawPtr, RawPtr, UInt64) -> Unit
+
+pub fn gen_get_godot_version(RawPtr) -> Unit
+
+pub fn gen_get_godot_version2(RawPtr) -> Unit
+
+pub fn gen_get_library_path(RawPtr, RawPtr) -> Unit
+
+pub fn gen_get_native_struct_size(RawPtr) -> UInt64
+
+pub fn gen_get_variant_from_type_constructor(Int32) -> RawPtr
+
+pub fn gen_get_variant_to_type_constructor(Int32) -> RawPtr
+
+pub fn gen_global_get_singleton(RawPtr) -> RawPtr
+
+pub fn gen_image_ptr(RawPtr) -> RawPtr
+
+pub fn gen_image_ptrw(RawPtr) -> RawPtr
+
+pub fn gen_load(RawPtr) -> Unit
+
+pub fn gen_mem_alloc(UInt64) -> RawPtr
+
+pub fn gen_mem_alloc2(UInt64, Bool) -> RawPtr
+
+pub fn gen_mem_free(RawPtr) -> Unit
+
+pub fn gen_mem_free2(RawPtr, Bool) -> Unit
+
+pub fn gen_mem_realloc(RawPtr, UInt64) -> RawPtr
+
+pub fn gen_mem_realloc2(RawPtr, UInt64, Bool) -> RawPtr
+
+pub fn gen_object_call_script_method(RawPtr, RawPtr, RawPtr, Int64, RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_cast_to(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_object_destroy(RawPtr) -> Unit
+
+pub fn gen_object_free_instance_binding(RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_get_class_name(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn gen_object_get_instance_binding(RawPtr, RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_object_get_instance_from_id(UInt64) -> RawPtr
+
+pub fn gen_object_get_instance_id(RawPtr) -> UInt64
+
+pub fn gen_object_get_script_instance(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_object_has_script_method(RawPtr, RawPtr) -> Bool
+
+pub fn gen_object_method_bind_call(RawPtr, RawPtr, RawPtr, Int64, RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_method_bind_ptrcall(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_set_instance(RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_set_instance_binding(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_object_set_script_instance(RawPtr, RawPtr) -> Unit
+
+pub fn gen_packed_byte_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_byte_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_color_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_color_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_float32_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_float32_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_float64_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_float64_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_int32_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_int32_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_int64_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_int64_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_string_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_string_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector2_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector2_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector3_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector3_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector4_array_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_packed_vector4_array_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_placeholder_script_instance_create(RawPtr, RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_placeholder_script_instance_update(RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_print_error(Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_print_error_with_message(Bytes, Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_print_script_error(Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_print_script_error_with_message(Bytes, Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_print_warning(Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_print_warning_with_message(Bytes, Bytes, Bytes, Bytes, Int32, Bool) -> Unit
+
+pub fn gen_ref_get_object(RawPtr) -> RawPtr
+
+pub fn gen_ref_set_object(RawPtr, RawPtr) -> Unit
+
+pub fn gen_register_main_loop_callbacks(RawPtr, RawPtr) -> Unit
+
+pub fn gen_script_instance_create(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_script_instance_create2(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_script_instance_create3(RawPtr, RawPtr) -> RawPtr
+
+pub fn gen_string_name_new_with_latin1_chars(RawPtr, Bytes, Bool) -> Unit
+
+pub fn gen_string_name_new_with_utf8_chars(RawPtr, Bytes) -> Unit
+
+pub fn gen_string_name_new_with_utf8_chars_and_len(RawPtr, Bytes, Int64) -> Unit
+
+pub fn gen_string_new_with_latin1_chars(RawPtr, Bytes) -> Unit
+
+pub fn gen_string_new_with_latin1_chars_and_len(RawPtr, Bytes, Int64) -> Unit
+
+pub fn gen_string_new_with_utf16_chars(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_new_with_utf16_chars_and_len(RawPtr, RawPtr, Int64) -> Unit
+
+pub fn gen_string_new_with_utf16_chars_and_len2(RawPtr, RawPtr, Int64, Bool) -> Int64
+
+pub fn gen_string_new_with_utf32_chars(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_new_with_utf32_chars_and_len(RawPtr, RawPtr, Int64) -> Unit
+
+pub fn gen_string_new_with_utf8_chars(RawPtr, Bytes) -> Unit
+
+pub fn gen_string_new_with_utf8_chars_and_len(RawPtr, Bytes, Int64) -> Unit
+
+pub fn gen_string_new_with_utf8_chars_and_len2(RawPtr, Bytes, Int64) -> Int64
+
+pub fn gen_string_new_with_wide_chars(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_new_with_wide_chars_and_len(RawPtr, RawPtr, Int64) -> Unit
+
+pub fn gen_string_operator_index(RawPtr, Int64) -> RawPtr
+
+pub fn gen_string_operator_index_const(RawPtr, Int64) -> RawPtr
+
+pub fn gen_string_operator_plus_eq_c32str(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_operator_plus_eq_char(RawPtr, UInt32) -> Unit
+
+pub fn gen_string_operator_plus_eq_cstr(RawPtr, Bytes) -> Unit
+
+pub fn gen_string_operator_plus_eq_string(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_operator_plus_eq_wcstr(RawPtr, RawPtr) -> Unit
+
+pub fn gen_string_resize(RawPtr, Int64) -> Int64
+
+pub fn gen_string_to_latin1_chars(RawPtr, Bytes, Int64) -> Int64
+
+pub fn gen_string_to_utf16_chars(RawPtr, RawPtr, Int64) -> Int64
+
+pub fn gen_string_to_utf32_chars(RawPtr, RawPtr, Int64) -> Int64
+
+pub fn gen_string_to_utf8_chars(RawPtr, Bytes, Int64) -> Int64
+
+pub fn gen_string_to_wide_chars(RawPtr, RawPtr, Int64) -> Int64
+
+pub fn gen_variant_booleanize(RawPtr) -> Bool
+
+pub fn gen_variant_call(RawPtr, RawPtr, RawPtr, Int64, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_call_static(Int32, RawPtr, RawPtr, Int64, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_can_convert(Int32, Int32) -> Bool
+
+pub fn gen_variant_can_convert_strict(Int32, Int32) -> Bool
+
+pub fn gen_variant_construct(Int32, RawPtr, RawPtr, Int32, RawPtr) -> Unit
+
+pub fn gen_variant_destroy(RawPtr) -> Unit
+
+pub fn gen_variant_duplicate(RawPtr, RawPtr, Bool) -> Unit
+
+pub fn gen_variant_evaluate(Int32, RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get_constant_value(Int32, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get_indexed(RawPtr, Int64, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get_keyed(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get_named(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_get_object_instance_id(RawPtr) -> UInt64
+
+pub fn gen_variant_get_ptr_builtin_method(Int32, RawPtr, Int64) -> RawPtr
+
+pub fn gen_variant_get_ptr_constructor(Int32, Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_destructor(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_getter(Int32, RawPtr) -> RawPtr
+
+pub fn gen_variant_get_ptr_indexed_getter(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_indexed_setter(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_internal_getter(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_keyed_checker(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_keyed_getter(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_keyed_setter(Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_operator_evaluator(Int32, Int32, Int32) -> RawPtr
+
+pub fn gen_variant_get_ptr_setter(Int32, RawPtr) -> RawPtr
+
+pub fn gen_variant_get_ptr_utility_function(RawPtr, Int64) -> RawPtr
+
+pub fn gen_variant_get_type(RawPtr) -> Int32
+
+pub fn gen_variant_get_type_by_name(RawPtr) -> Int32
+
+pub fn gen_variant_get_type_name(Int32, RawPtr) -> Unit
+
+pub fn gen_variant_has_key(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn gen_variant_has_member(Int32, RawPtr) -> Bool
+
+pub fn gen_variant_has_method(RawPtr, RawPtr) -> Bool
+
+pub fn gen_variant_hash(RawPtr) -> Int64
+
+pub fn gen_variant_hash_compare(RawPtr, RawPtr) -> Bool
+
+pub fn gen_variant_iter_get(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_iter_init(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn gen_variant_iter_next(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn gen_variant_new_copy(RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_new_nil(RawPtr) -> Unit
+
+pub fn gen_variant_recursive_hash(RawPtr, Int64) -> Int64
+
+pub fn gen_variant_set(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_set_indexed(RawPtr, Int64, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_set_keyed(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_set_named(RawPtr, RawPtr, RawPtr, RawPtr) -> Unit
+
+pub fn gen_variant_stringify(RawPtr, RawPtr) -> Unit
+
+pub fn gen_worker_thread_pool_add_native_group_task(RawPtr, RawPtr, RawPtr, Int32, Int32, Bool, RawPtr) -> Int64
+
+pub fn gen_worker_thread_pool_add_native_task(RawPtr, RawPtr, RawPtr, Bool, RawPtr) -> Int64
+
+pub fn gen_xml_parser_open_buffer(RawPtr, RawPtr, UInt64) -> Int64
+
+pub fn get_method_bind(String, String, Int64) -> RawPtr
+
+pub fn global_get_singleton(String) -> RawPtr
+
+pub fn interface_loaded() -> Bool
+
+pub fn load_interface() -> Bool
+
+pub fn mem_alloc(Int32) -> RawPtr
+
+pub fn mem_free(RawPtr) -> Unit
+
+pub fn mem_read_f32(RawPtr, Int32) -> Float
+
+pub fn mem_read_f64(RawPtr, Int32) -> Double
+
+pub fn mem_read_i32(RawPtr, Int32) -> Int32
+
+pub fn mem_read_i64(RawPtr, Int32) -> Int64
+
+pub fn mem_read_ptr(RawPtr, Int32) -> RawPtr
+
+pub fn mem_write_f32(RawPtr, Int32, Float) -> Unit
+
+pub fn mem_write_f64(RawPtr, Int32, Double) -> Unit
+
+pub fn mem_write_i32(RawPtr, Int32, Int32) -> Unit
+
+pub fn mem_write_i64(RawPtr, Int32, Int64) -> Unit
+
+pub fn mem_write_ptr(RawPtr, Int32, RawPtr) -> Unit
+
+pub fn method_bind_call(RawPtr, RawPtr, Array[RawPtr], RawPtr) -> Int32
+
+pub fn method_bind_ptrcall(RawPtr, RawPtr, Array[RawPtr], FixedArray[Byte]) -> Unit
+
+pub fn node_path_new(String, FixedArray[Byte]) -> Unit
+
+pub fn node_path_to_moonbit(FixedArray[Byte]) -> String
+
+pub fn null_ptr() -> RawPtr
+
+pub fn object_destroy(RawPtr) -> Unit
+
+pub fn object_get_instance_id(RawPtr) -> Int64
+
+pub fn object_set_instance(RawPtr, String, Int64) -> Unit
+
+pub fn packed_index(Int32, FixedArray[Byte], Int64) -> RawPtr
+
+pub fn packed_index_ptr(Int32, RawPtr, Int64) -> RawPtr
+
+pub fn print_variant(RawPtr) -> Unit
+
+pub fn ptr_is_null(RawPtr) -> Bool
+
+pub fn ref_dec(RawPtr) -> Bool
+
+pub fn ref_inc(RawPtr) -> Bool
+
+pub fn ref_init(RawPtr) -> Bool
+
+pub fn register_class(Int64, String, String) -> Bool
+
+pub fn register_class_method(Int64, Int64, String, Int32, Array[Int32], Array[String], Int32) -> Bool
+
+pub fn register_class_property(Int64, String, Int32, Int32, String, Int32, String, String) -> Bool
+
+pub fn register_class_signal(Int64, String, Array[Int32], Array[String]) -> Bool
+
+pub fn register_virtual(Int64, Int32, String) -> Bool
+
+pub fn signal_from_object(RawPtr, String, FixedArray[Byte]) -> Unit
+
+pub fn storage_ptr(FixedArray[Byte]) -> RawPtr
+
+pub fn string_name_new(String, FixedArray[Byte]) -> Unit
+
+pub fn string_name_to_moonbit(FixedArray[Byte]) -> String
+
+pub fn string_new(String, FixedArray[Byte]) -> Unit
+
+pub fn string_new_into(String, RawPtr) -> Unit
+
+pub fn string_to_moonbit(FixedArray[Byte]) -> String
+
+pub fn type_storage_size(Int32) -> Int32
+
+pub fn unregister_class(String) -> Unit
+
+pub fn variant_call(RawPtr, String, Array[RawPtr], RawPtr) -> Int32
+
+pub fn variant_destroy(RawPtr) -> Unit
+
+pub fn variant_evaluate(Int32, RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn variant_from_storage(Int32, FixedArray[Byte]) -> RawPtr
+
+pub fn variant_get_indexed(RawPtr, Int64, RawPtr) -> Bool
+
+pub fn variant_get_keyed(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn variant_has_key(RawPtr, RawPtr) -> Bool
+
+pub fn variant_new_bool(Bool) -> RawPtr
+
+pub fn variant_new_copy(RawPtr) -> RawPtr
+
+pub fn variant_new_double(Double) -> RawPtr
+
+pub fn variant_new_int(Int64) -> RawPtr
+
+pub fn variant_new_nil() -> RawPtr
+
+pub fn variant_new_node_path(String) -> RawPtr
+
+pub fn variant_new_object(RawPtr) -> RawPtr
+
+pub fn variant_new_rid(Int64) -> RawPtr
+
+pub fn variant_new_string(String) -> RawPtr
+
+pub fn variant_new_string_name(String) -> RawPtr
+
+pub fn variant_set_indexed(RawPtr, Int64, RawPtr) -> Bool
+
+pub fn variant_set_keyed(RawPtr, RawPtr, RawPtr) -> Bool
+
+pub fn variant_to_bool(RawPtr) -> Bool
+
+pub fn variant_to_double(RawPtr) -> Double
+
+pub fn variant_to_int(RawPtr) -> Int64
+
+pub fn variant_to_moonbit_string(RawPtr) -> String
+
+pub fn variant_to_object(RawPtr) -> RawPtr
+
+pub fn variant_to_rid(RawPtr) -> Int64
+
+pub fn variant_to_storage(RawPtr, Int32, FixedArray[Byte]) -> Unit
+
+pub fn variant_type(RawPtr) -> Int32
+
+pub fn version_major() -> Int32
+
+pub fn version_minor() -> Int32
+
+pub fn version_patch() -> Int32
 
 // Errors
 
 // Types and methods
+#external
+pub type RawPtr
+pub fn RawPtr::is_null(Self) -> Bool
+pub fn RawPtr::null() -> Self
 
 // Type aliases
 

@@ -1,0 +1,11 @@
+import {
+  "maya0513/godot-mbt/api",
+  "maya0513/godot-mbt/core",
+  "maya0513/godot-mbt/raw",
+  "maya0513/godot-mbt/demo_game",
+  "maya0513/godot-mbt/sample_game",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "native"

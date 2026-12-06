@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "maya0513/godot-mbt/bridge"
+
+import {
+  "maya0513/godot-mbt/raw",
+}
+
+// Values
+pub fn dispatch_bind(Int64, Int64, @raw.RawPtr) -> Unit
+
+pub fn dispatch_callable_call(Int64, @raw.RawPtr, Int32, @raw.RawPtr, @raw.RawPtr) -> Unit
+
+pub fn dispatch_callable_free(Int64) -> Unit
+
+pub fn dispatch_create(Int64) -> Int64
+
+pub fn dispatch_free(Int64, Int64) -> Unit
+
+pub fn dispatch_method(Int64, Int64, Int64, @raw.RawPtr, Int32, @raw.RawPtr, @raw.RawPtr) -> Unit
+
+pub fn dispatch_notification(Int64, Int64, Int32, Int32) -> Unit
+
+pub fn dispatch_to_string(Int64, Int64, @raw.RawPtr) -> Int32
+
+pub fn dispatch_virtual(Int64, Int32, @raw.RawPtr, @raw.RawPtr) -> Unit
+
+pub fn on_deinitialize(Int32) -> Unit
+
+pub fn on_initialize(Int32) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
