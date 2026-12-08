@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux gates (pkf)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: Install Godot 4.7.2
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -o /tmp/godot.zip -d /tmp/godot-bin
+          sudo install -m 755 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+      - name: check
+        run: pkf run check
+      - name: fmt-check
+        run: pkf run fmt-check
+      - name: test
+        run: pkf run test
+      - name: build
+        run: pkf run build
+      - name: demo
+        run: pkf run demo
+      - name: sample
+        run: pkf run sample
+
+  windows:
+    name: Windows x86_64 build + load
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: moon check
+        shell: bash
+        run: moon check --target native --deny-warn
+      - name: Build extension (.dll)
+        shell: bash
+        run: python scripts/build_ext.py
+      - name: Install Godot 4.7.2
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip
+          unzip -o /tmp/godot.zip -d /tmp/godot-bin
+          ls /tmp/godot-bin
+          cp "/tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe" /tmp/godot-bin/godot.exe || cp "/tmp/godot-bin/Godot_v4.7.2-stable_win64.exe" /tmp/godot-bin/godot.exe
+          /tmp/godot-bin/godot.exe --version
+      - name: Run demo headless
+        shell: bash
+        run: |
+          /tmp/godot-bin/godot.exe --headless --path demo --import > demo_import.log 2>&1 || true
+          /tmp/godot-bin/godot.exe --headless --path demo --quit-after 40 > demo.log 2>&1 || true
+          cat demo.log
+          grep -q 'Hello, Maya, from MoonBit!' demo.log
+          grep -q 'moved signal received' demo.log
+          ! grep -q 'SCRIPT ERROR' demo.log
+
+  macos:
+    name: macOS arm64 build + load
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: moon check
+        run: moon check --target native --deny-warn
+      - name: Build extension (.dylib, ad-hoc signed)
+        run: python3 scripts/build_ext.py
+      - name: Install Godot 4.7.2
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_macos.universal.zip
+          unzip -o /tmp/godot.zip -d /tmp/godot-bin
+          xattr -rc /tmp/godot-bin/Godot.app || true
+          /tmp/godot-bin/Godot.app/Contents/MacOS/Godot --version
+      - name: Run demo headless
+        run: |
+          GODOT=/tmp/godot-bin/Godot.app/Contents/MacOS/Godot
+          "$GODOT" --headless --path demo --import > demo_import.log 2>&1 || true
+          "$GODOT" --headless --path demo --quit-after 40 > demo.log 2>&1 || true
+          cat demo.log
+          grep -q 'Hello, Maya, from MoonBit!' demo.log
+          grep -q 'moved signal received' demo.log
+          ! grep -q 'SCRIPT ERROR' demo.log
