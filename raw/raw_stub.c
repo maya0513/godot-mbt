@@ -16,6 +16,53 @@
 #include <stdio.h>
 
 /* ---- MoonBit exports (bridge package) ------------------------------- */
+#if defined(_WIN32)
+/* MSVC has no weak externs. The dispatch entry points live in function
+ * pointers that the host registers at initialize time via
+ * gmb_set_dispatchers(); until then they are NULL. Test binaries link
+ * the raw layer without the bridge package, and every call site guards
+ * against NULL, on every platform. */
+static int64_t (*gmb_dispatch_create)(int64_t class_id);
+static void (*gmb_dispatch_free)(int64_t class_id, int64_t token);
+static void (*gmb_dispatch_notification)(int64_t class_id, int64_t token,
+                                          int32_t what, int32_t reversed);
+static void (*gmb_dispatch_virtual)(int64_t token, int32_t vindex,
+                                    void *args, void *ret);
+static void (*gmb_dispatch_method)(int64_t class_id, int64_t token,
+                                   int64_t method_index, void *args,
+                                   int32_t argc, void *ret, void *error);
+static int32_t (*gmb_dispatch_to_string)(int64_t class_id, int64_t token,
+                                         void *ret_string_storage);
+static void (*gmb_dispatch_bind)(int64_t class_id, int64_t token,
+                                 void *obj);
+static void (*gmb_dispatch_callable_call)(int64_t fn_id, void *args,
+                                          int32_t argc, void *ret,
+                                          void *error);
+static void (*gmb_dispatch_callable_free)(int64_t fn_id);
+
+void gmb_set_dispatchers(void *create, void *free_fn, void *notification,
+                         void *virtual_fn, void *method, void *to_string,
+                         void *bind, void *callable_call,
+                         void *callable_free) {
+  gmb_dispatch_create = (int64_t(*)(int64_t))create;
+  gmb_dispatch_free = (void (*)(int64_t, int64_t))free_fn;
+  gmb_dispatch_notification =
+      (void (*)(int64_t, int64_t, int32_t, int32_t))notification;
+  gmb_dispatch_virtual =
+      (void (*)(int64_t, int32_t, void *, void *))virtual_fn;
+  gmb_dispatch_method = (void (*)(int64_t, int64_t, int64_t, void *,
+                                  int32_t, void *, void *))method;
+  gmb_dispatch_to_string =
+      (int32_t(*)(int64_t, int64_t, void *))to_string;
+  gmb_dispatch_bind = (void (*)(int64_t, int64_t, void *))bind;
+  gmb_dispatch_callable_call = (void (*)(int64_t, void *, int32_t,
+                                         void *, void *))callable_call;
+  gmb_dispatch_callable_free = (void (*)(int64_t))callable_free;
+}
+
+/* Generated interface forwarders loader (gen_interface_stub.c). */
+extern void gmb_gen_load(void *get_proc_address);
+#else
 /* Weak: test binaries link the raw layer without the bridge package.
  * Every call site guards against NULL. */
 __attribute__((weak)) extern int64_t gmb_dispatch_create(int64_t class_id);
@@ -40,6 +87,7 @@ __attribute__((weak)) extern void gmb_dispatch_callable_free(int64_t fn_id);
 __attribute__((weak)) void gmb_gen_load(void *get_proc_address) {
   (void)get_proc_address;
 }
+#endif
 
 /* ---- Interface function pointers ------------------------------------ */
 static GDExtensionInterfaceGetProcAddress g_gp = NULL;

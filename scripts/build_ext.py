@@ -54,15 +54,19 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     if system == "Windows":
+        # moon compiles with MSVC on Windows, so prefer cl and match
+        # its /MT runtime; a mingw/clang link would clash with the
+        # MSVC-format archive.
+        cl = shutil.which("cl")
         gcc = (shutil.which("clang") or shutil.which("gcc")
                or shutil.which("cc"))
-        cl = shutil.which("cl")
-        if gcc:
+        if cl:
+            run([cl, "/LD", "/MT", "/Ihost", host_c, archive,
+                 "/Fe:" + str(out)])
+        elif gcc:
             run([gcc, "-shared", "-Ihost", host_c, archive, "-o", out])
-        elif cl:
-            run([cl, "/LD", "/Ihost", host_c, archive, "/Fe:" + str(out)])
         else:
-            sys.exit("no C compiler found (need gcc, cc or cl)")
+            sys.exit("no C compiler found (need cl, clang, gcc or cc)")
     else:
         run(["cc", "-fPIC", "-shared", "-Ihost", host_c, archive,
              "-o", out, "-lm"])

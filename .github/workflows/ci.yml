@@ -37,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
+      - uses: ilammy/msvc-dev-cmd@v1
       - name: moon check
         shell: bash
         run: moon check --target native --deny-warn
