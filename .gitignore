@@ -1,7 +1,7 @@
 _build/
 .mooncakes/
 .repos/
-demo/bin/*.so
-demo/.godot/
-sample/bin/*.so
-sample/.godot/
+*/bin/godot_mbt.so
+*/bin/godot_mbt.dll
+*/bin/godot_mbt.dylib
+*/.godot/

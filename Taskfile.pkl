@@ -45,11 +45,12 @@ local test = new Task {
 
 local build = new Task {
   name = "build"
-  description = "MoonBit bridge を foreign_library としてビルドし、C ホストとリンクして demo/bin/godot_mbt.so を作る"
-  cmd = "MOON_CC_WRAPPER=$PWD/scripts/ccwrap-pic.sh moon build --target native --release bridge && cc -fPIC -shared -Ihost host/godot_mbt.c _build/native/release/build/bridge/bridge.a -o demo/bin/godot_mbt.so -lm && cp demo/bin/godot_mbt.so sample/bin/godot_mbt.so && cp demo/bin/godot_mbt.so bench/bin/godot_mbt.so"
+  description = "MoonBit bridge を foreign_library としてビルドし、C ホストとリンクして各プロジェクトの bin へ OS 別の共有ライブラリ (.so/.dll/.dylib) を作る"
+  cmd = "python3 scripts/build_ext.py"
   inputs {
     "host/godot_mbt.c"
     "host/gdextension_interface.h"
+    "scripts/build_ext.py"
     "raw/**/*.c"
     "raw/**/*.mbt"
     "core/**/*.mbt"
