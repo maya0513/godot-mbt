@@ -19,7 +19,14 @@ PROJECTS = ("demo", "sample", "bench")
 
 def run(cmd, env=None):
     print("+", " ".join(str(c) for c in cmd), flush=True)
-    subprocess.run([str(c) for c in cmd], check=True, env=env, cwd=ROOT)
+    if platform.system() == "Windows":
+        # CreateProcess cannot execute extensionless mise shims that
+        # bash resolves fine; go through the shell instead.
+        subprocess.run(" ".join(f'"{c}"' if " " in str(c) else str(c)
+                                for c in cmd),
+                       check=True, env=env, cwd=ROOT, shell=True)
+    else:
+        subprocess.run([str(c) for c in cmd], check=True, env=env, cwd=ROOT)
 
 
 def main():
@@ -47,7 +54,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     if system == "Windows":
-        gcc = shutil.which("gcc") or shutil.which("cc")
+        gcc = (shutil.which("clang") or shutil.which("gcc")
+               or shutil.which("cc"))
         cl = shutil.which("cl")
         if gcc:
             run([gcc, "-shared", "-Ihost", host_c, archive, "-o", out])
