@@ -50,13 +50,15 @@ jobs:
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip
           unzip -o /tmp/godot.zip -d /tmp/godot-bin
           ls /tmp/godot-bin
-          cp "/tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe" /tmp/godot-bin/godot.exe || cp "/tmp/godot-bin/Godot_v4.7.2-stable_win64.exe" /tmp/godot-bin/godot.exe
-          /tmp/godot-bin/godot.exe --version
+          # The console exe is a wrapper and refuses renamed copies
+          # ("Invalid wrapper executable name"), so use it as-is.
+          /tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe --version
       - name: Run demo headless
         shell: bash
         run: |
-          /tmp/godot-bin/godot.exe --headless --path demo --import > demo_import.log 2>&1 || true
-          /tmp/godot-bin/godot.exe --headless --path demo --quit-after 40 > demo.log 2>&1 || true
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe
+          "$GODOT" --headless --path demo --import > demo_import.log 2>&1 || true
+          "$GODOT" --headless --path demo --quit-after 40 > demo.log 2>&1 || true
           cat demo.log
           grep -q 'Hello, Maya, from MoonBit!' demo.log
           grep -q 'moved signal received' demo.log
