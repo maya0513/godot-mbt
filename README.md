@@ -1,13 +1,19 @@
 # godot-mbt
 
-Godot 4.7.2 を MoonBit で使うためのバインディング。mooncakes へは
-`maya0513/godot-mbt` として公開する予定。
+[![CI](https://github.com/maya0513/godot-mbt/actions/workflows/ci.yml/badge.svg)](https://github.com/maya0513/godot-mbt/actions/workflows/ci.yml)
+
+Godot 4.7.2 を MoonBit で使うためのバインディング。mooncakes に
+`maya0513/godot-mbt` として公開済み (0.1.0)。
+
+- リポジトリ: https://github.com/maya0513/godot-mbt
+- パッケージページ: https://mooncakes.io/docs/maya0513/godot-mbt
 
 ## 前提ツール
 
-- **Godot 本体はシステム側の 4.7.2 を使う** (dotfiles が
-  `/opt/godot` で管理し、`/usr/local/bin/godot` から呼ぶ)。
-  mise では固定しない
+- **Godot 本体は 4.7.2 を別途用意する**。このリポジトリの開発では
+  システム側の 4.7.2 を使う (dotfiles が `/opt/godot` で管理し、
+  `/usr/local/bin/godot` から呼ぶ)。mise では固定しない。
+  CI では公式リリースから 4.7.2 を取得している
 - mise で固定するのは **moon** (MoonBit ツールチェーン)、
   **pkl**、**pkf** (pkfire) のみ (`mise.toml`)
 - タスクランナーは pkfire (`pkf` / `Taskfile.pkl`)。
@@ -16,7 +22,7 @@ Godot 4.7.2 を MoonBit で使うためのバインディング。mooncakes へ�
 ## 設計
 
 - 対象は Godot **4.7.2** に固定 (当面)。プラットフォームは
-  Linux x86_64 のみ
+  Linux x86_64 / Windows x86_64 / macOS arm64
 - MoonBit は **native ターゲット**。GDExtension は C ABI の共有
   ライブラリを要求するため、他のターゲットでは成立しない
 - 共有ライブラリは薄い C ホスト (`host/`) が担い、MoonBit の
@@ -61,6 +67,29 @@ C ホストだけに閉じ、公開 API は core / api のみ。
   仮想呼び出し・メソッド呼び出しをレジストリ経由で振り分ける。
   マクロ的な生成ツールは使わない
 
+## 使い始め
+
+ライブラリとして使う場合:
+
+```sh
+moon add maya0513/godot-mbt
+```
+
+ただし実際にゲームで使うには、自作クラスを登録する bridge
+パッケージと C ホストを自分のプロジェクト側に用意し、共有
+ライブラリをビルドする必要がある。このリポジトリの構成
+(`host/`, `bridge/`, `scripts/build_ext.py`, `demo/`, `sample/`)
+がそのまま雛形になる。最短の動作確認は:
+
+```sh
+git clone https://github.com/maya0513/godot-mbt
+cd godot-mbt
+mise install     # moon / pkl / pkf (Godot 4.7.2 本体は別途用意)
+pkf run build    # demo / sample / bench の bin へ共有ライブラリを配置
+pkf run demo     # ヘッドレスで MoonPlayer の動作を照合
+pkf run sample   # ゲーム風サンプル (MoonMover)
+```
+
 ## ビルドと検証
 
 ```sh
@@ -94,7 +123,14 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
 
 ## 既知の制限
 
-- Linux x86_64 のみ。他プラットフォーム・他 Godot バージョンは未対応
+- 対応プラットフォームは Linux x86_64 / Windows x86_64 /
+  macOS arm64。他の Godot バージョンは未対応
+- macOS 向けの .dylib はアドホック署名のみで、公証
+  (notarization) はしていない。配布する場合は開発者署名と
+  公証が別途必要
+- Windows / macOS は CI でビルドと Godot ヘッドレスでの
+  ロード・demo 動作までを検証している。実機でのゲーム動作
+  確認は Linux が中心
 - 型として表現できない enum (負値・別名を持つもの) と bitfield は
   シグネチャでも Int64 + 定数のまま (対象件数は bindgen/report.json)
 - 利用者クラスの仮想メソッドのうち、戻り値のない
