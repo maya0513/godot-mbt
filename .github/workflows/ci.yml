@@ -103,5 +103,23 @@ jobs:
           mkdir -p ~/.moon
           printf '%s' "$MOONCAKES_CREDENTIALS_JSON" > ~/.moon/credentials.json
           chmod 600 ~/.moon/credentials.json
+      # The checked-in version may already be published (e.g. right
+      # after a release), and the server rejects a duplicate version
+      # even for --dry-run. Validate packaging against the next patch
+      # version instead; this only edits the runner workspace.
+      - name: Bump patch version for dry-run
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+          p = pathlib.Path("moon.mod")
+          s = p.read_text()
+          def bump(m):
+              major, minor, patch = m.group(1).split(".")
+              return f'version = "{major}.{minor}.{int(patch) + 1}"'
+          s2, n = re.subn(r'version = "(\d+\.\d+\.\d+)"', bump, s, count=1)
+          assert n == 1
+          p.write_text(s2)
+          EOF
+          grep '^version' moon.mod
       - name: moon publish --dry-run
         run: moon publish --dry-run
