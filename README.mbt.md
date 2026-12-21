@@ -11,6 +11,14 @@ into it.
 - Platforms: Linux x86_64, Windows x86_64, macOS arm64
 - Godot version: 4.8 (pinned)
 
+Versioning follows semver; a change of the targeted Godot version is
+treated as a breaking change (a minor bump while in 0.x).
+
+| godot-mbt | Godot |
+|---|---|
+| 0.2.0 | 4.8 |
+| 0.1.0 | 4.7.2 |
+
 Layers (dependencies flow one way, api -> core -> raw):
 
 - `raw/` — 1:1 low-level layer over the GDExtension C interface.
