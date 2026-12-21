@@ -8,16 +8,6 @@ Godot 4.8 を MoonBit で使うためのバインディング。mooncakes に
 - リポジトリ: https://github.com/maya0513/godot-mbt
 - パッケージページ: https://mooncakes.io/docs/maya0513/godot-mbt
 
-## バージョンと対象 Godot
-
-バージョン付けは semver に従う。対象 Godot の変更は破壊的変更と
-みなし、0.x の間はマイナーバージョンの更新として扱う。
-
-| godot-mbt | 対象 Godot |
-|---|---|
-| 0.2.0 | 4.8 |
-| 0.1.0 | 4.7.2 |
-
 ## 前提ツール
 
 - **Godot 本体は 4.8 を別途用意する**。このリポジトリの開発では
