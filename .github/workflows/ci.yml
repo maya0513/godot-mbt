@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip
-          unzip -o /tmp/godot.zip -d /tmp/godot-bin
+          python -m zipfile -e /tmp/godot.zip /tmp/godot-bin
           ls /tmp/godot-bin
           # The console exe is a wrapper and refuses renamed copies
           # ("Invalid wrapper executable name"), so use it as-is.
@@ -96,5 +96,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
+      - name: Restore mooncakes credentials
+        env:
+          MOONCAKES_CREDENTIALS_JSON: ${{ secrets.MOONCAKES_CREDENTIALS_JSON }}
+        run: |
+          mkdir -p ~/.moon
+          printf '%s' "$MOONCAKES_CREDENTIALS_JSON" > ~/.moon/credentials.json
+          chmod 600 ~/.moon/credentials.json
       - name: moon publish --dry-run
         run: moon publish --dry-run
