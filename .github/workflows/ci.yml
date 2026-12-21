@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
-      - name: Install Godot 4.7.2
+      - name: Install Godot 4.8
         run: |
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
           unzip -o /tmp/godot.zip -d /tmp/godot-bin
-          sudo install -m 755 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+          sudo install -m 755 /tmp/godot-bin/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
           godot --version
       - name: check
         run: pkf run check
@@ -44,19 +44,19 @@ jobs:
       - name: Build extension (.dll)
         shell: bash
         run: python scripts/build_ext.py
-      - name: Install Godot 4.7.2
+      - name: Install Godot 4.8
         shell: bash
         run: |
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip
           unzip -o /tmp/godot.zip -d /tmp/godot-bin
           ls /tmp/godot-bin
           # The console exe is a wrapper and refuses renamed copies
           # ("Invalid wrapper executable name"), so use it as-is.
-          /tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe --version
+          /tmp/godot-bin/Godot_v4.8-stable_win64_console.exe --version
       - name: Run demo headless
         shell: bash
         run: |
-          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_win64_console.exe
+          GODOT=/tmp/godot-bin/Godot_v4.8-stable_win64_console.exe
           "$GODOT" --headless --path demo --import > demo_import.log 2>&1 || true
           "$GODOT" --headless --path demo --quit-after 40 > demo.log 2>&1 || true
           cat demo.log
@@ -74,9 +74,9 @@ jobs:
         run: moon check --target native --deny-warn
       - name: Build extension (.dylib, ad-hoc signed)
         run: python3 scripts/build_ext.py
-      - name: Install Godot 4.7.2
+      - name: Install Godot 4.8
         run: |
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_macos.universal.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip
           unzip -o /tmp/godot.zip -d /tmp/godot-bin
           xattr -rc /tmp/godot-bin/Godot.app || true
           /tmp/godot-bin/Godot.app/Contents/MacOS/Godot --version
@@ -89,3 +89,12 @@ jobs:
           grep -q 'Hello, Maya, from MoonBit!' demo.log
           grep -q 'moved signal received' demo.log
           ! grep -q 'SCRIPT ERROR' demo.log
+
+  publish-dry-run:
+    name: mooncakes publish dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: moon publish --dry-run
+        run: moon publish --dry-run

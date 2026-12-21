@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Publish to mooncakes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: Install Godot 4.8
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -o /tmp/godot.zip -d /tmp/godot-bin
+          sudo install -m 755 /tmp/godot-bin/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+      - name: check
+        run: pkf run check
+      - name: fmt-check
+        run: pkf run fmt-check
+      - name: test
+        run: pkf run test
+      - name: build
+        run: pkf run build
+      - name: demo
+        run: pkf run demo
+      - name: sample
+        run: pkf run sample
+      - name: Verify tag matches moon.mod version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(grep -E '^version = ' moon.mod | head -n 1 | sed -E 's/version = "([^"]+)"/\1/')"
+          echo "tag=$tag moon.mod=$version"
+          test "$tag" = "$version"
+      - name: Restore mooncakes credentials
+        env:
+          MOONCAKES_CREDENTIALS_JSON: ${{ secrets.MOONCAKES_CREDENTIALS_JSON }}
+        run: |
+          mkdir -p ~/.moon
+          printf '%s' "$MOONCAKES_CREDENTIALS_JSON" > ~/.moon/credentials.json
+          chmod 600 ~/.moon/credentials.json
+      - name: moon publish
+        run: moon publish
