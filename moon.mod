@@ -1,6 +1,6 @@
 name = "maya0513/godot-mbt"
 
-version = "0.1.0"
+version = "0.2.0"
 
 readme = "README.mbt.md"
 
@@ -12,4 +12,4 @@ keywords = [ "godot", "game-engine", "gdextension", "bindings" ]
 
 preferred_target = "native"
 
-description = "MoonBit language bindings for the Godot game engine (4.7.2), built on the GDExtension C interface."
+description = "MoonBit language bindings for the Godot game engine (4.8), built on the GDExtension C interface."

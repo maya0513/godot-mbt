@@ -75,7 +75,7 @@ local gen = new Task {
 local demo = new Task {
   name = "demo"
   description = "Godot ヘッドレスで demo を実行し、MoonPlayer の期待出力を照合する"
-  cmd = "godot --headless --path demo --import > /tmp/gmb_demo_import.log 2>&1; godot --headless --path demo --quit-after 40 > /tmp/gmb_demo.log 2>&1; grep -q 'Hello, Maya, from MoonBit!' /tmp/gmb_demo.log && grep -q 'speed via property: 200' /tmp/gmb_demo.log && grep -q 'moved signal received' /tmp/gmb_demo.log && grep -q 'TYPED_CHILDREN builtin=24 class=Node size=2 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_FONT class=Font size=1 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_PLAIN typed=false' /tmp/gmb_demo.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_demo.log"
+  cmd = "${GODOT:-godot} --headless --path demo --import > /tmp/gmb_demo_import.log 2>&1; ${GODOT:-godot} --headless --path demo --quit-after 40 > /tmp/gmb_demo.log 2>&1; grep -q 'Hello, Maya, from MoonBit!' /tmp/gmb_demo.log && grep -q 'speed via property: 200' /tmp/gmb_demo.log && grep -q 'moved signal received' /tmp/gmb_demo.log && grep -q 'TYPED_CHILDREN builtin=24 class=Node size=2 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_FONT class=Font size=1 typed=true' /tmp/gmb_demo.log && grep -q 'TYPED_PLAIN typed=false' /tmp/gmb_demo.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_demo.log"
   cache = false
   deps { build }
 }
@@ -83,7 +83,7 @@ local demo = new Task {
 local sample = new Task {
   name = "sample"
   description = "Godot ヘッドレスで sample (ゲーム風デモ) を実行し、期待出力を照合する"
-  cmd = "godot --headless --path sample --import > /tmp/gmb_sample_import.log 2>&1; godot --headless --path sample --quit-after 400 > /tmp/gmb_sample.log 2>&1; grep -q 'SAMPLE_GOAL_REACHED' /tmp/gmb_sample.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_sample.log"
+  cmd = "${GODOT:-godot} --headless --path sample --import > /tmp/gmb_sample_import.log 2>&1; ${GODOT:-godot} --headless --path sample --quit-after 400 > /tmp/gmb_sample.log 2>&1; grep -q 'SAMPLE_GOAL_REACHED' /tmp/gmb_sample.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_sample.log"
   cache = false
   deps { build }
 }
@@ -93,7 +93,7 @@ local bench = new Task {
   description = "受け側ディスパッチの計測 (MoonBenchNode x1000, 120 フレーム)"
   cache = false
   deps { build }
-  cmd = "godot --headless --path bench --import > /tmp/gmb_bench_import.log 2>&1; godot --headless --fixed-fps 60 --path bench > /tmp/gmb_bench.log 2>&1; grep -q 'BENCH_MS' /tmp/gmb_bench.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_bench.log"
+  cmd = "${GODOT:-godot} --headless --path bench --import > /tmp/gmb_bench_import.log 2>&1; ${GODOT:-godot} --headless --fixed-fps 60 --path bench > /tmp/gmb_bench.log 2>&1; grep -q 'BENCH_MS' /tmp/gmb_bench.log && ! grep -q 'SCRIPT ERROR' /tmp/gmb_bench.log"
 }
 
 local integration = new Task {
