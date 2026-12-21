@@ -1,5 +1,5 @@
 ///|
-test "variant type ids match Godot 4.7" {
+test "variant type ids match Godot 4.8" {
   assert_eq(@core.VARIANT_TYPE_NIL, 0)
   assert_eq(@core.VARIANT_TYPE_BOOL, 1)
   assert_eq(@core.VARIANT_TYPE_INT, 2)
@@ -43,6 +43,9 @@ test "vector2 storage roundtrip and ops" {
   let sum = v.add(@core.Vector2::new(1.0, 1.0))
   assert_eq(sum.x, 4.0)
   assert_eq(sum.y, 5.0)
+  let inv = @core.Vector2::new(2.0, 4.0).inverse()
+  assert_eq(inv.x, 0.5)
+  assert_eq(inv.y, 0.25)
 }
 
 ///|

@@ -6,7 +6,7 @@
 /// raw の公開関数だけを使う。
 
 ///|
-/// Variant.Type の番号 (Godot 4.7)。
+/// Variant.Type の番号 (Godot 4.8)。
 pub const VARIANT_TYPE_NIL : Int32 = 0
 
 ///|

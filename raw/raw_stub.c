@@ -210,7 +210,7 @@ int32_t gmb_ptr_is_null_impl(void *p) { return p == NULL ? 1 : 0; }
 
 int32_t gmb_type_storage_size(int32_t type) {
   /* Godot 4 single-precision build storage sizes.
-   * Type numbers follow GDExtensionVariantType in the 4.7 header. */
+   * Type numbers follow GDExtensionVariantType in the 4.8 header. */
   switch (type) {
     case 0: return 0;   /* Nil */
     case 1: return 1;   /* Bool */
@@ -722,7 +722,7 @@ static int32_t ref_call(void *obj, const char *method, GDExtensionInt hash) {
   g_object_method_bind_ptrcall(bind, obj, NULL, &ret_storage);
   return ret_storage ? 1 : 0;
 }
-/* Hashes for RefCounted.reference/unreference/init_ref (4.7.2). */
+/* Hashes for RefCounted.reference/unreference/init_ref (4.8). */
 int32_t gmb_ref_init(void *obj) { return ref_call(obj, "init_ref", 2240911060); }
 int32_t gmb_ref_inc(void *obj) { return ref_call(obj, "reference", 2240911060); }
 int32_t gmb_ref_dec(void *obj) { return ref_call(obj, "unreference", 2240911060); }

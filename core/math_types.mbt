@@ -102,6 +102,12 @@ pub fn Vector2::normalized(self : Vector2) -> Vector2 {
 }
 
 ///|
+/// Component-wise reciprocal (Godot 4.8 Vector2.inverse).
+pub fn Vector2::inverse(self : Vector2) -> Vector2 {
+  { x: 1.0 / self.x, y: 1.0 / self.y, }
+}
+
+///|
 pub fn Vector2::distance_to(self : Vector2, other : Vector2) -> Double {
   self.sub(other).length()
 }
