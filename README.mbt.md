@@ -1,6 +1,6 @@
 # godot-mbt
 
-MoonBit language bindings for the Godot game engine (Godot 4.7.2, GDExtension).
+MoonBit language bindings for the Godot game engine (Godot 4.8, GDExtension).
 
 `maya0513/godot-mbt` lets you write Godot game logic in MoonBit.
 The extension is a native shared library: a thin C host exposes the
@@ -9,7 +9,7 @@ into it.
 
 - Repository: https://github.com/maya0513/godot-mbt
 - Platforms: Linux x86_64, Windows x86_64, macOS arm64
-- Godot version: 4.7.2 (pinned)
+- Godot version: 4.8 (pinned)
 
 Layers (dependencies flow one way, api -> core -> raw):
 

@@ -2,18 +2,18 @@
 
 [![CI](https://github.com/maya0513/godot-mbt/actions/workflows/ci.yml/badge.svg)](https://github.com/maya0513/godot-mbt/actions/workflows/ci.yml)
 
-Godot 4.7.2 を MoonBit で使うためのバインディング。mooncakes に
-`maya0513/godot-mbt` として公開済み (0.1.0)。
+Godot 4.8 を MoonBit で使うためのバインディング。mooncakes に
+`maya0513/godot-mbt` として公開済み (0.2.0 で Godot 4.8 対応)。
 
 - リポジトリ: https://github.com/maya0513/godot-mbt
 - パッケージページ: https://mooncakes.io/docs/maya0513/godot-mbt
 
 ## 前提ツール
 
-- **Godot 本体は 4.7.2 を別途用意する**。このリポジトリの開発では
-  システム側の 4.7.2 を使う (dotfiles が `/opt/godot` で管理し、
+- **Godot 本体は 4.8 を別途用意する**。このリポジトリの開発では
+  システム側の 4.8 を使う (dotfiles が `/opt/godot` で管理し、
   `/usr/local/bin/godot` から呼ぶ)。mise では固定しない。
-  CI では公式リリースから 4.7.2 を取得している
+  CI では公式リリースから 4.8 を取得している
 - mise で固定するのは **moon** (MoonBit ツールチェーン)、
   **pkl**、**pkf** (pkfire) のみ (`mise.toml`)
 - タスクランナーは pkfire (`pkf` / `Taskfile.pkl`)。
@@ -21,7 +21,7 @@ Godot 4.7.2 を MoonBit で使うためのバインディング。mooncakes に
 
 ## 設計
 
-- 対象は Godot **4.7.2** に固定 (当面)。プラットフォームは
+- 対象は Godot **4.8** に固定 (当面)。プラットフォームは
   Linux x86_64 / Windows x86_64 / macOS arm64
 - MoonBit は **native ターゲット**。GDExtension は C ABI の共有
   ライブラリを要求するため、他のターゲットでは成立しない
@@ -47,7 +47,7 @@ C ホストだけに閉じ、公開 API は core / api のみ。
 | `api/` | 生成クラスラッパーと、利用者クラスの登録 (トレイト + 登録ビルダ) |
 | `bindgen/` | `extension_api.json` からバインディングを生成する生成器 |
 | `bridge/` | C ホストと api レジストリを繋ぐ foreign_library |
-| `host/` | GDExtension エントリを持つ C ホスト。`gdextension_interface.h` は Godot 4.7.2 本体から生成して vendoring |
+| `host/` | GDExtension エントリを持つ C ホスト。`gdextension_interface.h` は Godot 4.8 本体から生成して vendoring |
 | `demo/` | Phase 2 検証用プロジェクト (カスタム Node クラス MoonPlayer) |
 | `demo_game/` | demo 用の MoonBit クラス実装 |
 | `sample/` | ゲーム風サンプル (Node2D を実際に動かす MoonMover) |
@@ -84,7 +84,7 @@ moon add maya0513/godot-mbt
 ```sh
 git clone https://github.com/maya0513/godot-mbt
 cd godot-mbt
-mise install     # moon / pkl / pkf (Godot 4.7.2 本体は別途用意)
+mise install     # moon / pkl / pkf (Godot 4.8 本体は別途用意)
 pkf run build    # demo / sample / bench の bin へ共有ライブラリを配置
 pkf run demo     # ヘッドレスで MoonPlayer の動作を照合
 pkf run sample   # ゲーム風サンプル (MoonMover)
@@ -102,23 +102,23 @@ pkf run ci      # check / fmt-check / test / build / demo / sample
 `pkf run sample`, `pkf run integration` (demo + sample の
 ヘッドレス実行と期待出力照合), `pkf run gen` (bindgen 再生成)。
 
-## カバレッジ (Godot 4.7.2 extension_api.json に対して)
+## カバレッジ (Godot 4.8 extension_api.json に対して)
 
 生成器の集計は `bindgen/report.json` にある。要約:
 
 - interface 関数: 179 / 179
-- クラス: 1036 / 1036、メソッド: 16762 / 16822
-  (ptrcall 13946 + Variant 経路 2816。未対応 60 件はポインタ型の
-  引数・戻り値で、変換手段がないため。内訳は report.json 参照)
+- クラス: 1069 / 1069、メソッド: 17142 / 17205
+  (ptrcall 15995 + Variant 経路 1147。未対応 63 件はポインタ型の
+  引数・戻り値などで、変換手段がないため。内訳は report.json 参照)
 - builtin: 38 種のうち原始型 4 種 (Nil / bool / int / float) を除く
   34 種を core で手書き対応
-- utility 関数: 114 / 114、singleton: 41 / 41、シグナル: 503
-- enum: 786 件中 726 件を MoonBit の enum 型として生成、
-  19 件を定数フォールバック、41 件の bitfield を定数化。
-  クラス定数・enum 値などの定数 737 件はすべて `pub const`
-- enum 署名: 型のある enum はメソッド引数 1196 件・戻り値 687 件で
+- utility 関数: 114 / 114、singleton: 42 / 42、シグナル: 518
+- enum: 799 件中 733 件を MoonBit の enum 型として生成、
+  23 件を定数フォールバック、43 件の bitfield を定数化。
+  クラス定数・enum 値などの定数 785 件はすべて `pub const`
+- enum 署名: 型のある enum はメソッド引数 1197 件・戻り値 698 件で
   その enum 型を使い、ptrcall / Variant 境界で Int64 へ変換する
-- プロパティアクセサ: 4162 件中 4125 件に getter を呼ぶ
+- プロパティアクセサ: 4270 件中 4234 件に getter を呼ぶ
   フィールド風アクセサを生成 (規則と対象外は bindgen/report.json)
 
 ## 既知の制限

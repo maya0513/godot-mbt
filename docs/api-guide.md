@@ -1,6 +1,6 @@
 # API ガイド
 
-godot-mbt の利用者向け API の使い方。対象は Godot 4.7.2、
+godot-mbt の利用者向け API の使い方。対象は Godot 4.8、
 プラットフォームは Linux x86_64 / Windows x86_64 / macOS arm64。
 
 ## 1. 生成クラスを使う

@@ -1,6 +1,6 @@
 # bindgen
 
-Godot 4.7.2 の GDExtension API 定義から MoonBit バインディングを生成する
+Godot 4.8 の GDExtension API 定義から MoonBit バインディングを生成する
 コード生成器です。生成器本体は `bindgen.py`（Python 3 標準ライブラリのみ、
 決定的：同じ入力からは同じ出力）です。
 
