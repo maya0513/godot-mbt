@@ -108,6 +108,8 @@ pub const CONTROL_SIZE_FLAGS_SIZE_EXPAND_FILL : Int64 = 3
 
 pub const CONTROL_SIZE_FLAGS_SIZE_FILL : Int64 = 1
 
+pub const CONTROL_SIZE_FLAGS_SIZE_MAXIMIZE : Int64 = 16
+
 pub const CONTROL_SIZE_FLAGS_SIZE_SHRINK_BEGIN : Int64 = 0
 
 pub const CONTROL_SIZE_FLAGS_SIZE_SHRINK_CENTER : Int64 = 4
@@ -132,6 +134,8 @@ pub const COPY_TRANSFORM_MODIFIER3D_TRANSFORM_FLAG_TRANSFORM_FLAG_SCALE : Int64 
 
 pub const DISPLAY_SERVER_INVALID_INDICATOR_ID : Int64 = -1
 
+pub const DISPLAY_SERVER_INVALID_NOTIFICATION_ID : Int64 = -1
+
 pub const DISPLAY_SERVER_INVALID_SCREEN : Int64 = -1
 
 pub const DISPLAY_SERVER_INVALID_WINDOW_ID : Int64 = -1
@@ -152,6 +156,8 @@ pub const EDITOR_DOCK_DOCK_LAYOUT_DOCK_LAYOUT_FLOATING : Int64 = 4
 
 pub const EDITOR_DOCK_DOCK_LAYOUT_DOCK_LAYOUT_HORIZONTAL : Int64 = 2
 
+pub const EDITOR_DOCK_DOCK_LAYOUT_DOCK_LAYOUT_MAIN_SCREEN : Int64 = 8
+
 pub const EDITOR_DOCK_DOCK_LAYOUT_DOCK_LAYOUT_VERTICAL : Int64 = 1
 
 pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_BOTTOM : Int64 = 8
@@ -168,7 +174,9 @@ pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_LEFT_UL : Int64 = 0
 
 pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_LEFT_UR : Int64 = 2
 
-pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_MAX : Int64 = 11
+pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_MAIN_SCREEN : Int64 = 11
+
+pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_MAX : Int64 = 12
 
 pub const EDITOR_DOCK_DOCK_SLOT_DOCK_SLOT_NONE : Int64 = -1
 
@@ -375,6 +383,22 @@ pub const FILE_ACCESS_UNIX_PERMISSION_FLAGS_UNIX_WRITE_GROUP : Int64 = 16
 pub const FILE_ACCESS_UNIX_PERMISSION_FLAGS_UNIX_WRITE_OTHER : Int64 = 2
 
 pub const FILE_ACCESS_UNIX_PERMISSION_FLAGS_UNIX_WRITE_OWNER : Int64 = 128
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_ANGULAR_LIMIT : Int64 = 1
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_ANGULAR_MOTOR : Int64 = 4
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_ANGULAR_SPRING : Int64 = 2
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_LINEAR_LIMIT : Int64 = 0
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_LINEAR_MOTOR : Int64 = 5
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_LINEAR_SPRING : Int64 = 3
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_ENABLE_MOTOR : Int64 = 4
+
+pub const GENERIC6DOF_JOINT3D_FLAG_FLAG_MAX : Int64 = 6
 
 pub const GLTF_DOCUMENT_IMPORT_FLAGS_IMPORT_FLAG_DISCARD_MESHES_AND_MATERIALS : Int64 = 32
 
@@ -601,6 +625,8 @@ pub const MESH_ARRAY_FORMAT_ARRAY_FLAG_USE_2D_VERTICES : Int64 = 33554432
 pub const MESH_ARRAY_FORMAT_ARRAY_FLAG_USE_8_BONE_WEIGHTS : Int64 = 134217728
 
 pub const MESH_ARRAY_FORMAT_ARRAY_FLAG_USE_DYNAMIC_UPDATE : Int64 = 67108864
+
+pub const MESH_ARRAY_FORMAT_ARRAY_FLAG_USE_STORAGE_BUFFER : Int64 = 1073741824
 
 pub const MESH_ARRAY_FORMAT_ARRAY_FORMAT_BLEND_SHAPE_MASK : Int64 = 7
 
@@ -839,6 +865,42 @@ pub const OPEN_XR_INTERFACE_HAND_JOINT_FLAGS_HAND_JOINT_ORIENTATION_VALID : Int6
 pub const OPEN_XR_INTERFACE_HAND_JOINT_FLAGS_HAND_JOINT_POSITION_TRACKED : Int64 = 8
 
 pub const OPEN_XR_INTERFACE_HAND_JOINT_FLAGS_HAND_JOINT_POSITION_VALID : Int64 = 4
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_ENABLED : Int64 = 2
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_NOT_ACTIVE : Int64 = 0
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_NO_PERMISSION : Int64 = -2
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_SETTING_UP : Int64 = 1
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_SETUP_FAILED : Int64 = -1
+
+pub const OPEN_XR_SPATIAL_ENTITY_EXTENSION_TRACKING_STATE_TRACKING_UNSUPPORTED_CAPABILITY : Int64 = -3
+
+pub const OPEN_XR_SPATIAL_MARKER_TRACKING_CAPABILITY_MARKER_TYPE_FLAGS_MARKER_APRIL_TAG : Int64 = 8
+
+pub const OPEN_XR_SPATIAL_MARKER_TRACKING_CAPABILITY_MARKER_TYPE_FLAGS_MARKER_ARUCO : Int64 = 4
+
+pub const OPEN_XR_SPATIAL_MARKER_TRACKING_CAPABILITY_MARKER_TYPE_FLAGS_MARKER_MICRO_QR_CODE : Int64 = 2
+
+pub const OPEN_XR_SPATIAL_MARKER_TRACKING_CAPABILITY_MARKER_TYPE_FLAGS_MARKER_QR_CODE : Int64 = 1
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_ANGULAR_LIMIT : Int64 = 1
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_ANGULAR_MOTOR : Int64 = 4
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_ANGULAR_SPRING : Int64 = 2
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT : Int64 = 0
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_LINEAR_MOTOR : Int64 = 5
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_LINEAR_SPRING : Int64 = 3
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_ENABLE_MOTOR : Int64 = 4
+
+pub const PHYSICS_SERVER3DG6DOF_JOINT_AXIS_FLAG_G6DOF_JOINT_FLAG_MAX : Int64 = 6
 
 pub const PROPERTY_USAGE_FLAGS_PROPERTY_USAGE_ALWAYS_DUPLICATE : Int64 = 524288
 
@@ -1192,6 +1254,8 @@ pub const RENDERING_SERVER_ARRAY_FORMAT_ARRAY_FLAG_USE_8_BONE_WEIGHTS : Int64 = 
 
 pub const RENDERING_SERVER_ARRAY_FORMAT_ARRAY_FLAG_USE_DYNAMIC_UPDATE : Int64 = 67108864
 
+pub const RENDERING_SERVER_ARRAY_FORMAT_ARRAY_FLAG_USE_STORAGE_BUFFER : Int64 = 1073741824
+
 pub const RENDERING_SERVER_ARRAY_FORMAT_ARRAY_FORMAT_BLEND_SHAPE_MASK : Int64 = 7
 
 pub const RENDERING_SERVER_ARRAY_FORMAT_ARRAY_FORMAT_BONES : Int64 = 1024
@@ -1321,6 +1385,16 @@ pub const RICH_TEXT_LABEL_IMAGE_UPDATE_MASK_UPDATE_TEXTURE : Int64 = 1
 pub const RICH_TEXT_LABEL_IMAGE_UPDATE_MASK_UPDATE_TOOLTIP : Int64 = 64
 
 pub const RICH_TEXT_LABEL_IMAGE_UPDATE_MASK_UPDATE_WIDTH_UNIT : Int64 = 128
+
+pub const RICH_TEXT_LABEL_RESOURCE_ACCESS_FLAG_RESOURCE_ACCESS_FILESYSTEM : Int64 = 4
+
+pub const RICH_TEXT_LABEL_RESOURCE_ACCESS_FLAG_RESOURCE_ACCESS_NETWORK : Int64 = 16
+
+pub const RICH_TEXT_LABEL_RESOURCE_ACCESS_FLAG_RESOURCE_ACCESS_PIPE : Int64 = 8
+
+pub const RICH_TEXT_LABEL_RESOURCE_ACCESS_FLAG_RESOURCE_ACCESS_RESOURCES : Int64 = 1
+
+pub const RICH_TEXT_LABEL_RESOURCE_ACCESS_FLAG_RESOURCE_ACCESS_USERDATA : Int64 = 2
 
 pub const SKELETON3D_NOTIFICATION_UPDATE_SKELETON : Int64 = 50
 
@@ -1473,6 +1547,28 @@ pub const XR_HAND_TRACKER_HAND_JOINT_FLAGS_HAND_JOINT_FLAG_ORIENTATION_VALID : I
 pub const XR_HAND_TRACKER_HAND_JOINT_FLAGS_HAND_JOINT_FLAG_POSITION_TRACKED : Int64 = 8
 
 pub const XR_HAND_TRACKER_HAND_JOINT_FLAGS_HAND_JOINT_FLAG_POSITION_VALID : Int64 = 4
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_ANCHOR : Int64 = 8
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_ANY : Int64 = 255
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_ANY_KNOWN : Int64 = 127
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_BASESTATION : Int64 = 4
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_BODY : Int64 = 32
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_CAMERA : Int64 = 1
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_CONTROLLER : Int64 = 2
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_FACE : Int64 = 64
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_HAND : Int64 = 16
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_HEAD : Int64 = 1
+
+pub const XR_SERVER_TRACKER_TYPE_TRACKER_UNKNOWN : Int64 = 128
 
 pub const ZIP_PACKER_COMPRESSION_LEVEL_COMPRESSION_BEST : Int64 = 9
 
@@ -2439,6 +2535,8 @@ pub enum AnimationInterpolationType {
   INTERPOLATION_CUBIC
   INTERPOLATION_LINEAR_ANGLE
   INTERPOLATION_CUBIC_ANGLE
+  INTERPOLATION_MAKIMA
+  INTERPOLATION_MAKIMA_ANGLE
 }
 pub fn AnimationInterpolationType::from_int64(Int64) -> Self
 pub fn AnimationInterpolationType::to_int64(Self) -> Int64
@@ -2837,6 +2935,41 @@ pub enum AnimationNodeFilterAction {
 pub fn AnimationNodeFilterAction::from_int64(Int64) -> Self
 pub fn AnimationNodeFilterAction::to_int64(Self) -> Int64
 
+pub struct AnimationNodeObserver {
+  obj : @core.Gd
+}
+pub fn AnimationNodeObserver::as_resource(Self) -> Resource
+pub fn AnimationNodeObserver::from_gd(@core.Gd) -> Self
+pub fn AnimationNodeObserver::gd(Self) -> @core.Gd
+
+pub struct AnimationNodeObserverBlendSpace {
+  obj : @core.Gd
+}
+pub fn AnimationNodeObserverBlendSpace::as_animation_node_observer(Self) -> AnimationNodeObserver
+pub fn AnimationNodeObserverBlendSpace::from_gd(@core.Gd) -> Self
+pub fn AnimationNodeObserverBlendSpace::gd(Self) -> @core.Gd
+pub fn AnimationNodeObserverBlendSpace::signal_closest_point_changed(Self) -> @core.Signal
+
+pub struct AnimationNodeObserverOneShot {
+  obj : @core.Gd
+}
+pub fn AnimationNodeObserverOneShot::as_animation_node_observer(Self) -> AnimationNodeObserver
+pub fn AnimationNodeObserverOneShot::from_gd(@core.Gd) -> Self
+pub fn AnimationNodeObserverOneShot::gd(Self) -> @core.Gd
+pub fn AnimationNodeObserverOneShot::signal_fade_in_finished(Self) -> @core.Signal
+pub fn AnimationNodeObserverOneShot::signal_fade_out_started(Self) -> @core.Signal
+pub fn AnimationNodeObserverOneShot::signal_finished(Self) -> @core.Signal
+pub fn AnimationNodeObserverOneShot::signal_started(Self) -> @core.Signal
+
+pub struct AnimationNodeObserverTransition {
+  obj : @core.Gd
+}
+pub fn AnimationNodeObserverTransition::as_animation_node_observer(Self) -> AnimationNodeObserver
+pub fn AnimationNodeObserverTransition::from_gd(@core.Gd) -> Self
+pub fn AnimationNodeObserverTransition::gd(Self) -> @core.Gd
+pub fn AnimationNodeObserverTransition::signal_state_finished(Self) -> @core.Signal
+pub fn AnimationNodeObserverTransition::signal_state_started(Self) -> @core.Signal
+
 pub struct AnimationNodeOneShot {
   obj : @core.Gd
 }
@@ -3081,6 +3214,7 @@ pub fn AnimationPlayer::animation_set_next(Self, @core.StringName, @core.StringN
 pub fn AnimationPlayer::as_animation_mixer(Self) -> AnimationMixer
 pub fn AnimationPlayer::assigned_animation(Self) -> @core.StringName
 pub fn AnimationPlayer::autoplay(Self) -> @core.StringName
+pub fn AnimationPlayer::clear_cache_on_stop(Self) -> Bool
 pub fn AnimationPlayer::clear_queue(Self) -> Unit
 pub fn AnimationPlayer::current_animation(Self) -> @core.StringName
 pub fn AnimationPlayer::current_animation_length(Self) -> Double
@@ -3108,6 +3242,7 @@ pub fn AnimationPlayer::get_speed_scale(Self) -> Double
 pub fn AnimationPlayer::has_section(Self) -> Bool
 pub fn AnimationPlayer::is_animation_active(Self) -> Bool
 pub fn AnimationPlayer::is_auto_capture(Self) -> Bool
+pub fn AnimationPlayer::is_clear_cache_on_stop_enabled(Self) -> Bool
 pub fn AnimationPlayer::is_movie_quit_on_finish_enabled(Self) -> Bool
 pub fn AnimationPlayer::is_playing(Self) -> Bool
 pub fn AnimationPlayer::movie_quit_on_finish(Self) -> Bool
@@ -3134,6 +3269,7 @@ pub fn AnimationPlayer::set_auto_capture_ease_type(Self, TweenEaseType) -> Unit
 pub fn AnimationPlayer::set_auto_capture_transition_type(Self, TweenTransitionType) -> Unit
 pub fn AnimationPlayer::set_autoplay(Self, @core.StringName) -> Unit
 pub fn AnimationPlayer::set_blend_time(Self, @core.StringName, @core.StringName, Double) -> Unit
+pub fn AnimationPlayer::set_clear_cache_on_stop_enabled(Self, Bool) -> Unit
 pub fn AnimationPlayer::set_current_animation(Self, @core.StringName) -> Unit
 pub fn AnimationPlayer::set_default_blend_time(Self, Double) -> Unit
 pub fn AnimationPlayer::set_method_call_mode(Self, AnimationPlayerAnimationMethodCallMode) -> Unit
@@ -4865,6 +5001,7 @@ pub fn BaseButton::is_shortcut_feedback(Self) -> Bool
 pub fn BaseButton::is_shortcut_in_tooltip_enabled(Self) -> Bool
 pub fn BaseButton::is_toggle_mode(Self) -> Bool
 pub fn BaseButton::keep_pressed_outside(Self) -> Bool
+pub fn BaseButton::press(Self) -> Unit
 pub fn BaseButton::set_action_mode(Self, BaseButtonActionMode) -> Unit
 pub fn BaseButton::set_button_group(Self, ButtonGroup) -> Unit
 pub fn BaseButton::set_button_mask(Self, Int64) -> Unit
@@ -5061,6 +5198,7 @@ pub fn BaseMaterial3D::normal_enabled(Self, BaseMaterial3DFeature) -> Bool
 pub fn BaseMaterial3D::normal_scale(Self) -> Double
 pub fn BaseMaterial3D::normal_texture(Self, BaseMaterial3DTextureParam) -> Texture2D
 pub fn BaseMaterial3D::orm_texture(Self, BaseMaterial3DTextureParam) -> Texture2D
+pub fn BaseMaterial3D::particles_anim_enabled(Self, BaseMaterial3DFeature) -> Bool
 pub fn BaseMaterial3D::particles_anim_h_frames(Self) -> Int64
 pub fn BaseMaterial3D::particles_anim_loop(Self) -> Bool
 pub fn BaseMaterial3D::particles_anim_v_frames(Self) -> Int64
@@ -5290,6 +5428,7 @@ pub enum BaseMaterial3DFeature {
   FEATURE_REFRACTION
   FEATURE_DETAIL
   FEATURE_BENT_NORMAL_MAPPING
+  FEATURE_PARTICLES_ANIMATION
   FEATURE_MAX
 }
 pub fn BaseMaterial3DFeature::from_int64(Int64) -> Self
@@ -5466,6 +5605,7 @@ pub enum BlitMaterialBlendMode {
   BLEND_MODE_SUB
   BLEND_MODE_MUL
   BLEND_MODE_DISABLED
+  BLEND_MODE_PREMULTIPLIED_ALPHA
 }
 pub fn BlitMaterialBlendMode::from_int64(Int64) -> Self
 pub fn BlitMaterialBlendMode::to_int64(Self) -> Int64
@@ -5559,6 +5699,28 @@ pub fn BoneMap::set_skeleton_bone_name(Self, @core.StringName, @core.StringName)
 pub fn BoneMap::signal_bone_map_updated(Self) -> @core.Signal
 pub fn BoneMap::signal_profile_updated(Self) -> @core.Signal
 
+pub struct BoneSpaceAdjuster3D {
+  obj : @core.Gd
+}
+pub fn BoneSpaceAdjuster3D::are_all_bones_using_bone_skin_scale(Self) -> Bool
+pub fn BoneSpaceAdjuster3D::as_skeleton_modifier3d(Self) -> SkeletonModifier3D
+pub fn BoneSpaceAdjuster3D::clear_setting(Self) -> Unit
+pub fn BoneSpaceAdjuster3D::from_gd(@core.Gd) -> Self
+pub fn BoneSpaceAdjuster3D::gd(Self) -> @core.Gd
+pub fn BoneSpaceAdjuster3D::get_bone(Self, Int64) -> Int64
+pub fn BoneSpaceAdjuster3D::get_bone_name(Self, Int64) -> @core.StringName
+pub fn BoneSpaceAdjuster3D::get_bone_scale(Self, Int64) -> @core.Vector3
+pub fn BoneSpaceAdjuster3D::get_setting_size(Self) -> Int64
+pub fn BoneSpaceAdjuster3D::is_using_bone_skin_scale(Self, Int64) -> Bool
+pub fn BoneSpaceAdjuster3D::set_bone(Self, Int64, Int64) -> Unit
+pub fn BoneSpaceAdjuster3D::set_bone_name(Self, Int64, @core.StringName) -> Unit
+pub fn BoneSpaceAdjuster3D::set_bone_scale(Self, Int64, @core.Vector3) -> Unit
+pub fn BoneSpaceAdjuster3D::set_setting_size(Self, Int64) -> Unit
+pub fn BoneSpaceAdjuster3D::set_use_bone_skin_scale(Self, Int64, Bool) -> Unit
+pub fn BoneSpaceAdjuster3D::set_use_bone_skin_scale_for_all_bones(Self, Bool) -> Unit
+pub fn BoneSpaceAdjuster3D::setting_size(Self) -> Int64
+pub fn BoneSpaceAdjuster3D::use_bone_skin_scale_for_all_bones(Self) -> Bool
+
 pub struct BoneTwistDisperser3D {
   obj : @core.Gd
 }
@@ -5619,8 +5781,11 @@ pub fn BoxContainer::as_container(Self) -> Container
 pub fn BoxContainer::from_gd(@core.Gd) -> Self
 pub fn BoxContainer::gd(Self) -> @core.Gd
 pub fn BoxContainer::get_alignment(Self) -> BoxContainerAlignmentMode
+pub fn BoxContainer::is_reverse_sort(Self) -> Bool
 pub fn BoxContainer::is_vertical(Self) -> Bool
+pub fn BoxContainer::reverse_sort(Self) -> Bool
 pub fn BoxContainer::set_alignment(Self, BoxContainerAlignmentMode) -> Unit
+pub fn BoxContainer::set_reverse_sort(Self, Bool) -> Unit
 pub fn BoxContainer::set_vertical(Self, Bool) -> Unit
 pub fn BoxContainer::vertical(Self) -> Bool
 
@@ -7476,6 +7641,7 @@ pub fn ClassDB::get_parent_class(Self, @core.StringName) -> @core.StringName
 pub fn ClassDB::instantiate(Self, @core.StringName) -> @core.Variant
 pub fn ClassDB::is_class_enabled(Self, @core.StringName) -> Bool
 pub fn ClassDB::is_class_enum_bitfield(Self, @core.StringName, @core.StringName, Bool) -> Bool
+pub fn ClassDB::is_class_exposed(Self, @core.StringName) -> Bool
 pub fn ClassDB::is_parent_class(Self, @core.StringName, @core.StringName) -> Bool
 pub fn ClassDB::singleton() -> Self
 
@@ -8296,6 +8462,7 @@ pub fn Control::add_theme_constant_override(Self, @core.StringName, Int64) -> Un
 pub fn Control::add_theme_font_override(Self, @core.StringName, Font) -> Unit
 pub fn Control::add_theme_font_size_override(Self, @core.StringName, Int64) -> Unit
 pub fn Control::add_theme_icon_override(Self, @core.StringName, Texture2D) -> Unit
+pub fn Control::add_theme_sound_override(Self, @core.StringName, AudioStream) -> Unit
 pub fn Control::add_theme_stylebox_override(Self, @core.StringName, StyleBox) -> Unit
 pub fn Control::anchor_bottom(Self, Side) -> Double
 pub fn Control::anchor_left(Self, Side) -> Double
@@ -8385,6 +8552,7 @@ pub fn Control::get_theme_default_font_size(Self) -> Int64
 pub fn Control::get_theme_font(Self, @core.StringName, @core.StringName) -> Font
 pub fn Control::get_theme_font_size(Self, @core.StringName, @core.StringName) -> Int64
 pub fn Control::get_theme_icon(Self, @core.StringName, @core.StringName) -> Texture2D
+pub fn Control::get_theme_sound(Self, @core.StringName, @core.StringName) -> AudioStream
 pub fn Control::get_theme_stylebox(Self, @core.StringName, @core.StringName) -> StyleBox
 pub fn Control::get_theme_type_variation(Self) -> @core.StringName
 pub fn Control::get_tooltip(Self, @core.Vector2) -> String
@@ -8409,6 +8577,8 @@ pub fn Control::has_theme_font_size(Self, @core.StringName, @core.StringName) ->
 pub fn Control::has_theme_font_size_override(Self, @core.StringName) -> Bool
 pub fn Control::has_theme_icon(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Control::has_theme_icon_override(Self, @core.StringName) -> Bool
+pub fn Control::has_theme_sound(Self, @core.StringName, @core.StringName) -> Bool
+pub fn Control::has_theme_sound_override(Self, @core.StringName) -> Bool
 pub fn Control::has_theme_stylebox(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Control::has_theme_stylebox_override(Self, @core.StringName) -> Bool
 pub fn Control::is_auto_translating(Self) -> Bool
@@ -8440,6 +8610,7 @@ pub fn Control::offset_transform_scale(Self) -> @core.Vector2
 pub fn Control::offset_transform_visual_only(Self) -> Bool
 pub fn Control::pivot_offset(Self) -> @core.Vector2
 pub fn Control::pivot_offset_ratio(Self) -> @core.Vector2
+pub fn Control::play_theme_sound(Self, AudioStream) -> Unit
 pub fn Control::position(Self) -> @core.Vector2
 pub fn Control::propagate_maximum_size(Self) -> Bool
 pub fn Control::release_focus(Self) -> Unit
@@ -8448,6 +8619,7 @@ pub fn Control::remove_theme_constant_override(Self, @core.StringName) -> Unit
 pub fn Control::remove_theme_font_override(Self, @core.StringName) -> Unit
 pub fn Control::remove_theme_font_size_override(Self, @core.StringName) -> Unit
 pub fn Control::remove_theme_icon_override(Self, @core.StringName) -> Unit
+pub fn Control::remove_theme_sound_override(Self, @core.StringName) -> Unit
 pub fn Control::remove_theme_stylebox_override(Self, @core.StringName) -> Unit
 pub fn Control::reset_size(Self) -> Unit
 pub fn Control::rotation(Self) -> Double
@@ -8661,12 +8833,14 @@ pub fn ConvertTransformModifier3D::get_reference_range_max(Self, Int64) -> Doubl
 pub fn ConvertTransformModifier3D::get_reference_range_min(Self, Int64) -> Double
 pub fn ConvertTransformModifier3D::get_reference_transform_mode(Self, Int64) -> ConvertTransformModifier3DTransformMode
 pub fn ConvertTransformModifier3D::is_additive(Self, Int64) -> Bool
+pub fn ConvertTransformModifier3D::is_global(Self, Int64) -> Bool
 pub fn ConvertTransformModifier3D::is_relative(Self, Int64) -> Bool
 pub fn ConvertTransformModifier3D::set_additive(Self, Int64, Bool) -> Unit
 pub fn ConvertTransformModifier3D::set_apply_axis(Self, Int64, Int64) -> Unit
 pub fn ConvertTransformModifier3D::set_apply_range_max(Self, Int64, Double) -> Unit
 pub fn ConvertTransformModifier3D::set_apply_range_min(Self, Int64, Double) -> Unit
 pub fn ConvertTransformModifier3D::set_apply_transform_mode(Self, Int64, ConvertTransformModifier3DTransformMode) -> Unit
+pub fn ConvertTransformModifier3D::set_global(Self, Int64, Bool) -> Unit
 pub fn ConvertTransformModifier3D::set_reference_axis(Self, Int64, Int64) -> Unit
 pub fn ConvertTransformModifier3D::set_reference_range_max(Self, Int64, Double) -> Unit
 pub fn ConvertTransformModifier3D::set_reference_range_min(Self, Int64, Double) -> Unit
@@ -8719,6 +8893,7 @@ pub fn CopyTransformModifier3D::is_axis_y_enabled(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_axis_y_inverted(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_axis_z_enabled(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_axis_z_inverted(Self, Int64) -> Bool
+pub fn CopyTransformModifier3D::is_global(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_position_copying(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_relative(Self, Int64) -> Bool
 pub fn CopyTransformModifier3D::is_rotation_copying(Self, Int64) -> Bool
@@ -8735,6 +8910,7 @@ pub fn CopyTransformModifier3D::set_copy_flags(Self, Int64, Int64) -> Unit
 pub fn CopyTransformModifier3D::set_copy_position(Self, Int64, Bool) -> Unit
 pub fn CopyTransformModifier3D::set_copy_rotation(Self, Int64, Bool) -> Unit
 pub fn CopyTransformModifier3D::set_copy_scale(Self, Int64, Bool) -> Unit
+pub fn CopyTransformModifier3D::set_global(Self, Int64, Bool) -> Unit
 pub fn CopyTransformModifier3D::set_invert_flags(Self, Int64, Int64) -> Unit
 pub fn CopyTransformModifier3D::set_relative(Self, Int64, Bool) -> Unit
 pub fn CopyTransformModifier3D::setting_count(Self) -> Int64
@@ -9318,8 +9494,8 @@ pub fn DisplayServer::from_gd(@core.Gd) -> Self
 pub fn DisplayServer::gd(Self) -> @core.Gd
 pub fn DisplayServer::get_accent_color(Self) -> @core.Color
 pub fn DisplayServer::get_base_color(Self) -> @core.Color
-pub fn DisplayServer::get_display_cutouts(Self) -> @core.GArray
-pub fn DisplayServer::get_display_safe_area(Self) -> @core.Rect2i
+pub fn DisplayServer::get_display_cutouts(Self, Int64) -> @core.GArray
+pub fn DisplayServer::get_display_safe_area(Self, Int64) -> @core.Rect2i
 pub fn DisplayServer::get_keyboard_focus_screen(Self) -> Int64
 pub fn DisplayServer::get_name(Self) -> String
 pub fn DisplayServer::get_primary_screen(Self) -> Int64
@@ -9381,6 +9557,7 @@ pub fn DisplayServer::has_additional_outputs(Self) -> Bool
 pub fn DisplayServer::has_feature(Self, DisplayServerFeature) -> Bool
 pub fn DisplayServer::has_hardware_keyboard(Self) -> Bool
 pub fn DisplayServer::help_set_search_callbacks(Self, @core.Callable, @core.Callable) -> Unit
+pub fn DisplayServer::hide_toast_notification(Self, Int64) -> Unit
 pub fn DisplayServer::ime_get_selection(Self) -> @core.Vector2i
 pub fn DisplayServer::ime_get_text(Self) -> String
 pub fn DisplayServer::is_dark_mode(Self) -> Bool
@@ -9418,6 +9595,7 @@ pub fn DisplayServer::screen_get_usable_rect(Self, Int64) -> @core.Rect2i
 pub fn DisplayServer::screen_is_kept_on(Self) -> Bool
 pub fn DisplayServer::screen_set_keep_on(Self, Bool) -> Unit
 pub fn DisplayServer::screen_set_orientation(Self, DisplayServerScreenOrientation, Int64) -> Unit
+pub fn DisplayServer::send_toast_notification(Self, String, String, Texture2D, @core.Callable) -> Int64
 pub fn DisplayServer::set_hardware_keyboard_connection_change_callback(Self, @core.Callable) -> Unit
 pub fn DisplayServer::set_icon(Self, Image) -> Unit
 pub fn DisplayServer::set_native_icon(Self, String) -> Unit
@@ -9490,6 +9668,7 @@ pub fn DisplayServer::window_set_hdr_output_reference_luminance(Self, Double, In
 pub fn DisplayServer::window_set_icon(Self, Image, Int64) -> Unit
 pub fn DisplayServer::window_set_ime_active(Self, Bool, Int64) -> Unit
 pub fn DisplayServer::window_set_ime_position(Self, @core.Vector2i, Int64) -> Unit
+pub fn DisplayServer::window_set_ime_rect(Self, @core.Rect2i, Int64) -> Unit
 pub fn DisplayServer::window_set_input_event_callback(Self, @core.Callable, Int64) -> Unit
 pub fn DisplayServer::window_set_input_text_callback(Self, @core.Callable, Int64) -> Unit
 pub fn DisplayServer::window_set_max_size(Self, @core.Vector2i, Int64) -> Unit
@@ -9701,6 +9880,7 @@ pub enum DisplayServerFeature {
   FEATURE_ACCESSIBILITY_SCREEN_READER
   FEATURE_HDR_OUTPUT
   FEATURE_PIP_MODE
+  FEATURE_EMBEDDED
 }
 pub fn DisplayServerFeature::from_int64(Int64) -> Self
 pub fn DisplayServerFeature::to_int64(Self) -> Int64
@@ -9739,6 +9919,14 @@ pub enum DisplayServerMouseMode {
 pub fn DisplayServerMouseMode::from_int64(Int64) -> Self
 pub fn DisplayServerMouseMode::to_int64(Self) -> Int64
 
+pub enum DisplayServerNotificationStatus {
+  NOTIFICATION_ACTIVATED
+  NOTIFICATION_DISMISSED
+  NOTIFICATION_FAILED
+}
+pub fn DisplayServerNotificationStatus::from_int64(Int64) -> Self
+pub fn DisplayServerNotificationStatus::to_int64(Self) -> Int64
+
 pub enum DisplayServerProgressState {
   PROGRESS_STATE_NOPROGRESS
   PROGRESS_STATE_INDETERMINATE
@@ -9760,6 +9948,14 @@ pub enum DisplayServerScreenOrientation {
 }
 pub fn DisplayServerScreenOrientation::from_int64(Int64) -> Self
 pub fn DisplayServerScreenOrientation::to_int64(Self) -> Int64
+
+pub enum DisplayServerSensorOrientation {
+  SENSOR_ORIENTATION_UNDEFINED
+  SENSOR_ORIENTATION_PORTRAIT
+  SENSOR_ORIENTATION_LANDSCAPE
+}
+pub fn DisplayServerSensorOrientation::from_int64(Int64) -> Self
+pub fn DisplayServerSensorOrientation::to_int64(Self) -> Int64
 
 pub enum DisplayServerTTSUtteranceEvent {
   TTS_UTTERANCE_STARTED
@@ -10063,6 +10259,8 @@ pub struct EditorDock {
 pub fn EditorDock::_load_layout_from_config(Self, ConfigFile, String) -> Unit
 pub fn EditorDock::_save_layout_to_config(Self, ConfigFile, String) -> Unit
 pub fn EditorDock::_update_layout(Self, Int64) -> Unit
+pub fn EditorDock::_update_layout_and_slot(Self, Int64, Int64) -> Unit
+pub fn EditorDock::allow_switch_screen(Self) -> Bool
 pub fn EditorDock::as_margin_container(Self) -> MarginContainer
 pub fn EditorDock::available_layouts(Self) -> Int64
 pub fn EditorDock::closable(Self) -> Bool
@@ -10084,12 +10282,14 @@ pub fn EditorDock::get_title(Self) -> String
 pub fn EditorDock::get_title_color(Self) -> @core.Color
 pub fn EditorDock::global(Self) -> Bool
 pub fn EditorDock::icon_name(Self) -> @core.StringName
+pub fn EditorDock::is_allow_switch_screen(Self) -> Bool
 pub fn EditorDock::is_closable(Self) -> Bool
 pub fn EditorDock::is_global(Self) -> Bool
 pub fn EditorDock::is_transient(Self) -> Bool
 pub fn EditorDock::layout_key(Self) -> String
 pub fn EditorDock::make_visible(Self) -> Unit
 pub fn EditorDock::open(Self) -> Unit
+pub fn EditorDock::set_allow_switch_screen(Self, Bool) -> Unit
 pub fn EditorDock::set_available_layouts(Self, Int64) -> Unit
 pub fn EditorDock::set_closable(Self, Bool) -> Unit
 pub fn EditorDock::set_default_slot(Self, Int64) -> Unit
@@ -10292,6 +10492,7 @@ pub fn EditorExportPlugin::add_apple_embedded_platform_framework(Self, String) -
 pub fn EditorExportPlugin::add_apple_embedded_platform_linker_flags(Self, String) -> Unit
 pub fn EditorExportPlugin::add_apple_embedded_platform_plist_content(Self, String) -> Unit
 pub fn EditorExportPlugin::add_apple_embedded_platform_project_static_lib(Self, String) -> Unit
+pub fn EditorExportPlugin::add_apple_embedded_platform_spm_package(Self, String, String, @core.PackedStringArray) -> Unit
 pub fn EditorExportPlugin::add_file(Self, String, @core.PackedByteArray, Bool) -> Unit
 pub fn EditorExportPlugin::add_ios_bundle_file(Self, String) -> Unit
 pub fn EditorExportPlugin::add_ios_cpp_code(Self, String) -> Unit
@@ -10341,6 +10542,7 @@ pub fn EditorExportPreset::has(Self, @core.StringName) -> Bool
 pub fn EditorExportPreset::has_export_file(Self, String) -> Bool
 pub fn EditorExportPreset::is_dedicated_server(Self) -> Bool
 pub fn EditorExportPreset::is_runnable(Self) -> Bool
+pub fn EditorExportPreset::resolve_encryption_key(Self) -> @core.PackedByteArray
 
 pub enum EditorExportPresetExportFilter {
   EXPORT_ALL_RESOURCES
@@ -10503,8 +10705,10 @@ pub fn EditorInspector::expand_revertable(Self) -> Unit
 pub fn EditorInspector::from_gd(@core.Gd) -> Self
 pub fn EditorInspector::gd(Self) -> @core.Gd
 pub fn EditorInspector::get_edited_object(Self) -> Object
+pub fn EditorInspector::get_property_clipboard() -> @core.Variant
 pub fn EditorInspector::get_selected_path(Self) -> String
 pub fn EditorInspector::instantiate_property_editor(Object, VariantType, String, PropertyHint, String, Int64, Bool) -> EditorProperty
+pub fn EditorInspector::set_property_clipboard(@core.Variant) -> Unit
 pub fn EditorInspector::signal_edited_object_changed(Self) -> @core.Signal
 pub fn EditorInspector::signal_object_id_selected(Self) -> @core.Signal
 pub fn EditorInspector::signal_property_deleted(Self) -> @core.Signal
@@ -10548,6 +10752,7 @@ pub fn EditorInterface::get_command_palette(Self) -> EditorCommandPalette
 pub fn EditorInterface::get_current_directory(Self) -> String
 pub fn EditorInterface::get_current_feature_profile(Self) -> String
 pub fn EditorInterface::get_current_path(Self) -> String
+pub fn EditorInterface::get_dock_by_name(Self, String) -> EditorDock
 pub fn EditorInterface::get_edited_scene_root(Self) -> Node
 pub fn EditorInterface::get_editor_language(Self) -> String
 pub fn EditorInterface::get_editor_main_screen(Self) -> VBoxContainer
@@ -10569,12 +10774,14 @@ pub fn EditorInterface::get_open_scenes(Self) -> @core.PackedStringArray
 pub fn EditorInterface::get_playing_scene(Self) -> String
 pub fn EditorInterface::get_resource_filesystem(Self) -> EditorFileSystem
 pub fn EditorInterface::get_resource_previewer(Self) -> EditorResourcePreview
+pub fn EditorInterface::get_scene_paint_2d(Self) -> ScenePaint2DEditor
 pub fn EditorInterface::get_script_editor(Self) -> ScriptEditor
 pub fn EditorInterface::get_selected_paths(Self) -> @core.PackedStringArray
 pub fn EditorInterface::get_selection(Self) -> EditorSelection
 pub fn EditorInterface::get_unsaved_scenes(Self) -> @core.PackedStringArray
 pub fn EditorInterface::inspect_object(Self, Object, String, Bool) -> Unit
 pub fn EditorInterface::is_distraction_free_mode_enabled(Self) -> Bool
+pub fn EditorInterface::is_exiting(Self) -> Bool
 pub fn EditorInterface::is_movie_maker_enabled(Self) -> Bool
 pub fn EditorInterface::is_multi_window_enabled(Self) -> Bool
 pub fn EditorInterface::is_node_3d_snap_enabled(Self) -> Bool
@@ -10640,6 +10847,7 @@ pub fn EditorNode3DGizmo::gd(Self) -> @core.Gd
 pub fn EditorNode3DGizmo::get_node_3d(Self) -> Node3D
 pub fn EditorNode3DGizmo::get_plugin(Self) -> EditorNode3DGizmoPlugin
 pub fn EditorNode3DGizmo::get_subgizmo_selection(Self) -> @core.PackedInt32Array
+pub fn EditorNode3DGizmo::is_selected(Self) -> Bool
 pub fn EditorNode3DGizmo::is_subgizmo_selected(Self, Int64) -> Bool
 pub fn EditorNode3DGizmo::set_hidden(Self, Bool) -> Unit
 pub fn EditorNode3DGizmo::set_node_3d(Self, Node) -> Unit
@@ -12001,12 +12209,14 @@ pub fn FileDialog::current_path(Self) -> String
 pub fn FileDialog::deleting_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::deselect_all(Self) -> Unit
 pub fn FileDialog::display_mode(Self) -> FileDialogDisplayMode
+pub fn FileDialog::drive_selector_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::favorites_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::file_filter_toggle_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::file_mode(Self) -> FileDialogFileMode
 pub fn FileDialog::file_sort_options_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::filename_filter(Self) -> String
 pub fn FileDialog::filters(Self) -> @core.PackedStringArray
+pub fn FileDialog::filters_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::folder_creation_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::from_gd(@core.Gd) -> Self
 pub fn FileDialog::gd(Self) -> @core.Gd
@@ -12036,6 +12246,7 @@ pub fn FileDialog::is_mode_overriding_title(Self) -> Bool
 pub fn FileDialog::is_showing_hidden_files(Self) -> Bool
 pub fn FileDialog::layout_toggle_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::mode_overrides_title(Self) -> Bool
+pub fn FileDialog::navigation_buttons_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::option_count(Self) -> Int64
 pub fn FileDialog::overwrite_warning_enabled(Self, FileDialogCustomization) -> Bool
 pub fn FileDialog::popup_file_dialog(Self) -> Unit
@@ -12087,6 +12298,9 @@ pub enum FileDialogCustomization {
   CUSTOMIZATION_LAYOUT
   CUSTOMIZATION_OVERWRITE_WARNING
   CUSTOMIZATION_DELETE
+  CUSTOMIZATION_NAVIGATION_BUTTONS
+  CUSTOMIZATION_DRIVE_SELECTOR
+  CUSTOMIZATION_FILTERS
 }
 pub fn FileDialogCustomization::from_int64(Int64) -> Self
 pub fn FileDialogCustomization::to_int64(Self) -> Int64
@@ -12221,6 +12435,8 @@ pub fn FoldableContainer::get_foldable_group(Self) -> FoldableGroup
 pub fn FoldableContainer::get_language(Self) -> String
 pub fn FoldableContainer::get_title(Self) -> String
 pub fn FoldableContainer::get_title_alignment(Self) -> HorizontalAlignment
+pub fn FoldableContainer::get_title_bar_control(Self, Int64) -> Control
+pub fn FoldableContainer::get_title_bar_control_count(Self) -> Int64
 pub fn FoldableContainer::get_title_position(Self) -> FoldableContainerTitlePosition
 pub fn FoldableContainer::get_title_text_direction(Self) -> ControlTextDirection
 pub fn FoldableContainer::get_title_text_overrun_behavior(Self) -> TextServerOverrunBehavior
@@ -12488,6 +12704,56 @@ pub fn FramebufferCacheRD::from_gd(@core.Gd) -> Self
 pub fn FramebufferCacheRD::gd(Self) -> @core.Gd
 pub fn FramebufferCacheRD::get_cache_multipass(@core.GArray, @core.GArray, Int64) -> @core.RID
 
+pub struct FuzzySearch {
+  obj : @core.Gd
+}
+pub fn FuzzySearch::as_ref_counted(Self) -> RefCounted
+pub fn FuzzySearch::case_sensitive(Self) -> Bool
+pub fn FuzzySearch::filter_cutoff(Self) -> Double
+pub fn FuzzySearch::filter_factor(Self) -> Double
+pub fn FuzzySearch::filter_low_scores(Self) -> Bool
+pub fn FuzzySearch::from_gd(@core.Gd) -> Self
+pub fn FuzzySearch::gd(Self) -> @core.Gd
+pub fn FuzzySearch::get_case_sensitive(Self) -> Bool
+pub fn FuzzySearch::get_filter_cutoff(Self) -> Double
+pub fn FuzzySearch::get_filter_factor(Self) -> Double
+pub fn FuzzySearch::get_filter_low_scores(Self) -> Bool
+pub fn FuzzySearch::get_max_misses(Self) -> Int64
+pub fn FuzzySearch::get_max_results(Self) -> Int64
+pub fn FuzzySearch::get_start_offset(Self) -> Int64
+pub fn FuzzySearch::get_use_exact_tokens(Self) -> Bool
+pub fn FuzzySearch::max_misses(Self) -> Int64
+pub fn FuzzySearch::max_results(Self) -> Int64
+pub fn FuzzySearch::search(Self, String, String) -> FuzzySearchMatch
+pub fn FuzzySearch::search_all(Self, String, @core.PackedStringArray) -> @core.GArray
+pub fn FuzzySearch::set_case_sensitive(Self, Bool) -> Unit
+pub fn FuzzySearch::set_filter_cutoff(Self, Double) -> Unit
+pub fn FuzzySearch::set_filter_factor(Self, Double) -> Unit
+pub fn FuzzySearch::set_filter_low_scores(Self, Bool) -> Unit
+pub fn FuzzySearch::set_max_misses(Self, Int64) -> Unit
+pub fn FuzzySearch::set_max_results(Self, Int64) -> Unit
+pub fn FuzzySearch::set_start_offset(Self, Int64) -> Unit
+pub fn FuzzySearch::set_use_exact_tokens(Self, Bool) -> Unit
+pub fn FuzzySearch::start_offset(Self) -> Int64
+pub fn FuzzySearch::use_exact_tokens(Self) -> Bool
+
+pub struct FuzzySearchMatch {
+  obj : @core.Gd
+}
+pub fn FuzzySearchMatch::as_ref_counted(Self) -> RefCounted
+pub fn FuzzySearchMatch::from_gd(@core.Gd) -> Self
+pub fn FuzzySearchMatch::gd(Self) -> @core.Gd
+pub fn FuzzySearchMatch::get_matched_substrings(Self) -> @core.GArray
+pub fn FuzzySearchMatch::get_original_index(Self) -> Int64
+pub fn FuzzySearchMatch::get_score(Self) -> Int64
+pub fn FuzzySearchMatch::get_target(Self) -> String
+pub fn FuzzySearchMatch::original_index(Self) -> Int64
+pub fn FuzzySearchMatch::score(Self) -> Int64
+pub fn FuzzySearchMatch::set_original_index(Self, Int64) -> Unit
+pub fn FuzzySearchMatch::set_score(Self, Int64) -> Unit
+pub fn FuzzySearchMatch::set_target(Self, String) -> Unit
+pub fn FuzzySearchMatch::target(Self) -> String
+
 pub struct GDExtension {
   obj : @core.Gd
 }
@@ -12569,8 +12835,6 @@ pub struct GDScriptTextDocument {
   obj : @core.Gd
 }
 pub fn GDScriptTextDocument::as_ref_counted(Self) -> RefCounted
-pub fn GDScriptTextDocument::codeLens(Self, @core.Dictionary) -> @core.GArray
-pub fn GDScriptTextDocument::colorPresentation(Self, @core.Dictionary) -> @core.GArray
 pub fn GDScriptTextDocument::completion(Self, @core.Dictionary) -> @core.GArray
 pub fn GDScriptTextDocument::declaration(Self, @core.Dictionary) -> @core.Variant
 pub fn GDScriptTextDocument::definition(Self, @core.Dictionary) -> @core.GArray
@@ -12580,7 +12844,6 @@ pub fn GDScriptTextDocument::didOpen(Self, @core.Variant) -> Unit
 pub fn GDScriptTextDocument::didSave(Self, @core.Variant) -> Unit
 pub fn GDScriptTextDocument::documentLink(Self, @core.Dictionary) -> @core.GArray
 pub fn GDScriptTextDocument::documentSymbol(Self, @core.Dictionary) -> @core.GArray
-pub fn GDScriptTextDocument::foldingRange(Self, @core.Dictionary) -> @core.GArray
 pub fn GDScriptTextDocument::from_gd(@core.Gd) -> Self
 pub fn GDScriptTextDocument::gd(Self) -> @core.Gd
 pub fn GDScriptTextDocument::hover(Self, @core.Dictionary) -> @core.Variant
@@ -13716,32 +13979,24 @@ pub struct Generic6DOFJoint3D {
   obj : @core.Gd
 }
 pub fn Generic6DOFJoint3D::as_joint3d(Self) -> Joint3D
+pub fn Generic6DOFJoint3D::clear_angular_target_rotation(Self) -> Unit
 pub fn Generic6DOFJoint3D::from_gd(@core.Gd) -> Self
 pub fn Generic6DOFJoint3D::gd(Self) -> @core.Gd
-pub fn Generic6DOFJoint3D::get_flag_x(Self, Generic6DOFJoint3DFlag) -> Bool
-pub fn Generic6DOFJoint3D::get_flag_y(Self, Generic6DOFJoint3DFlag) -> Bool
-pub fn Generic6DOFJoint3D::get_flag_z(Self, Generic6DOFJoint3DFlag) -> Bool
+pub fn Generic6DOFJoint3D::get_angular_target_rotation(Self) -> @core.Quaternion
+pub fn Generic6DOFJoint3D::get_flag_x(Self, Int64) -> Bool
+pub fn Generic6DOFJoint3D::get_flag_y(Self, Int64) -> Bool
+pub fn Generic6DOFJoint3D::get_flag_z(Self, Int64) -> Bool
 pub fn Generic6DOFJoint3D::get_param_x(Self, Generic6DOFJoint3DParam) -> Double
 pub fn Generic6DOFJoint3D::get_param_y(Self, Generic6DOFJoint3DParam) -> Double
 pub fn Generic6DOFJoint3D::get_param_z(Self, Generic6DOFJoint3DParam) -> Double
-pub fn Generic6DOFJoint3D::set_flag_x(Self, Generic6DOFJoint3DFlag, Bool) -> Unit
-pub fn Generic6DOFJoint3D::set_flag_y(Self, Generic6DOFJoint3DFlag, Bool) -> Unit
-pub fn Generic6DOFJoint3D::set_flag_z(Self, Generic6DOFJoint3DFlag, Bool) -> Unit
+pub fn Generic6DOFJoint3D::has_target_rotation(Self) -> Bool
+pub fn Generic6DOFJoint3D::set_angular_target_rotation(Self, @core.Quaternion) -> Unit
+pub fn Generic6DOFJoint3D::set_flag_x(Self, Int64, Bool) -> Unit
+pub fn Generic6DOFJoint3D::set_flag_y(Self, Int64, Bool) -> Unit
+pub fn Generic6DOFJoint3D::set_flag_z(Self, Int64, Bool) -> Unit
 pub fn Generic6DOFJoint3D::set_param_x(Self, Generic6DOFJoint3DParam, Double) -> Unit
 pub fn Generic6DOFJoint3D::set_param_y(Self, Generic6DOFJoint3DParam, Double) -> Unit
 pub fn Generic6DOFJoint3D::set_param_z(Self, Generic6DOFJoint3DParam, Double) -> Unit
-
-pub enum Generic6DOFJoint3DFlag {
-  FLAG_ENABLE_LINEAR_LIMIT
-  FLAG_ENABLE_ANGULAR_LIMIT
-  FLAG_ENABLE_LINEAR_SPRING
-  FLAG_ENABLE_ANGULAR_SPRING
-  FLAG_ENABLE_MOTOR
-  FLAG_ENABLE_LINEAR_MOTOR
-  FLAG_MAX
-}
-pub fn Generic6DOFJoint3DFlag::from_int64(Int64) -> Self
-pub fn Generic6DOFJoint3DFlag::to_int64(Self) -> Int64
 
 pub enum Generic6DOFJoint3DParam {
   PARAM_LINEAR_LOWER_LIMIT
@@ -13766,6 +14021,8 @@ pub enum Generic6DOFJoint3DParam {
   PARAM_ANGULAR_SPRING_STIFFNESS
   PARAM_ANGULAR_SPRING_DAMPING
   PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT
+  PARAM_LINEAR_DRIVE_FORCE_LIMIT
+  PARAM_ANGULAR_DRIVE_TORQUE_LIMIT
   PARAM_MAX
 }
 pub fn Generic6DOFJoint3DParam::from_int64(Int64) -> Self
@@ -14350,6 +14607,8 @@ pub fn GridMap::collision_layer(Self) -> Int64
 pub fn GridMap::collision_mask(Self) -> Int64
 pub fn GridMap::collision_priority(Self) -> Double
 pub fn GridMap::collision_visibility_mode(Self) -> GridMapDebugVisibilityMode
+pub fn GridMap::debug_octant_color(Self) -> @core.Color
+pub fn GridMap::debug_show_octants(Self) -> Bool
 pub fn GridMap::from_gd(@core.Gd) -> Self
 pub fn GridMap::gd(Self) -> @core.Gd
 pub fn GridMap::get_bake_mesh_instance(Self, Int64) -> @core.RID
@@ -14369,6 +14628,8 @@ pub fn GridMap::get_collision_mask(Self) -> Int64
 pub fn GridMap::get_collision_mask_value(Self, Int64) -> Bool
 pub fn GridMap::get_collision_priority(Self) -> Double
 pub fn GridMap::get_collision_visibility_mode(Self) -> GridMapDebugVisibilityMode
+pub fn GridMap::get_debug_octant_color(Self) -> @core.Color
+pub fn GridMap::get_debug_show_octants(Self) -> Bool
 pub fn GridMap::get_mesh_library(Self) -> MeshLibrary
 pub fn GridMap::get_meshes(Self) -> @core.GArray
 pub fn GridMap::get_navigation_map(Self) -> @core.RID
@@ -14404,6 +14665,8 @@ pub fn GridMap::set_collision_mask(Self, Int64) -> Unit
 pub fn GridMap::set_collision_mask_value(Self, Int64, Bool) -> Unit
 pub fn GridMap::set_collision_priority(Self, Double) -> Unit
 pub fn GridMap::set_collision_visibility_mode(Self, GridMapDebugVisibilityMode) -> Unit
+pub fn GridMap::set_debug_octant_color(Self, @core.Color) -> Unit
+pub fn GridMap::set_debug_show_octants(Self, Bool) -> Unit
 pub fn GridMap::set_mesh_library(Self, MeshLibrary) -> Unit
 pub fn GridMap::set_navigation_map(Self, @core.RID) -> Unit
 pub fn GridMap::set_octant_size(Self, Int64) -> Unit
@@ -14631,6 +14894,7 @@ pub struct HTTPRequest {
   obj : @core.Gd
 }
 pub fn HTTPRequest::accept_gzip(Self) -> Bool
+pub fn HTTPRequest::append_to_download_file(Self) -> Bool
 pub fn HTTPRequest::as_node(Self) -> Node
 pub fn HTTPRequest::body_size_limit(Self) -> Int64
 pub fn HTTPRequest::cancel_request(Self) -> Unit
@@ -14647,16 +14911,21 @@ pub fn HTTPRequest::get_http_client_status(Self) -> HTTPClientStatus
 pub fn HTTPRequest::get_max_redirects(Self) -> Int64
 pub fn HTTPRequest::get_timeout(Self) -> Double
 pub fn HTTPRequest::is_accepting_gzip(Self) -> Bool
+pub fn HTTPRequest::is_appending_to_download_file(Self) -> Bool
+pub fn HTTPRequest::is_keeping_partial_download(Self) -> Bool
 pub fn HTTPRequest::is_using_threads(Self) -> Bool
+pub fn HTTPRequest::keep_partial_download(Self) -> Bool
 pub fn HTTPRequest::max_redirects(Self) -> Int64
 pub fn HTTPRequest::request(Self, String, @core.PackedStringArray, HTTPClientMethod, String) -> Int64
 pub fn HTTPRequest::request_raw(Self, String, @core.PackedStringArray, HTTPClientMethod, @core.PackedByteArray) -> Int64
 pub fn HTTPRequest::set_accept_gzip(Self, Bool) -> Unit
+pub fn HTTPRequest::set_append_to_download_file(Self, Bool) -> Unit
 pub fn HTTPRequest::set_body_size_limit(Self, Int64) -> Unit
 pub fn HTTPRequest::set_download_chunk_size(Self, Int64) -> Unit
 pub fn HTTPRequest::set_download_file(Self, String) -> Unit
 pub fn HTTPRequest::set_http_proxy(Self, String, Int64) -> Unit
 pub fn HTTPRequest::set_https_proxy(Self, String, Int64) -> Unit
+pub fn HTTPRequest::set_keep_partial_download(Self, Bool) -> Unit
 pub fn HTTPRequest::set_max_redirects(Self, Int64) -> Unit
 pub fn HTTPRequest::set_timeout(Self, Double) -> Unit
 pub fn HTTPRequest::set_tls_options(Self, TLSOptions) -> Unit
@@ -14824,8 +15093,8 @@ pub fn Image::blit_rect(Self, Self, @core.Rect2i, @core.Vector2i) -> Unit
 pub fn Image::blit_rect_mask(Self, Self, Self, @core.Rect2i, @core.Vector2i) -> Unit
 pub fn Image::bump_map_to_normal_map(Self, Double) -> Unit
 pub fn Image::clear_mipmaps(Self) -> Unit
-pub fn Image::compress(Self, ImageCompressMode, ImageCompressSource, ImageASTCFormat) -> Int64
-pub fn Image::compress_from_channels(Self, ImageCompressMode, ImageUsedChannels, ImageASTCFormat) -> Int64
+pub fn Image::compress(Self, ImageCompressMode, ImageCompressSource, ImageCompressProfile) -> Int64
+pub fn Image::compress_from_channels(Self, ImageCompressMode, ImageUsedChannels, ImageCompressProfile) -> Int64
 pub fn Image::compute_image_metrics(Self, Self, Bool) -> @core.Dictionary
 pub fn Image::convert(Self, ImageFormat) -> Unit
 pub fn Image::copy_from(Self, Self) -> Unit
@@ -14843,7 +15112,7 @@ pub fn Image::flip_x(Self) -> Unit
 pub fn Image::flip_y(Self) -> Unit
 pub fn Image::from_gd(@core.Gd) -> Self
 pub fn Image::gd(Self) -> @core.Gd
-pub fn Image::generate_mipmaps(Self, Bool) -> Int64
+pub fn Image::generate_mipmaps(Self, Bool, Bool, Double) -> Int64
 pub fn Image::get_data(Self) -> @core.PackedByteArray
 pub fn Image::get_data_size(Self) -> Int64
 pub fn Image::get_format(Self) -> ImageFormat
@@ -14922,6 +15191,16 @@ pub enum ImageCompressMode {
 pub fn ImageCompressMode::from_int64(Int64) -> Self
 pub fn ImageCompressMode::to_int64(Self) -> Int64
 
+pub enum ImageCompressProfile {
+  COMPRESS_PROFILE_AUTOMATIC
+  COMPRESS_PROFILE_MAX_QUALITY
+  COMPRESS_PROFILE_COMPRESSED
+  COMPRESS_PROFILE_MAX_COMPRESSION
+  COMPRESS_PROFILE_MAX
+}
+pub fn ImageCompressProfile::from_int64(Int64) -> Self
+pub fn ImageCompressProfile::to_int64(Self) -> Int64
+
 pub enum ImageCompressSource {
   COMPRESS_SOURCE_GENERIC
   COMPRESS_SOURCE_SRGB
@@ -14978,6 +15257,8 @@ pub enum ImageFormat {
   FORMAT_RG16I
   FORMAT_RGB16I
   FORMAT_RGBA16I
+  FORMAT_ASTC_6x6
+  FORMAT_ASTC_6x6_HDR
   FORMAT_MAX
 }
 pub fn ImageFormat::from_int64(Int64) -> Self
@@ -15157,6 +15438,7 @@ pub fn Input::get_action_strength(Self, @core.StringName, Bool) -> Double
 pub fn Input::get_axis(Self, @core.StringName, @core.StringName) -> Double
 pub fn Input::get_connected_joypads(Self) -> @core.GArray
 pub fn Input::get_current_cursor_shape(Self) -> InputCursorShape
+pub fn Input::get_device_orientation(Self) -> @core.Quaternion
 pub fn Input::get_gravity(Self) -> @core.Vector3
 pub fn Input::get_gyroscope(Self) -> @core.Vector3
 pub fn Input::get_joy_accelerometer(Self, Int64) -> @core.Vector3
@@ -15168,6 +15450,10 @@ pub fn Input::get_joy_info(Self, Int64) -> @core.Dictionary
 pub fn Input::get_joy_motion_sensors_calibration(Self, Int64) -> @core.Dictionary
 pub fn Input::get_joy_motion_sensors_rate(Self, Int64) -> Double
 pub fn Input::get_joy_name(Self, Int64) -> String
+pub fn Input::get_joy_num_touchpads(Self, Int64) -> Int64
+pub fn Input::get_joy_touchpad_finger_position(Self, Int64, Int64, Int64) -> @core.Vector2
+pub fn Input::get_joy_touchpad_finger_pressure(Self, Int64, Int64, Int64) -> Double
+pub fn Input::get_joy_touchpad_fingers(Self, Int64, Int64) -> @core.PackedInt32Array
 pub fn Input::get_joy_vibration_duration(Self, Int64) -> Double
 pub fn Input::get_joy_vibration_remaining_duration(Self, Int64) -> Double
 pub fn Input::get_joy_vibration_strength(Self, Int64) -> @core.Vector2
@@ -15192,6 +15478,7 @@ pub fn Input::is_emulating_touch_from_mouse(Self) -> Bool
 pub fn Input::is_ignoring_joypad_on_unfocused_application(Self) -> Bool
 pub fn Input::is_joy_button_pressed(Self, Int64, Int64) -> Bool
 pub fn Input::is_joy_known(Self, Int64) -> Bool
+pub fn Input::is_joy_motion_sensors_auto_calibration_enabled(Self, Int64) -> Bool
 pub fn Input::is_joy_motion_sensors_calibrated(Self, Int64) -> Bool
 pub fn Input::is_joy_motion_sensors_calibrating(Self, Int64) -> Bool
 pub fn Input::is_joy_motion_sensors_enabled(Self, Int64) -> Bool
@@ -15207,12 +15494,14 @@ pub fn Input::remove_joy_mapping(Self, String) -> Unit
 pub fn Input::set_accelerometer(Self, @core.Vector3) -> Unit
 pub fn Input::set_custom_mouse_cursor(Self, Resource, InputCursorShape, @core.Vector2) -> Unit
 pub fn Input::set_default_cursor_shape(Self, InputCursorShape) -> Unit
+pub fn Input::set_device_orientation(Self, @core.Quaternion) -> Unit
 pub fn Input::set_emulate_mouse_from_touch(Self, Bool) -> Unit
 pub fn Input::set_emulate_touch_from_mouse(Self, Bool) -> Unit
 pub fn Input::set_gravity(Self, @core.Vector3) -> Unit
 pub fn Input::set_gyroscope(Self, @core.Vector3) -> Unit
 pub fn Input::set_ignore_joypad_on_unfocused_application(Self, Bool) -> Unit
 pub fn Input::set_joy_light(Self, Int64, @core.Color) -> Unit
+pub fn Input::set_joy_motion_sensors_auto_calibration_enabled(Self, Int64, Bool) -> Unit
 pub fn Input::set_joy_motion_sensors_calibration(Self, Int64, @core.Dictionary) -> Unit
 pub fn Input::set_joy_motion_sensors_enabled(Self, Int64, Bool) -> Unit
 pub fn Input::set_magnetometer(Self, @core.Vector3) -> Unit
@@ -15534,11 +15823,14 @@ pub fn InputEventScreenTouch::get_index(Self) -> Int64
 pub fn InputEventScreenTouch::get_position(Self) -> @core.Vector2
 pub fn InputEventScreenTouch::index(Self) -> Int64
 pub fn InputEventScreenTouch::is_double_tap(Self) -> Bool
+pub fn InputEventScreenTouch::is_long_press(Self) -> Bool
+pub fn InputEventScreenTouch::long_press(Self) -> Bool
 pub fn InputEventScreenTouch::position(Self) -> @core.Vector2
 pub fn InputEventScreenTouch::pressed(Self) -> Bool
 pub fn InputEventScreenTouch::set_canceled(Self, Bool) -> Unit
 pub fn InputEventScreenTouch::set_double_tap(Self, Bool) -> Unit
 pub fn InputEventScreenTouch::set_index(Self, Int64) -> Unit
+pub fn InputEventScreenTouch::set_long_press(Self, Bool) -> Unit
 pub fn InputEventScreenTouch::set_position(Self, @core.Vector2) -> Unit
 pub fn InputEventScreenTouch::set_pressed(Self, Bool) -> Unit
 
@@ -15785,6 +16077,7 @@ pub fn IterateIK3D::get_max_iterations(Self) -> Int64
 pub fn IterateIK3D::get_min_distance(Self) -> Double
 pub fn IterateIK3D::get_target_node(Self, Int64) -> @core.NodePath
 pub fn IterateIK3D::is_deterministic(Self) -> Bool
+pub fn IterateIK3D::is_joint_using_rest_for_limitation(Self, Int64, Int64) -> Bool
 pub fn IterateIK3D::max_iterations(Self) -> Int64
 pub fn IterateIK3D::min_distance(Self) -> Double
 pub fn IterateIK3D::set_angular_delta_limit(Self, Double) -> Unit
@@ -15795,6 +16088,7 @@ pub fn IterateIK3D::set_joint_limitation_right_axis_vector(Self, Int64, Int64, @
 pub fn IterateIK3D::set_joint_limitation_rotation_offset(Self, Int64, Int64, @core.Quaternion) -> Unit
 pub fn IterateIK3D::set_joint_rotation_axis(Self, Int64, Int64, SkeletonModifier3DRotationAxis) -> Unit
 pub fn IterateIK3D::set_joint_rotation_axis_vector(Self, Int64, Int64, @core.Vector3) -> Unit
+pub fn IterateIK3D::set_joint_use_rest_for_limitation(Self, Int64, Int64, Bool) -> Unit
 pub fn IterateIK3D::set_max_iterations(Self, Int64) -> Unit
 pub fn IterateIK3D::set_min_distance(Self, Double) -> Unit
 pub fn IterateIK3D::set_target_node(Self, Int64, @core.NodePath) -> Unit
@@ -16231,7 +16525,10 @@ pub fn Label::get_line_count(Self) -> Int64
 pub fn Label::get_line_height(Self, Int64) -> Int64
 pub fn Label::get_lines_skipped(Self) -> Int64
 pub fn Label::get_max_lines_visible(Self) -> Int64
+pub fn Label::get_maximum_font_size(Self) -> Int64
+pub fn Label::get_minimum_font_size(Self) -> Int64
 pub fn Label::get_paragraph_separator(Self) -> String
+pub fn Label::get_rendered_font_size(Self) -> Int64
 pub fn Label::get_structured_text_bidi_override(Self) -> TextServerStructuredTextParser
 pub fn Label::get_structured_text_bidi_override_options(Self) -> @core.GArray
 pub fn Label::get_tab_stops(Self) -> @core.PackedFloat32Array
@@ -16246,13 +16543,17 @@ pub fn Label::get_visible_line_count(Self) -> Int64
 pub fn Label::get_visible_ratio(Self) -> Double
 pub fn Label::horizontal_alignment(Self) -> HorizontalAlignment
 pub fn Label::is_clipping_text(Self) -> Bool
+pub fn Label::is_resize_font_to_fit_enabled(Self) -> Bool
 pub fn Label::is_uppercase(Self) -> Bool
 pub fn Label::justification_flags(Self) -> Int64
 pub fn Label::label_settings(Self) -> LabelSettings
 pub fn Label::language(Self) -> String
 pub fn Label::lines_skipped(Self) -> Int64
 pub fn Label::max_lines_visible(Self) -> Int64
+pub fn Label::maximum_font_size(Self) -> Int64
+pub fn Label::minimum_font_size(Self) -> Int64
 pub fn Label::paragraph_separator(Self) -> String
+pub fn Label::resize_font_to_fit(Self) -> Bool
 pub fn Label::set_autowrap_mode(Self, TextServerAutowrapMode) -> Unit
 pub fn Label::set_autowrap_trim_flags(Self, Int64) -> Unit
 pub fn Label::set_clip_text(Self, Bool) -> Unit
@@ -16263,7 +16564,10 @@ pub fn Label::set_label_settings(Self, LabelSettings) -> Unit
 pub fn Label::set_language(Self, String) -> Unit
 pub fn Label::set_lines_skipped(Self, Int64) -> Unit
 pub fn Label::set_max_lines_visible(Self, Int64) -> Unit
+pub fn Label::set_maximum_font_size(Self, Int64) -> Unit
+pub fn Label::set_minimum_font_size(Self, Int64) -> Unit
 pub fn Label::set_paragraph_separator(Self, String) -> Unit
+pub fn Label::set_resize_font_to_fit(Self, Bool) -> Unit
 pub fn Label::set_structured_text_bidi_override(Self, TextServerStructuredTextParser) -> Unit
 pub fn Label::set_structured_text_bidi_override_options(Self, @core.GArray) -> Unit
 pub fn Label::set_tab_stops(Self, @core.PackedFloat32Array) -> Unit
@@ -16547,6 +16851,7 @@ pub fn Light3D::distance_fade_shadow(Self) -> Double
 pub fn Light3D::editor_only(Self) -> Bool
 pub fn Light3D::from_gd(@core.Gd) -> Self
 pub fn Light3D::gd(Self) -> @core.Gd
+pub fn Light3D::get_allow_contact_shadows(Self) -> Bool
 pub fn Light3D::get_bake_mode(Self) -> Light3DBakeMode
 pub fn Light3D::get_color(Self) -> @core.Color
 pub fn Light3D::get_correlated_color(Self) -> @core.Color
@@ -16577,6 +16882,7 @@ pub fn Light3D::light_size(Self, Light3DParam) -> Double
 pub fn Light3D::light_specular(Self, Light3DParam) -> Double
 pub fn Light3D::light_temperature(Self) -> Double
 pub fn Light3D::light_volumetric_fog_energy(Self, Light3DParam) -> Double
+pub fn Light3D::set_allow_contact_shadows(Self, Bool) -> Unit
 pub fn Light3D::set_bake_mode(Self, Light3DBakeMode) -> Unit
 pub fn Light3D::set_color(Self, @core.Color) -> Unit
 pub fn Light3D::set_cull_mask(Self, Int64) -> Unit
@@ -16595,6 +16901,8 @@ pub fn Light3D::set_temperature(Self, Double) -> Unit
 pub fn Light3D::shadow_bias(Self, Light3DParam) -> Double
 pub fn Light3D::shadow_blur(Self, Light3DParam) -> Double
 pub fn Light3D::shadow_caster_mask(Self) -> Int64
+pub fn Light3D::shadow_contact_shadows_allow(Self) -> Bool
+pub fn Light3D::shadow_contact_shadows_blur(Self, Light3DParam) -> Double
 pub fn Light3D::shadow_enabled(Self) -> Bool
 pub fn Light3D::shadow_normal_bias(Self, Light3DParam) -> Double
 pub fn Light3D::shadow_opacity(Self, Light3DParam) -> Double
@@ -16631,6 +16939,7 @@ pub enum Light3DParam {
   PARAM_SHADOW_BLUR
   PARAM_TRANSMITTANCE_BIAS
   PARAM_INTENSITY
+  PARAM_CONTACT_SHADOW_BLUR
   PARAM_MAX
 }
 pub fn Light3DParam::from_int64(Int64) -> Self
@@ -16685,6 +16994,7 @@ pub fn LightmapGI::get_generate_probes(Self) -> LightmapGIGenerateProbes
 pub fn LightmapGI::get_light_data(Self) -> LightmapGIData
 pub fn LightmapGI::get_max_texture_size(Self) -> Int64
 pub fn LightmapGI::get_shadowmask_mode(Self) -> LightmapGIDataShadowmaskMode
+pub fn LightmapGI::get_specular_intensity(Self) -> Double
 pub fn LightmapGI::get_supersampling_factor(Self) -> Double
 pub fn LightmapGI::get_texel_scale(Self) -> Double
 pub fn LightmapGI::interior(Self) -> Bool
@@ -16713,12 +17023,14 @@ pub fn LightmapGI::set_interior(Self, Bool) -> Unit
 pub fn LightmapGI::set_light_data(Self, LightmapGIData) -> Unit
 pub fn LightmapGI::set_max_texture_size(Self, Int64) -> Unit
 pub fn LightmapGI::set_shadowmask_mode(Self, LightmapGIDataShadowmaskMode) -> Unit
+pub fn LightmapGI::set_specular_intensity(Self, Double) -> Unit
 pub fn LightmapGI::set_supersampling_enabled(Self, Bool) -> Unit
 pub fn LightmapGI::set_supersampling_factor(Self, Double) -> Unit
 pub fn LightmapGI::set_texel_scale(Self, Double) -> Unit
 pub fn LightmapGI::set_use_denoiser(Self, Bool) -> Unit
 pub fn LightmapGI::set_use_texture_for_bounces(Self, Bool) -> Unit
 pub fn LightmapGI::shadowmask_mode(Self) -> LightmapGIDataShadowmaskMode
+pub fn LightmapGI::specular_intensity(Self) -> Double
 pub fn LightmapGI::supersampling(Self) -> Bool
 pub fn LightmapGI::supersampling_factor(Self) -> Double
 pub fn LightmapGI::texel_scale(Self) -> Double
@@ -16738,6 +17050,7 @@ pub enum LightmapGIBakeError {
   BAKE_ERROR_TEXTURE_SIZE_TOO_SMALL
   BAKE_ERROR_LIGHTMAP_TOO_SMALL
   BAKE_ERROR_ATLAS_TOO_SMALL
+  BAKE_ERROR_TEXTURE_EXCEEDS_DEVICE_LIMIT
 }
 pub fn LightmapGIBakeError::from_int64(Int64) -> Self
 pub fn LightmapGIBakeError::to_int64(Self) -> Int64
@@ -16926,6 +17239,38 @@ pub enum Line2DLineTextureMode {
 }
 pub fn Line2DLineTextureMode::from_int64(Int64) -> Self
 pub fn Line2DLineTextureMode::to_int64(Self) -> Int64
+
+pub struct LineBase3D {
+  obj : @core.Gd
+}
+pub fn LineBase3D::as_geometry_instance3d(Self) -> GeometryInstance3D
+pub fn LineBase3D::from_gd(@core.Gd) -> Self
+pub fn LineBase3D::gd(Self) -> @core.Gd
+
+pub enum LineBase3DMaterialMode {
+  MATERIAL_MODE_MIX
+  MATERIAL_MODE_ADD
+  MATERIAL_MODE_CUSTOM
+  MATERIAL_MODE_MAX
+}
+pub fn LineBase3DMaterialMode::from_int64(Int64) -> Self
+pub fn LineBase3DMaterialMode::to_int64(Self) -> Int64
+
+pub enum LineBase3DMeshAlignment {
+  MESH_ALIGNMENT_LOCAL
+  MESH_ALIGNMENT_BILLBOARD
+  MESH_ALIGNMENT_MAX
+}
+pub fn LineBase3DMeshAlignment::from_int64(Int64) -> Self
+pub fn LineBase3DMeshAlignment::to_int64(Self) -> Int64
+
+pub enum LineBase3DTilingMode {
+  TILING_MODE_STRETCH
+  TILING_MODE_TILE
+  TILING_MAX
+}
+pub fn LineBase3DTilingMode::from_int64(Int64) -> Self
+pub fn LineBase3DTilingMode::to_int64(Self) -> Int64
 
 pub struct LineEdit {
   obj : @core.Gd
@@ -17232,6 +17577,7 @@ pub fn LookAtModifier3D::is_limitation_symmetry(Self) -> Bool
 pub fn LookAtModifier3D::is_relative(Self) -> Bool
 pub fn LookAtModifier3D::is_target_within_limitation(Self) -> Bool
 pub fn LookAtModifier3D::is_using_angle_limitation(Self) -> Bool
+pub fn LookAtModifier3D::is_using_rest_for_limitation(Self) -> Bool
 pub fn LookAtModifier3D::is_using_secondary_rotation(Self) -> Bool
 pub fn LookAtModifier3D::origin_bone(Self) -> Int64
 pub fn LookAtModifier3D::origin_bone_name(Self) -> String
@@ -17282,11 +17628,13 @@ pub fn LookAtModifier3D::set_symmetry_limitation(Self, Bool) -> Unit
 pub fn LookAtModifier3D::set_target_node(Self, @core.NodePath) -> Unit
 pub fn LookAtModifier3D::set_transition_type(Self, TweenTransitionType) -> Unit
 pub fn LookAtModifier3D::set_use_angle_limitation(Self, Bool) -> Unit
+pub fn LookAtModifier3D::set_use_rest_for_limitation(Self, Bool) -> Unit
 pub fn LookAtModifier3D::set_use_secondary_rotation(Self, Bool) -> Unit
 pub fn LookAtModifier3D::symmetry_limitation(Self) -> Bool
 pub fn LookAtModifier3D::target_node(Self) -> @core.NodePath
 pub fn LookAtModifier3D::transition_type(Self) -> TweenTransitionType
 pub fn LookAtModifier3D::use_angle_limitation(Self) -> Bool
+pub fn LookAtModifier3D::use_rest_for_limitation(Self) -> Bool
 pub fn LookAtModifier3D::use_secondary_rotation(Self) -> Bool
 
 pub enum LookAtModifier3DOriginFrom {
@@ -17675,6 +18023,7 @@ pub fn MeshLibrary::create_item(Self, Int64) -> Unit
 pub fn MeshLibrary::find_item_by_name(Self, String) -> Int64
 pub fn MeshLibrary::from_gd(@core.Gd) -> Self
 pub fn MeshLibrary::gd(Self) -> @core.Gd
+pub fn MeshLibrary::get_item_category(Self, Int64) -> @core.StringName
 pub fn MeshLibrary::get_item_count(Self) -> Int64
 pub fn MeshLibrary::get_item_list(Self) -> @core.PackedInt32Array
 pub fn MeshLibrary::get_item_mesh(Self, Int64) -> Mesh
@@ -17688,6 +18037,7 @@ pub fn MeshLibrary::get_item_preview(Self, Int64) -> Texture2D
 pub fn MeshLibrary::get_item_shapes(Self, Int64) -> @core.GArray
 pub fn MeshLibrary::get_last_unused_item_id(Self) -> Int64
 pub fn MeshLibrary::remove_item(Self, Int64) -> Unit
+pub fn MeshLibrary::set_item_category(Self, Int64, @core.StringName) -> Unit
 pub fn MeshLibrary::set_item_mesh(Self, Int64, Mesh) -> Unit
 pub fn MeshLibrary::set_item_mesh_cast_shadow(Self, Int64, RenderingServerShadowCastingSetting) -> Unit
 pub fn MeshLibrary::set_item_mesh_transform(Self, Int64, @core.Transform3D) -> Unit
@@ -18186,6 +18536,7 @@ pub fn NativeMenu::is_item_checkable(Self, @core.RID, Int64) -> Bool
 pub fn NativeMenu::is_item_checked(Self, @core.RID, Int64) -> Bool
 pub fn NativeMenu::is_item_disabled(Self, @core.RID, Int64) -> Bool
 pub fn NativeMenu::is_item_hidden(Self, @core.RID, Int64) -> Bool
+pub fn NativeMenu::is_item_indeterminate(Self, @core.RID, Int64) -> Bool
 pub fn NativeMenu::is_item_radio_checkable(Self, @core.RID, Int64) -> Bool
 pub fn NativeMenu::is_opened(Self, @core.RID) -> Bool
 pub fn NativeMenu::is_system_menu(Self, @core.RID) -> Bool
@@ -18201,6 +18552,7 @@ pub fn NativeMenu::set_item_hidden(Self, @core.RID, Int64, Bool) -> Unit
 pub fn NativeMenu::set_item_hover_callbacks(Self, @core.RID, Int64, @core.Callable) -> Unit
 pub fn NativeMenu::set_item_icon(Self, @core.RID, Int64, Texture2D) -> Unit
 pub fn NativeMenu::set_item_indentation_level(Self, @core.RID, Int64, Int64) -> Unit
+pub fn NativeMenu::set_item_indeterminate(Self, @core.RID, Int64, Bool) -> Unit
 pub fn NativeMenu::set_item_index(Self, @core.RID, Int64, Int64) -> Int64
 pub fn NativeMenu::set_item_key_callback(Self, @core.RID, Int64, @core.Callable) -> Unit
 pub fn NativeMenu::set_item_max_states(Self, @core.RID, Int64, Int64) -> Unit
@@ -20078,6 +20430,7 @@ pub fn OS::get_main_thread_id(Self) -> Int64
 pub fn OS::get_memory_info(Self) -> @core.Dictionary
 pub fn OS::get_model_name(Self) -> String
 pub fn OS::get_name(Self) -> String
+pub fn OS::get_preferred_locales(Self) -> @core.PackedStringArray
 pub fn OS::get_process_exit_code(Self, Int64) -> Int64
 pub fn OS::get_process_id(Self) -> Int64
 pub fn OS::get_processor_count(Self) -> Int64
@@ -20344,6 +20697,7 @@ pub fn OpenXRAPIExtension::get_next_frame_time(Self) -> Int64
 pub fn OpenXRAPIExtension::get_openxr_version(Self) -> Int64
 pub fn OpenXRAPIExtension::get_play_space(Self) -> Int64
 pub fn OpenXRAPIExtension::get_predicted_display_time(Self) -> Int64
+pub fn OpenXRAPIExtension::get_primary_view_count(Self) -> Int64
 pub fn OpenXRAPIExtension::get_projection_layer(Self) -> Int64
 pub fn OpenXRAPIExtension::get_render_state_z_far(Self) -> Double
 pub fn OpenXRAPIExtension::get_render_state_z_near(Self) -> Double
@@ -20731,6 +21085,8 @@ pub fn OpenXRDpadBindingModifier::wedge_angle(Self) -> Double
 pub struct OpenXRExtensionWrapper {
   obj : @core.Gd
 }
+pub fn OpenXRExtensionWrapper::_get_camera_offsets(Self, @core.StringName) -> @core.GArray
+pub fn OpenXRExtensionWrapper::_get_camera_projections(Self, @core.StringName, Double, Double, Double) -> @core.GArray
 pub fn OpenXRExtensionWrapper::_get_composition_layer(Self, Int64) -> Int64
 pub fn OpenXRExtensionWrapper::_get_composition_layer_count(Self) -> Int64
 pub fn OpenXRExtensionWrapper::_get_composition_layer_order(Self, Int64) -> Int64
@@ -20772,6 +21128,15 @@ pub struct OpenXRExtensionWrapperExtension {
 pub fn OpenXRExtensionWrapperExtension::as_open_xr_extension_wrapper(Self) -> OpenXRExtensionWrapper
 pub fn OpenXRExtensionWrapperExtension::from_gd(@core.Gd) -> Self
 pub fn OpenXRExtensionWrapperExtension::gd(Self) -> @core.Gd
+
+pub struct OpenXRFoveatedInsetViewport {
+  obj : @core.Gd
+}
+pub fn OpenXRFoveatedInsetViewport::as_sub_viewport(Self) -> SubViewport
+pub fn OpenXRFoveatedInsetViewport::from_gd(@core.Gd) -> Self
+pub fn OpenXRFoveatedInsetViewport::gd(Self) -> @core.Gd
+pub fn OpenXRFoveatedInsetViewport::get_xr_camera3d(Self) -> XRCamera3D
+pub fn OpenXRFoveatedInsetViewport::get_xr_origin3d(Self) -> XROrigin3D
 
 pub struct OpenXRFrameSynthesisExtension {
   obj : @core.Gd
@@ -20986,6 +21351,7 @@ pub fn OpenXRInterface::foveation_with_subsampled_images(Self) -> Bool
 pub fn OpenXRInterface::from_gd(@core.Gd) -> Self
 pub fn OpenXRInterface::gd(Self) -> @core.Gd
 pub fn OpenXRInterface::get_action_sets(Self) -> @core.GArray
+pub fn OpenXRInterface::get_active_view_configuration(Self) -> OpenXRInterfaceViewConfiguration
 pub fn OpenXRInterface::get_available_display_refresh_rates(Self) -> @core.GArray
 pub fn OpenXRInterface::get_display_refresh_rate(Self) -> Double
 pub fn OpenXRInterface::get_foveation_dynamic(Self) -> Bool
@@ -20999,6 +21365,7 @@ pub fn OpenXRInterface::get_hand_joint_radius(Self, OpenXRInterfaceHand, OpenXRI
 pub fn OpenXRInterface::get_hand_joint_rotation(Self, OpenXRInterfaceHand, OpenXRInterfaceHandJoints) -> @core.Quaternion
 pub fn OpenXRInterface::get_hand_tracking_source(Self, OpenXRInterfaceHand) -> OpenXRInterfaceHandTrackedSource
 pub fn OpenXRInterface::get_motion_range(Self, OpenXRInterfaceHand) -> OpenXRInterfaceHandMotionRange
+pub fn OpenXRInterface::get_recommended_target_size(Self) -> @core.Vector2
 pub fn OpenXRInterface::get_render_target_size_multiplier(Self) -> Double
 pub fn OpenXRInterface::get_session_state(Self) -> OpenXRInterfaceSessionState
 pub fn OpenXRInterface::get_vrs_min_radius(Self) -> Double
@@ -21133,6 +21500,16 @@ pub enum OpenXRInterfaceSessionState {
 pub fn OpenXRInterfaceSessionState::from_int64(Int64) -> Self
 pub fn OpenXRInterfaceSessionState::to_int64(Self) -> Int64
 
+pub enum OpenXRInterfaceViewConfiguration {
+  VIEW_CONFIGURATION_MONO
+  VIEW_CONFIGURATION_STEREO
+  VIEW_CONFIGURATION_STEREO_WITH_INSET
+  VIEW_CONFIGURATION_UNSET
+  VIEW_CONFIGURATION_UNKNOWN
+}
+pub fn OpenXRInterfaceViewConfiguration::from_int64(Int64) -> Self
+pub fn OpenXRInterfaceViewConfiguration::to_int64(Self) -> Int64
+
 pub struct OpenXRMarkerTracker {
   obj : @core.Gd
 }
@@ -21160,11 +21537,13 @@ pub fn OpenXRPlaneTracker::clear_mesh_data(Self) -> Unit
 pub fn OpenXRPlaneTracker::from_gd(@core.Gd) -> Self
 pub fn OpenXRPlaneTracker::gd(Self) -> @core.Gd
 pub fn OpenXRPlaneTracker::get_bounds_size(Self) -> @core.Vector2
+pub fn OpenXRPlaneTracker::get_indices(Self) -> @core.PackedInt32Array
 pub fn OpenXRPlaneTracker::get_mesh(Self) -> Mesh
 pub fn OpenXRPlaneTracker::get_mesh_offset(Self) -> @core.Transform3D
 pub fn OpenXRPlaneTracker::get_plane_alignment(Self) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment
 pub fn OpenXRPlaneTracker::get_plane_label(Self) -> String
 pub fn OpenXRPlaneTracker::get_shape(Self, Double) -> Shape3D
+pub fn OpenXRPlaneTracker::get_vertices(Self) -> @core.PackedVector2Array
 pub fn OpenXRPlaneTracker::plane_alignment(Self) -> OpenXRSpatialComponentPlaneAlignmentListPlaneAlignment
 pub fn OpenXRPlaneTracker::plane_label(Self) -> String
 pub fn OpenXRPlaneTracker::set_bounds_size(Self, @core.Vector2) -> Unit
@@ -21496,6 +21875,51 @@ pub fn OpenXRSpatialComponentPolygon2DList::gd(Self) -> @core.Gd
 pub fn OpenXRSpatialComponentPolygon2DList::get_transform(Self, Int64) -> @core.Transform3D
 pub fn OpenXRSpatialComponentPolygon2DList::get_vertices(Self, @core.RID, Int64) -> @core.PackedVector2Array
 
+pub struct OpenXRSpatialContainerExtension {
+  obj : @core.Gd
+}
+pub fn OpenXRSpatialContainerExtension::as_open_xr_extension_wrapper(Self) -> OpenXRExtensionWrapper
+pub fn OpenXRSpatialContainerExtension::from_gd(@core.Gd) -> Self
+pub fn OpenXRSpatialContainerExtension::gd(Self) -> @core.Gd
+pub fn OpenXRSpatialContainerExtension::get_spatial_container_bounds(Self) -> @core.Vector3
+pub fn OpenXRSpatialContainerExtension::get_spatial_container_state(Self) -> OpenXRSpatialContainerState
+pub fn OpenXRSpatialContainerExtension::get_supported_bounds_modes(Self) -> @core.GArray
+pub fn OpenXRSpatialContainerExtension::is_enabled(Self) -> Bool
+pub fn OpenXRSpatialContainerExtension::is_spatial_container_active(Self) -> Bool
+pub fn OpenXRSpatialContainerExtension::request_spatial_container_bounds_mode(Self, OpenXRSpatialContainerStateBoundsMode) -> Bool
+pub fn OpenXRSpatialContainerExtension::request_spatial_container_visible(Self, Bool) -> Bool
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_bounds_changed(Self) -> @core.Signal
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_bounds_mode_request_denied(Self) -> @core.Signal
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_closed(Self) -> @core.Signal
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_interactable_changed(Self) -> @core.Signal
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_visible_changed(Self) -> @core.Signal
+pub fn OpenXRSpatialContainerExtension::signal_spatial_container_visible_request_denied(Self) -> @core.Signal
+
+pub struct OpenXRSpatialContainerSelfRenderingExtension {
+  obj : @core.Gd
+}
+pub fn OpenXRSpatialContainerSelfRenderingExtension::as_open_xr_extension_wrapper(Self) -> OpenXRExtensionWrapper
+pub fn OpenXRSpatialContainerSelfRenderingExtension::from_gd(@core.Gd) -> Self
+pub fn OpenXRSpatialContainerSelfRenderingExtension::gd(Self) -> @core.Gd
+pub fn OpenXRSpatialContainerSelfRenderingExtension::is_enabled(Self) -> Bool
+
+pub struct OpenXRSpatialContainerState {
+  obj : @core.Gd
+}
+pub fn OpenXRSpatialContainerState::as_ref_counted(Self) -> RefCounted
+pub fn OpenXRSpatialContainerState::from_gd(@core.Gd) -> Self
+pub fn OpenXRSpatialContainerState::gd(Self) -> @core.Gd
+pub fn OpenXRSpatialContainerState::get_bounds_mode(Self) -> OpenXRSpatialContainerStateBoundsMode
+pub fn OpenXRSpatialContainerState::is_interactable(Self) -> Bool
+pub fn OpenXRSpatialContainerState::is_visible(Self) -> Bool
+
+pub enum OpenXRSpatialContainerStateBoundsMode {
+  BOUNDS_MODE_BOUNDED
+  BOUNDS_MODE_IMMERSIVE
+}
+pub fn OpenXRSpatialContainerStateBoundsMode::from_int64(Int64) -> Self
+pub fn OpenXRSpatialContainerStateBoundsMode::to_int64(Self) -> Int64
+
 pub struct OpenXRSpatialContextPersistenceConfig {
   obj : @core.Gd
 }
@@ -21511,7 +21935,7 @@ pub struct OpenXRSpatialEntityExtension {
 }
 pub fn OpenXRSpatialEntityExtension::add_spatial_entity(Self, @core.RID, Int64, Int64) -> @core.RID
 pub fn OpenXRSpatialEntityExtension::as_open_xr_extension_wrapper(Self) -> OpenXRExtensionWrapper
-pub fn OpenXRSpatialEntityExtension::create_spatial_context(Self, @core.GArray, OpenXRStructureBase, @core.Callable) -> OpenXRFutureResult
+pub fn OpenXRSpatialEntityExtension::create_spatial_context(Self, @core.GArray, OpenXRStructureBase, @core.Callable, @core.Callable) -> OpenXRFutureResult
 pub fn OpenXRSpatialEntityExtension::discover_spatial_entities(Self, @core.RID, @core.PackedInt64Array, OpenXRStructureBase, @core.Callable) -> OpenXRFutureResult
 pub fn OpenXRSpatialEntityExtension::discover_spatial_entities_with_component_data(Self, @core.RID, @core.GArray, OpenXRStructureBase, @core.Callable) -> OpenXRFutureResult
 pub fn OpenXRSpatialEntityExtension::find_spatial_entity(Self, Int64) -> @core.RID
@@ -21602,11 +22026,14 @@ pub fn OpenXRSpatialMarkerTrackingCapability::as_open_xr_extension_wrapper(Self)
 pub fn OpenXRSpatialMarkerTrackingCapability::do_entity_update(Self, @core.RID, @core.GArray, OpenXRStructureBase, OpenXRStructureBase) -> Unit
 pub fn OpenXRSpatialMarkerTrackingCapability::from_gd(@core.Gd) -> Self
 pub fn OpenXRSpatialMarkerTrackingCapability::gd(Self) -> @core.Gd
+pub fn OpenXRSpatialMarkerTrackingCapability::get_built_in_tracking_state(Self) -> Int64
 pub fn OpenXRSpatialMarkerTrackingCapability::is_april_tag_supported(Self) -> Bool
 pub fn OpenXRSpatialMarkerTrackingCapability::is_aruco_supported(Self) -> Bool
 pub fn OpenXRSpatialMarkerTrackingCapability::is_micro_qrcode_supported(Self) -> Bool
 pub fn OpenXRSpatialMarkerTrackingCapability::is_qrcode_supported(Self) -> Bool
+pub fn OpenXRSpatialMarkerTrackingCapability::start_built_in_tracking(Self, Int64) -> Bool
 pub fn OpenXRSpatialMarkerTrackingCapability::start_entity_discovery(Self, @core.RID, @core.GArray, OpenXRStructureBase, OpenXRStructureBase, @core.Callable) -> OpenXRFutureResult
+pub fn OpenXRSpatialMarkerTrackingCapability::stop_built_in_tracking(Self, Bool) -> Unit
 
 pub struct OpenXRSpatialPlaneTrackingCapability {
   obj : @core.Gd
@@ -21614,8 +22041,11 @@ pub struct OpenXRSpatialPlaneTrackingCapability {
 pub fn OpenXRSpatialPlaneTrackingCapability::as_open_xr_extension_wrapper(Self) -> OpenXRExtensionWrapper
 pub fn OpenXRSpatialPlaneTrackingCapability::from_gd(@core.Gd) -> Self
 pub fn OpenXRSpatialPlaneTrackingCapability::gd(Self) -> @core.Gd
+pub fn OpenXRSpatialPlaneTrackingCapability::get_built_in_tracking_state(Self) -> Int64
 pub fn OpenXRSpatialPlaneTrackingCapability::is_supported(Self) -> Bool
+pub fn OpenXRSpatialPlaneTrackingCapability::start_built_in_tracking(Self) -> Bool
 pub fn OpenXRSpatialPlaneTrackingCapability::start_entity_discovery(Self, @core.RID, @core.GArray, OpenXRStructureBase, OpenXRStructureBase, @core.Callable) -> OpenXRFutureResult
+pub fn OpenXRSpatialPlaneTrackingCapability::stop_built_in_tracking(Self, Bool) -> Unit
 
 pub struct OpenXRSpatialQueryResultData {
   obj : @core.Gd
@@ -21634,6 +22064,7 @@ pub fn OpenXRStructureBase::_get_header(Self, Int64) -> Int64
 pub fn OpenXRStructureBase::as_ref_counted(Self) -> RefCounted
 pub fn OpenXRStructureBase::from_gd(@core.Gd) -> Self
 pub fn OpenXRStructureBase::gd(Self) -> @core.Gd
+pub fn OpenXRStructureBase::get_header(Self, Int64) -> Int64
 pub fn OpenXRStructureBase::get_next(Self) -> Self
 pub fn OpenXRStructureBase::get_structure_type(Self) -> Int64
 pub fn OpenXRStructureBase::next(Self) -> Self
@@ -22097,6 +22528,7 @@ pub fn ParticleProcessMaterial::particle_flag_align_y(Self, ParticleProcessMater
 pub fn ParticleProcessMaterial::particle_flag_damping_as_friction(Self, ParticleProcessMaterialParticleFlags) -> Bool
 pub fn ParticleProcessMaterial::particle_flag_disable_z(Self, ParticleProcessMaterialParticleFlags) -> Bool
 pub fn ParticleProcessMaterial::particle_flag_inherit_emitter_scale(Self, ParticleProcessMaterialParticleFlags) -> Bool
+pub fn ParticleProcessMaterial::particle_flag_preserve_color(Self, ParticleProcessMaterialParticleFlags) -> Bool
 pub fn ParticleProcessMaterial::particle_flag_rotate_y(Self, ParticleProcessMaterialParticleFlags) -> Bool
 pub fn ParticleProcessMaterial::radial_accel(Self, ParticleProcessMaterialParameter) -> @core.Vector2
 pub fn ParticleProcessMaterial::radial_accel_curve(Self, ParticleProcessMaterialParameter) -> Texture2D
@@ -22261,6 +22693,7 @@ pub enum ParticleProcessMaterialParticleFlags {
   PARTICLE_FLAG_DISABLE_Z
   PARTICLE_FLAG_DAMPING_AS_FRICTION
   PARTICLE_FLAG_INHERIT_EMITTER_SCALE
+  PARTICLE_FLAG_PRESERVE_COLOR
   PARTICLE_FLAG_MAX
 }
 pub fn ParticleProcessMaterialParticleFlags::from_int64(Int64) -> Self
@@ -22449,6 +22882,7 @@ pub enum PerformanceMonitor {
   NAVIGATION_3D_EDGE_CONNECTION_COUNT
   NAVIGATION_3D_EDGE_FREE_COUNT
   NAVIGATION_3D_OBSTACLE_COUNT
+  RENDER_STREAMING_TEXTURE_MEM_USED
   MONITOR_MAX
 }
 pub fn PerformanceMonitor::from_int64(Int64) -> Self
@@ -22513,6 +22947,7 @@ pub fn PhysicalBone3D::get_bounce(Self) -> Double
 pub fn PhysicalBone3D::get_friction(Self) -> Double
 pub fn PhysicalBone3D::get_gravity_scale(Self) -> Double
 pub fn PhysicalBone3D::get_joint_offset(Self) -> @core.Transform3D
+pub fn PhysicalBone3D::get_joint_rid(Self) -> @core.RID
 pub fn PhysicalBone3D::get_joint_rotation(Self) -> @core.Vector3
 pub fn PhysicalBone3D::get_joint_type(Self) -> PhysicalBone3DJointType
 pub fn PhysicalBone3D::get_linear_damp(Self) -> Double
@@ -22651,6 +23086,54 @@ pub fn PhysicsBody3D::move_and_collide(Self, @core.Vector3, Bool, Double, Bool, 
 pub fn PhysicsBody3D::remove_collision_exception_with(Self, Node) -> Unit
 pub fn PhysicsBody3D::set_axis_lock(Self, PhysicsServer3DBodyAxis, Bool) -> Unit
 pub fn PhysicsBody3D::test_move(Self, @core.Transform3D, @core.Vector3, KinematicCollision3D, Double, Bool, Int64) -> Bool
+
+pub struct PhysicsCastMotionResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsCastMotionResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsCastMotionResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsCastMotionResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsCastMotionResult2D::get_safe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult2D::get_unsafe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult2D::safe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult2D::unsafe_fraction(Self) -> Double
+
+pub struct PhysicsCastMotionResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsCastMotionResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsCastMotionResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsCastMotionResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsCastMotionResult3D::get_safe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult3D::get_unsafe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult3D::safe_fraction(Self) -> Double
+pub fn PhysicsCastMotionResult3D::unsafe_fraction(Self) -> Double
+
+pub struct PhysicsCollideShapeResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsCollideShapeResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsCollideShapeResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsCollideShapeResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsCollideShapeResult2D::get_collision_count(Self) -> Int64
+pub fn PhysicsCollideShapeResult2D::get_max_collisions(Self) -> Int64
+pub fn PhysicsCollideShapeResult2D::get_point_on_colliding_shape(Self, Int64) -> @core.Vector2
+pub fn PhysicsCollideShapeResult2D::get_point_on_queried_shape(Self, Int64) -> @core.Vector2
+pub fn PhysicsCollideShapeResult2D::max_collisions(Self) -> Int64
+pub fn PhysicsCollideShapeResult2D::set_max_collisions(Self, Int64) -> Unit
+
+pub struct PhysicsCollideShapeResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsCollideShapeResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsCollideShapeResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsCollideShapeResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsCollideShapeResult3D::get_collision_count(Self) -> Int64
+pub fn PhysicsCollideShapeResult3D::get_max_collisions(Self) -> Int64
+pub fn PhysicsCollideShapeResult3D::get_point_on_colliding_shape(Self, Int64) -> @core.Vector3
+pub fn PhysicsCollideShapeResult3D::get_point_on_queried_shape(Self, Int64) -> @core.Vector3
+pub fn PhysicsCollideShapeResult3D::max_collisions(Self) -> Int64
+pub fn PhysicsCollideShapeResult3D::set_max_collisions(Self, Int64) -> Unit
 
 pub struct PhysicsDirectBodyState2D {
   obj : @core.Gd
@@ -22911,13 +23394,19 @@ pub struct PhysicsDirectSpaceState2D {
 }
 pub fn PhysicsDirectSpaceState2D::as_object(Self) -> Object
 pub fn PhysicsDirectSpaceState2D::cast_motion(Self, PhysicsShapeQueryParameters2D) -> @core.PackedFloat32Array
+pub fn PhysicsDirectSpaceState2D::cast_motion_into(Self, PhysicsShapeQueryParameters2D, PhysicsCastMotionResult2D) -> Bool
 pub fn PhysicsDirectSpaceState2D::collide_shape(Self, PhysicsShapeQueryParameters2D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState2D::collide_shape_into(Self, PhysicsShapeQueryParameters2D, PhysicsCollideShapeResult2D) -> Bool
 pub fn PhysicsDirectSpaceState2D::from_gd(@core.Gd) -> Self
 pub fn PhysicsDirectSpaceState2D::gd(Self) -> @core.Gd
 pub fn PhysicsDirectSpaceState2D::get_rest_info(Self, PhysicsShapeQueryParameters2D) -> @core.Dictionary
+pub fn PhysicsDirectSpaceState2D::get_rest_info_into(Self, PhysicsShapeQueryParameters2D, PhysicsGetRestInfoResult2D) -> Bool
 pub fn PhysicsDirectSpaceState2D::intersect_point(Self, PhysicsPointQueryParameters2D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState2D::intersect_point_into(Self, PhysicsPointQueryParameters2D, PhysicsIntersectPointResult2D) -> Bool
 pub fn PhysicsDirectSpaceState2D::intersect_ray(Self, PhysicsRayQueryParameters2D) -> @core.Dictionary
+pub fn PhysicsDirectSpaceState2D::intersect_ray_into(Self, PhysicsRayQueryParameters2D, PhysicsIntersectRayResult2D) -> Bool
 pub fn PhysicsDirectSpaceState2D::intersect_shape(Self, PhysicsShapeQueryParameters2D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState2D::intersect_shape_into(Self, PhysicsShapeQueryParameters2D, PhysicsIntersectShapeResult2D) -> Bool
 
 pub struct PhysicsDirectSpaceState2DExtension {
   obj : @core.Gd
@@ -22932,13 +23421,19 @@ pub struct PhysicsDirectSpaceState3D {
 }
 pub fn PhysicsDirectSpaceState3D::as_object(Self) -> Object
 pub fn PhysicsDirectSpaceState3D::cast_motion(Self, PhysicsShapeQueryParameters3D) -> @core.PackedFloat32Array
+pub fn PhysicsDirectSpaceState3D::cast_motion_into(Self, PhysicsShapeQueryParameters3D, PhysicsCastMotionResult3D) -> Bool
 pub fn PhysicsDirectSpaceState3D::collide_shape(Self, PhysicsShapeQueryParameters3D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState3D::collide_shape_into(Self, PhysicsShapeQueryParameters3D, PhysicsCollideShapeResult3D) -> Bool
 pub fn PhysicsDirectSpaceState3D::from_gd(@core.Gd) -> Self
 pub fn PhysicsDirectSpaceState3D::gd(Self) -> @core.Gd
 pub fn PhysicsDirectSpaceState3D::get_rest_info(Self, PhysicsShapeQueryParameters3D) -> @core.Dictionary
+pub fn PhysicsDirectSpaceState3D::get_rest_info_into(Self, PhysicsShapeQueryParameters3D, PhysicsGetRestInfoResult3D) -> Bool
 pub fn PhysicsDirectSpaceState3D::intersect_point(Self, PhysicsPointQueryParameters3D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState3D::intersect_point_into(Self, PhysicsPointQueryParameters3D, PhysicsIntersectPointResult3D) -> Bool
 pub fn PhysicsDirectSpaceState3D::intersect_ray(Self, PhysicsRayQueryParameters3D) -> @core.Dictionary
+pub fn PhysicsDirectSpaceState3D::intersect_ray_into(Self, PhysicsRayQueryParameters3D, PhysicsIntersectRayResult3D) -> Bool
 pub fn PhysicsDirectSpaceState3D::intersect_shape(Self, PhysicsShapeQueryParameters3D, Int64) -> @core.GArray
+pub fn PhysicsDirectSpaceState3D::intersect_shape_into(Self, PhysicsShapeQueryParameters3D, PhysicsIntersectShapeResult3D) -> Bool
 
 pub struct PhysicsDirectSpaceState3DExtension {
   obj : @core.Gd
@@ -22948,6 +23443,144 @@ pub fn PhysicsDirectSpaceState3DExtension::as_physics_direct_space_state3d(Self)
 pub fn PhysicsDirectSpaceState3DExtension::from_gd(@core.Gd) -> Self
 pub fn PhysicsDirectSpaceState3DExtension::gd(Self) -> @core.Gd
 pub fn PhysicsDirectSpaceState3DExtension::is_body_excluded_from_query(Self, @core.RID) -> Bool
+
+pub struct PhysicsGetRestInfoResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsGetRestInfoResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsGetRestInfoResult2D::collider_id(Self) -> Int64
+pub fn PhysicsGetRestInfoResult2D::collider_rid(Self) -> @core.RID
+pub fn PhysicsGetRestInfoResult2D::collider_shape(Self) -> Int64
+pub fn PhysicsGetRestInfoResult2D::collider_velocity(Self) -> @core.Vector2
+pub fn PhysicsGetRestInfoResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsGetRestInfoResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsGetRestInfoResult2D::get_collider_id(Self) -> Int64
+pub fn PhysicsGetRestInfoResult2D::get_collider_rid(Self) -> @core.RID
+pub fn PhysicsGetRestInfoResult2D::get_collider_shape(Self) -> Int64
+pub fn PhysicsGetRestInfoResult2D::get_collider_velocity(Self) -> @core.Vector2
+pub fn PhysicsGetRestInfoResult2D::get_normal(Self) -> @core.Vector2
+pub fn PhysicsGetRestInfoResult2D::get_point(Self) -> @core.Vector2
+pub fn PhysicsGetRestInfoResult2D::normal(Self) -> @core.Vector2
+pub fn PhysicsGetRestInfoResult2D::point(Self) -> @core.Vector2
+
+pub struct PhysicsGetRestInfoResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsGetRestInfoResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsGetRestInfoResult3D::collider_id(Self) -> Int64
+pub fn PhysicsGetRestInfoResult3D::collider_rid(Self) -> @core.RID
+pub fn PhysicsGetRestInfoResult3D::collider_shape(Self) -> Int64
+pub fn PhysicsGetRestInfoResult3D::collider_velocity(Self) -> @core.Vector3
+pub fn PhysicsGetRestInfoResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsGetRestInfoResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsGetRestInfoResult3D::get_collider_id(Self) -> Int64
+pub fn PhysicsGetRestInfoResult3D::get_collider_rid(Self) -> @core.RID
+pub fn PhysicsGetRestInfoResult3D::get_collider_shape(Self) -> Int64
+pub fn PhysicsGetRestInfoResult3D::get_collider_velocity(Self) -> @core.Vector3
+pub fn PhysicsGetRestInfoResult3D::get_normal(Self) -> @core.Vector3
+pub fn PhysicsGetRestInfoResult3D::get_point(Self) -> @core.Vector3
+pub fn PhysicsGetRestInfoResult3D::normal(Self) -> @core.Vector3
+pub fn PhysicsGetRestInfoResult3D::point(Self) -> @core.Vector3
+
+pub struct PhysicsIntersectPointResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectPointResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectPointResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectPointResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectPointResult2D::get_collider(Self, Int64) -> Object
+pub fn PhysicsIntersectPointResult2D::get_collider_id(Self, Int64) -> Int64
+pub fn PhysicsIntersectPointResult2D::get_collider_rid(Self, Int64) -> @core.RID
+pub fn PhysicsIntersectPointResult2D::get_collider_shape(Self, Int64) -> Int64
+pub fn PhysicsIntersectPointResult2D::get_intersection_count(Self) -> Int64
+pub fn PhysicsIntersectPointResult2D::get_max_intersections(Self) -> Int64
+pub fn PhysicsIntersectPointResult2D::max_intersections(Self) -> Int64
+pub fn PhysicsIntersectPointResult2D::set_max_intersections(Self, Int64) -> Unit
+
+pub struct PhysicsIntersectPointResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectPointResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectPointResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectPointResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectPointResult3D::get_collider(Self, Int64) -> Object
+pub fn PhysicsIntersectPointResult3D::get_collider_id(Self, Int64) -> Int64
+pub fn PhysicsIntersectPointResult3D::get_collider_rid(Self, Int64) -> @core.RID
+pub fn PhysicsIntersectPointResult3D::get_collider_shape(Self, Int64) -> Int64
+pub fn PhysicsIntersectPointResult3D::get_intersection_count(Self) -> Int64
+pub fn PhysicsIntersectPointResult3D::get_max_intersections(Self) -> Int64
+pub fn PhysicsIntersectPointResult3D::max_intersections(Self) -> Int64
+pub fn PhysicsIntersectPointResult3D::set_max_intersections(Self, Int64) -> Unit
+
+pub struct PhysicsIntersectRayResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectRayResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectRayResult2D::collider(Self) -> Object
+pub fn PhysicsIntersectRayResult2D::collider_id(Self) -> Int64
+pub fn PhysicsIntersectRayResult2D::collider_rid(Self) -> @core.RID
+pub fn PhysicsIntersectRayResult2D::collider_shape(Self) -> Int64
+pub fn PhysicsIntersectRayResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectRayResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectRayResult2D::get_collider(Self) -> Object
+pub fn PhysicsIntersectRayResult2D::get_collider_id(Self) -> Int64
+pub fn PhysicsIntersectRayResult2D::get_collider_rid(Self) -> @core.RID
+pub fn PhysicsIntersectRayResult2D::get_collider_shape(Self) -> Int64
+pub fn PhysicsIntersectRayResult2D::get_normal(Self) -> @core.Vector2
+pub fn PhysicsIntersectRayResult2D::get_position(Self) -> @core.Vector2
+pub fn PhysicsIntersectRayResult2D::normal(Self) -> @core.Vector2
+pub fn PhysicsIntersectRayResult2D::position(Self) -> @core.Vector2
+
+pub struct PhysicsIntersectRayResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectRayResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectRayResult3D::collider(Self) -> Object
+pub fn PhysicsIntersectRayResult3D::collider_face_index(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::collider_id(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::collider_rid(Self) -> @core.RID
+pub fn PhysicsIntersectRayResult3D::collider_shape(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectRayResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectRayResult3D::get_collider(Self) -> Object
+pub fn PhysicsIntersectRayResult3D::get_collider_face_index(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::get_collider_id(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::get_collider_rid(Self) -> @core.RID
+pub fn PhysicsIntersectRayResult3D::get_collider_shape(Self) -> Int64
+pub fn PhysicsIntersectRayResult3D::get_normal(Self) -> @core.Vector3
+pub fn PhysicsIntersectRayResult3D::get_position(Self) -> @core.Vector3
+pub fn PhysicsIntersectRayResult3D::normal(Self) -> @core.Vector3
+pub fn PhysicsIntersectRayResult3D::position(Self) -> @core.Vector3
+
+pub struct PhysicsIntersectShapeResult2D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectShapeResult2D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectShapeResult2D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectShapeResult2D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectShapeResult2D::get_collider(Self, Int64) -> Object
+pub fn PhysicsIntersectShapeResult2D::get_collider_id(Self, Int64) -> Int64
+pub fn PhysicsIntersectShapeResult2D::get_collider_rid(Self, Int64) -> @core.RID
+pub fn PhysicsIntersectShapeResult2D::get_collider_shape(Self, Int64) -> Int64
+pub fn PhysicsIntersectShapeResult2D::get_intersection_count(Self) -> Int64
+pub fn PhysicsIntersectShapeResult2D::get_max_intersections(Self) -> Int64
+pub fn PhysicsIntersectShapeResult2D::max_intersections(Self) -> Int64
+pub fn PhysicsIntersectShapeResult2D::set_max_intersections(Self, Int64) -> Unit
+
+pub struct PhysicsIntersectShapeResult3D {
+  obj : @core.Gd
+}
+pub fn PhysicsIntersectShapeResult3D::as_ref_counted(Self) -> RefCounted
+pub fn PhysicsIntersectShapeResult3D::from_gd(@core.Gd) -> Self
+pub fn PhysicsIntersectShapeResult3D::gd(Self) -> @core.Gd
+pub fn PhysicsIntersectShapeResult3D::get_collider(Self, Int64) -> Object
+pub fn PhysicsIntersectShapeResult3D::get_collider_id(Self, Int64) -> Int64
+pub fn PhysicsIntersectShapeResult3D::get_collider_rid(Self, Int64) -> @core.RID
+pub fn PhysicsIntersectShapeResult3D::get_collider_shape(Self, Int64) -> Int64
+pub fn PhysicsIntersectShapeResult3D::get_intersection_count(Self) -> Int64
+pub fn PhysicsIntersectShapeResult3D::get_max_intersections(Self) -> Int64
+pub fn PhysicsIntersectShapeResult3D::max_intersections(Self) -> Int64
+pub fn PhysicsIntersectShapeResult3D::set_max_intersections(Self, Int64) -> Unit
 
 pub struct PhysicsMaterial {
   obj : @core.Gd
@@ -23613,9 +24246,11 @@ pub fn PhysicsServer3D::cylinder_shape_create(Self) -> @core.RID
 pub fn PhysicsServer3D::free_rid(Self, @core.RID) -> Unit
 pub fn PhysicsServer3D::from_gd(@core.Gd) -> Self
 pub fn PhysicsServer3D::gd(Self) -> @core.Gd
-pub fn PhysicsServer3D::generic_6dof_joint_get_flag(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisFlag) -> Bool
+pub fn PhysicsServer3D::generic_6dof_joint_get_angular_target_rotation(Self, @core.RID) -> @core.Quaternion
+pub fn PhysicsServer3D::generic_6dof_joint_get_flag(Self, @core.RID, Int64, Int64) -> Bool
 pub fn PhysicsServer3D::generic_6dof_joint_get_param(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisParam) -> Double
-pub fn PhysicsServer3D::generic_6dof_joint_set_flag(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisFlag, Bool) -> Unit
+pub fn PhysicsServer3D::generic_6dof_joint_set_angular_target_rotation(Self, @core.RID, @core.Quaternion) -> Unit
+pub fn PhysicsServer3D::generic_6dof_joint_set_flag(Self, @core.RID, Int64, Int64, Bool) -> Unit
 pub fn PhysicsServer3D::generic_6dof_joint_set_param(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisParam, Double) -> Unit
 pub fn PhysicsServer3D::get_process_info(Self, PhysicsServer3DProcessInfo) -> Int64
 pub fn PhysicsServer3D::heightmap_shape_create(Self) -> @core.RID
@@ -23899,9 +24534,11 @@ pub fn PhysicsServer3DExtension::_end_sync(Self) -> Unit
 pub fn PhysicsServer3DExtension::_finish(Self) -> Unit
 pub fn PhysicsServer3DExtension::_flush_queries(Self) -> Unit
 pub fn PhysicsServer3DExtension::_free_rid(Self, @core.RID) -> Unit
-pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_flag(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisFlag) -> Bool
+pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_angular_target_rotation(Self, @core.RID) -> @core.Quaternion
+pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_flag(Self, @core.RID, Int64, Int64) -> Bool
 pub fn PhysicsServer3DExtension::_generic_6dof_joint_get_param(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisParam) -> Double
-pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_flag(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisFlag, Bool) -> Unit
+pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_angular_target_rotation(Self, @core.RID, @core.Quaternion) -> Unit
+pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_flag(Self, @core.RID, Int64, Int64, Bool) -> Unit
 pub fn PhysicsServer3DExtension::_generic_6dof_joint_set_param(Self, @core.RID, Int64, PhysicsServer3DG6DOFJointAxisParam, Double) -> Unit
 pub fn PhysicsServer3DExtension::_get_process_info(Self, PhysicsServer3DProcessInfo) -> Int64
 pub fn PhysicsServer3DExtension::_heightmap_shape_create(Self) -> @core.RID
@@ -24000,18 +24637,6 @@ pub fn PhysicsServer3DExtension::body_test_motion_is_excluding_object(Self, Int6
 pub fn PhysicsServer3DExtension::from_gd(@core.Gd) -> Self
 pub fn PhysicsServer3DExtension::gd(Self) -> @core.Gd
 
-pub enum PhysicsServer3DG6DOFJointAxisFlag {
-  G6DOF_JOINT_FLAG_ENABLE_LINEAR_LIMIT
-  G6DOF_JOINT_FLAG_ENABLE_ANGULAR_LIMIT
-  G6DOF_JOINT_FLAG_ENABLE_ANGULAR_SPRING
-  G6DOF_JOINT_FLAG_ENABLE_LINEAR_SPRING
-  G6DOF_JOINT_FLAG_ENABLE_MOTOR
-  G6DOF_JOINT_FLAG_ENABLE_LINEAR_MOTOR
-  G6DOF_JOINT_FLAG_MAX
-}
-pub fn PhysicsServer3DG6DOFJointAxisFlag::from_int64(Int64) -> Self
-pub fn PhysicsServer3DG6DOFJointAxisFlag::to_int64(Self) -> Int64
-
 pub enum PhysicsServer3DG6DOFJointAxisParam {
   G6DOF_JOINT_LINEAR_LOWER_LIMIT
   G6DOF_JOINT_LINEAR_UPPER_LIMIT
@@ -24035,6 +24660,8 @@ pub enum PhysicsServer3DG6DOFJointAxisParam {
   G6DOF_JOINT_ANGULAR_SPRING_STIFFNESS
   G6DOF_JOINT_ANGULAR_SPRING_DAMPING
   G6DOF_JOINT_ANGULAR_SPRING_EQUILIBRIUM_POINT
+  G6DOF_JOINT_LINEAR_DRIVE_FORCE_LIMIT
+  G6DOF_JOINT_ANGULAR_DRIVE_TORQUE_LIMIT
   G6DOF_JOINT_MAX
 }
 pub fn PhysicsServer3DG6DOFJointAxisParam::from_int64(Int64) -> Self
@@ -24653,6 +25280,7 @@ pub fn PopupMenu::is_hide_on_state_item_selection(Self) -> Bool
 pub fn PopupMenu::is_item_checkable(Self, Int64) -> Bool
 pub fn PopupMenu::is_item_checked(Self, Int64) -> Bool
 pub fn PopupMenu::is_item_disabled(Self, Int64) -> Bool
+pub fn PopupMenu::is_item_indeterminate(Self, Int64) -> Bool
 pub fn PopupMenu::is_item_radio_checkable(Self, Int64) -> Bool
 pub fn PopupMenu::is_item_separator(Self, Int64) -> Bool
 pub fn PopupMenu::is_item_shortcut_disabled(Self, Int64) -> Bool
@@ -24687,6 +25315,7 @@ pub fn PopupMenu::set_item_icon_max_width(Self, Int64, Int64) -> Unit
 pub fn PopupMenu::set_item_icon_modulate(Self, Int64, @core.Color) -> Unit
 pub fn PopupMenu::set_item_id(Self, Int64, Int64) -> Unit
 pub fn PopupMenu::set_item_indent(Self, Int64, Int64) -> Unit
+pub fn PopupMenu::set_item_indeterminate(Self, Int64, Bool) -> Unit
 pub fn PopupMenu::set_item_index(Self, Int64, Int64) -> Unit
 pub fn PopupMenu::set_item_language(Self, Int64, String) -> Unit
 pub fn PopupMenu::set_item_metadata(Self, Int64, @core.Variant) -> Unit
@@ -24962,6 +25591,7 @@ pub enum PropertyHint {
   PROPERTY_HINT_GROUP_ENABLE
   PROPERTY_HINT_INPUT_NAME
   PROPERTY_HINT_FILE_PATH
+  PROPERTY_HINT_AUDIO_BUS
   PROPERTY_HINT_MAX
 }
 pub fn PropertyHint::from_int64(Int64) -> Self
@@ -26170,11 +26800,12 @@ pub fn RenderingDevice::texture_copy(Self, @core.RID, @core.RID, @core.Vector3, 
 pub fn RenderingDevice::texture_create(Self, RDTextureFormat, RDTextureView, @core.GArray) -> @core.RID
 pub fn RenderingDevice::texture_create_from_extension(Self, RenderingDeviceTextureType, RenderingDeviceDataFormat, RenderingDeviceTextureSamples, Int64, Int64, Int64, Int64, Int64, Int64, Int64) -> @core.RID
 pub fn RenderingDevice::texture_create_shared(Self, RDTextureView, @core.RID) -> @core.RID
-pub fn RenderingDevice::texture_create_shared_from_slice(Self, RDTextureView, @core.RID, Int64, Int64, Int64, RenderingDeviceTextureSliceType) -> @core.RID
+pub fn RenderingDevice::texture_create_shared_from_slice(Self, RDTextureView, @core.RID, Int64, Int64, Int64, RenderingDeviceTextureSliceType, Int64) -> @core.RID
 pub fn RenderingDevice::texture_get_data(Self, @core.RID, Int64) -> @core.PackedByteArray
 pub fn RenderingDevice::texture_get_data_async(Self, @core.RID, Int64, @core.Callable) -> Int64
 pub fn RenderingDevice::texture_get_format(Self, @core.RID) -> RDTextureFormat
 pub fn RenderingDevice::texture_get_native_handle(Self, @core.RID) -> Int64
+pub fn RenderingDevice::texture_get_nearest_supported_samples(Self, RDTextureFormat) -> RenderingDeviceTextureSamples
 pub fn RenderingDevice::texture_is_discardable(Self, @core.RID) -> Bool
 pub fn RenderingDevice::texture_is_format_supported_for_usage(Self, RenderingDeviceDataFormat, Int64) -> Bool
 pub fn RenderingDevice::texture_is_shared(Self, @core.RID) -> Bool
@@ -26516,6 +27147,7 @@ pub enum RenderingDeviceFeatures {
   SUPPORTS_RAY_QUERY
   SUPPORTS_RAYTRACING_PIPELINE
   SUPPORTS_HDR_OUTPUT
+  SUPPORTS_RASTERIZATION_RATE_MAP
 }
 pub fn RenderingDeviceFeatures::from_int64(Int64) -> Self
 pub fn RenderingDeviceFeatures::to_int64(Self) -> Int64
@@ -26709,6 +27341,7 @@ pub enum RenderingDeviceTextureSliceType {
   TEXTURE_SLICE_2D
   TEXTURE_SLICE_CUBEMAP
   TEXTURE_SLICE_3D
+  TEXTURE_SLICE_2D_ARRAY
 }
 pub fn RenderingDeviceTextureSliceType::from_int64(Int64) -> Self
 pub fn RenderingDeviceTextureSliceType::to_int64(Self) -> Int64
@@ -26788,6 +27421,7 @@ pub fn RenderingServer::camera_set_orthogonal(Self, @core.RID, Double, Double, D
 pub fn RenderingServer::camera_set_perspective(Self, @core.RID, Double, Double, Double) -> Unit
 pub fn RenderingServer::camera_set_transform(Self, @core.RID, @core.Transform3D) -> Unit
 pub fn RenderingServer::camera_set_use_vertical_aspect(Self, @core.RID, Bool) -> Unit
+pub fn RenderingServer::camera_set_xr_projections(Self, @core.RID, @core.GArray, @core.GArray) -> Unit
 pub fn RenderingServer::canvas_create(Self) -> @core.RID
 pub fn RenderingServer::canvas_item_add_animation_slice(Self, @core.RID, Double, Double, Double, Double) -> Unit
 pub fn RenderingServer::canvas_item_add_circle(Self, @core.RID, @core.Vector2, Double, @core.Color, Bool) -> Unit
@@ -27015,6 +27649,7 @@ pub fn RenderingServer::light_directional_set_shadow_mode(Self, @core.RID, Rende
 pub fn RenderingServer::light_directional_set_sky_mode(Self, @core.RID, RenderingServerLightDirectionalSkyMode) -> Unit
 pub fn RenderingServer::light_omni_set_shadow_mode(Self, @core.RID, RenderingServerLightOmniShadowMode) -> Unit
 pub fn RenderingServer::light_projectors_set_filter(Self, RenderingServerLightProjectorFilter) -> Unit
+pub fn RenderingServer::light_set_allow_contact_shadows(Self, @core.RID, Bool) -> Unit
 pub fn RenderingServer::light_set_bake_mode(Self, @core.RID, RenderingServerLightBakeMode) -> Unit
 pub fn RenderingServer::light_set_color(Self, @core.RID, @core.Color) -> Unit
 pub fn RenderingServer::light_set_cull_mask(Self, @core.RID, Int64) -> Unit
@@ -27060,6 +27695,7 @@ pub fn RenderingServer::mesh_set_blend_shape_mode(Self, @core.RID, RenderingServ
 pub fn RenderingServer::mesh_set_custom_aabb(Self, @core.RID, @core.AABB) -> Unit
 pub fn RenderingServer::mesh_set_shadow_mesh(Self, @core.RID, @core.RID) -> Unit
 pub fn RenderingServer::mesh_surface_get_arrays(Self, @core.RID, Int64) -> @core.GArray
+pub fn RenderingServer::mesh_surface_get_attribute_buffer_rd_rid(Self, @core.RID, Int64) -> @core.RID
 pub fn RenderingServer::mesh_surface_get_blend_shape_arrays(Self, @core.RID, Int64) -> @core.GArray
 pub fn RenderingServer::mesh_surface_get_format_attribute_stride(Self, Int64, Int64) -> Int64
 pub fn RenderingServer::mesh_surface_get_format_index_stride(Self, Int64, Int64) -> Int64
@@ -27067,7 +27703,10 @@ pub fn RenderingServer::mesh_surface_get_format_normal_tangent_stride(Self, Int6
 pub fn RenderingServer::mesh_surface_get_format_offset(Self, Int64, Int64, Int64) -> Int64
 pub fn RenderingServer::mesh_surface_get_format_skin_stride(Self, Int64, Int64) -> Int64
 pub fn RenderingServer::mesh_surface_get_format_vertex_stride(Self, Int64, Int64) -> Int64
+pub fn RenderingServer::mesh_surface_get_index_buffer_rd_rid(Self, @core.RID, Int64) -> @core.RID
 pub fn RenderingServer::mesh_surface_get_material(Self, @core.RID, Int64) -> @core.RID
+pub fn RenderingServer::mesh_surface_get_skin_buffer_rd_rid(Self, @core.RID, Int64) -> @core.RID
+pub fn RenderingServer::mesh_surface_get_vertex_buffer_rd_rid(Self, @core.RID, Int64) -> @core.RID
 pub fn RenderingServer::mesh_surface_remove(Self, @core.RID, Int64) -> Unit
 pub fn RenderingServer::mesh_surface_set_material(Self, @core.RID, Int64, @core.RID) -> Unit
 pub fn RenderingServer::mesh_surface_update_attribute_region(Self, @core.RID, Int64, Int64, @core.PackedByteArray) -> Unit
@@ -27234,6 +27873,7 @@ pub fn RenderingServer::texture_proxy_create(Self, @core.RID) -> @core.RID
 pub fn RenderingServer::texture_proxy_update(Self, @core.RID, @core.RID) -> Unit
 pub fn RenderingServer::texture_rd_create(Self, @core.RID, RenderingServerTextureLayeredType) -> @core.RID
 pub fn RenderingServer::texture_replace(Self, @core.RID, @core.RID) -> Unit
+pub fn RenderingServer::texture_replace_compatible(Self, @core.RID, @core.RID) -> Unit
 pub fn RenderingServer::texture_set_force_redraw_if_visible(Self, @core.RID, Bool) -> Unit
 pub fn RenderingServer::texture_set_path(Self, @core.RID, String) -> Unit
 pub fn RenderingServer::texture_set_size_override(Self, @core.RID, Int64, Int64) -> Unit
@@ -27756,6 +28396,7 @@ pub enum RenderingServerLightParam {
   LIGHT_PARAM_SHADOW_BLUR
   LIGHT_PARAM_TRANSMITTANCE_BIAS
   LIGHT_PARAM_INTENSITY
+  LIGHT_PARAM_CONTACT_SHADOW_BLUR
   LIGHT_PARAM_MAX
 }
 pub fn RenderingServerLightParam::from_int64(Int64) -> Self
@@ -28384,6 +29025,13 @@ pub fn ResourceImporterShaderFile::as_resource_importer(Self) -> ResourceImporte
 pub fn ResourceImporterShaderFile::from_gd(@core.Gd) -> Self
 pub fn ResourceImporterShaderFile::gd(Self) -> @core.Gd
 
+pub struct ResourceImporterStreamedTexture {
+  obj : @core.Gd
+}
+pub fn ResourceImporterStreamedTexture::as_resource_importer(Self) -> ResourceImporter
+pub fn ResourceImporterStreamedTexture::from_gd(@core.Gd) -> Self
+pub fn ResourceImporterStreamedTexture::gd(Self) -> @core.Gd
+
 pub struct ResourceImporterTexture {
   obj : @core.Gd
 }
@@ -28416,6 +29064,7 @@ pub fn ResourceLoader::gd(Self) -> @core.Gd
 pub fn ResourceLoader::get_cached_ref(Self, String) -> Resource
 pub fn ResourceLoader::get_dependencies(Self, String) -> @core.PackedStringArray
 pub fn ResourceLoader::get_recognized_extensions_for_type(Self, String) -> @core.PackedStringArray
+pub fn ResourceLoader::get_resource_type(Self, String) -> String
 pub fn ResourceLoader::get_resource_uid(Self, String) -> Int64
 pub fn ResourceLoader::has_cached(Self, String) -> Bool
 pub fn ResourceLoader::list_directory(Self, String) -> @core.PackedStringArray
@@ -28497,16 +29146,19 @@ pub struct RetargetModifier3D {
   obj : @core.Gd
 }
 pub fn RetargetModifier3D::as_skeleton_modifier3d(Self) -> SkeletonModifier3D
+pub fn RetargetModifier3D::copy_bone_skin_scale(Self) -> Bool
 pub fn RetargetModifier3D::enable(Self) -> Int64
 pub fn RetargetModifier3D::from_gd(@core.Gd) -> Self
 pub fn RetargetModifier3D::gd(Self) -> @core.Gd
 pub fn RetargetModifier3D::get_enable_flags(Self) -> Int64
 pub fn RetargetModifier3D::get_profile(Self) -> SkeletonProfile
+pub fn RetargetModifier3D::is_copying_bone_skin_scale(Self) -> Bool
 pub fn RetargetModifier3D::is_position_enabled(Self) -> Bool
 pub fn RetargetModifier3D::is_rotation_enabled(Self) -> Bool
 pub fn RetargetModifier3D::is_scale_enabled(Self) -> Bool
 pub fn RetargetModifier3D::is_using_global_pose(Self) -> Bool
 pub fn RetargetModifier3D::profile(Self) -> SkeletonProfile
+pub fn RetargetModifier3D::set_copy_bone_skin_scale(Self, Bool) -> Unit
 pub fn RetargetModifier3D::set_enable_flags(Self, Int64) -> Unit
 pub fn RetargetModifier3D::set_position_enabled(Self, Bool) -> Unit
 pub fn RetargetModifier3D::set_profile(Self, SkeletonProfile) -> Unit
@@ -28590,11 +29242,15 @@ pub fn RichTextLabel::get_line_height(Self, Int64) -> Int64
 pub fn RichTextLabel::get_line_offset(Self, Int64) -> Double
 pub fn RichTextLabel::get_line_range(Self, Int64) -> @core.Vector2i
 pub fn RichTextLabel::get_line_width(Self, Int64) -> Int64
+pub fn RichTextLabel::get_maximum_font_size(Self) -> Int64
 pub fn RichTextLabel::get_menu(Self) -> PopupMenu
+pub fn RichTextLabel::get_minimum_font_size(Self) -> Int64
 pub fn RichTextLabel::get_paragraph_count(Self) -> Int64
 pub fn RichTextLabel::get_paragraph_offset(Self, Int64) -> Double
 pub fn RichTextLabel::get_parsed_text(Self) -> String
 pub fn RichTextLabel::get_progress_bar_delay(Self) -> Int64
+pub fn RichTextLabel::get_rendered_font_size(Self) -> Int64
+pub fn RichTextLabel::get_resource_access_flags(Self) -> Int64
 pub fn RichTextLabel::get_selected_text(Self) -> String
 pub fn RichTextLabel::get_selection_from(Self) -> Int64
 pub fn RichTextLabel::get_selection_line_offset(Self) -> Double
@@ -28627,6 +29283,7 @@ pub fn RichTextLabel::is_hint_underlined(Self) -> Bool
 pub fn RichTextLabel::is_menu_visible(Self) -> Bool
 pub fn RichTextLabel::is_meta_underlined(Self) -> Bool
 pub fn RichTextLabel::is_ready(Self) -> Bool
+pub fn RichTextLabel::is_resize_font_to_fit_enabled(Self) -> Bool
 pub fn RichTextLabel::is_scroll_active(Self) -> Bool
 pub fn RichTextLabel::is_scroll_following(Self) -> Bool
 pub fn RichTextLabel::is_scroll_following_visible_characters(Self) -> Bool
@@ -28636,8 +29293,10 @@ pub fn RichTextLabel::is_threaded(Self) -> Bool
 pub fn RichTextLabel::is_using_bbcode(Self) -> Bool
 pub fn RichTextLabel::justification_flags(Self) -> Int64
 pub fn RichTextLabel::language(Self) -> String
+pub fn RichTextLabel::maximum_font_size(Self) -> Int64
 pub fn RichTextLabel::menu_option(Self, Int64) -> Unit
 pub fn RichTextLabel::meta_underlined(Self) -> Bool
+pub fn RichTextLabel::minimum_font_size(Self) -> Int64
 pub fn RichTextLabel::newline(Self) -> Unit
 pub fn RichTextLabel::parse_bbcode(Self, String) -> Unit
 pub fn RichTextLabel::parse_expressions_for_values(Self, @core.PackedStringArray) -> @core.Dictionary
@@ -28672,6 +29331,8 @@ pub fn RichTextLabel::push_table(Self, Int64, Int64, Int64, String) -> Unit
 pub fn RichTextLabel::push_underline(Self, @core.Color) -> Unit
 pub fn RichTextLabel::reload_effects(Self) -> Unit
 pub fn RichTextLabel::remove_paragraph(Self, Int64, Bool) -> Bool
+pub fn RichTextLabel::resize_font_to_fit(Self) -> Bool
+pub fn RichTextLabel::resource_access_flags(Self) -> Int64
 pub fn RichTextLabel::scroll_active(Self) -> Bool
 pub fn RichTextLabel::scroll_following(Self) -> Bool
 pub fn RichTextLabel::scroll_following_visible_characters(Self) -> Bool
@@ -28695,8 +29356,12 @@ pub fn RichTextLabel::set_hint_underline(Self, Bool) -> Unit
 pub fn RichTextLabel::set_horizontal_alignment(Self, HorizontalAlignment) -> Unit
 pub fn RichTextLabel::set_justification_flags(Self, Int64) -> Unit
 pub fn RichTextLabel::set_language(Self, String) -> Unit
+pub fn RichTextLabel::set_maximum_font_size(Self, Int64) -> Unit
 pub fn RichTextLabel::set_meta_underline(Self, Bool) -> Unit
+pub fn RichTextLabel::set_minimum_font_size(Self, Int64) -> Unit
 pub fn RichTextLabel::set_progress_bar_delay(Self, Int64) -> Unit
+pub fn RichTextLabel::set_resize_font_to_fit(Self, Bool) -> Unit
+pub fn RichTextLabel::set_resource_access_flags(Self, Int64) -> Unit
 pub fn RichTextLabel::set_scroll_active(Self, Bool) -> Unit
 pub fn RichTextLabel::set_scroll_follow(Self, Bool) -> Unit
 pub fn RichTextLabel::set_scroll_follow_visible_characters(Self, Bool) -> Unit
@@ -28815,6 +29480,8 @@ pub fn RigidBody2D::get_linear_velocity(Self) -> @core.Vector2
 pub fn RigidBody2D::get_mass(Self) -> Double
 pub fn RigidBody2D::get_max_contacts_reported(Self) -> Int64
 pub fn RigidBody2D::get_physics_material_override(Self) -> PhysicsMaterial
+pub fn RigidBody2D::get_velocity_at_local_position(Self, @core.Vector2) -> @core.Vector2
+pub fn RigidBody2D::get_velocity_at_position(Self, @core.Vector2) -> @core.Vector2
 pub fn RigidBody2D::gravity_scale(Self) -> Double
 pub fn RigidBody2D::inertia(Self) -> Double
 pub fn RigidBody2D::is_able_to_sleep(Self) -> Bool
@@ -28938,6 +29605,8 @@ pub fn RigidBody3D::get_linear_velocity(Self) -> @core.Vector3
 pub fn RigidBody3D::get_mass(Self) -> Double
 pub fn RigidBody3D::get_max_contacts_reported(Self) -> Int64
 pub fn RigidBody3D::get_physics_material_override(Self) -> PhysicsMaterial
+pub fn RigidBody3D::get_velocity_at_local_position(Self, @core.Vector3) -> @core.Vector3
+pub fn RigidBody3D::get_velocity_at_position(Self, @core.Vector3) -> @core.Vector3
 pub fn RigidBody3D::gravity_scale(Self) -> Double
 pub fn RigidBody3D::inertia(Self) -> @core.Vector3
 pub fn RigidBody3D::is_able_to_sleep(Self) -> Bool
@@ -29067,6 +29736,18 @@ pub fn SceneMultiplayer::set_server_relay_enabled(Self, Bool) -> Unit
 pub fn SceneMultiplayer::signal_peer_authenticating(Self) -> @core.Signal
 pub fn SceneMultiplayer::signal_peer_authentication_failed(Self) -> @core.Signal
 pub fn SceneMultiplayer::signal_peer_packet(Self) -> @core.Signal
+
+pub struct ScenePaint2DEditor {
+  obj : @core.Gd
+}
+pub fn ScenePaint2DEditor::as_control(Self) -> Control
+pub fn ScenePaint2DEditor::from_gd(@core.Gd) -> Self
+pub fn ScenePaint2DEditor::gd(Self) -> @core.Gd
+pub fn ScenePaint2DEditor::get_painted_scene(Self) -> Node2D
+pub fn ScenePaint2DEditor::register_scene_provider(Self, Control, @core.Callable) -> Unit
+pub fn ScenePaint2DEditor::set_painted_scene(Self, Node2D) -> Unit
+pub fn ScenePaint2DEditor::signal_scene_painted(Self) -> @core.Signal
+pub fn ScenePaint2DEditor::unregister_scene_provider(Self, Control) -> Unit
 
 pub struct SceneReplicationConfig {
   obj : @core.Gd
@@ -29291,7 +29972,7 @@ pub fn ScriptCreateDialog::signal_script_created(Self) -> @core.Signal
 pub struct ScriptEditor {
   obj : @core.Gd
 }
-pub fn ScriptEditor::as_panel_container(Self) -> PanelContainer
+pub fn ScriptEditor::as_editor_dock(Self) -> EditorDock
 pub fn ScriptEditor::clear_docs_from_script(Self, Script) -> Unit
 pub fn ScriptEditor::close_file(Self, String) -> Int64
 pub fn ScriptEditor::from_gd(@core.Gd) -> Self
@@ -29561,6 +30242,12 @@ pub enum ScrollContainerScrollHintMode {
   SCROLL_HINT_MODE_ALL
   SCROLL_HINT_MODE_TOP_AND_LEFT
   SCROLL_HINT_MODE_BOTTOM_AND_RIGHT
+  SCROLL_HINT_MODE_TOP_AND_BOTTOM
+  SCROLL_HINT_MODE_LEFT_AND_RIGHT
+  SCROLL_HINT_MODE_TOP
+  SCROLL_HINT_MODE_BOTTOM
+  SCROLL_HINT_MODE_LEFT
+  SCROLL_HINT_MODE_RIGHT
 }
 pub fn ScrollContainerScrollHintMode::from_int64(Int64) -> Self
 pub fn ScrollContainerScrollHintMode::to_int64(Self) -> Int64
@@ -29646,6 +30333,7 @@ pub fn Shader::get_shader_uniform_list(Self, Bool) -> @core.GArray
 pub fn Shader::inspect_native_shader_code(Self) -> Unit
 pub fn Shader::set_code(Self, String) -> Unit
 pub fn Shader::set_default_texture_parameter(Self, @core.StringName, Texture, Int64) -> Unit
+pub fn Shader::set_include_path(Self, String) -> Unit
 
 pub struct ShaderGlobalsOverride {
   obj : @core.Gd
@@ -29912,6 +30600,7 @@ pub fn Skeleton3D::get_bone_pose_position(Self, Int64) -> @core.Vector3
 pub fn Skeleton3D::get_bone_pose_rotation(Self, Int64) -> @core.Quaternion
 pub fn Skeleton3D::get_bone_pose_scale(Self, Int64) -> @core.Vector3
 pub fn Skeleton3D::get_bone_rest(Self, Int64) -> @core.Transform3D
+pub fn Skeleton3D::get_bone_skin_scale(Self, Int64) -> @core.Vector3
 pub fn Skeleton3D::get_concatenated_bone_names(Self) -> @core.StringName
 pub fn Skeleton3D::get_modifier_callback_mode_process(Self) -> Skeleton3DModifierCallbackModeProcess
 pub fn Skeleton3D::get_motion_scale(Self) -> Double
@@ -29928,8 +30617,8 @@ pub fn Skeleton3D::physical_bones_remove_collision_exception(Self, @core.RID) ->
 pub fn Skeleton3D::physical_bones_start_simulation(Self, @core.GArray) -> Unit
 pub fn Skeleton3D::physical_bones_stop_simulation(Self) -> Unit
 pub fn Skeleton3D::register_skin(Self, Skin) -> SkinReference
-pub fn Skeleton3D::reset_bone_pose(Self, Int64) -> Unit
-pub fn Skeleton3D::reset_bone_poses(Self) -> Unit
+pub fn Skeleton3D::reset_bone_pose(Self, Int64, Bool) -> Unit
+pub fn Skeleton3D::reset_bone_poses(Self, Bool) -> Unit
 pub fn Skeleton3D::set_animate_physical_bones(Self, Bool) -> Unit
 pub fn Skeleton3D::set_bone_enabled(Self, Int64, Bool) -> Unit
 pub fn Skeleton3D::set_bone_global_pose(Self, Int64, @core.Transform3D) -> Unit
@@ -29942,6 +30631,7 @@ pub fn Skeleton3D::set_bone_pose_position(Self, Int64, @core.Vector3) -> Unit
 pub fn Skeleton3D::set_bone_pose_rotation(Self, Int64, @core.Quaternion) -> Unit
 pub fn Skeleton3D::set_bone_pose_scale(Self, Int64, @core.Vector3) -> Unit
 pub fn Skeleton3D::set_bone_rest(Self, Int64, @core.Transform3D) -> Unit
+pub fn Skeleton3D::set_bone_skin_scale(Self, Int64, @core.Vector3) -> Unit
 pub fn Skeleton3D::set_modifier_callback_mode_process(Self, Skeleton3DModifierCallbackModeProcess) -> Unit
 pub fn Skeleton3D::set_motion_scale(Self, Double) -> Unit
 pub fn Skeleton3D::set_show_rest_only(Self, Bool) -> Unit
@@ -30521,6 +31211,7 @@ pub fn SoftBody3D::get_drag_coefficient(Self) -> Double
 pub fn SoftBody3D::get_linear_stiffness(Self) -> Double
 pub fn SoftBody3D::get_parent_collision_ignore(Self) -> @core.NodePath
 pub fn SoftBody3D::get_physics_rid(Self) -> @core.RID
+pub fn SoftBody3D::get_point_count(Self) -> Int64
 pub fn SoftBody3D::get_point_transform(Self, Int64) -> @core.Vector3
 pub fn SoftBody3D::get_pressure_coefficient(Self) -> Double
 pub fn SoftBody3D::get_shrinking_factor(Self) -> Double
@@ -30530,6 +31221,7 @@ pub fn SoftBody3D::is_point_pinned(Self, Int64) -> Bool
 pub fn SoftBody3D::is_ray_pickable(Self) -> Bool
 pub fn SoftBody3D::linear_stiffness(Self) -> Double
 pub fn SoftBody3D::parent_collision_ignore(Self) -> @core.NodePath
+pub fn SoftBody3D::point_count(Self) -> Int64
 pub fn SoftBody3D::pressure_coefficient(Self) -> Double
 pub fn SoftBody3D::ray_pickable(Self) -> Bool
 pub fn SoftBody3D::remove_collision_exception_with(Self, Node) -> Unit
@@ -30610,23 +31302,32 @@ pub fn SpinBox::as_range(Self) -> Range
 pub fn SpinBox::custom_arrow_round(Self) -> Bool
 pub fn SpinBox::custom_arrow_step(Self) -> Double
 pub fn SpinBox::editable(Self) -> Bool
+pub fn SpinBox::format(Self) -> String
+pub fn SpinBox::format_auto_translate_mode(Self) -> NodeAutoTranslateMode
 pub fn SpinBox::from_gd(@core.Gd) -> Self
 pub fn SpinBox::gd(Self) -> @core.Gd
 pub fn SpinBox::get_custom_arrow_step(Self) -> Double
+pub fn SpinBox::get_format(Self) -> String
+pub fn SpinBox::get_format_auto_translate_mode(Self) -> NodeAutoTranslateMode
 pub fn SpinBox::get_horizontal_alignment(Self) -> HorizontalAlignment
 pub fn SpinBox::get_line_edit(Self) -> LineEdit
+pub fn SpinBox::get_plural_format(Self) -> String
 pub fn SpinBox::get_prefix(Self) -> String
 pub fn SpinBox::get_suffix(Self) -> String
 pub fn SpinBox::get_update_on_text_changed(Self) -> Bool
 pub fn SpinBox::is_custom_arrow_rounding(Self) -> Bool
 pub fn SpinBox::is_editable(Self) -> Bool
 pub fn SpinBox::is_select_all_on_focus(Self) -> Bool
+pub fn SpinBox::plural_format(Self) -> String
 pub fn SpinBox::prefix(Self) -> String
 pub fn SpinBox::select_all_on_focus(Self) -> Bool
 pub fn SpinBox::set_custom_arrow_round(Self, Bool) -> Unit
 pub fn SpinBox::set_custom_arrow_step(Self, Double) -> Unit
 pub fn SpinBox::set_editable(Self, Bool) -> Unit
+pub fn SpinBox::set_format(Self, String) -> Unit
+pub fn SpinBox::set_format_auto_translate_mode(Self, NodeAutoTranslateMode) -> Unit
 pub fn SpinBox::set_horizontal_alignment(Self, HorizontalAlignment) -> Unit
+pub fn SpinBox::set_plural_format(Self, String) -> Unit
 pub fn SpinBox::set_prefix(Self, String) -> Unit
 pub fn SpinBox::set_select_all_on_focus(Self, Bool) -> Unit
 pub fn SpinBox::set_suffix(Self, String) -> Unit
@@ -31297,6 +31998,22 @@ pub fn StreamPeerUDS::from_gd(@core.Gd) -> Self
 pub fn StreamPeerUDS::gd(Self) -> @core.Gd
 pub fn StreamPeerUDS::get_connected_path(Self) -> String
 
+pub struct StreamedTexture2D {
+  obj : @core.Gd
+}
+pub fn StreamedTexture2D::as_texture2d(Self) -> Texture2D
+pub fn StreamedTexture2D::from_gd(@core.Gd) -> Self
+pub fn StreamedTexture2D::gd(Self) -> @core.Gd
+pub fn StreamedTexture2D::get_load_path(Self) -> String
+pub fn StreamedTexture2D::get_max_lod_override(Self) -> Int64
+pub fn StreamedTexture2D::get_min_lod_override(Self) -> Int64
+pub fn StreamedTexture2D::load(Self, String) -> Int64
+pub fn StreamedTexture2D::load_path(Self) -> String
+pub fn StreamedTexture2D::max_lod_override(Self) -> Int64
+pub fn StreamedTexture2D::min_lod_override(Self) -> Int64
+pub fn StreamedTexture2D::set_max_lod_override(Self, Int64) -> Unit
+pub fn StreamedTexture2D::set_min_lod_override(Self, Int64) -> Unit
+
 pub struct StyleBox {
   obj : @core.Gd
 }
@@ -31721,6 +32438,7 @@ pub fn TabBar::get_tab_language(Self, Int64) -> String
 pub fn TabBar::get_tab_metadata(Self, Int64) -> @core.Variant
 pub fn TabBar::get_tab_offset(Self) -> Int64
 pub fn TabBar::get_tab_rect(Self, Int64) -> @core.Rect2
+pub fn TabBar::get_tab_sizing(Self) -> TabBarSizingMode
 pub fn TabBar::get_tab_text_direction(Self, Int64) -> ControlTextDirection
 pub fn TabBar::get_tab_title(Self, Int64) -> String
 pub fn TabBar::get_tab_tooltip(Self, Int64) -> String
@@ -31755,6 +32473,7 @@ pub fn TabBar::set_tab_icon(Self, Int64, Texture2D) -> Unit
 pub fn TabBar::set_tab_icon_max_width(Self, Int64, Int64) -> Unit
 pub fn TabBar::set_tab_language(Self, Int64, String) -> Unit
 pub fn TabBar::set_tab_metadata(Self, Int64, @core.Variant) -> Unit
+pub fn TabBar::set_tab_sizing(Self, TabBarSizingMode) -> Unit
 pub fn TabBar::set_tab_text_direction(Self, Int64, ControlTextDirection) -> Unit
 pub fn TabBar::set_tab_title(Self, Int64, String) -> Unit
 pub fn TabBar::set_tab_tooltip(Self, Int64, String) -> Unit
@@ -31771,6 +32490,7 @@ pub fn TabBar::switch_on_drag_hover(Self) -> Bool
 pub fn TabBar::tab_alignment(Self) -> TabBarAlignmentMode
 pub fn TabBar::tab_close_display_policy(Self) -> TabBarCloseButtonDisplayPolicy
 pub fn TabBar::tab_count(Self) -> Int64
+pub fn TabBar::tab_sizing(Self) -> TabBarSizingMode
 pub fn TabBar::tabs_rearrange_group(Self) -> Int64
 
 pub enum TabBarAlignmentMode {
@@ -31790,6 +32510,16 @@ pub enum TabBarCloseButtonDisplayPolicy {
 }
 pub fn TabBarCloseButtonDisplayPolicy::from_int64(Int64) -> Self
 pub fn TabBarCloseButtonDisplayPolicy::to_int64(Self) -> Int64
+
+pub enum TabBarSizingMode {
+  TAB_SIZING_FIT_CONTENT
+  TAB_SIZING_UNIFORM
+  TAB_SIZING_JUSTIFY
+  TAB_SIZING_EXPAND
+  TAB_SIZING_MAX
+}
+pub fn TabBarSizingMode::from_int64(Int64) -> Self
+pub fn TabBarSizingMode::to_int64(Self) -> Int64
 
 pub struct TabContainer {
   obj : @core.Gd
@@ -31822,6 +32552,7 @@ pub fn TabContainer::get_tab_icon_max_width(Self, Int64) -> Int64
 pub fn TabContainer::get_tab_idx_at_point(Self, @core.Vector2) -> Int64
 pub fn TabContainer::get_tab_idx_from_control(Self, Control) -> Int64
 pub fn TabContainer::get_tab_metadata(Self, Int64) -> @core.Variant
+pub fn TabContainer::get_tab_sizing(Self) -> TabBarSizingMode
 pub fn TabContainer::get_tab_title(Self, Int64) -> String
 pub fn TabContainer::get_tab_tooltip(Self, Int64) -> String
 pub fn TabContainer::get_tabs_position(Self) -> TabContainerTabPosition
@@ -31847,6 +32578,7 @@ pub fn TabContainer::set_tab_hidden(Self, Int64, Bool) -> Unit
 pub fn TabContainer::set_tab_icon(Self, Int64, Texture2D) -> Unit
 pub fn TabContainer::set_tab_icon_max_width(Self, Int64, Int64) -> Unit
 pub fn TabContainer::set_tab_metadata(Self, Int64, @core.Variant) -> Unit
+pub fn TabContainer::set_tab_sizing(Self, TabBarSizingMode) -> Unit
 pub fn TabContainer::set_tab_title(Self, Int64, String) -> Unit
 pub fn TabContainer::set_tab_tooltip(Self, Int64, String) -> Unit
 pub fn TabContainer::set_tabs_position(Self, TabContainerTabPosition) -> Unit
@@ -31863,6 +32595,7 @@ pub fn TabContainer::signal_tab_selected(Self) -> @core.Signal
 pub fn TabContainer::switch_on_drag_hover(Self) -> Bool
 pub fn TabContainer::tab_alignment(Self) -> TabBarAlignmentMode
 pub fn TabContainer::tab_focus_mode(Self) -> ControlFocusMode
+pub fn TabContainer::tab_sizing(Self) -> TabBarSizingMode
 pub fn TabContainer::tabs_position(Self) -> TabContainerTabPosition
 pub fn TabContainer::tabs_rearrange_group(Self) -> Int64
 pub fn TabContainer::tabs_visible(Self) -> Bool
@@ -32061,6 +32794,7 @@ pub fn TextEdit::is_multiple_carets_enabled(Self) -> Bool
 pub fn TextEdit::is_overtype_mode_enabled(Self) -> Bool
 pub fn TextEdit::is_scroll_past_end_of_file_enabled(Self) -> Bool
 pub fn TextEdit::is_selecting_enabled(Self) -> Bool
+pub fn TextEdit::is_selection_handle_enabled(Self) -> Bool
 pub fn TextEdit::is_shortcut_keys_enabled(Self) -> Bool
 pub fn TextEdit::is_smooth_scroll_enabled(Self) -> Bool
 pub fn TextEdit::is_virtual_keyboard_enabled(Self) -> Bool
@@ -32093,6 +32827,7 @@ pub fn TextEdit::select(Self, Int64, Int64, Int64, Int64, Int64) -> Unit
 pub fn TextEdit::select_all(Self) -> Unit
 pub fn TextEdit::select_word_under_caret(Self, Int64) -> Unit
 pub fn TextEdit::selecting_enabled(Self) -> Bool
+pub fn TextEdit::selection_handle_enabled(Self) -> Bool
 pub fn TextEdit::set_autowrap_mode(Self, TextServerAutowrapMode) -> Unit
 pub fn TextEdit::set_backspace_deletes_composite_character_enabled(Self, Bool) -> Unit
 pub fn TextEdit::set_caret_blink_enabled(Self, Bool) -> Unit
@@ -32148,6 +32883,7 @@ pub fn TextEdit::set_scroll_past_end_of_file_enabled(Self, Bool) -> Unit
 pub fn TextEdit::set_search_flags(Self, Int64) -> Unit
 pub fn TextEdit::set_search_text(Self, String) -> Unit
 pub fn TextEdit::set_selecting_enabled(Self, Bool) -> Unit
+pub fn TextEdit::set_selection_handle_enabled(Self, Bool) -> Unit
 pub fn TextEdit::set_selection_mode(Self, TextEditSelectionMode) -> Unit
 pub fn TextEdit::set_selection_origin_column(Self, Int64, Int64) -> Unit
 pub fn TextEdit::set_selection_origin_line(Self, Int64, Bool, Int64, Int64) -> Unit
@@ -32621,6 +33357,7 @@ pub fn TextServer::gd(Self) -> @core.Gd
 pub fn TextServer::get_features(Self) -> Int64
 pub fn TextServer::get_hex_code_box_size(Self, Int64, Int64) -> @core.Vector2
 pub fn TextServer::get_name(Self) -> String
+pub fn TextServer::get_short_name(Self) -> String
 pub fn TextServer::get_support_data(Self) -> @core.PackedByteArray
 pub fn TextServer::get_support_data_filename(Self) -> String
 pub fn TextServer::get_support_data_info(Self) -> String
@@ -32905,11 +33642,13 @@ pub fn TextServerExtension::_font_set_variation_coordinates(Self, @core.RID, @co
 pub fn TextServerExtension::_font_set_weight(Self, @core.RID, Int64) -> Unit
 pub fn TextServerExtension::_font_supported_feature_list(Self, @core.RID) -> @core.Dictionary
 pub fn TextServerExtension::_font_supported_variation_list(Self, @core.RID) -> @core.Dictionary
+pub fn TextServerExtension::_font_validate(Self, @core.RID) -> Bool
 pub fn TextServerExtension::_format_number(Self, String, String) -> String
 pub fn TextServerExtension::_free_rid(Self, @core.RID) -> Unit
 pub fn TextServerExtension::_get_features(Self) -> Int64
 pub fn TextServerExtension::_get_hex_code_box_size(Self, Int64, Int64) -> @core.Vector2
 pub fn TextServerExtension::_get_name(Self) -> String
+pub fn TextServerExtension::_get_short_name(Self) -> String
 pub fn TextServerExtension::_get_support_data(Self) -> @core.PackedByteArray
 pub fn TextServerExtension::_get_support_data_filename(Self) -> String
 pub fn TextServerExtension::_get_support_data_info(Self) -> String
@@ -33455,6 +34194,26 @@ pub enum TextureRectStretchMode {
 pub fn TextureRectStretchMode::from_int64(Int64) -> Self
 pub fn TextureRectStretchMode::to_int64(Self) -> Int64
 
+pub struct TextureStreaming {
+  obj : @core.Gd
+}
+pub fn TextureStreaming::as_object(Self) -> Object
+pub fn TextureStreaming::flush_texture_streaming(Self) -> Unit
+pub fn TextureStreaming::from_gd(@core.Gd) -> Self
+pub fn TextureStreaming::gd(Self) -> @core.Gd
+pub fn TextureStreaming::get_max_lod_override(Self) -> Int64
+pub fn TextureStreaming::get_memory_budget_bytes_used(Self) -> Int64
+pub fn TextureStreaming::get_memory_budget_mb_override(Self) -> Int64
+pub fn TextureStreaming::get_min_lod_override(Self) -> Int64
+pub fn TextureStreaming::max_lod_override(Self) -> Int64
+pub fn TextureStreaming::memory_budget_mb_override(Self) -> Int64
+pub fn TextureStreaming::min_lod_override(Self) -> Int64
+pub fn TextureStreaming::set_max_lod_override(Self, Int64) -> Unit
+pub fn TextureStreaming::set_memory_budget_mb_override(Self, Int64) -> Unit
+pub fn TextureStreaming::set_min_lod_override(Self, Int64) -> Unit
+pub fn TextureStreaming::signal_flush_completed(Self) -> @core.Signal
+pub fn TextureStreaming::singleton() -> Self
+
 pub struct Theme {
   obj : @core.Gd
 }
@@ -33466,6 +34225,7 @@ pub fn Theme::clear_constant(Self, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_font(Self, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_font_size(Self, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_icon(Self, @core.StringName, @core.StringName) -> Unit
+pub fn Theme::clear_sound(Self, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_stylebox(Self, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_theme_item(Self, ThemeDataType, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::clear_type_variation(Self, @core.StringName) -> Unit
@@ -33492,6 +34252,9 @@ pub fn Theme::get_font_type_list(Self) -> @core.PackedStringArray
 pub fn Theme::get_icon(Self, @core.StringName, @core.StringName) -> Texture2D
 pub fn Theme::get_icon_list(Self, String) -> @core.PackedStringArray
 pub fn Theme::get_icon_type_list(Self) -> @core.PackedStringArray
+pub fn Theme::get_sound(Self, @core.StringName, @core.StringName) -> AudioStream
+pub fn Theme::get_sound_list(Self, String) -> @core.PackedStringArray
+pub fn Theme::get_sound_type_list(Self) -> @core.PackedStringArray
 pub fn Theme::get_stylebox(Self, @core.StringName, @core.StringName) -> StyleBox
 pub fn Theme::get_stylebox_list(Self, String) -> @core.PackedStringArray
 pub fn Theme::get_stylebox_type_list(Self) -> @core.PackedStringArray
@@ -33509,6 +34272,7 @@ pub fn Theme::has_default_font_size(Self) -> Bool
 pub fn Theme::has_font(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Theme::has_font_size(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Theme::has_icon(Self, @core.StringName, @core.StringName) -> Bool
+pub fn Theme::has_sound(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Theme::has_stylebox(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Theme::has_theme_item(Self, ThemeDataType, @core.StringName, @core.StringName) -> Bool
 pub fn Theme::is_type_variation(Self, @core.StringName, @core.StringName) -> Bool
@@ -33519,6 +34283,7 @@ pub fn Theme::rename_constant(Self, @core.StringName, @core.StringName, @core.St
 pub fn Theme::rename_font(Self, @core.StringName, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::rename_font_size(Self, @core.StringName, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::rename_icon(Self, @core.StringName, @core.StringName, @core.StringName) -> Unit
+pub fn Theme::rename_sound(Self, @core.StringName, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::rename_stylebox(Self, @core.StringName, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::rename_theme_item(Self, ThemeDataType, @core.StringName, @core.StringName, @core.StringName) -> Unit
 pub fn Theme::rename_type(Self, @core.StringName, @core.StringName) -> Unit
@@ -33530,6 +34295,7 @@ pub fn Theme::set_default_font_size(Self, Int64) -> Unit
 pub fn Theme::set_font(Self, @core.StringName, @core.StringName, Font) -> Unit
 pub fn Theme::set_font_size(Self, @core.StringName, @core.StringName, Int64) -> Unit
 pub fn Theme::set_icon(Self, @core.StringName, @core.StringName, Texture2D) -> Unit
+pub fn Theme::set_sound(Self, @core.StringName, @core.StringName, AudioStream) -> Unit
 pub fn Theme::set_stylebox(Self, @core.StringName, @core.StringName, StyleBox) -> Unit
 pub fn Theme::set_theme_item(Self, ThemeDataType, @core.StringName, @core.StringName, @core.Variant) -> Unit
 pub fn Theme::set_type_variation(Self, @core.StringName, @core.StringName) -> Unit
@@ -33542,6 +34308,7 @@ pub fn ThemeDB::fallback_base_scale(Self) -> Double
 pub fn ThemeDB::fallback_font(Self) -> Font
 pub fn ThemeDB::fallback_font_size(Self) -> Int64
 pub fn ThemeDB::fallback_icon(Self) -> Texture2D
+pub fn ThemeDB::fallback_sound(Self) -> AudioStream
 pub fn ThemeDB::fallback_stylebox(Self) -> StyleBox
 pub fn ThemeDB::from_gd(@core.Gd) -> Self
 pub fn ThemeDB::gd(Self) -> @core.Gd
@@ -33550,12 +34317,14 @@ pub fn ThemeDB::get_fallback_base_scale(Self) -> Double
 pub fn ThemeDB::get_fallback_font(Self) -> Font
 pub fn ThemeDB::get_fallback_font_size(Self) -> Int64
 pub fn ThemeDB::get_fallback_icon(Self) -> Texture2D
+pub fn ThemeDB::get_fallback_sound(Self) -> AudioStream
 pub fn ThemeDB::get_fallback_stylebox(Self) -> StyleBox
 pub fn ThemeDB::get_project_theme(Self) -> Theme
 pub fn ThemeDB::set_fallback_base_scale(Self, Double) -> Unit
 pub fn ThemeDB::set_fallback_font(Self, Font) -> Unit
 pub fn ThemeDB::set_fallback_font_size(Self, Int64) -> Unit
 pub fn ThemeDB::set_fallback_icon(Self, Texture2D) -> Unit
+pub fn ThemeDB::set_fallback_sound(Self, AudioStream) -> Unit
 pub fn ThemeDB::set_fallback_stylebox(Self, StyleBox) -> Unit
 pub fn ThemeDB::signal_fallback_changed(Self) -> @core.Signal
 pub fn ThemeDB::singleton() -> Self
@@ -33567,6 +34336,7 @@ pub enum ThemeDataType {
   DATA_TYPE_FONT_SIZE
   DATA_TYPE_ICON
   DATA_TYPE_STYLEBOX
+  DATA_TYPE_SOUND
   DATA_TYPE_MAX
 }
 pub fn ThemeDataType::from_int64(Int64) -> Self
@@ -34263,6 +35033,68 @@ pub enum TouchScreenButtonVisibilityMode {
 }
 pub fn TouchScreenButtonVisibilityMode::from_int64(Int64) -> Self
 pub fn TouchScreenButtonVisibilityMode::to_int64(Self) -> Int64
+
+pub struct Trail3D {
+  obj : @core.Gd
+}
+pub fn Trail3D::as_line_base3d(Self) -> LineBase3D
+pub fn Trail3D::clear(Self) -> Unit
+pub fn Trail3D::color(Self) -> @core.Color
+pub fn Trail3D::color_gradient(Self) -> Gradient
+pub fn Trail3D::emitting(Self) -> Bool
+pub fn Trail3D::from_gd(@core.Gd) -> Self
+pub fn Trail3D::gd(Self) -> @core.Gd
+pub fn Trail3D::get_color(Self) -> @core.Color
+pub fn Trail3D::get_color_gradient(Self) -> Gradient
+pub fn Trail3D::get_current_length(Self) -> Double
+pub fn Trail3D::get_lifetime(Self) -> Double
+pub fn Trail3D::get_limit_mode(Self) -> Trail3DLimitMode
+pub fn Trail3D::get_material(Self) -> ShaderMaterial
+pub fn Trail3D::get_material_mode(Self) -> LineBase3DMaterialMode
+pub fn Trail3D::get_max_length(Self) -> Double
+pub fn Trail3D::get_mesh_alignment(Self) -> LineBase3DMeshAlignment
+pub fn Trail3D::get_min_section_length(Self) -> Double
+pub fn Trail3D::get_pin_uv(Self) -> Bool
+pub fn Trail3D::get_tiling_mode(Self) -> LineBase3DTilingMode
+pub fn Trail3D::get_tiling_multiplier(Self) -> Double
+pub fn Trail3D::get_width(Self) -> Double
+pub fn Trail3D::get_width_curve(Self) -> Curve
+pub fn Trail3D::is_emitting(Self) -> Bool
+pub fn Trail3D::lifetime(Self) -> Double
+pub fn Trail3D::limit_mode(Self) -> Trail3DLimitMode
+pub fn Trail3D::material(Self) -> ShaderMaterial
+pub fn Trail3D::material_mode(Self) -> LineBase3DMaterialMode
+pub fn Trail3D::max_length(Self) -> Double
+pub fn Trail3D::mesh_alignment(Self) -> LineBase3DMeshAlignment
+pub fn Trail3D::min_section_length(Self) -> Double
+pub fn Trail3D::pin_uv(Self) -> Bool
+pub fn Trail3D::set_color(Self, @core.Color) -> Unit
+pub fn Trail3D::set_color_gradient(Self, Gradient) -> Unit
+pub fn Trail3D::set_emitting(Self, Bool) -> Unit
+pub fn Trail3D::set_lifetime(Self, Double) -> Unit
+pub fn Trail3D::set_limit_mode(Self, Trail3DLimitMode) -> Unit
+pub fn Trail3D::set_material(Self, ShaderMaterial) -> Unit
+pub fn Trail3D::set_material_mode(Self, LineBase3DMaterialMode) -> Unit
+pub fn Trail3D::set_max_length(Self, Double) -> Unit
+pub fn Trail3D::set_mesh_alignment(Self, LineBase3DMeshAlignment) -> Unit
+pub fn Trail3D::set_min_section_length(Self, Double) -> Unit
+pub fn Trail3D::set_pin_uv(Self, Bool) -> Unit
+pub fn Trail3D::set_tiling_mode(Self, LineBase3DTilingMode) -> Unit
+pub fn Trail3D::set_tiling_multiplier(Self, Double) -> Unit
+pub fn Trail3D::set_width(Self, Double) -> Unit
+pub fn Trail3D::set_width_curve(Self, Curve) -> Unit
+pub fn Trail3D::tiling_mode(Self) -> LineBase3DTilingMode
+pub fn Trail3D::tiling_multiplier(Self) -> Double
+pub fn Trail3D::width(Self) -> Double
+pub fn Trail3D::width_curve(Self) -> Curve
+
+pub enum Trail3DLimitMode {
+  LIMIT_MODE_LIFETIME
+  LIMIT_MODE_MAX_LENGTH
+  LIMIT_MODE_MAX
+}
+pub fn Trail3DLimitMode::from_int64(Int64) -> Self
+pub fn Trail3DLimitMode::to_int64(Self) -> Int64
 
 pub struct Translation {
   obj : @core.Gd
@@ -35838,6 +36670,52 @@ pub fn VisualShader::set_graph_offset(Self, @core.Vector2) -> Unit
 pub fn VisualShader::set_mode(Self, ShaderMode) -> Unit
 pub fn VisualShader::set_node_position(Self, VisualShaderType, Int64, @core.Vector2) -> Unit
 
+pub struct VisualShaderGroup {
+  obj : @core.Gd
+}
+pub fn VisualShaderGroup::add_node(Self, VisualShaderNode, @core.Vector2, Int64) -> Unit
+pub fn VisualShaderGroup::as_resource(Self) -> Resource
+pub fn VisualShaderGroup::attach_node_to_frame(Self, Int64, Int64) -> Unit
+pub fn VisualShaderGroup::can_connect_nodes(Self, Int64, Int64, Int64, Int64) -> Bool
+pub fn VisualShaderGroup::connect_nodes(Self, Int64, Int64, Int64, Int64) -> Int64
+pub fn VisualShaderGroup::connect_nodes_forced(Self, Int64, Int64, Int64, Int64) -> Unit
+pub fn VisualShaderGroup::detach_node_from_frame(Self, Int64) -> Unit
+pub fn VisualShaderGroup::disconnect_nodes(Self, Int64, Int64, Int64, Int64) -> Unit
+pub fn VisualShaderGroup::from_gd(@core.Gd) -> Self
+pub fn VisualShaderGroup::gd(Self) -> @core.Gd
+pub fn VisualShaderGroup::get_group_name(Self) -> String
+pub fn VisualShaderGroup::get_input_port_count(Self) -> Int64
+pub fn VisualShaderGroup::get_input_port_name(Self, Int64) -> String
+pub fn VisualShaderGroup::get_input_port_type(Self, Int64) -> VisualShaderNodePortType
+pub fn VisualShaderGroup::get_node(Self, Int64) -> VisualShaderNode
+pub fn VisualShaderGroup::get_node_connections(Self) -> @core.GArray
+pub fn VisualShaderGroup::get_node_list(Self) -> @core.PackedInt32Array
+pub fn VisualShaderGroup::get_node_position(Self, Int64) -> @core.Vector2
+pub fn VisualShaderGroup::get_output_port_count(Self) -> Int64
+pub fn VisualShaderGroup::get_output_port_name(Self, Int64) -> String
+pub fn VisualShaderGroup::get_output_port_type(Self, Int64) -> VisualShaderNodePortType
+pub fn VisualShaderGroup::get_valid_node_id(Self) -> Int64
+pub fn VisualShaderGroup::group_name(Self) -> String
+pub fn VisualShaderGroup::input_port_count(Self) -> Int64
+pub fn VisualShaderGroup::insert_input_port(Self, Int64, VisualShaderNodePortType, String) -> String
+pub fn VisualShaderGroup::insert_output_port(Self, Int64, VisualShaderNodePortType, String) -> String
+pub fn VisualShaderGroup::is_node_connection(Self, Int64, Int64, Int64, Int64) -> Bool
+pub fn VisualShaderGroup::move_input_port(Self, Int64, Int64) -> Unit
+pub fn VisualShaderGroup::move_output_port(Self, Int64, Int64) -> Unit
+pub fn VisualShaderGroup::output_port_count(Self) -> Int64
+pub fn VisualShaderGroup::remove_input_port(Self, Int64) -> Unit
+pub fn VisualShaderGroup::remove_node(Self, Int64) -> Unit
+pub fn VisualShaderGroup::remove_output_port(Self, Int64) -> Unit
+pub fn VisualShaderGroup::replace_node(Self, Int64, @core.StringName) -> Unit
+pub fn VisualShaderGroup::set_group_name(Self, String) -> Unit
+pub fn VisualShaderGroup::set_input_port_count(Self, Int64) -> Unit
+pub fn VisualShaderGroup::set_input_port_name(Self, Int64, String) -> Unit
+pub fn VisualShaderGroup::set_input_port_type(Self, Int64, VisualShaderNodePortType) -> Unit
+pub fn VisualShaderGroup::set_node_position(Self, Int64, @core.Vector2) -> Unit
+pub fn VisualShaderGroup::set_output_port_count(Self, Int64) -> Unit
+pub fn VisualShaderGroup::set_output_port_name(Self, Int64, String) -> Unit
+pub fn VisualShaderGroup::set_output_port_type(Self, Int64, VisualShaderNodePortType) -> Unit
+
 pub struct VisualShaderNode {
   obj : @core.Gd
 }
@@ -36390,6 +37268,16 @@ pub fn VisualShaderNodeGlobalExpression::as_visual_shader_node_expression(Self) 
 pub fn VisualShaderNodeGlobalExpression::from_gd(@core.Gd) -> Self
 pub fn VisualShaderNodeGlobalExpression::gd(Self) -> @core.Gd
 
+pub struct VisualShaderNodeGroup {
+  obj : @core.Gd
+}
+pub fn VisualShaderNodeGroup::as_visual_shader_node(Self) -> VisualShaderNode
+pub fn VisualShaderNodeGroup::from_gd(@core.Gd) -> Self
+pub fn VisualShaderNodeGroup::gd(Self) -> @core.Gd
+pub fn VisualShaderNodeGroup::get_group(Self) -> VisualShaderGroup
+pub fn VisualShaderNodeGroup::group(Self) -> VisualShaderGroup
+pub fn VisualShaderNodeGroup::set_group(Self, VisualShaderGroup) -> Unit
+
 pub struct VisualShaderNodeGroupBase {
   obj : @core.Gd
 }
@@ -36417,6 +37305,20 @@ pub fn VisualShaderNodeGroupBase::set_inputs(Self, String) -> Unit
 pub fn VisualShaderNodeGroupBase::set_output_port_name(Self, Int64, String) -> Unit
 pub fn VisualShaderNodeGroupBase::set_output_port_type(Self, Int64, Int64) -> Unit
 pub fn VisualShaderNodeGroupBase::set_outputs(Self, String) -> Unit
+
+pub struct VisualShaderNodeGroupInput {
+  obj : @core.Gd
+}
+pub fn VisualShaderNodeGroupInput::as_visual_shader_node(Self) -> VisualShaderNode
+pub fn VisualShaderNodeGroupInput::from_gd(@core.Gd) -> Self
+pub fn VisualShaderNodeGroupInput::gd(Self) -> @core.Gd
+
+pub struct VisualShaderNodeGroupOutput {
+  obj : @core.Gd
+}
+pub fn VisualShaderNodeGroupOutput::as_visual_shader_node(Self) -> VisualShaderNode
+pub fn VisualShaderNodeGroupOutput::from_gd(@core.Gd) -> Self
+pub fn VisualShaderNodeGroupOutput::gd(Self) -> @core.Gd
 
 pub struct VisualShaderNodeIf {
   obj : @core.Gd
@@ -37927,10 +38829,12 @@ pub struct WebXRInterface {
   obj : @core.Gd
 }
 pub fn WebXRInterface::as_xr_interface(Self) -> XRInterface
+pub fn WebXRInterface::disable_webxr_layers(Self) -> Bool
 pub fn WebXRInterface::enabled_features(Self) -> String
 pub fn WebXRInterface::from_gd(@core.Gd) -> Self
 pub fn WebXRInterface::gd(Self) -> @core.Gd
 pub fn WebXRInterface::get_available_display_refresh_rates(Self) -> @core.GArray
+pub fn WebXRInterface::get_disable_webxr_layers(Self) -> Bool
 pub fn WebXRInterface::get_display_refresh_rate(Self) -> Double
 pub fn WebXRInterface::get_enabled_features(Self) -> String
 pub fn WebXRInterface::get_input_source_target_ray_mode(Self, Int64) -> WebXRInterfaceTargetRayMode
@@ -37948,6 +38852,7 @@ pub fn WebXRInterface::reference_space_type(Self) -> String
 pub fn WebXRInterface::requested_reference_space_types(Self) -> String
 pub fn WebXRInterface::required_features(Self) -> String
 pub fn WebXRInterface::session_mode(Self) -> String
+pub fn WebXRInterface::set_disable_webxr_layers(Self, Bool) -> Unit
 pub fn WebXRInterface::set_display_refresh_rate(Self, Double) -> Unit
 pub fn WebXRInterface::set_optional_features(Self, String) -> Unit
 pub fn WebXRInterface::set_requested_reference_space_types(Self, String) -> Unit
@@ -37988,6 +38893,7 @@ pub fn Window::add_theme_constant_override(Self, @core.StringName, Int64) -> Uni
 pub fn Window::add_theme_font_override(Self, @core.StringName, Font) -> Unit
 pub fn Window::add_theme_font_size_override(Self, @core.StringName, Int64) -> Unit
 pub fn Window::add_theme_icon_override(Self, @core.StringName, Texture2D) -> Unit
+pub fn Window::add_theme_sound_override(Self, @core.StringName, AudioStream) -> Unit
 pub fn Window::add_theme_stylebox_override(Self, @core.StringName, StyleBox) -> Unit
 pub fn Window::always_on_top(Self, WindowFlags) -> Bool
 pub fn Window::as_viewport(Self) -> Viewport
@@ -38008,6 +38914,7 @@ pub fn Window::exclusive(Self) -> Bool
 pub fn Window::extend_to_title(Self, WindowFlags) -> Bool
 pub fn Window::force_native(Self) -> Bool
 pub fn Window::from_gd(@core.Gd) -> Self
+pub fn Window::fullscreen_shortcut_enabled(Self) -> Bool
 pub fn Window::gd(Self) -> @core.Gd
 pub fn Window::get_accessibility_description(Self) -> String
 pub fn Window::get_accessibility_name(Self) -> String
@@ -38043,6 +38950,7 @@ pub fn Window::get_theme_default_font_size(Self) -> Int64
 pub fn Window::get_theme_font(Self, @core.StringName, @core.StringName) -> Font
 pub fn Window::get_theme_font_size(Self, @core.StringName, @core.StringName) -> Int64
 pub fn Window::get_theme_icon(Self, @core.StringName, @core.StringName) -> Texture2D
+pub fn Window::get_theme_sound(Self, @core.StringName, @core.StringName) -> AudioStream
 pub fn Window::get_theme_stylebox(Self, @core.StringName, @core.StringName) -> StyleBox
 pub fn Window::get_theme_type_variation(Self) -> @core.StringName
 pub fn Window::get_title(Self) -> String
@@ -38059,6 +38967,8 @@ pub fn Window::has_theme_font_size(Self, @core.StringName, @core.StringName) -> 
 pub fn Window::has_theme_font_size_override(Self, @core.StringName) -> Bool
 pub fn Window::has_theme_icon(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Window::has_theme_icon_override(Self, @core.StringName) -> Bool
+pub fn Window::has_theme_sound(Self, @core.StringName, @core.StringName) -> Bool
+pub fn Window::has_theme_sound_override(Self, @core.StringName) -> Bool
 pub fn Window::has_theme_stylebox(Self, @core.StringName, @core.StringName) -> Bool
 pub fn Window::has_theme_stylebox_override(Self, @core.StringName) -> Bool
 pub fn Window::hdr_output_requested(Self) -> Bool
@@ -38067,6 +38977,7 @@ pub fn Window::initial_position(Self) -> WindowWindowInitialPosition
 pub fn Window::is_auto_translating(Self) -> Bool
 pub fn Window::is_embedded(Self) -> Bool
 pub fn Window::is_exclusive(Self) -> Bool
+pub fn Window::is_fullscreen_shortcut_enabled(Self) -> Bool
 pub fn Window::is_hdr_output_requested(Self) -> Bool
 pub fn Window::is_layout_rtl(Self) -> Bool
 pub fn Window::is_maximize_allowed(Self) -> Bool
@@ -38104,6 +39015,7 @@ pub fn Window::remove_theme_constant_override(Self, @core.StringName) -> Unit
 pub fn Window::remove_theme_font_override(Self, @core.StringName) -> Unit
 pub fn Window::remove_theme_font_size_override(Self, @core.StringName) -> Unit
 pub fn Window::remove_theme_icon_override(Self, @core.StringName) -> Unit
+pub fn Window::remove_theme_sound_override(Self, @core.StringName) -> Unit
 pub fn Window::remove_theme_stylebox_override(Self, @core.StringName) -> Unit
 pub fn Window::request_attention(Self) -> Unit
 pub fn Window::reset_size(Self) -> Unit
@@ -38119,9 +39031,11 @@ pub fn Window::set_current_screen(Self, Int64) -> Unit
 pub fn Window::set_exclusive(Self, Bool) -> Unit
 pub fn Window::set_flag(Self, WindowFlags, Bool) -> Unit
 pub fn Window::set_force_native(Self, Bool) -> Unit
+pub fn Window::set_fullscreen_shortcut_enabled(Self, Bool) -> Unit
 pub fn Window::set_hdr_output_requested(Self, Bool) -> Unit
 pub fn Window::set_ime_active(Self, Bool) -> Unit
 pub fn Window::set_ime_position(Self, @core.Vector2i) -> Unit
+pub fn Window::set_ime_rect(Self, @core.Rect2i) -> Unit
 pub fn Window::set_initial_position(Self, WindowWindowInitialPosition) -> Unit
 pub fn Window::set_keep_title_visible(Self, Bool) -> Unit
 pub fn Window::set_layout_direction(Self, Int64) -> Unit
@@ -38531,6 +39445,9 @@ pub struct XRCamera3D {
 pub fn XRCamera3D::as_camera3d(Self) -> Camera3D
 pub fn XRCamera3D::from_gd(@core.Gd) -> Self
 pub fn XRCamera3D::gd(Self) -> @core.Gd
+pub fn XRCamera3D::get_tracker(Self) -> @core.StringName
+pub fn XRCamera3D::set_tracker(Self, @core.StringName) -> Unit
+pub fn XRCamera3D::tracker(Self) -> @core.StringName
 
 pub struct XRController3D {
   obj : @core.Gd
@@ -38826,6 +39743,8 @@ pub fn XRInterface::from_gd(@core.Gd) -> Self
 pub fn XRInterface::gd(Self) -> @core.Gd
 pub fn XRInterface::get_anchor_detection_is_enabled(Self) -> Bool
 pub fn XRInterface::get_camera_feed_id(Self) -> Int64
+pub fn XRInterface::get_camera_offsets(Self, @core.StringName) -> @core.GArray
+pub fn XRInterface::get_camera_projections(Self, @core.StringName, Double, Double, Double) -> @core.GArray
 pub fn XRInterface::get_capabilities(Self) -> Int64
 pub fn XRInterface::get_environment_blend_mode(Self) -> XRInterfaceEnvironmentBlendMode
 pub fn XRInterface::get_name(Self) -> @core.StringName
@@ -38882,6 +39801,8 @@ pub struct XRInterfaceExtension {
 pub fn XRInterfaceExtension::_end_frame(Self) -> Unit
 pub fn XRInterfaceExtension::_get_anchor_detection_is_enabled(Self) -> Bool
 pub fn XRInterfaceExtension::_get_camera_feed_id(Self) -> Int64
+pub fn XRInterfaceExtension::_get_camera_offsets(Self, @core.StringName) -> @core.GArray
+pub fn XRInterfaceExtension::_get_camera_projections(Self, @core.StringName, Double, Double, Double) -> @core.GArray
 pub fn XRInterfaceExtension::_get_camera_transform(Self) -> @core.Transform3D
 pub fn XRInterfaceExtension::_get_capabilities(Self) -> Int64
 pub fn XRInterfaceExtension::_get_color_texture(Self) -> @core.RID
@@ -38945,6 +39866,7 @@ pub enum XRInterfaceVRSTextureFormat {
   XR_VRS_TEXTURE_FORMAT_UNIFIED
   XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE
   XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP
+  XR_VRS_TEXTURE_FORMAT_RASTERIZATION_RATE_MAP
 }
 pub fn XRInterfaceVRSTextureFormat::from_int64(Int64) -> Self
 pub fn XRInterfaceVRSTextureFormat::to_int64(Self) -> Int64
@@ -39064,6 +39986,8 @@ pub fn XRServer::clear_reference_frame(Self) -> Unit
 pub fn XRServer::find_interface(Self, String) -> XRInterface
 pub fn XRServer::from_gd(@core.Gd) -> Self
 pub fn XRServer::gd(Self) -> @core.Gd
+pub fn XRServer::get_camera_offsets(Self, @core.StringName) -> @core.GArray
+pub fn XRServer::get_camera_projections(Self, @core.StringName, Double, Double, Double) -> @core.GArray
 pub fn XRServer::get_hmd_transform(Self) -> @core.Transform3D
 pub fn XRServer::get_interface(Self, Int64) -> XRInterface
 pub fn XRServer::get_interface_count(Self) -> Int64
@@ -39101,21 +40025,6 @@ pub enum XRServerRotationMode {
 pub fn XRServerRotationMode::from_int64(Int64) -> Self
 pub fn XRServerRotationMode::to_int64(Self) -> Int64
 
-pub enum XRServerTrackerType {
-  TRACKER_HEAD
-  TRACKER_CONTROLLER
-  TRACKER_BASESTATION
-  TRACKER_ANCHOR
-  TRACKER_HAND
-  TRACKER_BODY
-  TRACKER_FACE
-  TRACKER_ANY_KNOWN
-  TRACKER_UNKNOWN
-  TRACKER_ANY
-}
-pub fn XRServerTrackerType::from_int64(Int64) -> Self
-pub fn XRServerTrackerType::to_int64(Self) -> Int64
-
 pub struct XRTracker {
   obj : @core.Gd
 }
@@ -39125,11 +40034,11 @@ pub fn XRTracker::from_gd(@core.Gd) -> Self
 pub fn XRTracker::gd(Self) -> @core.Gd
 pub fn XRTracker::get_tracker_desc(Self) -> String
 pub fn XRTracker::get_tracker_name(Self) -> @core.StringName
-pub fn XRTracker::get_tracker_type(Self) -> XRServerTrackerType
+pub fn XRTracker::get_tracker_type(Self) -> Int64
 pub fn XRTracker::name(Self) -> @core.StringName
 pub fn XRTracker::set_tracker_desc(Self, String) -> Unit
 pub fn XRTracker::set_tracker_name(Self, @core.StringName) -> Unit
-pub fn XRTracker::set_tracker_type(Self, XRServerTrackerType) -> Unit
+pub fn XRTracker::set_tracker_type(Self, Int64) -> Unit
 
 pub struct XRVRS {
   obj : @core.Gd

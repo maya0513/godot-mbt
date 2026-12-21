@@ -1140,11 +1140,11 @@ void * gmb_object_get_script_instance(void * p_object, void * p_language) {
     return (void *)fp_object_get_script_instance((GDExtensionConstObjectPtr)p_object, (GDExtensionObjectPtr)p_language);
 }
 
-static void (*fp_object_set_script_instance)(GDExtensionObjectPtr p_object, GDExtensionScriptInstanceDataPtr p_script_instance);
+static void (*fp_object_set_script_instance)(GDExtensionObjectPtr p_object, GDExtensionScriptInstancePtr p_script_instance);
 
 void gmb_object_set_script_instance(void * p_object, void * p_script_instance) {
     if (fp_object_set_script_instance != NULL) {
-        fp_object_set_script_instance((GDExtensionObjectPtr)p_object, (GDExtensionScriptInstanceDataPtr)p_script_instance);
+        fp_object_set_script_instance((GDExtensionObjectPtr)p_object, (GDExtensionScriptInstancePtr)p_script_instance);
     }
 }
 
@@ -1526,7 +1526,7 @@ void gmb_gen_load(void *get_proc_address) {
     fp_placeholder_script_instance_create = (GDExtensionScriptInstancePtr (*)(GDExtensionObjectPtr p_language, GDExtensionObjectPtr p_script, GDExtensionObjectPtr p_owner))gmb_load_one(get_proc_address, "placeholder_script_instance_create");
     fp_placeholder_script_instance_update = (void (*)(GDExtensionScriptInstancePtr p_placeholder, GDExtensionConstTypePtr p_properties, GDExtensionConstTypePtr p_values))gmb_load_one(get_proc_address, "placeholder_script_instance_update");
     fp_object_get_script_instance = (GDExtensionScriptInstanceDataPtr (*)(GDExtensionConstObjectPtr p_object, GDExtensionObjectPtr p_language))gmb_load_one(get_proc_address, "object_get_script_instance");
-    fp_object_set_script_instance = (void (*)(GDExtensionObjectPtr p_object, GDExtensionScriptInstanceDataPtr p_script_instance))gmb_load_one(get_proc_address, "object_set_script_instance");
+    fp_object_set_script_instance = (void (*)(GDExtensionObjectPtr p_object, GDExtensionScriptInstancePtr p_script_instance))gmb_load_one(get_proc_address, "object_set_script_instance");
     fp_callable_custom_create = (void (*)(GDExtensionUninitializedTypePtr r_callable, GDExtensionCallableCustomInfo* p_callable_custom_info))gmb_load_one(get_proc_address, "callable_custom_create");
     fp_callable_custom_create2 = (void (*)(GDExtensionUninitializedTypePtr r_callable, GDExtensionCallableCustomInfo2* p_callable_custom_info))gmb_load_one(get_proc_address, "callable_custom_create2");
     fp_callable_custom_get_userdata = (void* (*)(GDExtensionConstTypePtr p_callable, void* p_token))gmb_load_one(get_proc_address, "callable_custom_get_userdata");

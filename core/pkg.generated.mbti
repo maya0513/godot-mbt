@@ -694,6 +694,7 @@ pub fn Vector2::dispose(Self) -> Unit
 pub fn Vector2::distance_to(Self, Self) -> Double
 pub fn Vector2::dot(Self, Self) -> Double
 pub fn Vector2::from_storage(FixedArray[Byte]) -> Self
+pub fn Vector2::inverse(Self) -> Self
 pub fn Vector2::length(Self) -> Double
 pub fn Vector2::length_squared(Self) -> Double
 pub fn Vector2::lerp(Self, Self, Double) -> Self
